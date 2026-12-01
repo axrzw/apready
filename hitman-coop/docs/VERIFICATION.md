@@ -17,7 +17,9 @@
 | بناء المود نفسه للعبة 3.290 (SDK 4.2.1) و 3.280 (SDK 4.1.1) | Windows | نجح |
 | الـ DLL: الدوال الثلاث اللي يطلبها الـ SDK، كل الـ imports موجودة في ZHMModSDK.dll، بدون VC++ runtime | Windows | نجح |
 
-ملف الـ CI: `.github/workflows/hitman-coop-check.yml`.
+| gametest netsim: صديق وهمي عبر relay فيه 60ms + jitter + فقد 3%: تسليم NPCs، دمى تمشي، رجوع الذكاء، رجوعها للمضيف | Windows | 13/13 (بعد patch 0001) |
+
+ملف الـ CI: `.github/workflows/hitman-coop-check.yml` (يطبّق `hitman-coop/patches/` قبل البناء).
 
 ## مشاكل لقيناها (في المستودع الأصلي، تنفع كأول PRs للكاتب)
 1. `tools/check-dll.ps1` يرفض IPHLPAPI.DLL: ملف من ويندوز نفسه، المود صار يستخدمه لعنوان Tailscale، والقائمة ما تحدّثت. إنذار كاذب.
