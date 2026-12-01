@@ -8,7 +8,7 @@ on:
         inputs:
             ref:
                 description: "Upstream commit or tag"
-                default: "dff79c0"
+                default: "dff79c0cadcce8630c527d85953c3ad7db99cc59"
     push:
         paths:
             - ".github/workflows/hitman-coop-check.yml"
@@ -20,7 +20,7 @@ jobs:
             -   uses: actions/checkout@v4
                 with:
                     repository: JordanRodrigues021/hitman-coop
-                    ref: ${{ github.event.inputs.ref || 'dff79c0' }}
+                    ref: ${{ github.event.inputs.ref || 'dff79c0cadcce8630c527d85953c3ad7db99cc59' }}
                     fetch-depth: 0
 
             -   name: Core tests
