@@ -12,11 +12,17 @@ on:
     push:
         paths:
             - ".github/workflows/hitman-coop-check.yml"
+            - "hitman-coop/testkit/**"
 
 jobs:
     build:
         runs-on: windows-2022
         steps:
+            -   uses: actions/checkout@v4
+                with:
+                    path: ours
+                    sparse-checkout: hitman-coop/testkit
+
             -   uses: actions/checkout@v4
                 with:
                     repository: JordanRodrigues021/hitman-coop
@@ -65,3 +71,56 @@ jobs:
                     $h.WaitForExit(30000) | Out-Null
                     Get-Content host.log -Tail 12
                     exit $code
+
+            -   name: Version
+                shell: pwsh
+                run: |
+                    $v = [regex]::Match((Get-Content plugin/Src/CoopText.h -Raw), 'c_ModVersion = "([^"]+)"').Groups[1].Value
+                    "KIT_VERSION=$v" | Out-File -Append $env:GITHUB_ENV
+                    Write-Host "mod version $v"
+
+            # Upstream's package.ps1 ends by signing the self-updater manifest with the author's private
+            # key, which we don't have. Everything the test needs (the stage folder) is made before that.
+            -   name: Package (unsigned)
+                continue-on-error: true
+                shell: pwsh
+                run: ./tools/package.ps1
+
+            -   name: Check the stage
+                shell: pwsh
+                run: |
+                    $stage = "_dist/HitmanCoop-$env:KIT_VERSION"
+                    foreach ($f in "Test-Connection.exe", "HitmanCoop-Setup.exe", "installer.ps1", "files/mods/HitmanCoop.dll", "files/ZHMModSDK.dll", "files-3.280/mods/HitmanCoop.dll") {
+                        if (-not (Test-Path (Join-Path $stage $f))) { throw "missing $f in $stage" }
+                        Write-Host "ok $f"
+                    }
+
+            -   name: gametest netsim (bot + relay, 60 ms, jitter, 3% loss; no game)
+                run: python -I tools/gametest/gametest.py --version ${{ env.KIT_VERSION }} netsim
+
+            -   name: Assemble the one-PC test kit
+                shell: pwsh
+                run: |
+                    $kit = "_kit/HitmanCoop-TestKit"
+                    New-Item -ItemType Directory -Force "$kit/tools/gametest", "$kit/server", "$kit/_dist" | Out-Null
+                    Copy-Item tools/gametest/*.py, tools/gametest/*.ps1 "$kit/tools/gametest/"
+                    Copy-Item tools/*.py "$kit/tools/"
+                    Copy-Item server/relay.py "$kit/server/"
+                    Copy-Item -Recurse "_dist/HitmanCoop-$env:KIT_VERSION" "$kit/_dist/"
+                    Copy-Item LICENSE "$kit/LICENSE-hitman-coop.txt"
+                    Copy-Item ours/hitman-coop/testkit/find_game.py, ours/hitman-coop/testkit/README-ar.txt "$kit/"
+                    (Get-Content ours/hitman-coop/testkit/run-test.bat -Raw).Replace('%KIT_VERSION%', $env:KIT_VERSION) | Set-Content -NoNewline "$kit/run-test.bat"
+                    Get-ChildItem -Recurse $kit | Measure-Object -Property Length -Sum | ForEach-Object { "kit: $($_.Count) files, $([math]::Round($_.Sum/1MB,1)) MB" }
+
+            -   uses: actions/upload-artifact@v4
+                with:
+                    name: HitmanCoop-TestKit
+                    path: _kit
+                    retention-days: 30
+
+            -   uses: actions/upload-artifact@v4
+                if: always()
+                with:
+                    name: gametest-results
+                    path: tools/gametest/results
+                    if-no-files-found: ignore
