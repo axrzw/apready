@@ -370,3 +370,8 @@ touches My Ready AP. Start with `guess-the-work/README.md` and `guess-the-work/d
 BLOCKERS, MORNING_REPORT). Commands run inside `guess-the-work/`: `pnpm test`, `pnpm typecheck`, `pnpm build`.
 It deploys on Vercel from THIS repo's root: `/vercel.json` + `/package.json` (owner's choice: Root Directory = root). Those two
 files are for «خمّن العمل» only; My Ready AP (Python) ignores them. `npx vercel build` from a clean clone passes.
+
+## Third project in this repo: `hitman-coop/` (HITMAN WoA seamless co-op mod)
+Separate from My Ready AP and «خمّن العمل»: everything lives under `hitman-coop/` and touches nothing else. Phased
+(0 setup, 1 research, 2 architecture, 3 MVP scope, 4 one issue at a time, 5 QA); never move to the next phase or write
+code before the owner approves. Code/comments in English, docs in Arabic. Start with `hitman-coop/README.md`.
