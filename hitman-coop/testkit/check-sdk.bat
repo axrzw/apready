@@ -12,7 +12,6 @@ if not defined GAME (echo Drag the "HITMAN 3" folder onto this file. & pause & e
 %PY% -m pip install --quiet pefile
 if not exist sdk\ZHMModSDK-4.2.1 powershell -NoProfile -Command "Invoke-WebRequest https://github.com/OrfeasZ/ZHMModSDK/archive/refs/tags/v4.2.1.zip -OutFile sdk.zip; Expand-Archive sdk.zip -DestinationPath sdk -Force"
 %PY% -I tools\check-sdk-patterns.py "%GAME%\Retail\HITMAN3.exe" sdk\ZHMModSDK-4.2.1 > sdk-check.txt 2>&1
-%PY% -I tools\check-patterns.py "%GAME%\Retail\HITMAN3.exe" >> sdk-check.txt 2>&1
 type sdk-check.txt
 echo.
 echo Send sdk-check.txt back in the chat.
