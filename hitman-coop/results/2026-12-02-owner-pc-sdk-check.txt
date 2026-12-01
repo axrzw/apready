@@ -1,0 +1,5 @@
+x2       Hooks.cpp      PATTERN_HOOK               ZCharacterSubcontrollerInventory_CreateItem  first +0x744550
+x2       Functions.cpp  PATTERN_FUNCTION           ZCharacterSubcontrollerInventory_CreateItem  first +0x744550
+x2       Functions.cpp  PATTERN_RELATIVE_FUNCTION  ZInputTokenStream_ParseToken  first +0x423e7
+x2       Globals.cpp    PATTERN_RELATIVE_GLOBAL    ActiveGrid  first +0xc585ab
+232 patterns, 4 not unique or missing

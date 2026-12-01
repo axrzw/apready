@@ -52,3 +52,10 @@
   لو `ZActor_KillActor` طلع MISSING أو مكرر: السبب مؤكد، والحل SDK جديد لـ 3.300 أو pattern مصحح.
 - **الالتقاط**: الأمر جاب Fire Extinguisher قدام 47، بس ضغطة F ما التقطته ("not held"). المرجح نافذة اللعبة ما كانت قدام وقت الضغطة،
   أو زر الالتقاط مختلف. أقل أهمية: اللعبة ما طاحت، وهذا اللي كان الاختبار يدوره (SDK #362).
+
+### نتيجة check-sdk على 3.300.0 (جهاز المالك)
+232 pattern، **`ZActor_KillActor` سليم** (تطابق واحد). 4 لها تطابقين (الـ SDK ياخذ الأول، ممكن يكون غلط):
+`ZCharacterSubcontrollerInventory_CreateItem` (hook + function؛ ممكن له علاقة بفشل الالتقاط)، `ZInputTokenStream_ParseToken`، `ActiveGrid`.
+يعني القتل اللي ما اشتغل **مو** بسبب pattern انتقل. الاختبار القديم كان ينادي الدالة على NPC عادي بإعدادات اختبار،
+والطريق الحقيقي غير. عشان كذا أضفنا `partnerdown` (patch 0003): الصديق الوهمي يقتل ويغمي **بالطريقة الحقيقية حقت co-op**،
+ونشيّك إن الجثة ميتة عندك وإن sync check يقول "0 alive in one and down in the other". العدّة الجديدة: CI run 46762506385.
