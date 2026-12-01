@@ -1,0 +1,64 @@
+name: hitman-coop check
+
+# Builds the upstream HITMAN Co-op mod (JordanRodrigues021/hitman-coop, GPL-3.0) at a pinned
+# commit on Windows, the same way its own CI does, and runs its core and relay tests.
+# Nothing here is shipped; it only proves the base we build on compiles and passes.
+on:
+    workflow_dispatch:
+        inputs:
+            ref:
+                description: "Upstream commit or tag"
+                default: "dff79c0"
+    push:
+        paths:
+            - ".github/workflows/hitman-coop-check.yml"
+
+jobs:
+    build:
+        runs-on: windows-2022
+        steps:
+            -   uses: actions/checkout@v4
+                with:
+                    repository: JordanRodrigues021/hitman-coop
+                    ref: ${{ github.event.inputs.ref || 'dff79c0' }}
+                    fetch-depth: 0
+
+            -   name: Core tests
+                run: |
+                    cmake -S core -B core/build -G "Visual Studio 17 2022" -A x64
+                    cmake --build core/build --config Release
+                    core/build/Release/coop_tests.exe
+
+            -   name: Relay server tests
+                run: python -I server/test_relay.py
+
+            -   name: Fetch pinned ZHMModSDK (SHA-256 checked)
+                shell: pwsh
+                run: ./tools/fetch-sdk.ps1
+
+            -   name: Build the mod (game 3.290, SDK 4.2.1)
+                run: |
+                    cmake -S . -B _build -G "Visual Studio 17 2022" -A x64 -DZHMMODSDK_DEVPKG_DIR="${{ github.workspace }}/_deps/devpkg"
+                    cmake --build _build --config RelWithDebInfo
+                    cmake --install _build --config RelWithDebInfo --prefix _build/install
+
+            -   name: Check the DLL against the shipped SDK
+                shell: pwsh
+                run: ./tools/check-dll.ps1
+
+            -   name: Build the mod (game 3.280, SDK 4.1.1)
+                run: |
+                    cmake -S . -B _build-3280 -G "Visual Studio 17 2022" -A x64 -DCOOP_SDK=4.1.1 -DZHMMODSDK_DEVPKG_DIR="${{ github.workspace }}/_deps/old-4.1.1/devpkg"
+                    cmake --build _build-3280 --config RelWithDebInfo --target HitmanCoop
+
+            -   name: Two copies over UDP (nettest)
+                shell: pwsh
+                run: |
+                    $exe = Get-ChildItem -Recurse _build -Filter HitmanCoop-NetTest.exe | Select-Object -First 1
+                    $h = Start-Process $exe.FullName -ArgumentList "host 47047 --relay none --seconds 15" -PassThru -NoNewWindow -RedirectStandardOutput host.log
+                    Start-Sleep 2
+                    & $exe.FullName join 127.0.0.1:47047 --relay none --seconds 15 | Tee-Object join.log
+                    $code = $LASTEXITCODE
+                    $h.WaitForExit(30000) | Out-Null
+                    Get-Content host.log -Tail 12
+                    exit $code
