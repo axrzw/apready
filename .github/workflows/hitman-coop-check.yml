@@ -13,6 +13,7 @@ on:
         paths:
             - ".github/workflows/hitman-coop-check.yml"
             - "hitman-coop/testkit/**"
+            - "hitman-coop/patches/**"
 
 jobs:
     build:
@@ -20,14 +21,23 @@ jobs:
         steps:
             -   uses: actions/checkout@v4
                 with:
-                    path: ours
-                    sparse-checkout: hitman-coop/testkit
-
-            -   uses: actions/checkout@v4
-                with:
                     repository: JordanRodrigues021/hitman-coop
                     ref: ${{ github.event.inputs.ref || 'dff79c0cadcce8630c527d85953c3ad7db99cc59' }}
                     fetch-depth: 0
+
+            # Ours after upstream's (a checkout into the workspace root would clear the folder first).
+            -   uses: actions/checkout@v4
+                with:
+                    path: ours
+                    sparse-checkout: |
+                        hitman-coop/testkit
+                        hitman-coop/patches
+
+            # Our fixes to upstream, until the fork exists (hitman-coop/patches, each one an upstream PR to send).
+            -   name: Apply our patches
+                shell: bash
+                run: |
+                    for p in ours/hitman-coop/patches/*.patch; do echo "applying $p"; git apply --ignore-whitespace "$p"; done
 
             -   name: Core tests
                 run: |
@@ -48,10 +58,8 @@ jobs:
                     cmake --build _build --config RelWithDebInfo
                     cmake --install _build --config RelWithDebInfo --prefix _build/install
 
-            # Upstream 0.15.0's own check rejects IPHLPAPI.DLL (a Windows system DLL the mod now uses for
-            # the Tailscale address) because its allowlist wasn't updated: a false alarm, kept visible.
+            # Upstream 0.15.0's allowlist misses IPHLPAPI.DLL (Windows' own): patches/0002 adds it.
             -   name: Check the DLL against the shipped SDK
-                continue-on-error: true
                 shell: pwsh
                 run: ./tools/check-dll.ps1
 
