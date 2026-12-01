@@ -24,11 +24,11 @@ if not defined GAME (
 )
 echo Game: %GAME%
 echo The test starts the game by itself, plays with a fake friend, closes it, and puts your files back.
-echo Do not touch the mouse or keyboard until it says it's done ^(about 5-10 minutes^).
+echo Do not touch the mouse or keyboard until it says it's done ^(about 10-15 minutes^).
 echo.
 pause
 
-%PY% -I tools\gametest\gametest.py --game "%GAME%" --version %KIT_VERSION% smoke npc restart
+%PY% -I tools\gametest\gametest.py --game "%GAME%" --version %KIT_VERSION% smoke npc bodies restart pickup
 set RESULT=%ERRORLEVEL%
 
 for /f "delims=" %%R in ('dir /b /ad /o-d tools\gametest\results') do (set LAST=%%R& goto :got)
