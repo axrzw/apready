@@ -28,7 +28,7 @@ echo Do not touch the mouse or keyboard until it says it's done ^(about 10-15 mi
 echo.
 pause
 
-%PY% -I tools\gametest\gametest.py --game "%GAME%" --version %KIT_VERSION% smoke npc bodies restart pickup
+%PY% -I tools\gametest\gametest.py --game "%GAME%" --version %KIT_VERSION% smoke npc partnerdown bodies restart pickup
 set RESULT=%ERRORLEVEL%
 
 for /f "delims=" %%R in ('dir /b /ad /o-d tools\gametest\results') do (set LAST=%%R& goto :got)

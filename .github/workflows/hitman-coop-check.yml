@@ -117,7 +117,7 @@ jobs:
                     Copy-Item server/relay.py "$kit/server/"
                     Copy-Item -Recurse "_dist/HitmanCoop-$env:KIT_VERSION" "$kit/_dist/"
                     Copy-Item LICENSE "$kit/LICENSE-hitman-coop.txt"
-                    Copy-Item ours/hitman-coop/testkit/find_game.py, ours/hitman-coop/testkit/README-ar.txt "$kit/"
+                    Copy-Item ours/hitman-coop/testkit/find_game.py, ours/hitman-coop/testkit/README-ar.txt, ours/hitman-coop/testkit/check-sdk.bat "$kit/"
                     (Get-Content ours/hitman-coop/testkit/run-test.bat -Raw).Replace('%KIT_VERSION%', $env:KIT_VERSION) | Set-Content -NoNewline "$kit/run-test.bat"
                     Get-ChildItem -Recurse $kit | Measure-Object -Property Length -Sum | ForEach-Object { "kit: $($_.Count) files, $([math]::Round($_.Sum/1MB,1)) MB" }
 
