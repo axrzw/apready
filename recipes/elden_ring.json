@@ -162,6 +162,32 @@
       ]
     },
     {
+      "key": "own_keys",
+      "app_only": true,
+      "label_ar": "مفاتيح مناطقك في عالمك",
+      "help_ar": "الأغراض اللي تفتح مناطقك تكون في عالمك أنت، مو عند الشباب: ما تعلق تنتظر أحد يلقاها لك (اللي صار لكم أول مرة).",
+      "default": true,
+      "if_on": {
+        "local_items": [
+          "Weeping Lock",
+          "Liurnia Lock",
+          "Siofra Lock",
+          "Ainsel Lock",
+          "Deeproot Lock",
+          "Caelid Lock",
+          "Mt. Gelmir Lock",
+          "Volcano Lock",
+          "Sewer Lock",
+          "Mohgwyn Lock",
+          "Farum Azula Lock",
+          "Ashen Lock",
+          "Haligtree Lock",
+          "Dectus Medallion (Left)",
+          "Dectus Medallion (Right)"
+        ]
+      }
+    },
+    {
       "key": "enable_dlc",
       "label_ar": "عندي إضافة Shadow of the Erdtree",
       "help_ar": "شغّله بس لو عندك الإضافة",

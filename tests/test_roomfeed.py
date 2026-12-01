@@ -427,3 +427,18 @@ def test_the_hosts_app_writes_its_free_hint_rules():
         pass
     sets = [p for p in ws.sent if p["cmd"] == "Set" and p["key"] == "MyReadyAP_rules_0"]
     assert sets[-1]["operations"] == [{"operation": "replace", "value": {"start": 5, "per_boss": 0, "per_progress": 0}}]
+
+
+def test_a_stuck_player_gets_a_free_hint():
+    f = roomfeed.RoomFeed("archipelago.gg", 38281, "Mishal", connect=lambda: None)
+    f.rules = {"start": 0, "per_boss": 0, "per_progress": 0, "stuck_minutes": 10}
+    f.game_state, f.game_since, f.last_progress = "playing", 1000.0, 1000.0
+    called = []
+    f._free_hints = lambda: called.append(1)
+    f._stuck_tick(now=1000 + 9 * 60)
+    assert f.stuck_bonus == 0
+    f._stuck_tick(now=1000 + 10 * 60)
+    assert f.stuck_bonus == 1 and called and f.free_earned()["earned"] == 1
+    f.game_state = "lost"  # the game is off: no clock
+    f._stuck_tick(now=1000 + 60 * 60)
+    assert f.stuck_bonus == 1

@@ -19,7 +19,7 @@ UPLOAD_URL = "https://archipelago.gg/uploads"
 #    after your goal, so "the command does nothing").
 #  - free_*: the app's own free hints (roomfeed.FREE_RULES), handed to the room by the host's app.
 ROOM_RULES = {"hint_cost": 5, "check_points": 1, "open_commands": True,
-              "free_start": 2, "free_per_boss": 1, "free_per_progress": 5}
+              "free_start": 2, "free_per_boss": 1, "free_per_progress": 5, "free_stuck_minutes": 12}
 
 
 def room_rules(settings: dict = None) -> dict:
@@ -31,11 +31,13 @@ def room_rules(settings: dict = None) -> dict:
     r["check_points"] = max(1, min(10, r["check_points"]))
     for k in ("free_start", "free_per_boss", "free_per_progress"):
         r[k] = max(0, min(20, r[k]))
+    r["free_stuck_minutes"] = max(0, min(50, r["free_stuck_minutes"]))
     return r
 
 
 def free_rules(rules: dict) -> dict:
-    return {"start": rules["free_start"], "per_boss": rules["free_per_boss"], "per_progress": rules["free_per_progress"]}
+    return {"start": rules["free_start"], "per_boss": rules["free_per_boss"], "per_progress": rules["free_per_progress"],
+            "stuck_minutes": rules["free_stuck_minutes"]}
 
 
 def server_options(rules: dict) -> dict:

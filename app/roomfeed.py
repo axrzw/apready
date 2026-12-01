@@ -34,7 +34,7 @@ WEBHOST = "https://archipelago.gg"
 # points and is allowed for every client. It tells the room which important item sits in my world (the owner of
 # that item sees it in «أغراضك وين»). The numbers are the room's (data storage, set by the first app; the host's
 # app writes the host's choice); how many I already got is kept there too, so a restart gives nothing twice.
-FREE_RULES = {"start": 2, "per_boss": 1, "per_progress": 5}
+FREE_RULES = {"start": 2, "per_boss": 1, "per_progress": 5, "stuck_minutes": 12}
 BOSS_RE = re.compile(r"\b(boss(es)?|miniboss|soul of|remembrance|memory|great rune|defeat(ed)?)\b", re.I)
 SHARE_TAG = "MyReadyAP"  # Bounce tag My Ready AP apps use to share real death counts (free deaths included)
 ROOM_LINK = re.compile(r"archipelago\.gg/room/([A-Za-z0-9_\-]+)")
@@ -202,6 +202,8 @@ class RoomFeed:
         self.host_rules = None      # set by the host's own app: written over the room's rules
         self.free_given = None      # free hints my slot already got (data storage), None until read
         self.scouted = {}           # my location id -> item flags (LocationScouts, no hint)
+        self.stuck_bonus = 0        # free hints for long stretches with my game on and no new check
+        self.last_progress = time.time()
         self.status = "connecting"
         self.error = ""
         # is MY GAME (not this watcher) connected to the room? From the server's Join/Part lines for my slot:
@@ -504,6 +506,7 @@ class RoomFeed:
         self.my_missing -= new
         if not fresh:
             return
+        self.last_progress = time.time()
         self._free_hints()
         if self.game_state != "playing":  # the game connected before this watcher: now we know it plays
             self.game_state, self.game_since = "playing", time.time()
@@ -606,6 +609,10 @@ class RoomFeed:
                 self.events = self.events[drop:]
 
     def snapshot(self, since: int = 0) -> dict:
+        try:
+            self._stuck_tick()
+        except Exception:
+            pass
         snap = self._snapshot(since)
         snap["deaths"] = self.death_counts()
         snap["hints"] = self.hint_view()
@@ -650,9 +657,21 @@ class RoomFeed:
         bosses = sum(1 for loc in done if BOSS_RE.search(names.get(loc, "")))
         prog = sum(1 for loc in done if self.scouted.get(loc, 0) & 1)
         per = r["per_progress"]
-        earned = r["start"] + r["per_boss"] * bosses + (prog // per if per else 0)
+        earned = r["start"] + r["per_boss"] * bosses + (prog // per if per else 0) + self.stuck_bonus
         return {"earned": earned, "bosses": bosses, "progress": prog,
                 "next_progress": (per - prog % per) if per else None}
+
+    def _stuck_tick(self, now: float = None):
+        """My game is on and nothing got checked for a while (stuck): one more free hint, then the clock restarts."""
+        now = now or time.time()
+        mins = (self.rules or FREE_RULES).get("stuck_minutes", 0)
+        if self.game_state != "playing":
+            self.last_progress = max(self.last_progress, self.game_since or 0)
+            return
+        if mins and now - self.last_progress >= mins * 60:
+            self.last_progress = now
+            self.stuck_bonus += 1
+            self._free_hints()
 
     def _free_hints(self):
         """Give my slot the free hints it earned and hasn't had yet: one important, not yet hinted, not yet found
