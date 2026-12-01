@@ -1,0 +1,292 @@
+2026-12-02 02:16:17.542 +262652.38  INFO  start   | HITMAN Co-op 0.15.0 by Jordan Rodrigues, HitmanCoop build for game 3.290 (ZHMModSDK 4.2.1), protocol 19, log level debug
+2026-12-02 02:16:17.542 +262652.38  INFO  start   | game 3.300.0, Steam, running on Windows
+2026-12-02 02:16:17.542 +262652.38  INFO  start   | Windows 10.0 build 26200, 24 CPU threads, 31.8 GB memory (17.0 GB free), locale en-US, no Tailscale
+2026-12-02 02:16:17.542 +262652.38  INFO  start   | mod loader ZHMModSDK.dll v4.2.1.0, dinput8.dll (no version)
+2026-12-02 02:16:17.542 +262652.38  INFO  start   | mods.ini turns on: sdk, HitmanCoop
+2026-12-02 02:16:17.542 +262652.38  INFO  start   | game patches: 7 of 7 (restart guard 1 on, restart guard 2 on, restart guard 3 on, speech on, reasoning on, perceptibility guard on, restart guard 4 on, alert levels on, AI records on)
+2026-12-02 02:16:17.543 +262652.38  INFO  start   | game files: thumbs.dat tuned for co-op (the game reconnects to IOI's servers by itself)
+2026-12-02 02:16:17.543 +262652.38  INFO  start   | crash reports: 6432 of the mod's functions can be named, a crash dump is kept beside the report
+2026-12-02 02:16:17.543 +262652.38  INFO  start   | settings: general.test_control = C:\hit-man\kit\HitmanCoop-TestKit\tools\gametest\results\20261202-021612\coop-cmd.txt, log.level = debug
+2026-12-02 02:16:22.670 +262657.51  DEBUG mod     | first UI frame
+2026-12-02 02:16:26.426 +262661.27  DEBUG scene   | loading assembly:/_PRO/Scenes/Frontend/Boot.entity bricks []
+2026-12-02 02:16:26.481 +262661.32  DEBUG engine-c| everything co-op needs is there
+2026-12-02 02:16:26.481 +262661.32  DEBUG mod     | engine initialized, frame update registered
+2026-12-02 02:16:26.484 +262661.33  DEBUG mod     | first frame update
+2026-12-02 02:16:26.486 +262661.33  INFO  notify  | Co-op 0.15.0 is ready. Press F2 to play with a friend.
+2026-12-02 02:16:26.487 +262661.33  INFO  update  | checking
+2026-12-02 02:16:26.487 +262661.33  DEBUG update  | checking
+2026-12-02 02:16:26.490 +262661.33  INFO  steam   | co-op through Steam is ready (app 1659040, overlay on)
+2026-12-02 02:16:26.490 +262661.33  INFO  steam   | co-op through Steam: ready
+2026-12-02 02:16:26.491 +262661.33  DEBUG level   | state 2
+2026-12-02 02:16:26.525 +262661.36  INFO  online  | the game's connection to IOI's servers: trigger flow (1) online: this copy of HITMAN is borrowed through Steam Family Sharing
+2026-12-02 02:16:26.525 +262661.36  INFO  notify  | This copy of HITMAN is borrowed through Steam Family Sharing: whenever its owner starts a game, Steam signs you out ("signed in on another computer"). For co-op, each player needs their own copy.
+2026-12-02 02:16:27.585 +262662.42  INFO  update  | up to date (latest 0.15.0)
+2026-12-02 02:16:27.585 +262662.42  DEBUG update  | up to date (latest 0.15.0)
+2026-12-02 02:16:27.585 +262662.42  DEBUG level   | state 3
+2026-12-02 02:16:27.585 +262662.42  INFO  online  | the game's connection to IOI's servers: starting to connect (5)
+2026-12-02 02:16:27.617 +262662.46  DEBUG level   | state 1
+2026-12-02 02:16:27.620 +262662.46  DEBUG level   | state 5
+2026-12-02 02:16:27.623 +262662.46  DEBUG level   | state 4
+2026-12-02 02:16:27.637 +262662.48  DEBUG level   | state 7
+2026-12-02 02:16:27.637 +262662.48  DEBUG level   | state 9
+2026-12-02 02:16:27.638 +262662.48  DEBUG level   | state 10
+2026-12-02 02:16:28.585 +262663.43  INFO  online  | the game's connection to IOI's servers: online consent (12)
+2026-12-02 02:16:36.485 +262671.33  INFO  perf    | 419 fps (frames 2.4 ms on average, the slowest 1099 ms), the mod 0.07 ms a frame (the slowest 0.9 ms) | in a mission: no, 0 puppets, their AI skipped 0 times
+2026-12-02 02:16:43.733 +262678.57  DEBUG scene   | clearing (for a rebuild)
+2026-12-02 02:16:43.735 +262678.57  INFO  scene   | cleared
+2026-12-02 02:16:43.789 +262678.63  DEBUG scene   | loading assembly:/_PRO/Scenes/Frontend/MainMenu.entity bricks []
+2026-12-02 02:16:43.902 +262678.74  DEBUG level   | state 2
+2026-12-02 02:16:43.905 +262678.75  DEBUG level   | state 3
+2026-12-02 02:16:43.946 +262678.79  DEBUG level   | state 1
+2026-12-02 02:16:43.946 +262678.79  DEBUG level   | state 5
+2026-12-02 02:16:43.956 +262678.80  DEBUG level   | state 4
+2026-12-02 02:16:44.040 +262678.88  DEBUG level   | state 7
+2026-12-02 02:16:44.076 +262678.92  DEBUG level   | state 9
+2026-12-02 02:16:44.079 +262678.92  DEBUG level   | state 10
+2026-12-02 02:16:44.611 +262679.45  INFO  online  | the game's connection to IOI's servers: offline (2)
+2026-12-02 02:16:46.485 +262681.33  INFO  perf    | 444 fps (frames 2.3 ms on average, the slowest 116 ms), the mod 0.08 ms a frame (the slowest 1.6 ms) | in a mission: no, 0 puppets, their AI skipped 0 times
+2026-12-02 02:16:52.501 +262687.34  DEBUG online  | IOI servers: offline, 0 drops | Steam: NOT signed in, borrowed copy (Family Sharing), 0 sign-outs | changes: [262661] trigger flow; [262662] starting to connect; [262663] online consent; [262679] offline;  | account known
+2026-12-02 02:16:56.487 +262691.33  INFO  perf    | 404 fps (frames 2.5 ms on average, the slowest 11 ms), the mod 0.07 ms a frame (the slowest 1.6 ms) | in a mission: no, 0 puppets, their AI skipped 0 times
+2026-12-02 02:16:57.634 +262692.48  INFO  online  | Steam is signed in again
+2026-12-02 02:17:06.489 +262701.33  INFO  perf    | 395 fps (frames 2.5 ms on average, the slowest 19 ms), the mod 0.08 ms a frame (the slowest 0.9 ms) | in a mission: no, 0 puppets, their AI skipped 0 times
+2026-12-02 02:17:16.491 +262711.33  INFO  perf    | 396 fps (frames 2.5 ms on average, the slowest 6 ms), the mod 0.08 ms a frame (the slowest 1.6 ms) | in a mission: no, 0 puppets, their AI skipped 0 times
+2026-12-02 02:17:26.491 +262721.33  INFO  perf    | 395 fps (frames 2.5 ms on average, the slowest 6 ms), the mod 0.08 ms a frame (the slowest 1.7 ms) | in a mission: no, 0 puppets, their AI skipped 0 times
+2026-12-02 02:17:36.491 +262731.33  INFO  perf    | 389 fps (frames 2.6 ms on average, the slowest 12 ms), the mod 0.08 ms a frame (the slowest 1.0 ms) | in a mission: no, 0 puppets, their AI skipped 0 times
+2026-12-02 02:17:46.492 +262741.33  INFO  perf    | 387 fps (frames 2.6 ms on average, the slowest 15 ms), the mod 0.08 ms a frame (the slowest 1.7 ms) | in a mission: no, 0 puppets, their AI skipped 0 times
+2026-12-02 02:17:50.604 +262745.45  DEBUG scene   | clearing (for a rebuild)
+2026-12-02 02:17:50.604 +262745.45  INFO  scene   | cleared
+2026-12-02 02:17:50.736 +262745.58  DEBUG scene   | loading assembly:/_PRO/Scenes/Missions/TheFacility/_Scene_Mission_Polarbear_Module_002.entity bricks [assembly:/_pro/scenes/Missions/TheFacility/freestarterpack.brick]
+2026-12-02 02:17:51.856 +262746.70  DEBUG level   | state 2
+2026-12-02 02:17:51.899 +262746.74  DEBUG level   | state 3
+2026-12-02 02:17:51.987 +262746.83  DEBUG level   | state 1
+2026-12-02 02:17:52.294 +262747.13  DEBUG level   | state 5
+2026-12-02 02:17:52.295 +262747.14  DEBUG level   | state 4
+2026-12-02 02:17:52.489 +262747.33  DEBUG level   | state 7
+2026-12-02 02:17:52.546 +262747.39  DEBUG level   | state 9
+2026-12-02 02:17:52.560 +262747.40  INFO  mod     | instinct colours: 1 render settings recoloured
+2026-12-02 02:17:52.561 +262747.40  INFO  pose    | hook installed
+2026-12-02 02:17:52.581 +262747.42  DEBUG level   | state 10
+2026-12-02 02:17:56.494 +262751.33  INFO  perf    | 255 fps (frames 3.9 ms on average, the slowest 1125 ms), the mod 0.09 ms a frame (the slowest 15.2 ms) | in a mission: yes, 0 puppets, their AI skipped 0 times
+2026-12-02 02:18:06.493 +262761.33  INFO  perf    | 210 fps (frames 4.8 ms on average, the slowest 10 ms), the mod 0.09 ms a frame (the slowest 1.0 ms) | in a mission: yes, 0 puppets, their AI skipped 0 times
+2026-12-02 02:18:16.494 +262771.33  INFO  perf    | 218 fps (frames 4.6 ms on average, the slowest 17 ms), the mod 0.09 ms a frame (the slowest 14.4 ms) | in a mission: yes, 0 puppets, their AI skipped 0 times
+2026-12-02 02:18:26.499 +262781.34  INFO  perf    | 243 fps (frames 4.1 ms on average, the slowest 7 ms), the mod 0.08 ms a frame (the slowest 2.4 ms) | in a mission: yes, 0 puppets, their AI skipped 0 times
+2026-12-02 02:18:36.499 +262791.34  INFO  perf    | 209 fps (frames 4.8 ms on average, the slowest 17 ms), the mod 0.09 ms a frame (the slowest 14.5 ms) | in a mission: yes, 0 puppets, their AI skipped 0 times
+2026-12-02 02:18:43.110 +262797.95  INFO  notify  | Hosting. Getting a join code from the co-op server...
+2026-12-02 02:18:43.110 +262797.95  INFO  net     | hosting (mod 0.15.0, protocol 19, game 3.300.0, already in a mission)
+2026-12-02 02:18:43.110 +262797.95  INFO  notify  | Join code: ZTWYV8. Your friend types it in their CO-OP window.
+2026-12-02 02:18:43.114 +262797.95  INFO  steam   | hosting: Steam friends can join (invite, or Join Game in the friends list)
+2026-12-02 02:18:43.376 +262798.22  INFO  net     | 'Test bot' joined from relay peer 1: mod 0.15.0, game  (ours 3.300.0)
+2026-12-02 02:18:43.376 +262798.22  INFO  notify  | Test bot joined.
+2026-12-02 02:18:43.387 +262798.23  INFO  sync    | together in the mission (epoch 1, assembly:/_PRO/Scenes/Missions/TheFacility/_Scene_Mission_Polarbear_Module_002.entity)
+2026-12-02 02:18:43.387 +262798.23  INFO  notify  | Co-op active: Test bot is in the mission with you.
+2026-12-02 02:18:43.394 +262798.23  INFO  partner | stand-in outfit for 47's suits: BBFFA24B-FA46-4F9D-A73D-71DE56FF3BFE
+2026-12-02 02:18:44.352 +262799.19  INFO  partner | AI guards: (actor passed) deaf-and-blind unseen
+2026-12-02 02:18:44.352 +262799.19  INFO  partner | spawned, actor 0000000198505280 entity 0000000198505268
+2026-12-02 02:18:44.352 +262799.19  INFO  partner | stand-in wears BBFFA24B-FA46-4F9D-A73D-71DE56FF3BFE, partner's outfit fd56a934-f402-4b02-bdf7-9bf3d6ed9a2b
+2026-12-02 02:18:44.352 +262799.19  INFO  notify  | Test bot is in one of 47's suits: here they show in a local outfit with 47's face. Their purple marker shows who they are.
+2026-12-02 02:18:44.352 +262799.19  INFO  npcs    | 83 NPCs can be shared; 0 left out (actors sharing an id: they never sync), 16 not in the mission yet
+2026-12-02 02:18:44.353 +262799.19  DEBUG npc     | 10 NPCs change hands (10 to the client, 0 to the host): 13f55471ea864ae5>c ddcc3e44630af8de>c 28633b04272cae44>c 95e37ad4e4d0a43a>c e68b15a12fd1ea7a>c a904ff606a4cef7>c 9e2f78b5e6e19c5b>c 8a2ffcf90f2d4b9b>c ab55911ff7b66c05>c d4d2759c00e20166>c
+2026-12-02 02:18:44.357 +262799.20  INFO  mod     | partner silhouette: instinct off
+2026-12-02 02:18:44.889 +262799.73  INFO  puppet  | factories | spatial 4 | patrol behaviour 3 | behaviour promoter 4 | actor look-at 3
+2026-12-02 02:18:46.502 +262801.34  INFO  perf    | 184 fps (frames 5.4 ms on average, the slowest 969 ms), the mod 0.64 ms a frame (the slowest 965.7 ms) | in a mission: yes, 0 puppets, their AI skipped 224 times
+2026-12-02 02:18:48.384 +262803.22  DEBUG check   | sync check: 73 NPCs in both games: 73 in the same place, 0 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 10 only in ours, 0 alive in one and down in the other
+2026-12-02 02:18:48.465 +262803.31  INFO  script  | 264 of the level's 356 interactions found in the scene, 70 of a kind that is shared with the partner
+2026-12-02 02:18:48.465 +262803.31  INFO  doors   | 22 found, and 25 of 43 items placed in the scene, in 22 ms
+2026-12-02 02:18:51.393 +262806.23  DEBUG npc     | 10 NPCs change hands (0 to the client, 10 to the host): 13f55471ea864ae5>h ddcc3e44630af8de>h 28633b04272cae44>h 95e37ad4e4d0a43a>h e68b15a12fd1ea7a>h a904ff606a4cef7>h 9e2f78b5e6e19c5b>h 8a2ffcf90f2d4b9b>h ab55911ff7b66c05>h d4d2759c00e20166>h
+2026-12-02 02:18:53.379 +262808.22  INFO  stats   | together | link rtt 5 ms (best 5), ping 5 ms, loss 0.0%, jitter 1 ms, out 567 kbps, in 26 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 83 ours, 0 puppets, 0 theirs without data | sent 14.6 snapshots/s (71 npcs/s), 162.2 poses/s (15.9 whole, 45 bones each), 32 posed | got 0.0 snapshots/s (0 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 20 changed hands, puppets +0 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 0 ms, partner 261 ms
+2026-12-02 02:18:56.280 +262811.12  DEBUG mod     | glow settings: declared by ZRenderGlobalEntity; [32aef1e0730486c6] Allies=SColorRGBA/16(0.57 0.32 0.80 0.30) AlliesOut=SColorRGBA/16(0.71 0.40 1.00 1.00) w=2.00 VSOpponent=SColorRGBA/16(0.57 0.92 0.80 0.20) VSOpponentOut=SColorRGBA/16(0.08 0.92 0.63 1.00) w=2.50 Camera=SColorRGBA/16(0.33 0.57 0.94 0.39) CameraOut=SColorRGBA/16(0.25 0.62 0.94 1.00) w=2.00 Civilian=SColorRGBA/16(0.15 0.15 0.15 0.20) CivilianOut=SColorRGBA/16(1.00 1.00 1.00 0.20) w=2.00 ContractTarget=SColorRGBA/16(0.32 0.00 0.00 0.39) ContractTargetOut=SColorRGBA/16(0.81 0.00 0.00 0.69) w=2.00 Traversal=SColorRGBA/16(1.00 0.93 0.64 0.20) TraversalOut=SColorRGBA/16(0.99 0.96 0.87 1.00) w=2.00 AlliesFadeNearFar=SVector2/8(9999.0 9999.0) ContractFadeNearFar=SVector2/8(9999.0 9999.0) AlliesVignetteRadii=SVector2/8(0.0 0.0) ContractVignetteRadii=SVector2/8(0.0 0.0) total 1
+2026-12-02 02:18:56.505 +262811.35  DEBUG shot-noi| 0 calm NPCs in earshot
+2026-12-02 02:18:56.505 +262811.35  INFO  perf    | 205 fps (frames 4.9 ms on average, the slowest 30 ms), the mod 0.23 ms a frame (the slowest 27.3 ms) | in a mission: yes, 0 puppets, their AI skipped 2046 times
+2026-12-02 02:18:56.758 +262811.60  DEBUG mod     | partner glow 2
+2026-12-02 02:18:58.384 +262813.22  DEBUG check   | sync check: 83 NPCs in both games: 83 in the same place, 0 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 0 alive in one and down in the other
+2026-12-02 02:18:59.261 +262814.10  INFO  mod     | partner silhouette: the game's own Instinct glow
+2026-12-02 02:19:02.145 +262816.99  INFO  mod     | partner silhouette: instinct off
+2026-12-02 02:19:02.802 +262817.64  DEBUG mod     | partner glow 0
+2026-12-02 02:19:03.383 +262818.22  INFO  stats   | together | link rtt 5 ms (best 5), ping 5 ms, loss 0.0%, jitter 1 ms, out 624 kbps, in 28 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 83 ours, 0 puppets, 0 theirs without data | sent 15.9 snapshots/s (63 npcs/s), 190.2 poses/s (15.4 whole, 42 bones each), 32 posed | got 0.0 snapshots/s (0 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 0 changed hands, puppets +0 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 0 ms, partner 86 ms
+2026-12-02 02:19:05.251 +262820.09  INFO  mod     | partner silhouette: drawn (231 bones)
+2026-12-02 02:19:06.511 +262821.35  INFO  perf    | 203 fps (frames 4.9 ms on average, the slowest 21 ms), the mod 0.21 ms a frame (the slowest 6.2 ms) | in a mission: yes, 0 puppets, their AI skipped 2027 times
+2026-12-02 02:19:08.225 +262823.07  INFO  mod     | partner silhouette: instinct off
+2026-12-02 02:19:08.388 +262823.23  DEBUG check   | sync check: 83 NPCs in both games: 83 in the same place, 0 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 0 alive in one and down in the other
+2026-12-02 02:19:08.876 +262823.72  DEBUG mod     | partner glow 2
+2026-12-02 02:19:13.386 +262828.23  INFO  stats   | together | link rtt 5 ms (best 5), ping 5 ms, loss 0.0%, jitter 1 ms, out 621 kbps, in 27 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 83 ours, 0 puppets, 0 theirs without data | sent 16.0 snapshots/s (88 npcs/s), 185.3 poses/s (13.8 whole, 42 bones each), 32 posed | got 0.0 snapshots/s (0 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 0 changed hands, puppets +0 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 0 ms, partner 80 ms
+2026-12-02 02:19:16.515 +262831.36  INFO  perf    | 205 fps (frames 4.9 ms on average, the slowest 16 ms), the mod 0.21 ms a frame (the slowest 13.8 ms) | in a mission: yes, 0 puppets, their AI skipped 2055 times
+2026-12-02 02:19:18.392 +262833.23  DEBUG check   | sync check: 83 NPCs in both games: 83 in the same place, 0 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 0 alive in one and down in the other
+2026-12-02 02:19:21.045 +262835.89  DEBUG npc     | 8 NPCs change hands (8 to the client, 0 to the host): ddcc3e44630af8de>c 28633b04272cae44>c 95e37ad4e4d0a43a>c de6e7d01937e3940>c d0a6688c0ca32a6f>c a904ff606a4cef7>c 8a2ffcf90f2d4b9b>c ab55911ff7b66c05>c
+2026-12-02 02:19:21.551 +262836.39  DEBUG npc     | ddcc3e44630af8de is a puppet of the partner's game now
+2026-12-02 02:19:21.551 +262836.39  DEBUG npc     | 28633b04272cae44 is a puppet of the partner's game now
+2026-12-02 02:19:21.551 +262836.39  DEBUG npc     | 95e37ad4e4d0a43a is a puppet of the partner's game now
+2026-12-02 02:19:21.551 +262836.39  DEBUG npc     | de6e7d01937e3940 is a puppet of the partner's game now
+2026-12-02 02:19:21.551 +262836.39  DEBUG npc     | d0a6688c0ca32a6f is a puppet of the partner's game now
+2026-12-02 02:19:21.551 +262836.39  DEBUG npc     | 0a904ff606a4cef7 is a puppet of the partner's game now
+2026-12-02 02:19:21.551 +262836.39  DEBUG npc     | 8a2ffcf90f2d4b9b is a puppet of the partner's game now
+2026-12-02 02:19:21.551 +262836.39  DEBUG npc     | ab55911ff7b66c05 is a puppet of the partner's game now
+2026-12-02 02:19:23.387 +262838.23  INFO  stats   | together | link rtt 7 ms (best 5), ping 6 ms, loss 0.0%, jitter 2 ms, out 651 kbps, in 30 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 75 ours, 8 puppets, 0 theirs without data | sent 16.0 snapshots/s (76 npcs/s), 179.7 poses/s (17.5 whole, 49 bones each), 32 posed | got 2.4 snapshots/s (14 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 8 changed hands, puppets +8 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 139 ms, partner 80 ms
+2026-12-02 02:19:26.517 +262841.36  INFO  perf    | 208 fps (frames 4.8 ms on average, the slowest 8 ms), the mod 0.22 ms a frame (the slowest 1.3 ms) | in a mission: yes, 8 puppets, their AI skipped 10276 times | pins: 8 NPCs, 516 poses put right (up to 36 deg; by angle <10:0 10-45:516 45-80:0 80-100:0 100+:0), 3471 already right, 0 unusable
+2026-12-02 02:19:28.396 +262843.24  DEBUG check   | sync check: 83 NPCs in both games: 83 in the same place, 0 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 0 alive in one and down in the other
+2026-12-02 02:19:33.386 +262848.23  INFO  stats   | together | link rtt 6 ms (best 5), ping 5 ms, loss 0.0%, jitter 2 ms, out 607 kbps, in 38 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 75 ours, 8 puppets, 0 theirs without data | sent 16.0 snapshots/s (64 npcs/s), 176.5 poses/s (14.5 whole, 43 bones each), 32 posed | got 9.3 snapshots/s (52 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 0 changed hands, puppets +0 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 151 ms, partner 80 ms
+2026-12-02 02:19:36.522 +262851.36  INFO  perf    | 208 fps (frames 4.8 ms on average, the slowest 18 ms), the mod 0.25 ms a frame (the slowest 15.3 ms) | in a mission: yes, 8 puppets, their AI skipped 18747 times | pins: 8 NPCs, 1041 poses put right (up to 36 deg; by angle <10:0 10-45:1041 45-80:0 80-100:0 100+:0), 6897 already right, 0 unusable
+2026-12-02 02:19:38.398 +262853.24  DEBUG check   | sync check: 83 NPCs in both games: 83 in the same place, 0 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 0 alive in one and down in the other
+2026-12-02 02:19:43.390 +262858.23  INFO  stats   | together | link rtt 6 ms (best 5), ping 5 ms, loss 0.0%, jitter 2 ms, out 634 kbps, in 36 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 75 ours, 8 puppets, 0 theirs without data | sent 16.0 snapshots/s (74 npcs/s), 177.1 poses/s (16.1 whole, 48 bones each), 32 posed | got 8.0 snapshots/s (44 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 0 changed hands, puppets +0 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 157 ms, partner 80 ms
+2026-12-02 02:19:44.657 +262859.50  DEBUG npc     | 1 NPCs change hands (1 to the client, 0 to the host): 68c03d1a0eb92ea5>c
+2026-12-02 02:19:45.159 +262860.00  DEBUG npc     | 68c03d1a0eb92ea5 is a puppet of the partner's game now
+2026-12-02 02:19:46.522 +262861.36  INFO  perf    | 208 fps (frames 4.8 ms on average, the slowest 8 ms), the mod 0.26 ms a frame (the slowest 2.0 ms) | in a mission: yes, 9 puppets, their AI skipped 18991 times | pins: 9 NPCs, 1181 poses put right (up to 36 deg; by angle <10:0 10-45:1181 45-80:0 80-100:0 100+:0), 6843 already right, 0 unusable
+2026-12-02 02:19:48.262 +262863.10  DEBUG pins    | on, 9 NPCs placed, bodies put down turned by 90 deg; 83 of 83 NPCs known by repository id
+2026-12-02 02:19:48.401 +262863.24  DEBUG check   | sync check: 83 NPCs in both games: 83 in the same place, 0 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 0 alive in one and down in the other
+2026-12-02 02:19:53.390 +262868.23  INFO  stats   | together | link rtt 5 ms (best 5), ping 5 ms, loss 0.0%, jitter 1 ms, out 618 kbps, in 38 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 74 ours, 9 puppets, 0 theirs without data | sent 9.3 snapshots/s (48 npcs/s), 174.1 poses/s (15.8 whole, 47 bones each), 32 posed | got 8.9 snapshots/s (53 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 1 changed hands, puppets +1 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.05 m, max 3.50 m | playback delay npcs 147 ms, partner 80 ms
+2026-12-02 02:19:56.523 +262871.36  INFO  perf    | 208 fps (frames 4.8 ms on average, the slowest 17 ms), the mod 0.27 ms a frame (the slowest 14.7 ms) | in a mission: yes, 9 puppets, their AI skipped 20790 times | pins: 9 NPCs, 7429 poses put right (up to 90 deg; by angle <10:0 10-45:1733 45-80:0 80-100:5696 100+:0), 1125 already right, 0 unusable
+2026-12-02 02:19:58.371 +262873.21  DEBUG pins    | off, 9 NPCs placed, bodies put down turned by 90 deg; 83 of 83 NPCs known by repository id
+2026-12-02 02:19:58.399 +262873.24  DEBUG check   | sync check: 83 NPCs in both games: 83 in the same place, 0 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 0 alive in one and down in the other
+2026-12-02 02:20:01.903 +262876.74  DEBUG pins    | on, 9 NPCs placed, bodies put down turned by 90 deg; 83 of 83 NPCs known by repository id
+2026-12-02 02:20:02.155 +262877.00  DEBUG pins    | on, 9 NPCs placed, bodies put down turned by 0 deg; 83 of 83 NPCs known by repository id
+2026-12-02 02:20:03.390 +262878.23  INFO  stats   | together | link rtt 5 ms (best 5), ping 5 ms, loss 0.0%, jitter 1 ms, out 606 kbps, in 40 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 74 ours, 9 puppets, 0 theirs without data | sent 14.9 snapshots/s (55 npcs/s), 171.3 poses/s (15.3 whole, 45 bones each), 32 posed | got 10.3 snapshots/s (61 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 0 changed hands, puppets +0 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 143 ms, partner 80 ms
+2026-12-02 02:20:06.528 +262881.37  INFO  perf    | 207 fps (frames 4.8 ms on average, the slowest 10 ms), the mod 0.27 ms a frame (the slowest 1.9 ms) | in a mission: yes, 9 puppets, their AI skipped 20740 times | pins: 9 NPCs, 2262 poses put right (up to 90 deg; by angle <10:0 10-45:863 45-80:0 80-100:1399 100+:0), 3091 already right, 0 unusable
+2026-12-02 02:20:08.403 +262883.24  DEBUG check   | sync check: 83 NPCs in both games: 83 in the same place, 0 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 0 alive in one and down in the other
+2026-12-02 02:20:13.395 +262888.24  INFO  stats   | together | link rtt 5 ms (best 5), ping 5 ms, loss 0.0%, jitter 1 ms, out 609 kbps, in 27 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 74 ours, 9 puppets, 0 theirs without data | sent 15.9 snapshots/s (59 npcs/s), 168.2 poses/s (15.4 whole, 47 bones each), 32 posed | got 0.9 snapshots/s (4 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 0 changed hands, puppets +0 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 141 ms, partner 80 ms
+2026-12-02 02:20:16.532 +262891.37  INFO  perf    | 208 fps (frames 4.8 ms on average, the slowest 18 ms), the mod 0.27 ms a frame (the slowest 15.4 ms) | in a mission: yes, 9 puppets, their AI skipped 20770 times | pins: 9 NPCs, 1039 poses put right (up to 36 deg; by angle <10:0 10-45:1039 45-80:0 80-100:0 100+:0), 6711 already right, 0 unusable
+2026-12-02 02:20:18.407 +262893.25  DEBUG check   | sync check: 74 NPCs in both games: 74 in the same place, 0 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 9 only in ours, 0 alive in one and down in the other
+2026-12-02 02:20:20.842 +262895.68  DEBUG npc     | ddcc3e44630af8de runs its own AI again: no positions from the partner for 5 s
+2026-12-02 02:20:20.842 +262895.68  DEBUG npc     | 28633b04272cae44 runs its own AI again: no positions from the partner for 5 s
+2026-12-02 02:20:20.842 +262895.68  DEBUG npc     | 95e37ad4e4d0a43a runs its own AI again: no positions from the partner for 5 s
+2026-12-02 02:20:20.842 +262895.68  DEBUG npc     | de6e7d01937e3940 runs its own AI again: no positions from the partner for 5 s
+2026-12-02 02:20:20.842 +262895.68  DEBUG npc     | d0a6688c0ca32a6f runs its own AI again: no positions from the partner for 5 s
+2026-12-02 02:20:20.842 +262895.68  DEBUG npc     | 68c03d1a0eb92ea5 runs its own AI again: no positions from the partner for 5 s
+2026-12-02 02:20:20.842 +262895.68  DEBUG npc     | 0a904ff606a4cef7 runs its own AI again: no positions from the partner for 5 s
+2026-12-02 02:20:20.842 +262895.68  DEBUG npc     | 8a2ffcf90f2d4b9b runs its own AI again: no positions from the partner for 5 s
+2026-12-02 02:20:20.842 +262895.68  DEBUG npc     | ab55911ff7b66c05 runs its own AI again: no positions from the partner for 5 s
+2026-12-02 02:20:21.348 +262896.19  DEBUG npc     | ddcc3e44630af8de is a puppet of the partner's game now
+2026-12-02 02:20:21.348 +262896.19  DEBUG npc     | 28633b04272cae44 is a puppet of the partner's game now
+2026-12-02 02:20:21.348 +262896.19  DEBUG npc     | 95e37ad4e4d0a43a is a puppet of the partner's game now
+2026-12-02 02:20:21.348 +262896.19  DEBUG npc     | de6e7d01937e3940 is a puppet of the partner's game now
+2026-12-02 02:20:21.348 +262896.19  DEBUG npc     | d0a6688c0ca32a6f is a puppet of the partner's game now
+2026-12-02 02:20:21.348 +262896.19  DEBUG npc     | 68c03d1a0eb92ea5 is a puppet of the partner's game now
+2026-12-02 02:20:21.348 +262896.19  DEBUG npc     | 0a904ff606a4cef7 is a puppet of the partner's game now
+2026-12-02 02:20:21.348 +262896.19  DEBUG npc     | 8a2ffcf90f2d4b9b is a puppet of the partner's game now
+2026-12-02 02:20:21.348 +262896.19  DEBUG npc     | ab55911ff7b66c05 is a puppet of the partner's game now
+2026-12-02 02:20:21.848 +262896.69  DEBUG npc     | 9 NPCs change hands (0 to the client, 9 to the host): ddcc3e44630af8de>h 28633b04272cae44>h 95e37ad4e4d0a43a>h de6e7d01937e3940>h d0a6688c0ca32a6f>h 68c03d1a0eb92ea5>h a904ff606a4cef7>h 8a2ffcf90f2d4b9b>h ab55911ff7b66c05>h
+2026-12-02 02:20:21.848 +262896.69  DEBUG npc     | ddcc3e44630af8de runs its own AI again: ours to run now
+2026-12-02 02:20:21.848 +262896.69  DEBUG npc     | 28633b04272cae44 runs its own AI again: ours to run now
+2026-12-02 02:20:21.848 +262896.69  DEBUG npc     | 95e37ad4e4d0a43a runs its own AI again: ours to run now
+2026-12-02 02:20:21.848 +262896.69  DEBUG npc     | de6e7d01937e3940 runs its own AI again: ours to run now
+2026-12-02 02:20:21.848 +262896.69  DEBUG npc     | d0a6688c0ca32a6f runs its own AI again: ours to run now
+2026-12-02 02:20:21.848 +262896.69  DEBUG npc     | 68c03d1a0eb92ea5 runs its own AI again: ours to run now
+2026-12-02 02:20:21.848 +262896.69  DEBUG npc     | 0a904ff606a4cef7 runs its own AI again: ours to run now
+2026-12-02 02:20:21.848 +262896.69  DEBUG npc     | 8a2ffcf90f2d4b9b runs its own AI again: ours to run now
+2026-12-02 02:20:21.848 +262896.69  DEBUG npc     | ab55911ff7b66c05 runs its own AI again: ours to run now
+2026-12-02 02:20:23.397 +262898.24  INFO  stats   | together | link rtt 6 ms (best 5), ping 5 ms, loss 0.0%, jitter 2 ms, out 613 kbps, in 27 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 83 ours, 0 puppets, 0 theirs without data | sent 14.0 snapshots/s (53 npcs/s), 177.4 poses/s (15.7 whole, 45 bones each), 32 posed | got 0.5 snapshots/s (3 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 9 changed hands, puppets +9 -18 (9 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 0 ms, partner 80 ms
+2026-12-02 02:20:26.536 +262901.38  INFO  perf    | 207 fps (frames 4.8 ms on average, the slowest 12 ms), the mod 0.23 ms a frame (the slowest 1.9 ms) | in a mission: yes, 0 puppets, their AI skipped 10992 times | pins: 0 NPCs, 612 poses put right (up to 36 deg; by angle <10:1 10-45:611 45-80:0 80-100:0 100+:0), 4000 already right, 0 unusable
+2026-12-02 02:20:28.406 +262903.25  DEBUG check   | sync check: 83 NPCs in both games: 83 in the same place, 0 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 0 alive in one and down in the other
+2026-12-02 02:20:30.716 +262905.56  DEBUG npc     | client killed c174e1bfd2f4a861: killed here too
+2026-12-02 02:20:30.717 +262905.56  INFO  kill    | actor 0000000030A04260
+2026-12-02 02:20:30.723 +262905.56  DEBUG event   | Kill of a partner's victim, not counted (the game still gets it)
+2026-12-02 02:20:30.723 +262905.56  DEBUG event   | MurderedBodySeen {"Timestamp":157.342667,"Name":"MurderedBodySeen","ContractSessionId":"db93ad8e-8783-4c1f-af3c-91b90da2309e","ContractId":"1d241b00-f585-4e3d-bc61-3095af1b96e2","Value":{"Witness":"aa9a8690-d572-4223-8a39-5cff56347d6d","IsWitnessTarget":false,"DeadBody":{"RepositoryId":"00000000-0000-0000-0000-000000000000","IsCrowdActor":true}},"UserId":"00000000-0000-0000-0000-000000000000","SessionId":"","Origin":"gameclient","Id":"e9fe4dd8-af8c-4deb-8eaf-a8c06be6f0f2"}
+2026-12-02 02:20:30.726 +262905.57  DEBUG event   | BodyFound of a partner's victim, not counted (the game still gets it)
+2026-12-02 02:20:30.726 +262905.57  DEBUG event   | NoticedKill of a partner's victim, not counted (the game still gets it)
+2026-12-02 02:20:30.731 +262905.57  DEBUG event   | DeadBodySeen of a partner's victim, not counted (the game still gets it)
+2026-12-02 02:20:30.736 +262905.58  DEBUG event   | AmbientChanged {"Timestamp":157.356506,"Name":"AmbientChanged","ContractSessionId":"db93ad8e-8783-4c1f-af3c-91b90da2309e","ContractId":"1d241b00-f585-4e3d-bc61-3095af1b96e2","Value":{"PreviousAmbientValue":1,"AmbientValue":5,"PreviousAmbient":"Ambient","Ambient":"AlertedHigh"},"UserId":"00000000-0000-0000-0000-000000000000","SessionId":"","Origin":"gameclient","Id":"fb0ba835-4c36-4efd-8eb2-63ad1908875d"}
+2026-12-02 02:20:33.403 +262908.24  INFO  stats   | together | link rtt 6 ms (best 5), ping 5 ms, loss 0.0%, jitter 2 ms, out 633 kbps, in 27 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 82 ours, 0 puppets, 0 theirs without data | sent 16.0 snapshots/s (88 npcs/s), 181.7 poses/s (16.1 whole, 45 bones each), 32 posed | got 0.0 snapshots/s (0 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 0 changed hands, puppets +0 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 0 ms, partner 80 ms
+2026-12-02 02:20:36.538 +262911.38  INFO  perf    | 207 fps (frames 4.8 ms on average, the slowest 16 ms), the mod 0.20 ms a frame (the slowest 14.1 ms) | in a mission: yes, 0 puppets, their AI skipped 2073 times
+2026-12-02 02:20:37.217 +262912.06  DEBUG body    | Terry Norfolk at (-17.73, -15.36, 0.65), 12.7 m: dead=1 dragged=0 dumped=0 hidden=0
+2026-12-02 02:20:38.415 +262913.25  DEBUG check   | sync check: 83 NPCs in both games: 83 in the same place, 0 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 0 alive in one and down in the other
+2026-12-02 02:20:40.150 +262914.99  INFO  victim  | Jordan Reeves knocked out, as on the partner's screen
+2026-12-02 02:20:40.157 +262915.00  DEBUG event   | Pacify of a partner's victim, not counted (the game still gets it)
+2026-12-02 02:20:40.171 +262915.01  DEBUG event   | AccidentBodyFound of a partner's victim, not counted (the game still gets it)
+2026-12-02 02:20:40.180 +262915.02  DEBUG event   | BodyFound of a partner's victim, not counted (the game still gets it)
+2026-12-02 02:20:40.180 +262915.02  DEBUG event   | Noticed_Pacified of a partner's victim, not counted (the game still gets it)
+2026-12-02 02:20:43.406 +262918.25  INFO  stats   | together | link rtt 6 ms (best 5), ping 5 ms, loss 0.0%, jitter 2 ms, out 640 kbps, in 26 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 81 ours, 0 puppets, 0 theirs without data | sent 15.8 snapshots/s (91 npcs/s), 176.5 poses/s (15.7 whole, 48 bones each), 32 posed | got 0.0 snapshots/s (0 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 0 changed hands, puppets +0 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 0 ms, partner 80 ms
+2026-12-02 02:20:46.542 +262921.38  INFO  perf    | 207 fps (frames 4.8 ms on average, the slowest 14 ms), the mod 0.20 ms a frame (the slowest 1.6 ms) | in a mission: yes, 0 puppets, their AI skipped 2072 times
+2026-12-02 02:20:48.417 +262923.26  DEBUG check   | sync check: 83 NPCs in both games: 82 in the same place, 1 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 0 alive in one and down in the other. Worst: 1934f5b6b2ca2e21 1.8 m (a body)
+2026-12-02 02:20:53.405 +262928.25  INFO  stats   | together | link rtt 6 ms (best 5), ping 5 ms, loss 0.0%, jitter 2 ms, out 653 kbps, in 26 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 81 ours, 0 puppets, 0 theirs without data | sent 16.0 snapshots/s (83 npcs/s), 182.5 poses/s (15.8 whole, 48 bones each), 32 posed | got 0.0 snapshots/s (0 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 0 changed hands, puppets +0 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 0 ms, partner 80 ms
+2026-12-02 02:20:56.544 +262931.38  INFO  perf    | 208 fps (frames 4.8 ms on average, the slowest 16 ms), the mod 0.20 ms a frame (the slowest 13.9 ms) | in a mission: yes, 0 puppets, their AI skipped 2082 times
+2026-12-02 02:20:58.414 +262933.25  DEBUG check   | sync check: 83 NPCs in both games: 82 in the same place, 1 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 0 alive in one and down in the other. Worst: 1934f5b6b2ca2e21 1.8 m (a body)
+2026-12-02 02:21:00.469 +262935.31  DEBUG lonely  | Ewan Roberts was 35.977188 m away, 20.827387 m from any other NPC
+2026-12-02 02:21:00.489 +262935.33  DEBUG event   | Trespassing {"Timestamp":187.107620,"Name":"Trespassing","ContractSessionId":"db93ad8e-8783-4c1f-af3c-91b90da2309e","ContractId":"1d241b00-f585-4e3d-bc61-3095af1b96e2","Value":{"IsTrespassing":true,"RoomId":27.000000},"UserId":"00000000-0000-0000-0000-000000000000","SessionId":"","Origin":"gameclient","Id":"a1156aa1-a0e5-4139-a06e-4217d4706842"}
+2026-12-02 02:21:00.548 +262935.39  DEBUG npc     | 9 NPCs change hands (9 to the client, 0 to the host): 91bc17a444964e5a>c 3745333dd6750fe4>c 92fa661b6fe40036>c 997f61e432c2ecd2>c 638065c484238a2b>c e465a2a61fb2bdc7>c f0206d5adffc3c31>c e1e368424b6b87ed>c 7ac2b57aa2deb71>c
+2026-12-02 02:21:01.049 +262935.89  DEBUG npc     | 91bc17a444964e5a is a puppet of the partner's game now
+2026-12-02 02:21:01.049 +262935.89  DEBUG npc     | 3745333dd6750fe4 is a puppet of the partner's game now
+2026-12-02 02:21:01.049 +262935.89  DEBUG npc     | 92fa661b6fe40036 is a puppet of the partner's game now
+2026-12-02 02:21:01.049 +262935.89  DEBUG npc     | 997f61e432c2ecd2 is a puppet of the partner's game now
+2026-12-02 02:21:01.049 +262935.89  DEBUG npc     | 638065c484238a2b is a puppet of the partner's game now
+2026-12-02 02:21:01.049 +262935.89  DEBUG npc     | e465a2a61fb2bdc7 is a puppet of the partner's game now
+2026-12-02 02:21:01.049 +262935.89  DEBUG npc     | f0206d5adffc3c31 is a puppet of the partner's game now
+2026-12-02 02:21:01.049 +262935.89  DEBUG npc     | e1e368424b6b87ed is a puppet of the partner's game now
+2026-12-02 02:21:01.049 +262935.89  DEBUG npc     | 07ac2b57aa2deb71 is a puppet of the partner's game now
+2026-12-02 02:21:02.742 +262937.58  DEBUG npc     | 9af344b474ae76ae hit by our 47 (ours for 3 s)
+2026-12-02 02:21:02.742 +262937.58  DEBUG knockout| fields set, hit returned true | before Ewan Roberts: alive=1 dead=0 pacified=0 dragged=0 enabled=1 | after Ewan Roberts: alive=1 dead=0 pacified=0 dragged=0 enabled=1
+2026-12-02 02:21:02.747 +262937.59  DEBUG event   | Pacify {"Timestamp":189.363998,"Name":"Pacify","ContractSessionId":"db93ad8e-8783-4c1f-af3c-91b90da2309e","ContractId":"1d241b00-f585-4e3d-bc61-3095af1b96e2","Value":{"RepositoryId":"3437be7a-d97f-43cb-bc36-
+2026-12-02 02:21:03.408 +262938.25  INFO  stats   | together | link rtt 5 ms (best 5), ping 5 ms, loss 0.0%, jitter 1 ms, out 711 kbps, in 27 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 71 ours, 9 puppets, 0 theirs without data | sent 15.9 snapshots/s (107 npcs/s), 168.1 poses/s (15.6 whole, 51 bones each), 31 posed | got 0.2 snapshots/s (2 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 9 changed hands, puppets +9 -0 (0 for no data, 0 didn't stay put, 1 hit by our 47) | puppet drift avg 0.12 m, max 4.10 m | playback delay npcs 82 ms, partner 80 ms
+2026-12-02 02:21:05.745 +262940.59  DEBUG event   | Unnoticed_Pacified
+2026-12-02 02:21:06.546 +262941.39  INFO  perf    | 220 fps (frames 4.5 ms on average, the slowest 9 ms), the mod 0.23 ms a frame (the slowest 1.4 ms) | in a mission: yes, 9 puppets, their AI skipped 13146 times | pins: 9 NPCs, 303 poses put right (up to 77 deg; by angle <10:27 10-45:41 45-80:235 80-100:0 100+:0), 4148 already right, 216 unusable
+2026-12-02 02:21:08.415 +262943.26  DEBUG check   | sync check: 82 NPCs in both games: 81 in the same place, 1 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 1 alive in one and down in the other. Worst: 1934f5b6b2ca2e21 1.8 m (a body)
+2026-12-02 02:21:08.590 +262943.43  DEBUG npc     | 9 NPCs change hands (0 to the client, 9 to the host): 91bc17a444964e5a>h 3745333dd6750fe4>h 92fa661b6fe40036>h 997f61e432c2ecd2>h 638065c484238a2b>h e465a2a61fb2bdc7>h f0206d5adffc3c31>h e1e368424b6b87ed>h 7ac2b57aa2deb71>h
+2026-12-02 02:21:08.590 +262943.43  DEBUG npc     | 91bc17a444964e5a runs its own AI again: ours to run now
+2026-12-02 02:21:08.590 +262943.43  DEBUG npc     | 3745333dd6750fe4 runs its own AI again: ours to run now
+2026-12-02 02:21:08.590 +262943.43  DEBUG npc     | 92fa661b6fe40036 runs its own AI again: ours to run now
+2026-12-02 02:21:08.590 +262943.43  DEBUG npc     | 997f61e432c2ecd2 runs its own AI again: ours to run now
+2026-12-02 02:21:08.590 +262943.43  DEBUG npc     | 638065c484238a2b runs its own AI again: ours to run now
+2026-12-02 02:21:08.590 +262943.43  DEBUG npc     | e465a2a61fb2bdc7 runs its own AI again: ours to run now
+2026-12-02 02:21:08.590 +262943.43  DEBUG npc     | f0206d5adffc3c31 runs its own AI again: ours to run now
+2026-12-02 02:21:08.590 +262943.43  DEBUG npc     | e1e368424b6b87ed runs its own AI again: ours to run now
+2026-12-02 02:21:08.590 +262943.43  DEBUG npc     | 07ac2b57aa2deb71 runs its own AI again: ours to run now
+2026-12-02 02:21:09.388 +262944.23  DEBUG event   | AmbientChanged {"Timestamp":196.004288,"Name":"AmbientChanged","ContractSessionId":"db93ad8e-8783-4c1f-af3c-91b90da2309e","ContractId":"1d241b00-f585-4e3d-bc61-3095af1b96e2","Value":{"PreviousAmbientValue":5,"AmbientValue":4,"PreviousAmbient":"AlertedHigh","Ambient":"AlertedLow"},"UserId":"00000000-0000-0000-0000-000000000000","SessionId":"","Origin":"gameclient","Id":"82b0999a-bb7f-41c9-a5bc-3a73eb4c6894"}
+2026-12-02 02:21:11.828 +262946.67  DEBUG body    | Ewan Roberts at (-39.61, 13.64, 0.66), 1.7 m: dead=1 dragged=0 dumped=0 hidden=0
+2026-12-02 02:21:13.344 +262948.18  DEBUG bodymove| Ewan Roberts from (-39.61 13.64 0.66) to (-38.18 13.17 0.49): moving
+2026-12-02 02:21:13.411 +262948.25  INFO  stats   | together | link rtt 5 ms (best 5), ping 4 ms, loss 0.0%, jitter 1 ms, out 668 kbps, in 27 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 80 ours, 0 puppets, 0 theirs without data | sent 15.5 snapshots/s (101 npcs/s), 128.3 poses/s (15.7 whole, 59 bones each), 32 posed | got 0.2 snapshots/s (2 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 9 changed hands, puppets +0 -9 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.34 m, max 9.44 m | playback delay npcs 0 ms, partner 80 ms
+2026-12-02 02:21:16.548 +262951.39  INFO  perf    | 229 fps (frames 4.4 ms on average, the slowest 17 ms), the mod 0.20 ms a frame (the slowest 14.7 ms) | in a mission: yes, 0 puppets, their AI skipped 6489 times | pins: 0 NPCs, 0 poses put right (up to 0 deg; by angle <10:0 10-45:0 45-80:0 80-100:0 100+:0), 1944 already right, 243 unusable
+2026-12-02 02:21:17.257 +262952.10  INFO  body    | Ewan Roberts lies where the partner left it (0.48 m off, pulled 1.5 m, moved 1.5 m, 0 hops, try 1)
+2026-12-02 02:21:18.417 +262953.26  DEBUG check   | sync check: 82 NPCs in both games: 81 in the same place, 1 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 1 alive in one and down in the other. Worst: 1934f5b6b2ca2e21 1.8 m (a body)
+2026-12-02 02:21:18.904 +262953.75  DEBUG bodymove| Ewan Roberts from (-38.08 13.87 0.66) to (-39.84 14.91 0.49): moving
+2026-12-02 02:21:20.063 +262954.90  INFO  body    | Ewan Roberts lies where the partner left it (0.18 m off, pulled 2.1 m, moved 1.9 m, 0 hops, try 1)
+2026-12-02 02:21:22.443 +262957.28  DEBUG bodymove| dragging Ewan Roberts for 3 s
+2026-12-02 02:21:22.446 +262957.29  INFO  body    | Ewan Roberts in the partner's hands, pulled along with their drag (1.8 m from ours)
+2026-12-02 02:21:23.417 +262958.26  INFO  stats   | together | link rtt 5 ms (best 5), ping 4 ms, loss 0.0%, jitter 1 ms, out 579 kbps, in 27 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 80 ours, 0 puppets, 0 theirs without data | sent 15.5 snapshots/s (133 npcs/s), 126.4 poses/s (14.7 whole, 56 bones each), 32 posed | got 0.0 snapshots/s (0 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 0 changed hands, puppets +0 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 0 ms, partner 80 ms
+2026-12-02 02:21:25.442 +262960.28  INFO  body    | Ewan Roberts let go of by the partner
+2026-12-02 02:21:25.442 +262960.28  INFO  body    | Ewan Roberts lies where the partner left it (0.17 m off, pulled 1.8 m, moved 1.7 m, 0 hops, try 1)
+2026-12-02 02:21:26.550 +262961.39  INFO  perf    | 228 fps (frames 4.4 ms on average, the slowest 12 ms), the mod 0.20 ms a frame (the slowest 1.7 ms) | in a mission: yes, 0 puppets, their AI skipped 2284 times
+2026-12-02 02:21:27.242 +262962.08  DEBUG bodymove| 0 being placed, 3 placed, 0 failed, 0 hops, 0 retries, mode 0
+2026-12-02 02:21:27.493 +262962.33  DEBUG pausescr| shown for 6 s
+2026-12-02 02:21:28.421 +262963.26  DEBUG check   | sync check: 82 NPCs in both games: 81 in the same place, 1 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 1 alive in one and down in the other. Worst: 1934f5b6b2ca2e21 1.6 m (a body)
+2026-12-02 02:21:30.309 +262965.15  DEBUG test    | restarted as the pause menu does
+2026-12-02 02:21:30.309 +262965.15  DEBUG event   | ContractFailed (Restart Mission)
+2026-12-02 02:21:30.309 +262965.15  DEBUG restart | ours, told to the partner
+2026-12-02 02:21:30.327 +262965.17  DEBUG scene   | clearing (full)
+2026-12-02 02:21:30.327 +262965.17  INFO  sync    | no longer together in a mission (epoch 1): 0 puppets released
+2026-12-02 02:21:30.327 +262965.17  INFO  partner | hiding
+2026-12-02 02:21:30.327 +262965.17  INFO  partner | hidden
+2026-12-02 02:21:30.327 +262965.17  INFO  scene   | cleared
+2026-12-02 02:21:30.675 +262965.52  DEBUG level   | state 2
+2026-12-02 02:21:30.714 +262965.55  DEBUG level   | state 3
+2026-12-02 02:21:30.741 +262965.58  DEBUG level   | state 1
+2026-12-02 02:21:30.744 +262965.58  DEBUG level   | state 5
+2026-12-02 02:21:30.762 +262965.60  DEBUG level   | state 4
+2026-12-02 02:21:30.911 +262965.75  DEBUG level   | state 7
+2026-12-02 02:21:30.922 +262965.76  DEBUG event   | HeroSpawn_Location {"Timestamp":0.000000,"Name":"HeroSpawn_Location","ContractSessionId":"0b9e57aa-b0ef-4e15-b234-b9c37af3870f","ContractId":"1d241b00-f585-4e3d-bc61-3095af1b96e2","Value":{"RepositoryId":"d095f91d-0a30-4afc-8025-50a74cfb4fc6"},"UserId":"00000000-0000-0000-0000-000000000000","SessionId":"","Origin":"gameclient","Id":"b36fe73a-0e4b-414f-b292-014ecd48a9a2"}
+2026-12-02 02:21:30.965 +262965.81  DEBUG level   | state 9
+2026-12-02 02:21:30.977 +262965.82  INFO  mod     | instinct colours: 1 render settings recoloured
+2026-12-02 02:21:30.979 +262965.82  DEBUG event   | AmbientChanged {"Timestamp":0.000000,"Name":"AmbientChanged","ContractSessionId":"0b9e57aa-b0ef-4e15-b234-b9c37af3870f","ContractId":"1d241b00-f585-4e3d-bc61-3095af1b96e2","Value":{"PreviousAmbientValue":0,"AmbientValue":1,"PreviousAmbient":"Undefined","Ambient":"Ambient"},"UserId":"00000000-0000-0000-0000-000000000000","SessionId":"","Origin":"gameclient","Id":"57f95232-ecc4-4a46-b29a-a526f24b9e9f"}
+2026-12-02 02:21:30.979 +262965.82  DEBUG event   | ContractStart {"Name":"ContractStart","ContractSessionId":"0b9e57aa-b0ef-4e15-b234-b9c37af3870f","ContractId":"1d241b00-f585-4e3d-bc61-3095af1b96e2","Value":{"Loadout":[{"RepositoryId":"73875794-5a86-410e-84a4-1b5b2f7e5a54","InstanceId":"","OnlineTraits":["pistol"],"Category":null},{"RepositoryId":"1a11a060-358c-4054-98ec-d3491af1d7c6","InstanceId":"","OnlineTraits":["fiberwire"],"Category":null}],"Disguise":"00000000-0000-0000-0000-000000000000","LocationId":"LOCATION_ICA_FACILITY_SHIP","GameChangers":[],"ContractType":"tutorial","DifficultyLevel":2.000000,"IsVR":false,"IsHitmanSuit":true,"SelectedCharacterId":"00000000-0000-0000-0000-000000000000"},"XboxGameMode":3.000000,"XboxDifficulty":0.000000,"Timestamp":0.000000,"UserId":"00000000-0000-0000-0000-000000000000","SessionId":"","Origin":"gameclient","Id":"764b8bd9-32a5-4826-b292-b2ff99e4d07f"}
+2026-12-02 02:21:31.000 +262965.84  DEBUG level   | state 10
+2026-12-02 02:21:31.001 +262965.84  INFO  sync    | together in the mission (epoch 2, assembly:/_PRO/Scenes/Missions/TheFacility/_Scene_Mission_Polarbear_Module_002.entity)
+2026-12-02 02:21:31.001 +262965.84  INFO  notify  | Co-op active: Test bot is in the mission with you.
+2026-12-02 02:21:31.001 +262965.84  INFO  partner | stand-in outfit for 47's suits: BBFFA24B-FA46-4F9D-A73D-71DE56FF3BFE
+2026-12-02 02:21:31.001 +262965.84  INFO  partner | AI guards: (actor passed) deaf-and-blind unseen
+2026-12-02 02:21:31.001 +262965.84  INFO  partner | spawned, actor 0000000185C6D710 entity 0000000185C6D6F8
+2026-12-02 02:21:31.001 +262965.84  INFO  partner | stand-in wears BBFFA24B-FA46-4F9D-A73D-71DE56FF3BFE, partner's outfit 054F443B-824F-4913-8B29-64DFCD82B089
+2026-12-02 02:21:31.001 +262965.84  INFO  notify  | Test bot is in one of 47's suits: here they show in a local outfit with 47's face. Their purple marker shows who they are.
+2026-12-02 02:21:32.989 +262967.83  DEBUG pickup  | 7309234487282106450 Fire Extinguisher brought to -28.28 -21.30 0.74
+2026-12-02 02:21:33.419 +262968.26  INFO  stats   | together | link rtt 4 ms (best 4), ping 4 ms, loss 0.0%, jitter 1 ms, out 627 kbps, in 25 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 83 ours, 0 puppets, 0 theirs without data | sent 17.6 snapshots/s (227 npcs/s), 127.9 poses/s (16.6 whole, 66 bones each), 32 posed | got 0.0 snapshots/s (0 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 0 changed hands, puppets +0 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 0 ms, partner 80 ms
+2026-12-02 02:21:35.979 +262970.82  DEBUG check   | sync check: 83 NPCs in both games: 83 in the same place, 0 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 0 alive in one and down in the other
+2026-12-02 02:21:36.048 +262970.89  INFO  script  | 264 of the level's 356 interactions found in the scene, 70 of a kind that is shared with the partner
+2026-12-02 02:21:36.048 +262970.89  INFO  doors   | 22 found, and 25 of 43 items placed in the scene, in 22 ms
+2026-12-02 02:21:36.553 +262971.39  INFO  perf    | 211 fps (frames 4.7 ms on average, the slowest 351 ms), the mod 0.23 ms a frame (the slowest 32.1 ms) | in a mission: yes, 0 puppets, their AI skipped 1645 times
+2026-12-02 02:21:41.310 +262976.15  DEBUG pickup  | 7309234487282106450 not found
+2026-12-02 02:21:41.562 +262976.40  DEBUG pickup  | 8308499852908983415 Fire Extinguisher brought to -28.28 -21.30 0.74
+2026-12-02 02:21:43.421 +262978.26  INFO  stats   | together | link rtt 4 ms (best 4), ping 4 ms, loss 0.0%, jitter 1 ms, out 709 kbps, in 27 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 83 ours, 0 puppets, 0 theirs without data | sent 15.6 snapshots/s (246 npcs/s), 186.4 poses/s (14.7 whole, 51 bones each), 32 posed | got 0.0 snapshots/s (0 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 0 changed hands, puppets +0 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 0 ms, partner 80 ms
+2026-12-02 02:21:45.981 +262980.82  DEBUG check   | sync check: 83 NPCs in both games: 83 in the same place, 0 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 0 alive in one and down in the other
+2026-12-02 02:21:46.558 +262981.40  INFO  perf    | 214 fps (frames 4.7 ms on average, the slowest 8 ms), the mod 0.20 ms a frame (the slowest 1.4 ms) | in a mission: yes, 0 puppets, their AI skipped 2146 times
+2026-12-02 02:21:49.902 +262984.74  DEBUG pickup  | Fire Extinguisher not held
+2026-12-02 02:21:50.153 +262984.99  DEBUG pickup  | 8308499852908983415 Fire Extinguisher brought to -28.28 -21.30 0.74
+2026-12-02 02:21:53.422 +262988.26  INFO  stats   | together | link rtt 5 ms (best 4), ping 4 ms, loss 0.0%, jitter 1 ms, out 630 kbps, in 27 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 83 ours, 0 puppets, 0 theirs without data | sent 15.0 snapshots/s (98 npcs/s), 187.8 poses/s (15.6 whole, 42 bones each), 32 posed | got 0.0 snapshots/s (0 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 0 changed hands, puppets +0 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 0 ms, partner 80 ms
+2026-12-02 02:21:55.985 +262990.83  DEBUG check   | sync check: 83 NPCs in both games: 83 in the same place, 0 1-5 m apart, 0 over 5 m; 0 only in the partner's game, 0 only in ours, 0 alive in one and down in the other
+2026-12-02 02:21:56.558 +262991.40  INFO  perf    | 219 fps (frames 4.6 ms on average, the slowest 16 ms), the mod 0.20 ms a frame (the slowest 14.2 ms) | in a mission: yes, 0 puppets, their AI skipped 2191 times
+2026-12-02 02:21:58.482 +262993.32  DEBUG pickup  | Fire Extinguisher not held
+2026-12-02 02:22:03.424 +262998.27  INFO  stats   | together | link rtt 6 ms (best 4), ping 5 ms, loss 0.0%, jitter 2 ms, out 648 kbps, in 26 kbps, 0 unacked, 0 held a frame, 0 dropped, 0 came late | npcs 83 listed, 83 ours, 0 puppets, 0 theirs without data | sent 15.0 snapshots/s (105 npcs/s), 189.4 poses/s (16.1 whole, 45 bones each), 32 posed | got 0.0 snapshots/s (0 npcs/s), 0.0 poses/s, 0 waiting for a whole one, 0 puppets posed | 0 changed hands, puppets +0 -0 (0 for no data, 0 didn't stay put, 0 hit by our 47) | puppet drift avg 0.00 m, max 0.00 m | playback delay npcs 0 ms, partner 80 ms
