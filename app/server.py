@@ -51,9 +51,12 @@ def watch_room(room: dict, slot: str, password: str = ""):
         return old
     if old:
         old.stop()
-    FEED["feed"] = roomfeed.RoomFeed(room["host"], room["port"], slot, password, tracker=room.get("tracker", ""),
-                                     store=data_dir() / "deaths.json", room_id=room.get("room", ""),
-                                     on_port=_room_moved).start()
+    feed = roomfeed.RoomFeed(room["host"], room["port"], slot, password, tracker=room.get("tracker", ""),
+                             store=data_dir() / "deaths.json", room_id=room.get("room", ""), on_port=_room_moved)
+    s = load_settings()
+    if room.get("room") and room["room"] in s.get("hosted_rooms", []):  # my room: the free hints I chose for it
+        feed.host_rules = host.free_rules(host.room_rules(s))
+    FEED["feed"] = feed.start()
     return FEED["feed"]
 
 
@@ -115,7 +118,7 @@ class Handler(BaseHTTPRequestHandler):
             players = host.scan_players(RECIPES)
             return self.send(200, {"player_name": s.get("player_name", ""), "games": game_list(), "version": VERSION,
                                    "players": players, "group": groupcheck.check(players, RECIPES),
-                                   "last": s.get("last", {}), "update": UPDATE,
+                                   "last": s.get("last", {}), "update": UPDATE, "room_rules": host.room_rules(s),
                                    "recipes_rev": RECIPES_REV["n"]})
         if self.path.startswith("/api/feed"):
             since = int((re.search(r"since=(\d+)", self.path) or [0, 0])[1])
@@ -148,6 +151,11 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send(400, {"error": "bad url"})
                 webbrowser.open(b["url"])
                 return self.send(200, {})
+            if p == "/api/host/rules":  # the host page's room settings (hint price, open commands, free hints)
+                s = load_settings()
+                s["room_rules"] = host.room_rules({"room_rules": b.get("rules") or {}})
+                save_settings(s)
+                return self.send(200, {"rules": s["room_rules"]})
             if p == "/api/name":
                 s = load_settings()
                 s["player_name"] = rec.safe_slot(b["name"])
@@ -260,7 +268,7 @@ class Handler(BaseHTTPRequestHandler):
                 text = " ".join(str(b.get("text", "")).split())[:300]
                 if not text:
                     return self.send(400, {"error": "اكتب شي"})
-                if text.startswith("!") and text.split()[0].lower() not in SAFE_COMMANDS:
+                if text.startswith("!") and text.split()[0].lower() in BLOCKED_COMMANDS:
                     return self.send(400, {"error": "هذا الأمر مو متاح من هنا"})
                 f = FEED["feed"]
                 if not f:
@@ -347,8 +355,9 @@ def problem_report() -> str:
 
 
 # room commands the page can send for the player (release has its own endpoint, asked twice)
-SAFE_COMMANDS = {"!hint", "!hint_location", "!missing", "!checked", "!status", "!players", "!remaining",
-                 "!collect", "!countdown", "!help"}
+# every room command goes through (owner: "everyone must be able to send commands"); the room itself says no when
+# a command isn't allowed. Only !admin (the server password) stays out of the chat box.
+BLOCKED_COMMANDS = {"!admin"}
 
 
 def reload_recipes():

@@ -6,10 +6,70 @@ import sys
 import webbrowser
 
 from . import recipes as rec
-from .paths import ap_dir, load_settings, players_dir
+from .paths import ap_dir, load_settings, players_dir, save_settings
 from .runner import Task, context, ensure_archipelago, run_step
 
 UPLOAD_URL = "https://archipelago.gg/uploads"
+
+# The room's rules, chosen on the host page. Archipelago bakes host.yaml's server_options into the seed and
+# archipelago.gg runs the room with them, so they are written there just before generating.
+#  - hint_cost: % of a player's locations one !hint costs (Archipelago's default 10 = 1 hint per ~100 checks in
+#    Elden Ring); location_check_points: points per check.
+#  - open_commands: !release / !collect / !remaining for everyone at any time (Archipelago's default: only
+#    after your goal, so "the command does nothing").
+#  - free_*: the app's own free hints (roomfeed.FREE_RULES), handed to the room by the host's app.
+ROOM_RULES = {"hint_cost": 5, "check_points": 1, "open_commands": True,
+              "free_start": 2, "free_per_boss": 1, "free_per_progress": 5, "free_stuck_minutes": 12}
+
+
+def room_rules(settings: dict = None) -> dict:
+    r = dict(ROOM_RULES)
+    for k, v in ((settings or {}).get("room_rules") or {}).items():
+        if k in r and type(v) is type(r[k]):
+            r[k] = v
+    r["hint_cost"] = max(0, min(100, r["hint_cost"]))
+    r["check_points"] = max(1, min(10, r["check_points"]))
+    for k in ("free_start", "free_per_boss", "free_per_progress"):
+        r[k] = max(0, min(20, r[k]))
+    r["free_stuck_minutes"] = max(0, min(50, r["free_stuck_minutes"]))
+    return r
+
+
+def free_rules(rules: dict) -> dict:
+    return {"start": rules["free_start"], "per_boss": rules["free_per_boss"], "per_progress": rules["free_per_progress"],
+            "stuck_minutes": rules["free_stuck_minutes"]}
+
+
+def server_options(rules: dict) -> dict:
+    mode = "auto-enabled" if rules["open_commands"] else "auto"
+    return {"hint_cost": rules["hint_cost"], "location_check_points": rules["check_points"],
+            "release_mode": mode, "collect_mode": mode,
+            "remaining_mode": "enabled" if rules["open_commands"] else "goal"}
+
+
+def write_server_options(host_yaml, opts: dict) -> None:
+    """Set these keys under `server_options:` in Archipelago's host.yaml, keeping everything else (comments too).
+    No file yet (Archipelago never ran): a file with just this block; Archipelago fills in the rest."""
+    from pathlib import Path
+    host_yaml = Path(host_yaml)
+    val = lambda v: str(v).lower() if isinstance(v, bool) else str(v) if isinstance(v, int) else f'"{v}"'
+    lines = host_yaml.read_text(encoding="utf-8").splitlines() if host_yaml.exists() else []
+    start = next((i for i, l in enumerate(lines) if re.match(r"^server_options:\s*(#.*)?$", l)), None)
+    if start is None:
+        lines += ["server_options:"]
+        start = len(lines) - 1
+    end = start + 1
+    while end < len(lines) and (not lines[end].strip() or lines[end].startswith((" ", "\t", "#"))):
+        end += 1
+    todo = dict(opts)
+    for i in range(start + 1, end):
+        m = re.match(r"^(\s+)([A-Za-z_]+):", lines[i])
+        if m and m.group(2) in todo:
+            lines[i] = f"{m.group(1)}{m.group(2)}: {val(todo.pop(m.group(2)))}"
+    while end > start + 1 and not lines[end - 1].strip():
+        end -= 1
+    lines[end:end] = [f"  {k}: {val(v)}" for k, v in todo.items()]
+    host_yaml.write_text("\n".join(lines) + "\n", encoding="utf-8")
 WEBHOST = "https://archipelago.gg"
 
 
@@ -99,6 +159,13 @@ def generate(task: Task, all_recipes: dict):
         shutil.copy2(f, pdir / f.name)
     task.say(f"✔ نسخت {len(players)} ملف للاعبين")
 
+    rules = room_rules(settings)
+    try:  # the room's rules go into the seed: hint price, commands for everyone
+        write_server_options(apd / "host.yaml", server_options(rules))
+        task.say(f"✔ إعدادات الروم: الهنت بـ {rules['hint_cost']}%، الأوامر {'مفتوحة للكل' if rules['open_commands'] else 'بعد الهدف'}")
+    except OSError as e:
+        task.say(f"⚠ ما قدرت أكتب إعدادات الروم ({e}): الروم بيكون بإعدادات Archipelago العادية")
+
     exe = apd / ("ArchipelagoGenerate.exe" if sys.platform == "win32" else "ArchipelagoGenerate")
     out = apd / "output"
     before = set(out.glob("*.zip")) if out.exists() else set()
@@ -123,8 +190,19 @@ def generate(task: Task, all_recipes: dict):
         webbrowser.open(UPLOAD_URL)
         return {"zip": str(zipf), "room": ""}
     task.say(f"✔ الروم جاهز: {room}")
+    remember_hosted(room)
     task.say("👉 انسخ الرابط وارسله للشباب. كل واحد يلصقه في البرنامج ويضغط يلا.")
     return {"zip": str(zipf), "room": room}
+
+
+def remember_hosted(room: str) -> None:
+    """Rooms this app opened: when the host watches one, its app hands the room the host's free hint rules."""
+    m = re.search(r"/room/([A-Za-z0-9_-]+)", room or "")
+    if not m:
+        return
+    s = load_settings()
+    s["hosted_rooms"] = ([x for x in s.get("hosted_rooms", []) if x != m.group(1)] + [m.group(1)])[-20:]
+    save_settings(s)
 
 
 class _NoRedirect(__import__("urllib.request").request.HTTPRedirectHandler):

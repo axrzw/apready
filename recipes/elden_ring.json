@@ -123,6 +123,71 @@
       ]
     },
     {
+      "key": "start_mode",
+      "app_only": true,
+      "label_ar": "البداية",
+      "help_ar": "في Elden Ring كل منطقة تحتاج غرض يفتحها (Weeping Lock، Liurnia Lock...). «أسهل»: تبدأ وWeeping Peninsula مفتوحة، والأغراض المهمة تميل تكون في أول المناطق، وبوسات الليل موجودين دايم. «مفتوحة أكثر»: تبدأ وأربع مناطق مفتوحة.",
+      "default": "easy",
+      "choices": [
+        {
+          "value": "normal",
+          "label_ar": "عادية (منطقة وحدة)",
+          "yaml": {}
+        },
+        {
+          "value": "easy",
+          "label_ar": "أسهل (منطقتين)",
+          "yaml": {
+            "start_inventory": {
+              "Weeping Lock": 1
+            },
+            "important_at_priority_early": 3,
+            "night_bosses": "always_on"
+          }
+        },
+        {
+          "value": "open",
+          "label_ar": "مفتوحة أكثر (خمس مناطق)",
+          "yaml": {
+            "start_inventory": {
+              "Weeping Lock": 1,
+              "Liurnia Lock": 1,
+              "Caelid Lock": 1,
+              "Siofra Lock": 1
+            },
+            "important_at_priority_early": 3,
+            "night_bosses": "always_on"
+          }
+        }
+      ]
+    },
+    {
+      "key": "own_keys",
+      "app_only": true,
+      "label_ar": "مفاتيح مناطقك في عالمك",
+      "help_ar": "الأغراض اللي تفتح مناطقك تكون في عالمك أنت، مو عند الشباب: ما تعلق تنتظر أحد يلقاها لك (اللي صار لكم أول مرة).",
+      "default": true,
+      "if_on": {
+        "local_items": [
+          "Weeping Lock",
+          "Liurnia Lock",
+          "Siofra Lock",
+          "Ainsel Lock",
+          "Deeproot Lock",
+          "Caelid Lock",
+          "Mt. Gelmir Lock",
+          "Volcano Lock",
+          "Sewer Lock",
+          "Mohgwyn Lock",
+          "Farum Azula Lock",
+          "Ashen Lock",
+          "Haligtree Lock",
+          "Dectus Medallion (Left)",
+          "Dectus Medallion (Right)"
+        ]
+      }
+    },
+    {
       "key": "enable_dlc",
       "label_ar": "عندي إضافة Shadow of the Erdtree",
       "help_ar": "شغّله بس لو عندك الإضافة",
@@ -165,7 +230,9 @@
   "beginner": false,
   "tips_ar": [
     "العب أوفلاين، ولا تشغّل اللعبة من ستيم.",
-    "شخصية جديدة لكل روم."
+    "شخصية جديدة لكل روم.",
+    "الأغراض المهمة (اللي تفتح المناطق) ما تكون في الكهوف والسراديب: دوّرها عند البوسات اللي برا، والكنايس، وأعمدة الخريطة، وشجر Golden Seed.",
+    "علقتوا؟ صفحة الروم تعطيكم هنتات مجانية تقول وين الأغراض المهمة."
   ],
   "dl_fit": 2,
   "dl_fit_ar": "تموت كثير، فاستخدم موتات مجانية. بدونها يتعب الشباب."

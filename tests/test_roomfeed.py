@@ -248,7 +248,7 @@ def test_hints_from_the_rooms_data_storage():
         [{"cmd": "RoomUpdate", "hint_points": 4, "checked_locations": [69696968]}],
     ]
     f, ws = _feed(room)
-    asked = [p for p in ws.sent if p["cmd"] in ("Get", "SetNotify")]
+    asked = [p for p in ws.sent if p["cmd"] in ("Get", "SetNotify") and "_read_hints_0_1" in p["keys"]]
     assert [p["keys"] for p in asked] == [["_read_hints_0_1"], ["_read_hints_0_1"]]
     h = f.snapshot()["hints"]
     assert h["mine"] == [{"item": "Button Activation", "location": "The Big Red Button", "found": False, "finder": "Fahad",
@@ -373,3 +373,72 @@ def test_a_room_that_slept_is_followed_to_its_new_port():
     assert tried[:2] == [40000, 40000] and 50001 in tried[2:]   # after two misses it asks the room link
     assert moved == [(40000, 50001)]
     assert any("بورت جديد" in e["text"] for e in f.snapshot()["events"])
+
+
+def test_free_hints_at_start_per_boss_and_every_few_important_checks():
+    """Each app gives its own slot free hints: the room's rules (data storage, default set by the first app),
+    a LocationScouts of my important unfound locations with create_as_hint=2 (no points), and the count kept
+    in the room so a restart gives nothing twice."""
+    names = {"Boss: Big Bad - boss drop": 1, "Chest A": 2, "Chest B": 3, "Chest C": 4, "Chest D": 5, "Chest E": 6}
+    room = [[{"cmd": "RoomInfo", "games": ["G"], "seed_name": "S1"}],
+            [{"cmd": "DataPackage", "data": {"games": {"G": {"item_name_to_id": {"Key": 10}, "location_name_to_id": names}}}}],
+            [{"cmd": "Connected", "team": 0, "slot": 1, "players": [{"slot": 1, "name": "Mishal"}],
+              "slot_info": {"1": {"name": "Mishal", "game": "G"}}, "checked_locations": [],
+              "missing_locations": [1, 2, 3, 4, 5, 6]}],
+            [{"cmd": "Retrieved", "keys": {"_read_hints_0_1": [], "MyReadyAP_rules_0": {"start": 2, "per_boss": 1, "per_progress": 5},
+                                           "MyReadyAP_free_0_1": None}}],
+            [{"cmd": "LocationInfo", "locations": [{"item": 10, "location": l, "player": 1, "flags": 1 if l != 6 else 0}
+                                                    for l in names.values()]}]]
+    f, ws = _feed(room)
+    sent = ws.sent
+    rules_set = next(p for p in sent if p["cmd"] == "Set" and p["key"] == "MyReadyAP_rules_0")
+    assert rules_set["operations"] == [{"operation": "default", "value": None}]
+    scout_all = next(p for p in sent if p["cmd"] == "LocationScouts")
+    assert scout_all["create_as_hint"] == 0 and scout_all["locations"] == [1, 2, 3, 4, 5, 6]
+    free = [p for p in sent if p["cmd"] == "LocationScouts" and p["create_as_hint"] == 2]
+    assert len(free) == 1 and len(free[0]["locations"]) == 2 and 6 not in free[0]["locations"]  # 2 at start, important only
+    add = next(p for p in sent if p["cmd"] == "Set" and p["key"] == "MyReadyAP_free_0_1")
+    assert add["operations"] == [{"operation": "add", "value": 2}] and f.free_given == 2
+    f._handle({"cmd": "LocationInfo", "locations": []})  # nothing more owed: nothing more sent
+    assert len([p for p in ws.sent if p["cmd"] == "LocationScouts" and p["create_as_hint"] == 2]) == 1
+    # beating the boss earns one more
+    f._handle({"cmd": "RoomUpdate", "checked_locations": [1]})
+    free = [p for p in ws.sent if p["cmd"] == "LocationScouts" and p["create_as_hint"] == 2]
+    assert len(free) == 2 and len(free[1]["locations"]) == 1 and 1 not in free[1]["locations"]
+    view = f.hint_view()["free"]
+    assert view["given"] == 3 and view["bosses"] == 1 and view["progress"] == 1 and view["next_progress"] == 4
+    # a restart: the room says 3 were given already, so nothing new
+    g, ws2 = _feed(room[:3] + [[{"cmd": "Retrieved", "keys": {"MyReadyAP_rules_0": {"start": 2, "per_boss": 1, "per_progress": 5},
+                                                             "MyReadyAP_free_0_1": 3}}]] + room[4:])
+    assert not [p for p in ws2.sent if p["cmd"] == "LocationScouts" and p["create_as_hint"] == 2]
+
+
+def test_the_hosts_app_writes_its_free_hint_rules():
+    f = roomfeed.RoomFeed("archipelago.gg", 38281, "Mishal", connect=lambda: None)
+    f.host_rules = {"start": 5, "per_boss": 0, "per_progress": 0}
+    ws = FakeWS(ROOM[:3])
+    f.ws, f.stop_flag = ws, f.stop_flag
+    f.stop_flag.set()
+    try:
+        while True:
+            for p in json.loads(ws.recv_text()):
+                f._handle(p)
+    except ConnectionError:
+        pass
+    sets = [p for p in ws.sent if p["cmd"] == "Set" and p["key"] == "MyReadyAP_rules_0"]
+    assert sets[-1]["operations"] == [{"operation": "replace", "value": {"start": 5, "per_boss": 0, "per_progress": 0}}]
+
+
+def test_a_stuck_player_gets_a_free_hint():
+    f = roomfeed.RoomFeed("archipelago.gg", 38281, "Mishal", connect=lambda: None)
+    f.rules = {"start": 0, "per_boss": 0, "per_progress": 0, "stuck_minutes": 10}
+    f.game_state, f.game_since, f.last_progress = "playing", 1000.0, 1000.0
+    called = []
+    f._free_hints = lambda: called.append(1)
+    f._stuck_tick(now=1000 + 9 * 60)
+    assert f.stuck_bonus == 0
+    f._stuck_tick(now=1000 + 10 * 60)
+    assert f.stuck_bonus == 1 and called and f.free_earned()["earned"] == 1
+    f.game_state = "lost"  # the game is off: no clock
+    f._stuck_tick(now=1000 + 60 * 60)
+    assert f.stuck_bonus == 1

@@ -344,6 +344,11 @@
       </div>
       <div class="faint" style="margin-top:6px">حروف إنجليزية، ١٦ حرف بالكثير</div>
     </div>
+    <div class="me-box">
+      <label for="vol">صوت التنبيهات <span class="faint" id="volTxt"></span></label>
+      <input id="vol" type="range" min="0" max="100" step="5" style="width:100%" oninput="setVol(this.value)" onchange="beep('gold', true)">
+      <div class="faint" style="margin-top:4px">صفر = بدون صوت</div>
+    </div>
     <button class="nav" onclick="copyReport()" title="ينسخ تقرير فيه وش صار، تلصقه في الديسكورد"><svg class="i"><use href="#i-alert"/></svg>وش خرب؟</button>
     <div class="ver" id="version"></div>
   </aside>
@@ -550,6 +555,11 @@
           </div>
           <div id="quickTask"></div>
         </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-h"><svg class="i" style="color:var(--accent2)"><use href="#i-bulb"/></svg><h2>إعدادات الروم</h2></div>
+          <p class="sub muted" style="margin-top:-4px">تنحفظ وتمشي على كل روم تولّده من هنا.</p>
+          <div id="rulesBox"></div>
+        </div>
         <details class="more card" style="margin-top:16px">
           <summary><svg class="i sm"><use href="#i-chev"/></svg>أو: كل واحد يرسل ملفه بخياراته</summary>
           <p class="sub muted">لو أحد يبي خيارات معيّنة: يطلّع ملفه من صفحة لعبته ويرسله لك، وتحطه في مجلد اللاعبين.</p>
@@ -663,23 +673,36 @@ function dialog(title, text, buttons) {
 const confirmBox = (t, p, yes = "نعم", danger) => dialog(t, p, [[yes, true, danger ? "danger" : "primary"], ["لا", false, "ghost"]]);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("dialog").classList.contains("hidden")) $("dlgB").lastChild.click(); });
 let AUDIO = null;
-function beep(kind) {  // a short sound so you notice even while the game has the screen
+// alert sounds: quiet by default (owner: the old ones were loud enough to make you jump), the player sets the level
+let VOL = 25, LASTBEEP = 0;
+try { const v = localStorage.getItem("mrap.vol"); if (v !== null && !isNaN(+v)) VOL = Math.max(0, Math.min(100, +v)); } catch (e) {}
+function setVol(v) {
+  VOL = Math.max(0, Math.min(100, Math.round(+v) || 0));
+  try { localStorage.setItem("mrap.vol", String(VOL)); } catch (e) {}
+  const t = $("volTxt"); if (t) t.textContent = VOL ? VOL + "%" : "مطفي";
+}
+function beep(kind, test) {  // a short soft sound so you notice even while the game has the screen
+  if (!VOL) return;
+  const now = Date.now();
+  if (!test && now - LASTBEEP < 4000) return;  // many events at once = one sound, not a burst
+  LASTBEEP = now;
   try {
     AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)();
-    const notes = kind === "bad" ? [440, 330, 247] : kind === "gold" ? [660, 880] : [523, 784];
+    const peak = 0.06 * Math.pow(VOL / 100, 1.5) + 0.0002;  // 25% is about a fifth of the old level
+    const notes = kind === "bad" ? [440, 330] : kind === "gold" ? [660, 880] : [523, 784];
     notes.forEach((f, i) => {
       const o = AUDIO.createOscillator(), g = AUDIO.createGain();
       o.type = "sine"; o.frequency.value = f; o.connect(g); g.connect(AUDIO.destination);
-      const t0 = AUDIO.currentTime + i * 0.16;
-      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.18, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
-      o.start(t0); o.stop(t0 + 0.16);
+      const t0 = AUDIO.currentTime + i * 0.14;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+      o.start(t0); o.stop(t0 + 0.24);
     });
   } catch (e) {}
 }
 function notifyDesktop(title, body) {  // also a Windows notification when the window isn't in front
   try {
     if (document.hasFocus() || !("Notification" in window)) return;
-    if (Notification.permission === "granted") new Notification(title, {body, icon: "/icon.png"});
+    if (Notification.permission === "granted") new Notification(title, {body, icon: "/icon.png", silent: true});
   } catch (e) {}
 }
 function askNotify() { try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e) {} }
@@ -1123,12 +1146,47 @@ async function refresh() {
   $("newGames").classList.toggle("hidden", !notes.length);
   $("newGamesText").textContent = bidi(notes.join("  ·  "));
   if (document.activeElement !== $("name")) $("name").value = S.player_name || "";
-  drawPacks(); drawCats(); drawLibrary(); drawGroup(); drawQuick();
+  drawPacks(); drawCats(); drawLibrary(); drawGroup(); drawQuick(); drawRules();
   $("players").replaceChildren(...(S.players.length ? S.players.map(p => h("tr", {},
       h("td", {class: "ltr"}, p.file), h("td", {class: "ltr"}, p.game || "؟"),
       h("td", {}, p.death_link ? h("span", {class: "pill bad"}, svg("skull", "sm"), "شغّال") : h("span", {class: "pill"}, "طافي")),
       h("td", {}, p.recipe ? h("span", {class: "pill ok"}, "جاهزة") : h("span", {class: "pill warn"}, "ما لها وصفة"))))
     : [h("tr", {}, h("td", {class: "muted", colspan: "4"}, "ما فيه ملفات للحين"))]));
+}
+// the room's rules (host page): hint price, commands for everyone, the app's free hints
+const RULE_ROWS = [
+  ["hint_cost", "سعر الهنت", "كم من تشيكاتك يكلف هنت واحد. Archipelago العادي 10% (في Elden Ring يعني هنت كل 100 تشيك تقريباً).",
+   [[2, "رخيص جداً (2%)"], [5, "رخيص (5%)"], [10, "عادي (10%)"], [0, "مجاني دايم"]]],
+  ["open_commands", "الأوامر مفتوحة للكل", "Release و Collect و remaining تشتغل لأي أحد في أي وقت، مو بس بعد ما يخلص هدفه.", null],
+  ["free_start", "هنتات مجانية في البداية", "كل لاعب ياخذها أول ما يدخل: أغراض مهمة في عالمه، تطلع للي يحتاجها.",
+   [[0, "ولا شي"], [1, "1"], [2, "2"], [3, "3"], [5, "5"]]],
+  ["free_per_boss", "هنت مجاني لكل بوس", "كل ما ذبح بوس في لعبته ياخذ هنت مجاني.", null],
+  ["free_per_progress", "هنت مجاني كل كم تشيك مهم", "التشيك المهم = اللي فيه غرض يفتح شي لأحد.",
+   [[3, "كل 3"], [5, "كل 5"], [10, "كل 10"], [0, "لا"]]],
+  ["free_stuck_minutes", "هنت مجاني لما يعلق", "لعبته شغّالة وما سوّى ولا تشيك من فترة: ياخذ هنت مجاني لحاله.",
+   [[8, "بعد 8 دقايق"], [12, "بعد 12 دقيقة"], [20, "بعد 20 دقيقة"], [0, "لا"]]],
+];
+function drawRules() {
+  const r = S.room_rules || {};
+  $("rulesBox").replaceChildren(...RULE_ROWS.map(([k, t, help, choices]) => {
+    const label = h("div", {class: "l"}, t, h("small", {}, help));
+    let input;
+    if (choices) {
+      input = h("select", {onchange: e => saveRules(k, Number(e.target.value))},
+        ...choices.map(([v, l]) => { const o = h("option", {value: v}, l); if (r[k] === v) o.selected = true; return o; }));
+    } else {
+      const on = k === "free_per_boss" ? r[k] > 0 : !!r[k];
+      const cb = h("input", {type: "checkbox", onchange: e => saveRules(k, k === "free_per_boss" ? (e.target.checked ? 1 : 0) : e.target.checked)});
+      cb.checked = on;
+      input = h("label", {class: "switch"}, cb, h("span"));
+    }
+    return h("div", {class: "opt"}, label, input);
+  }));
+}
+async function saveRules(k, v) {
+  const rules = Object.assign({}, S.room_rules || {}, {[k]: v});
+  try { S.room_rules = (await api("/api/host/rules", {rules})).rules; toast("انحفظت", "تمشي على الروم الجاي", "ok", 2500); }
+  catch (e) { toast("ما انحفظت", e.message, "bad"); }
 }
 function drawGroup() {
   const g = S.group || [];
@@ -1174,7 +1232,27 @@ function keep(e) {
 }
 const KIND_ICON = {death: "skull", hint: "bulb", goal: "flag", item: "box", chat: "chatb", conn: "plug", cmd: "info", sent: "send", system: "info"};
 // items and hints said in Arabic (the room sends them in English); names stay whole
+// the room's English answers to commands, in Arabic (the ones that used to look like "nothing happened")
+const CMD_AR = [
+  [/releasing requires you to have beaten the game/i, "الروم ما يسمح بـ Release إلا بعد ما تخلص هدفك. المستضيف يقدر يفتحها للكل من «إعدادات الروم» في الجولة الجاية."],
+  [/collecting requires you to have beaten the game/i, "الروم ما يسمح بـ Collect إلا بعد ما تخلص هدفك. المستضيف يقدر يفتحها للكل من «إعدادات الروم» في الجولة الجاية."],
+  [/!remaining requires you to have beaten the game/i, "الروم ما يسمح بـ remaining إلا بعد هدفك. المستضيف يفتحها من «إعدادات الروم»."],
+  [/releasing has been disabled/i, "الـ Release مقفل في هذا الروم."],
+  [/collecting has been disabled/i, "الـ Collect مقفل في هذا الروم."],
+  [/!remaining has been disabled/i, "الأمر remaining مقفل في هذا الروم."],
+  [/can't afford the hint\. You have (\d+) points and need at least (\d+)/i, (m) => `نقاطك ما تكفي للهنت: عندك ${m[1]} والهنت بـ ${m[2]}. كل تشيك يعطيك نقاط، والهنتات المجانية تجيك لحالها.`],
+  [/cannot afford to pay for any more/i, "ما عندك نقاط لهنت ثاني."],
+  [/Nothing found for recognized item name/i, "هذا الغرض مو موجود في هذا العالم."],
+  [/Nothing found for recognized location name/i, "هذا المكان مو موجود في هذا العالم."],
+  [/No remaining items found/i, "ما باقي لك شي."],
+  [/Cheating is disabled/i, "الغش مقفل في هذا الروم."],
+];
+function cmdAr(t) {
+  for (const [re, ar] of CMD_AR) { const m = String(t).match(re); if (m) return typeof ar === "function" ? ar(m) : ar; }
+  return null;
+}
 function say(e) {
+  if (e.kind === "cmd") { const ar = cmdAr(e.text); if (ar) return ar; }
   if (!e.item) return clean(e.text);
   const I = iso(e.item), L = iso(e.location), S = iso(e.sender), R = iso(e.receiver);
   if (e.kind === "hint") return e.to_me ? `${I} حقك عند ${S} في ${L}` + (e.found ? " (انلقى)" : "")
@@ -1222,7 +1300,7 @@ function drawFeed(force) {
 async function sendChat() {
   const v = $("chatIn").value.trim();
   if (!v) return;
-  try { await api("/api/say", {text: v}); $("chatIn").value = ""; } catch (e) { toast("ما انرسلت", e.message, "bad"); }
+  try { await api("/api/say", {text: v}); $("chatIn").value = ""; if (v.startsWith("!")) waitReply(v); } catch (e) { toast("ما انرسلت", e.message, "bad"); }
 }
 const CMDS = [
   ["missing", "وش باقي علي", "التشيكات اللي ما سويتها في لعبتك", "!missing"],
@@ -1238,6 +1316,13 @@ function drawCmds() {
     h("span", {}, h("b", {}, bidi(t)), h("small", {}, sub)))));
 }
 drawCmds();
+function waitReply(cmd) {  // a command the room doesn't answer = the watcher lost the room: say it instead of silence
+  const n0 = FEEDNEXT;
+  setTimeout(() => {
+    if (!FEEDEV.some(e => e.i >= n0 && (e.kind === "cmd" || e.kind === "hint" || e.kind === "goal" || e.kind === "item")))
+      toast("الروم ما رد على " + cmd, "يمكن انقطع الاتصال: اضغط تابع الروم مرة ثانية وجرّب", "bad");
+  }, 9000);
+}
 async function runCmd(what) {
   if (LASTF.status !== "connected") return toast("تابع الروم أول", "الصق رابط الروم واضغط تابع، أو اضغط العب من صفحة اللعبة", "bad");
   try {
@@ -1252,6 +1337,7 @@ async function runCmd(what) {
       if (!loc) return;
       await api("/api/say", {text: "!hint_location " + loc});
     } else await api("/api/say", {text: what});
+    waitReply(what === "location" ? "!hint_location" : what === "release" ? "!release" : what === "collect" ? "!collect" : what);
     FILTER = "mine"; drawFilters(); drawFeed(true);
   } catch (e) { toast("ما انرسل الأمر", e.message, "bad"); }
 }
@@ -1311,7 +1397,10 @@ function drawHints(hh) {
   }
   if (VIEW === "room" && document.hasFocus()) setTimeout(() => { markSeen(HINTS[HINTTAB] || []); }, 4000);
   const pts = hs.points, cost = hs.cost;
-  $("hintPoints").textContent = pts == null ? "" : `نقاطك ${pts}` + (cost ? ` · التلميح بـ ${cost}` : "");
+  const fr = hs.free, freeTxt = fr && fr.given != null && pts != null
+    ? ` · مجانية: أخذت ${fr.given}` + ((fr.rules || {}).per_boss ? "، الجاي بعد بوس" : "") + (fr.next_progress ? (((fr.rules || {}).per_boss ? " أو " : "، الجاي بعد ") + `${fr.next_progress} تشيك مهم`) : "")
+    : "";
+  $("hintPoints").textContent = pts == null ? "" : `نقاطك ${pts}` + (cost ? ` · التلميح بـ ${cost}` : "") + freeTxt;
   $("hintMeter").classList.toggle("hidden", pts == null || !cost);
   if (pts != null && cost) {
     const can = Math.floor(pts / cost);
@@ -1462,6 +1551,7 @@ async function pollFeed() {
 }
 window.addEventListener("focus", () => { if (VIEW === "room") setTimeout(() => { markSeen(HINTS[HINTTAB] || []); drawHints(); }, 4000); });
 
+$("vol").value = VOL; setVol(VOL);
 drawHints();
 refresh();
 pollFeed();

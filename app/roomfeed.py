@@ -28,6 +28,14 @@ FLAG_PROGRESSION, FLAG_USEFUL, FLAG_TRAP = 1, 2, 4
 # ---------- archipelago.gg room links ----------
 
 WEBHOST = "https://archipelago.gg"
+# free hints (owner: hints are too dear in big games like Elden Ring): every app gives its own slot free hints, on
+# top of the room's paid !hint: some at the start, one per boss beaten, one every few important checks. A free hint
+# is a LocationScouts of one of MY locations with create_as_hint=2, the way games hint their own shops: it costs no
+# points and is allowed for every client. It tells the room which important item sits in my world (the owner of
+# that item sees it in «أغراضك وين»). The numbers are the room's (data storage, set by the first app; the host's
+# app writes the host's choice); how many I already got is kept there too, so a restart gives nothing twice.
+FREE_RULES = {"start": 2, "per_boss": 1, "per_progress": 5, "stuck_minutes": 12}
+BOSS_RE = re.compile(r"\b(boss(es)?|miniboss|soul of|remembrance|memory|great rune|defeat(ed)?)\b", re.I)
 SHARE_TAG = "MyReadyAP"  # Bounce tag My Ready AP apps use to share real death counts (free deaths included)
 ROOM_LINK = re.compile(r"archipelago\.gg/room/([A-Za-z0-9_\-]+)")
 
@@ -190,6 +198,12 @@ class RoomFeed:
         self.hint_cost = 0          # % of my locations a hint costs (RoomInfo)
         self.hint_points = None     # my points (Connected / RoomUpdate)
         self.hints = []             # raw hint dicts from the room's data storage (_read_hints_<team>_<slot>)
+        self.rules = None           # free hint rules of this room (data storage), None until read
+        self.host_rules = None      # set by the host's own app: written over the room's rules
+        self.free_given = None      # free hints my slot already got (data storage), None until read
+        self.scouted = {}           # my location id -> item flags (LocationScouts, no hint)
+        self.stuck_bonus = 0        # free hints for long stretches with my game on and no new check
+        self.last_progress = time.time()
         self.status = "connecting"
         self.error = ""
         # is MY GAME (not this watcher) connected to the room? From the server's Join/Part lines for my slot:
@@ -423,6 +437,18 @@ class RoomFeed:
                 self._add("system", "✔ متصل بالروم")
             # every hint about my items or my world, kept up to date by the room (data storage)
             self._send({"cmd": "Get", "keys": [self._hint_key()]}, {"cmd": "SetNotify", "keys": [self._hint_key()]})
+            # free hints: the room's rules (the first app sets the default, the host's app its choice), my count so far,
+            # and what's in my locations (only the flags are used: which ones are important)
+            rk, fk = self._rules_key(), self._free_key()
+            self._send({"cmd": "Set", "key": rk, "default": dict(FREE_RULES), "want_reply": False,
+                        "operations": [{"operation": "default", "value": None}]})
+            if self.host_rules:
+                self._send({"cmd": "Set", "key": rk, "default": dict(FREE_RULES), "want_reply": False,
+                            "operations": [{"operation": "replace", "value": dict(self.host_rules)}]})
+            self._send({"cmd": "Get", "keys": [rk, fk]}, {"cmd": "SetNotify", "keys": [rk, fk]})
+            mine = sorted((self.my_checked or set()) | (self.my_missing or set()))
+            if mine:
+                self._send({"cmd": "LocationScouts", "locations": mine, "create_as_hint": 0})
             self._share_mine()  # my real count, and ask the other apps for theirs
             self._send({"cmd": "Bounce", "tags": [SHARE_TAG], "data": {"kind": "deaths?"}})
         elif cmd == "ConnectionRefused":
@@ -430,10 +456,27 @@ class RoomFeed:
             self.error = ", ".join(p.get("errors", [])) or "refused"
             self._add("system", "✖ الروم رفض الاتصال: " + self.error)
             raise ConnectionError(self.error)
-        elif cmd == "Retrieved" and isinstance(p.get("keys"), dict) and self._hint_key() in p["keys"]:
-            self._set_hints(p["keys"][self._hint_key()])
+        elif cmd == "Retrieved" and isinstance(p.get("keys"), dict):
+            keys = p["keys"]
+            if self._hint_key() in keys:
+                self._set_hints(keys[self._hint_key()])
+            if self._rules_key() in keys:
+                self._set_rules(keys[self._rules_key()])
+            if self._free_key() in keys:
+                self._set_free(keys[self._free_key()])
+            self._free_hints()
         elif cmd == "SetReply" and p.get("key") == self._hint_key():
             self._set_hints(p.get("value"))
+        elif cmd == "SetReply" and p.get("key") == self._rules_key():
+            self._set_rules(p.get("value"))
+            self._free_hints()
+        elif cmd == "SetReply" and p.get("key") == self._free_key():
+            self._set_free(p.get("value"))
+        elif cmd == "LocationInfo":
+            for it in p.get("locations", []):
+                if isinstance(it, dict) and isinstance(it.get("location"), int):
+                    self.scouted[it["location"]] = it.get("flags", 0) or 0
+            self._free_hints()
         elif cmd == "RoomUpdate" and isinstance(p.get("hint_points"), int):
             self.hint_points = p["hint_points"]
             if self.my_checked is not None:
@@ -463,6 +506,8 @@ class RoomFeed:
         self.my_missing -= new
         if not fresh:
             return
+        self.last_progress = time.time()
+        self._free_hints()
         if self.game_state != "playing":  # the game connected before this watcher: now we know it plays
             self.game_state, self.game_since = "playing", time.time()
             self.game_checks0 = len(self.my_checked) - len(fresh)
@@ -564,6 +609,10 @@ class RoomFeed:
                 self.events = self.events[drop:]
 
     def snapshot(self, since: int = 0) -> dict:
+        try:
+            self._stuck_tick()
+        except Exception:
+            pass
         snap = self._snapshot(since)
         snap["deaths"] = self.death_counts()
         snap["hints"] = self.hint_view()
@@ -579,6 +628,71 @@ class RoomFeed:
         if isinstance(value, list):
             with self.lock:
                 self.hints = [h for h in value if isinstance(h, dict)]
+
+    def _rules_key(self) -> str:
+        return f"MyReadyAP_rules_{self.team}"
+
+    def _free_key(self) -> str:
+        return f"MyReadyAP_free_{self.team}_{self.my_slot}"
+
+    def _set_rules(self, v):
+        if isinstance(v, dict):
+            r = dict(FREE_RULES)
+            for k in r:
+                x = v.get(k)
+                if isinstance(x, int) and not isinstance(x, bool):
+                    r[k] = max(0, min(50, x))
+            self.rules = r
+
+    def _set_free(self, v):
+        n = v if isinstance(v, int) and not isinstance(v, bool) and v >= 0 else 0
+        self.free_given = max(n, self.free_given or 0)
+
+    def free_earned(self) -> dict:
+        """How many free hints my slot has earned: the start ones, one per boss, one every few important checks."""
+        r = self.rules or FREE_RULES
+        g = self.games.get(self.my_slot, "")
+        names = self.locations.get(g, {})
+        done = self.my_checked or set()
+        bosses = sum(1 for loc in done if BOSS_RE.search(names.get(loc, "")))
+        prog = sum(1 for loc in done if self.scouted.get(loc, 0) & 1)
+        per = r["per_progress"]
+        earned = r["start"] + r["per_boss"] * bosses + (prog // per if per else 0) + self.stuck_bonus
+        return {"earned": earned, "bosses": bosses, "progress": prog,
+                "next_progress": (per - prog % per) if per else None}
+
+    def _stuck_tick(self, now: float = None):
+        """My game is on and nothing got checked for a while (stuck): one more free hint, then the clock restarts."""
+        now = now or time.time()
+        mins = (self.rules or FREE_RULES).get("stuck_minutes", 0)
+        if self.game_state != "playing":
+            self.last_progress = max(self.last_progress, self.game_since or 0)
+            return
+        if mins and now - self.last_progress >= mins * 60:
+            self.last_progress = now
+            self.stuck_bonus += 1
+            self._free_hints()
+
+    def _free_hints(self):
+        """Give my slot the free hints it earned and hasn't had yet: one important, not yet hinted, not yet found
+        location of my world each."""
+        if self.rules is None or self.free_given is None or not self.scouted or self.my_slot is None \
+                or self.status != "connected":
+            return
+        owed = self.free_earned()["earned"] - self.free_given
+        if owed <= 0:
+            return
+        hinted = {h.get("location") for h in self.hints if h.get("finding_player") == self.my_slot}
+        pool = [loc for loc in sorted(self.my_missing or ()) if self.scouted.get(loc, 0) & 1 and loc not in hinted]
+        if not pool:
+            return
+        rnd = __import__("random").Random(f"{self.seed}-{self.my_slot}-{self.free_given}")
+        picks = rnd.sample(pool, min(owed, len(pool)))
+        self.free_given += len(picks)  # now, so a second call before the room answers gives nothing twice
+        self._send({"cmd": "LocationScouts", "locations": picks, "create_as_hint": 2},
+                   {"cmd": "Set", "key": self._free_key(), "default": 0, "want_reply": True,
+                    "operations": [{"operation": "add", "value": len(picks)}]})
+        self._add("system", f"أخذت {len(picks)} هنت مجاني" if len(picks) > 1 else "أخذت هنت مجاني", free=len(picks))
 
     def hint_view(self) -> dict:
         """Hints in plain words: where my items are, and what in my world belongs to the others."""
@@ -603,8 +717,9 @@ class RoomFeed:
         order = lambda r: (r["found"], not r["important"], r["item"])
         total = (len(self.my_checked) + len(self.my_missing)) if self.my_checked is not None else 0
         cost = max(1, int(self.hint_cost * 0.01 * total)) if self.hint_cost and total else None
+        free = dict(self.free_earned(), given=self.free_given or 0, rules=self.rules or FREE_RULES)
         return {"mine": sorted(mine, key=order), "theirs": sorted(theirs, key=order),
-                "points": self.hint_points, "cost": cost}
+                "points": self.hint_points, "cost": cost, "free": free}
 
     def trackers(self) -> dict:
         """archipelago.gg's own tracker pages for this room: mine and everyone's."""

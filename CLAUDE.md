@@ -341,6 +341,32 @@ pack's uid/variant against its manifest.json. Options were checked against the c
   = the game started without the mod (usually an antivirus) -> red banner with the fix. Room refusal codes
   (InvalidSlot/InvalidGame/IncompatibleVersion/InvalidPassword) are explained in Arabic.
 
+### Room rules, free hints, commands (owner, Dec 2026, after the first real night)
+First real session (2 friends, Elden Ring): stuck in Limgrave (region-lock items nowhere), "!release does nothing"
+(Archipelago's default release/collect "auto" = only after your goal; the refusal was English in the log), alert
+sounds too loud. Fixed:
+- Sounds: `beep()` peak ~0.06 x (vol/100)^1.5, default 25% (`mrap.vol` in localStorage, sidebar slider), at most
+  one sound per 4 s, Windows notifications silent.
+- Host page «إعدادات الروم» (`host.ROOM_RULES`, settings `room_rules`, `/api/host/rules`): hint_cost (5%, AP's
+  default 10), location_check_points, open_commands (release/collect "auto-enabled", remaining "enabled"), free
+  hint numbers. `host.write_server_options` writes them into Archipelago's host.yaml `server_options` before
+  Generate; the seed carries them and archipelago.gg runs the room with them (customserver `_load(..., True)`).
+- `/api/say`: every command goes through except `!admin` (BLOCKED_COMMANDS); the page says the room's English
+  refusals in Arabic (`CMD_AR`) and warns when a command gets no answer in 9 s (`waitReply`).
+- Free hints (`roomfeed.FREE_RULES` start 2, per_boss 1, per_progress 5, stuck_minutes 12): each app scouts its own
+  slot's locations (flags), then hints important unfound ones with LocationScouts create_as_hint=2 (no points,
+  allowed for any client). Rules in data storage `MyReadyAP_rules_<team>` (first app: operation default; the
+  host's app, for rooms in settings `hosted_rooms`: replace); given count in `MyReadyAP_free_<team>_<slot>` (add),
+  so restarts give nothing twice. Bosses = checked location names matching `BOSS_RE`; stuck = game playing and no
+  new check for stuck_minutes (`_stuck_tick` on every snapshot).
+- Elden Ring: «البداية» easy (default: start_inventory Weeping Lock, important_at_priority_early 3, night_bosses
+  always_on) / open (4 locks) / normal; «مفاتيح مناطقك في عالمك» (default on): local_items = the 13 base region
+  locks + both Dectus halves, so two ER players don't wait on each other. The apworld already excludes "Dungeon"
+  (default exclude_locations), so key items are at overworld bosses, churches, map pillars, seedtrees.
+- BO3 Zombies: the mod never locks doors/debris (by design: items are maps, perks, PaP, box/wall weapons, parts).
+  «كم القفل» more (default): map_specific_machines, mystery_box_expanded, perk_limit_default_modifier -3,
+  starting weapons 2/1/0 (names checked in the 0.5.12 apworld).
+
 ### Games from the Archipelago games sheet still to add
 Hades (Polycosmos needs ModImporter + ModUtil + StyxScribe + Python and a file picker every
 run), ULTRAKILL (Thunderstore packages exist; check them), Supermarket Simulator (BepInEx 6 bleeding-edge build is not on
