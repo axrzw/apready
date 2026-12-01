@@ -58,7 +58,7 @@ jobs:
             -   name: Build the mod (game 3.280, SDK 4.1.1)
                 run: |
                     cmake -S . -B _build-3280 -G "Visual Studio 17 2022" -A x64 "-DCOOP_SDK=4.1.1" -DZHMMODSDK_DEVPKG_DIR="${{ github.workspace }}/_deps/old-4.1.1/devpkg"
-                    cmake --build _build-3280 --config RelWithDebInfo --target HitmanCoop
+                    cmake --build _build-3280 --config RelWithDebInfo
                     cmake --install _build-3280 --config RelWithDebInfo --prefix _build-3280/install
 
             -   name: Two copies over UDP (nettest)
