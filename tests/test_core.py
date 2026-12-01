@@ -580,7 +580,7 @@ def test_group_check_warns_about_a_bad_mix(tmp_path, monkeypatch):
     assert ok[0]["title"] == "المجموعة حلوة"
 
 
-def test_room_commands_are_whitelisted(tmp_path, monkeypatch):
+def test_room_commands_go_through_except_admin(tmp_path, monkeypatch):
     import threading
     import urllib.error
     import urllib.request
@@ -605,8 +605,9 @@ def test_room_commands_are_whitelisted(tmp_path, monkeypatch):
             return e.code
     try:
         assert post("hello all") == 200 and post("!missing") == 200 and post("!hint_location Big Chest") == 200
-        assert post("!admin /forfeit") == 400 and post("!getitem Sword") == 400 and post("   ") == 400
-        assert said == ["hello all", "!missing", "!hint_location Big Chest"]
+        assert post("!release") == 200 and post("!remaining") == 200  # the room decides, not the app
+        assert post("!admin /forfeit") == 400 and post("!ADMIN login x") == 400 and post("   ") == 400
+        assert said == ["hello all", "!missing", "!hint_location Big Chest", "!release", "!remaining"]
     finally:
         srv.shutdown()
 
@@ -694,3 +695,25 @@ def test_enemy_modes_and_old_app_fallback():
     # an app older than choice "yaml" reads only fixed_options: shuffle off, never the apworld's default (on)
     assert R["sekiro"]["fixed_options"]["enemy_randomizer"] is False
     assert R["dark_souls_3"]["fixed_options"]["randomize_enemies"] is False
+
+
+def test_room_rules_go_into_host_yaml(tmp_path):
+    """The host's room rules are baked into the seed through host.yaml's server_options (archipelago.gg runs the
+    room with them): cheaper hints, and release/collect/remaining for everyone instead of "after your goal"."""
+    from app import host
+    hy = tmp_path / "host.yaml"
+    hy.write_text("general_options:\n  output_path: output\nserver_options:\n  # keep me\n  hint_cost: 10\n"
+                  "  release_mode: \"auto\"\n\n  collect_mode: \"auto\"\ngenerator:\n  x: 1\n", encoding="utf-8")
+    r = host.room_rules({"room_rules": {"hint_cost": 2, "open_commands": True, "free_start": 99, "bogus": 1}})
+    assert r["hint_cost"] == 2 and r["free_start"] == 20 and "bogus" not in r
+    host.write_server_options(hy, host.server_options(r))
+    t = hy.read_text(encoding="utf-8")
+    assert "  # keep me" in t and "  hint_cost: 2" in t and 'release_mode: "auto-enabled"' in t
+    assert 'collect_mode: "auto-enabled"' in t and 'remaining_mode: "enabled"' in t and "location_check_points: 1" in t
+    assert t.index("remaining_mode") < t.index("generator:") and t.count("server_options:") == 1
+    off = host.server_options(host.room_rules({"room_rules": {"open_commands": False}}))
+    assert off["release_mode"] == "auto" and off["remaining_mode"] == "goal" and off["hint_cost"] == 5
+    fresh = tmp_path / "none" / "host.yaml"
+    fresh.parent.mkdir()
+    host.write_server_options(fresh, {"hint_cost": 5})
+    assert fresh.read_text(encoding="utf-8") == "server_options:\n  hint_cost: 5\n"

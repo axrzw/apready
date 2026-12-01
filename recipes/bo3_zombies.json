@@ -156,10 +156,36 @@
     {
       "key": "starting_maps_unlocked",
       "label_ar": "كم خريطة مفتوحة من البداية",
-      "help_ar": "الباقي تفتحه أغراض من الـ multiworld",
+      "help_ar": "الباقي تفتحه أغراض من الـ multiworld. لو اخترت خريطة وحدة بس، ما فيه شي ينقفل هنا.",
       "default": 1,
       "min": 0,
       "max": 15
+    },
+    {
+      "key": "lock_level",
+      "app_only": true,
+      "label_ar": "كم القفل",
+      "help_ar": "المود يقفل الأسلحة (الجدار والصندوق) والبيركات ومكينة Pack-a-Punch والخرائط. الأبواب ما يقفلها: هذا تصميم المود نفسه. «أقوى»: تبدأ بأسلحة أقل وبيرك واحد، وكل خريطة لها مكاين بيركات خاصة، وأسلحة أكثر تدخل الصندوق وتنقفل.",
+      "default": "more",
+      "choices": [
+        {
+          "value": "normal",
+          "label_ar": "عادي (مثل المود)",
+          "yaml": {}
+        },
+        {
+          "value": "more",
+          "label_ar": "أقوى",
+          "yaml": {
+            "map_specific_machines": true,
+            "mystery_box_expanded": true,
+            "perk_limit_default_modifier": -3,
+            "starting_weapons_1": 2,
+            "starting_weapons_2": 1,
+            "starting_weapons_3": 0
+          }
+        }
+      ]
     },
     {
       "key": "deathlink_send_mode",
@@ -218,7 +244,8 @@
   "avoid_ar": [
     "غير مستقرة: توقعوا مشاكل.",
     "شغّل مود bo3_archipelago قبل ما تبدأ أي خريطة.",
-    "لو طلع end of file وقت التحقق، جرّب تبدأ اللعب على أي حال."
+    "لو طلع end of file وقت التحقق، جرّب تبدأ اللعب على أي حال.",
+    "الأبواب والحواجز تنفتح بالنقاط عادي: المود ما يقفلها. اللي ينقفل: الأسلحة والبيركات وPack-a-Punch والخرائط."
   ],
   "checks_count_ar": "العدد بالضبط يعتمد على خياراتك، ويطلع لكل لاعب في صفحة الروم بعد التوليد.",
   "length": "medium",

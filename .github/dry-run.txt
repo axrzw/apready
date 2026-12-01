@@ -1,5 +1,2 @@
-# recipe ids for the dry-run workflow (empty = every recipe)
-balatro
-sekiro
-dark_souls_3
-blasphemous
+elden_ring
+bo3_zombies
