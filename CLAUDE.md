@@ -389,3 +389,6 @@ Recipe page fields: `length` short|medium|long, `genres` [action horror puzzle c
 - More Resident Evil parts. RE9 (Requiem) is added from LechapelierHD/Re9-archipelago.
   No Archipelago support found for the RE1 / RE0 remasters (Nov 2026). Check again later.
 - Portal 1: no Archipelago support found yet (Nov 2026). Check again later.
+- Black Ops 4 Zombies: no Archipelago support (only an empty MordeyMay repo, Dec 2026); Battle.net only, no mod
+  tools, anti-tamper, so no mod. Owner REJECTED the honor-system "challenges" idea (Manual-style check buttons,
+  for BO4 / Valorant / Deadlock): don't propose it again. Online games with anti-cheat stay out.
