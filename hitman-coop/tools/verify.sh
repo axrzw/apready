@@ -8,7 +8,7 @@ SRC=$(cd "$1" && pwd); WORK=${2:-$(mktemp -d)}; mkdir -p "$WORK"
 TOOLS=$(cd "$(dirname "$0")" && pwd); SHIM=$TOOLS/linux-shim
 FAILS=0; ok() { echo "PASS  $1"; }; bad() { echo "FAIL  $1"; FAILS=$((FAILS+1)); }
 CXX="g++ -std=c++23 -O1 -g -fsanitize=address,undefined -I$SRC/core/include -I$SHIM"
-CORE="$SRC/core/src/Connection.cpp $SRC/core/src/GameEvents.cpp $SRC/core/src/Interpolation.cpp $SRC/core/src/Protocol.cpp $SRC/core/src/RelaySocket.cpp $SRC/core/src/Session.cpp $(ls $SRC/core/src/SocketHub.cpp 2>/dev/null) $WORK/Socket_linux.cpp"
+CORE="$SRC/core/src/Connection.cpp $SRC/core/src/GameEvents.cpp $SRC/core/src/Interpolation.cpp $SRC/core/src/Protocol.cpp $SRC/core/src/RelaySocket.cpp $SRC/core/src/Session.cpp $(ls $SRC/core/src/SocketHub.cpp $SRC/core/src/PlayerHub.cpp 2>/dev/null) $WORK/Socket_linux.cpp"
 
 python3 -I "$SHIM/make_socket.py" "$SRC/core/src/Socket.cpp" "$WORK/Socket_linux.cpp" || { echo "FAIL  socket shim"; exit 1; }
 $CXX $CORE $SRC/core/tests/*.cpp -o "$WORK/coop_tests" 2> "$WORK/build-tests.log" || { bad "build core tests (see $WORK/build-tests.log)"; }
