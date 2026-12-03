@@ -8,6 +8,7 @@
 - المرحلة 1 (البحث): اعتُمدت: نبني فوق المود الموجود، النسخة ستيم.
 - المرحلة 2 (المعمارية): اعتُمدت.
 - المرحلة 3 (نطاق MVP): `docs/ISSUES.md`. المرحلة 4: Issue 1 قيد التنفيذ.
+- [docs/MULTIPLAYER_DESIGN.md](docs/MULTIPLAYER_DESIGN.md): تصميم أكثر من لاعبين (لين 4)، ينتظر الموافقة.
 
 ## الترتيب الإجباري
 0 تجهيز ← 1 بحث ← 2 معمارية ← 3 نطاق MVP ← 4 تنفيذ (Issue واحد في كل مرة) ← 5 QA.
@@ -28,5 +29,6 @@
 - `docs/PHASE0_SETUP.md`: الأدوات المثبتة والمهارات المتاحة.
 - `docs/PHASE2_ARCHITECTURE.md`: المعمارية ومعايير النجاح.
 - `docs/ISSUES.md`: الـ Issues وحالتها.
+- [docs/MULTIPLAYER_DESIGN.md](docs/MULTIPLAYER_DESIGN.md): تصميم أكثر من لاعبين (لين 4)، ينتظر الموافقة.
 - `docs/VERIFICATION.md`: وش تأكدنا منه في المود الموجود ووش باقي.
 - `docs/SKILLS.md`: سجل الـ Skills المخصصة اللي أنشأناها (فاضي حالياً).
