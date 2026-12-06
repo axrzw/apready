@@ -1,0 +1,228 @@
+{
+  "id": "nightreign",
+  "name": "ELDEN RING NIGHTREIGN",
+  "name_ar": "إلدن رنق نايت رين",
+  "game": "Elden Ring Nightreign",
+  "steam_appid": 2622380,
+  "verified": false,
+  "notes_ar": "مشروع جديد (NRAP من SplenectomY). يشتغل مع مود Seamless Coop: تلعبون الرحلة سوا، وكل واحد له خانته في الروم. اللعبة تشتغل بدون سيرفرات فروم وبدون Easy Anti-Cheat، فما فيه باند.",
+  "sources": [
+    "https://github.com/SplenectomY/nightreign-archipelago",
+    "https://github.com/SplenectomY/nightreign-archipelago/blob/main/docs/INSTALL.md",
+    "https://www.nexusmods.com/eldenringnightreign/mods/3",
+    "https://github.com/garyttierney/me3/releases"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "SplenectomY/nightreign-archipelago",
+      "asset": "nightreign.apworld",
+      "to": "{custom_worlds}",
+      "label": "Nightreign apworld",
+      "tag": "v0.8.19"
+    }
+  ],
+  "install": [
+    {
+      "type": "manual",
+      "id": "seamless_nr",
+      "url": "https://www.nexusmods.com/eldenringnightreign/mods/3",
+      "done_if_exists": "{game_dir}/Game/SeamlessCoop/nrsc.dll",
+      "open_folder": "{game_dir}/Game",
+      "text_ar": "نزّل مود Seamless Coop for Nightreign من صفحته في Nexus (يبي حساب مجاني)، وفك الملف داخل مجلد Game اللي انفتح لك. لازم يصير فيه مجلد SeamlessCoop وداخله nrsc.dll. ما تحتاج تشغّل nrsc_launcher.exe أبد."
+    },
+    {
+      "type": "github_release",
+      "repo": "garyttierney/me3",
+      "asset": "me3_installer.exe",
+      "to": "{tools}/me3",
+      "label": "me3 (Mod Engine 3)",
+      "check": "{tools}/me3/me3_installer.exe"
+    },
+    {
+      "type": "run",
+      "exe": "{tools}/me3/me3_installer.exe",
+      "args": [
+        "/S"
+      ],
+      "wait": true,
+      "label": "me3",
+      "skip_if_exists": "{localappdata}/Programs/garyttierney/me3/bin/me3.exe"
+    },
+    {
+      "type": "github_release",
+      "repo": "SplenectomY/nightreign-archipelago",
+      "asset": "NightreignArchipelago.msi",
+      "to": "{tools}/nrap",
+      "check": "{tools}/nrap/NightreignArchipelago.msi",
+      "label": "Nightreign Archipelago",
+      "tag": "v0.8.19"
+    },
+    {
+      "type": "run",
+      "exe": "{tools}/nrap/NightreignArchipelago.msi",
+      "args": [
+        "/passive",
+        "INSTALLFOLDER=C:\\NRAP\\"
+      ],
+      "wait": true,
+      "label": "Nightreign Archipelago",
+      "skip_if_exists": "C:/NRAP/nrap.exe"
+    }
+  ],
+  "connect": [
+    {
+      "type": "ini_set",
+      "path": "C:/NRAP/flags.toml",
+      "section": "ap",
+      "quote": true,
+      "values": {
+        "host": "{address}",
+        "slot": "{slot}",
+        "password": "{password}"
+      },
+      "label": "عنوان الروم في NRAP"
+    }
+  ],
+  "launch": [
+    {
+      "type": "run",
+      "exe": "C:/NRAP/nrap.exe",
+      "label": "NRAP"
+    },
+    {
+      "type": "manual",
+      "id": "play_nr",
+      "every_time": true,
+      "text_ar": "انفتح NRAP والعنوان واسمك مكتوبين. اضغط Launch: يتصل بالروم ويشغّل اللعبة مع Seamless Coop. تطلع لك NRAP AP connected. لو تلعبون سوا، واحد يسوي جلسة Seamless والباقي يدخلون معه."
+    }
+  ],
+  "options": [
+    {
+      "key": "goal",
+      "label_ar": "متى تخلص",
+      "help_ar": "Heolstor هو البوس الأخير. «عدد Nightlords» أقصر.",
+      "default": "count",
+      "choices": [
+        {
+          "value": "count",
+          "label_ar": "تذبح عدد من الـ Nightlords"
+        },
+        {
+          "value": "heolstor",
+          "label_ar": "تذبح Heolstor (الأخير)"
+        },
+        {
+          "value": "specific",
+          "label_ar": "Nightlord معيّن"
+        }
+      ]
+    },
+    {
+      "key": "nightlord_count",
+      "label_ar": "كم Nightlord",
+      "help_ar": "لو الهدف عدد. 3 جولة قصيرة، 4 عادية.",
+      "default": 3,
+      "min": 1,
+      "max": 10
+    },
+    {
+      "key": "include_dlc",
+      "label_ar": "عندي إضافة The Forsaken Hollows",
+      "help_ar": "شغّله بس لو عندك الإضافة: تضيف Harmonia وStraghess وشخصيتين.",
+      "default": false
+    },
+    {
+      "key": "include_everdark",
+      "label_ar": "Everdark Sovereigns",
+      "help_ar": "نسخ أصعب من الـ Nightlords، تشيكات زيادة.",
+      "default": false
+    },
+    {
+      "key": "heolstor_unlock_count",
+      "label_ar": "كم Nightlord قبل Heolstor",
+      "help_ar": "",
+      "default": 3,
+      "min": 1,
+      "max": 9,
+      "advanced": true
+    },
+    {
+      "key": "starting_nightfarers",
+      "label_ar": "كم شخصية تبدأ فيها",
+      "help_ar": "الباقين يجونك أغراض من الشباب.",
+      "default": 1,
+      "min": 1,
+      "max": 10,
+      "advanced": true
+    },
+    {
+      "key": "invader_count",
+      "label_ar": "تشيكات الغزاة",
+      "help_ar": "بعد 5، تحتاج Deep of Night.",
+      "default": 10,
+      "min": 0,
+      "max": 70,
+      "advanced": true
+    },
+    {
+      "key": "death_link_mode",
+      "label_ar": "وش يسوي Death Link فيك",
+      "deathlink": true,
+      "help_ar": "",
+      "default": "percent",
+      "choices": [
+        {
+          "value": "percent",
+          "label_ar": "ينقص من دمك"
+        },
+        {
+          "value": "instant",
+          "label_ar": "تموت على طول"
+        },
+        {
+          "value": "dice",
+          "label_ar": "حظ: يا تموت يا لا"
+        }
+      ]
+    },
+    {
+      "key": "death_link_percent",
+      "label_ar": "كم ينقص من دمك (%)",
+      "deathlink": true,
+      "help_ar": "",
+      "default": 50,
+      "min": 1,
+      "max": 100
+    }
+  ],
+  "guide_ar": [
+    "أول مرة بس: نزّل Seamless Coop من Nexus وفكه في مجلد Game (البرنامج يفتح لك الصفحة والمجلد).",
+    "اضغط «جهّز اللعبة»: يثبّت me3 وNRAP لحاله (يطلع لك طلب صلاحية من ويندوز، وافق).",
+    "اضغط ▶ العب: ينفتح NRAP والعنوان واسمك مكتوبين. اضغط Launch.",
+    "تبدأ بشخصية وحدة ورحلة وحدة مفتوحة. الباقي يجيك من الشباب.",
+    "تلعبون سوا؟ نفس جلسة Seamless، وكل واحد تشيكاته لخانته."
+  ],
+  "checks_ar": "ذبح بوسات اليوم الأول والثاني، وختم الإيفرقول، وفتح أبراج السحرة، وذبح الغزاة، وزيادة الفلاسك، وخرائط الكنز، وذبح الـ Nightlords، والشراء من محلات الـ Hold. ينرسل لحاله.",
+  "checks_count_ar": "العدد يعتمد على الخيارات (تقريباً 150 إلى 250)، ويطلع لكل لاعب في صفحة الروم.",
+  "avoid_ar": [
+    "لا تشغّل nrsc_launcher.exe ولا اللعبة من ستيم: شغّلها من NRAP بس.",
+    "كل روم له حفظ جديد لحاله، لا تدوّر حفظك القديم.",
+    "لو اللعبة طاحت وأنت تطلع للقائمة: شغّلها من NRAP مرة ثانية، معروفة ونادرة.",
+    "لا تفعّل الإضافة وأنت ما عندك: أغراضها ما تطلع."
+  ],
+  "tips_ar": [
+    "الأسهل: الهدف «عدد Nightlords» على 3.",
+    "تقدرون تلعبون الرحلة سوا بـ Seamless Coop، حتى لو واحد منكم مو في الروم.",
+    "الكنايس وغرف الخرائط في القلاع فيها تشيكات كثيرة في اليوم الأول."
+  ],
+  "length": "medium",
+  "genres": [
+    "action",
+    "coop"
+  ],
+  "beginner": false,
+  "dl_fit": 2,
+  "dl_fit_ar": "Death Link ينقص نص دمك بس (تقدر تغيّره)، فما يقتلك كل مرة.",
+  "art_appid": 2622380
+}

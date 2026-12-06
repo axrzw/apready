@@ -189,7 +189,7 @@ touches a played slot; sets {save_slot} for the launch hint), `thunderstore` (pa
 from each package's manifest.json into the game the way r2modman does), `json_list_add` (path, items), `json_list_remove` (path, items), `github_file` (repo, path, branch, to, extract,
 check: a raw file the author ships in the repo), `ini_set` (path, section, values, quote: true for
 MelonPreferences TOML, false for BepInEx .cfg), `open_url`, `steam_launch`, `run` (exe may be a glob,
-optional_args only added when the value isn't empty; `after_process` = exe name: start it in the background once
+optional_args only added when the value isn't empty; an .msi runs through `msiexec /i`; `after_process` = exe name: start it in the background once
 that game process runs, for tools that attach to the game (The Witness randomizer); `wait`: block until it exits),
 `apworld_builtin`. `copy` takes `missing_ar` (the message when the game's own file, e.g. DOOM.WAD, isn't there).
 Any step can have `skip_if_exists` (path/glob): if it exists the step is skipped (one-time installers).
@@ -202,13 +202,13 @@ Clients inside an apworld (Archipelago Launcher components) are opened with
 `ArchipelagoLauncher.exe "<Component>" -- --connect {address} --name {slot}`. Players get the
 apworld too, because the setup and play buttons also run the `apworld` phase.
 Placeholders: `{steam} {sourcemods} {game_dir} {ap_dir} {custom_worlds} {tools} {documents} {appdata}
-{locallow} {workshop} (this game's Workshop content folder) {slot} {host} {port} {address} {password}
+{locallow} {localappdata} {workshop} (this game's Workshop content folder) {slot} {host} {port} {address} {password}
 {has_password} (1/0) {death_link} (true/false) {death_link_ar} {slot_hex}` (the name as UTF-8 hex: APDOOM's
 -applayerhex, so any letters survive the command line). `write_file` also takes
 `bools` (keys to write as JSON true/false).
 
 ## Status (Nov 2026)
-46 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
+47 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
 (Minecraft: Java edition, the card says «مو من ستيم»). The Nov 2026
 work (PR #1, branch `claude/claude-md-recipes-review-j78ner`) did:
 - Checked every recipe against its sources and the real release files: repo, asset globs,
@@ -367,7 +367,17 @@ sounds too loud. Fixed:
   «كم القفل» more (default): map_specific_machines, mystery_box_expanded, perk_limit_default_modifier -3,
   starting weapons 2/1/0 (names checked in the 0.5.12 apworld).
 
-### Games from the Archipelago games sheet still to add
+### Elden Ring Nightreign (owner, Dec 2026)
+SplenectomY/nightreign-archipelago (NRAP), pinned v0.8.19: chosen over jacksonstubblefield/nightreign-ap (that one
+reads/writes game memory with EAC turned off by hand; NRAP runs through Seamless Coop + me3, so friends play one
+expedition together, each on their own slot, and no EAC). Steps: Seamless Coop is on Nexus only (manual step,
+done when {game_dir}/Game/SeamlessCoop/nrsc.dll exists; never run nrsc_launcher.exe), me3 from its GitHub release
+(`me3_installer.exe /S`, lands in %LOCALAPPDATA%/Programs/garyttierney/me3/bin/me3.exe, which NRAP finds by
+itself), `NightreignArchipelago.msi` with `/passive INSTALLFOLDER=C:\NRAP\` (per-machine: one UAC prompt).
+Connect writes [ap] host/slot/password in C:/NRAP/flags.toml (host is host:port, no scheme). Launch = C:/NRAP/nrap.exe,
+the player presses Launch. Option names checked in the v0.8.19 apworld. Defaults: goal count 3, no DLC/Everdark,
+Death Link percent 50.
+
 Hades (Polycosmos needs ModImporter + ModUtil + StyxScribe + Python and a file picker every
 run), ULTRAKILL (Thunderstore packages exist; check them), Supermarket Simulator (BepInEx 6 bleeding-edge build is not on
 GitHub releases), Silksong (.rar release), WEBFISHING (GDWeave, not BepInEx), TF2 MvM (server plugin), Deep Rock Galactic (mod.io).
@@ -389,6 +399,9 @@ Recipe page fields: `length` short|medium|long, `genres` [action horror puzzle c
 - More Resident Evil parts. RE9 (Requiem) is added from LechapelierHD/Re9-archipelago.
   No Archipelago support found for the RE1 / RE0 remasters (Nov 2026). Check again later.
 - Portal 1: no Archipelago support found yet (Nov 2026). Check again later.
+- Black Ops 4 Zombies: no Archipelago support (only an empty MordeyMay repo, Dec 2026); Battle.net only, no mod
+  tools, anti-tamper, so no mod. Owner REJECTED the honor-system "challenges" idea (Manual-style check buttons,
+  for BO4 / Valorant / Deadlock): don't propose it again. Online games with anti-cheat stay out.
 
 ## Second project in this repo: `guess-the-work/` («خمّن العمل»)
 A separate private web game for the owner's friends (Next.js + TypeScript monorepo, its own pnpm workspace). Nothing in it

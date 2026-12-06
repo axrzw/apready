@@ -87,6 +87,7 @@ def context(recipe: dict, settings: dict, session: dict = None) -> dict:
         "tools": str(tools_dir() / recipe["id"]),
         "documents": str(documents_dir()),
         "appdata": os.environ.get("APPDATA", ""),
+        "localappdata": os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local"),
         "locallow": str(Path(os.environ.get("USERPROFILE") or Path.home()) / "AppData" / "LocalLow"),
         "workshop": str(lib_apps / "workshop" / "content" / appid) if lib_apps else "",
         "has_password": "1" if session.get("password") else "0",
@@ -596,6 +597,8 @@ def run_step(step: dict, ctx: dict, settings: dict, recipe: dict, task: Task):
             if val:
                 args += [flag, val]
         cmd = [str(exe)] + args
+        if exe.suffix.lower() == ".msi":  # a Windows Installer package (Nightreign Archipelago): msiexec runs it
+            cmd = ["msiexec", "/i", str(exe)] + args
         if exe.suffix.lower() in (".cmd", ".bat"):
             cmd = ["cmd", "/c", "start", "", str(exe)] + args
         cwd = s.get("cwd") or str(exe.parent)
