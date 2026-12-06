@@ -402,3 +402,10 @@ Recipe page fields: `length` short|medium|long, `genres` [action horror puzzle c
 - Black Ops 4 Zombies: no Archipelago support (only an empty MordeyMay repo, Dec 2026); Battle.net only, no mod
   tools, anti-tamper, so no mod. Owner REJECTED the honor-system "challenges" idea (Manual-style check buttons,
   for BO4 / Valorant / Deadlock): don't propose it again. Online games with anti-cheat stay out.
+
+## Second project in this repo: `guess-the-work/` («خمّن العمل»)
+A separate private web game for the owner's friends (Next.js + TypeScript monorepo, its own pnpm workspace). Nothing in it
+touches My Ready AP. Start with `guess-the-work/README.md` and `guess-the-work/docs/` (PLAN, DECISIONS, QUESTIONS,
+BLOCKERS, MORNING_REPORT). Commands run inside `guess-the-work/`: `pnpm test`, `pnpm typecheck`, `pnpm build`.
+It deploys on Vercel from THIS repo's root: `/vercel.json` + `/package.json` (owner's choice: Root Directory = root). Those two
+files are for «خمّن العمل» only; My Ready AP (Python) ignores them. `npx vercel build` from a clean clone passes.
