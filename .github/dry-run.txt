@@ -1,3 +1,2 @@
 # recipe ids for the dry-run workflow (empty = every recipe)
-elden_ring
-bo3_zombies
+nightreign
