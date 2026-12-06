@@ -5,7 +5,7 @@
   "game": "Portal 2",
   "steam_appid": 620,
   "verified": false,
-  "notes_ar": "المود ينحط في sourcemods والبرنامج يشغّله لك مباشرة مع الكلاينت. لازم ستيم يكون مفتوح. نسخة المود والـ apworld من نفس الإصدار.",
+  "notes_ar": "المود ينحط في sourcemods والبرنامج يشغّله لك مباشرة مع الكلاينت. لازم ستيم يكون مفتوح. البرنامج ينزّل المود وملف الروم من نفس الإصدار.",
   "sources": [
     "https://github.com/GlassToadstool/Portal2ArchipelagoMod",
     "https://github.com/GlassToadstool/Portal2ArchipelagoMod/releases"
@@ -71,7 +71,7 @@
     "خل ستيم مفتوح.",
     "اضغط ▶ العب: ينفتح Portal 2 Client متصل بالروم، وتشتغل Portal 2 Archipelago Mod لحالها.",
     "لو سألك الكلاينت عن الاسم اكتب اسمك.",
-    "العب الفصول اللي تفتح لك، والأدوات توصلك من الـ multiworld."
+    "العب الفصول اللي تفتح لك، والأدوات توصلك من الشباب."
   ],
   "checks_ar": "إكمال الخرائط. واختيارياً: شاشات Wheatley في الفصل 8 وأزرار Ratman. ينرسل لحاله أول ما تسويه، وتطلع لك رسالة.",
   "avoid_ar": [
@@ -89,5 +89,75 @@
     "لعبة ألغاز رايقة: حلوة مع لعبة أكشن عند الشباب."
   ],
   "dl_fit": 1,
-  "dl_fit_ar": "الموت قليل وما له معنى كبير هنا."
+  "dl_fit_ar": "الموت قليل وما له معنى كبير هنا.",
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_fill_percentage": 0
+      },
+      "some": {
+        "trap_fill_percentage": 10
+      },
+      "lots": {
+        "trap_fill_percentage": 30
+      }
+    },
+    "types": [
+      {
+        "value": "motion_blur",
+        "label_ar": "غباش",
+        "set": {
+          "motion_blur_trap_weight": "medium"
+        },
+        "off": {
+          "motion_blur_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "fizzle_portal",
+        "label_ar": "تختفي كل البوابات",
+        "set": {
+          "fizzle_portal_trap_weight": "medium"
+        },
+        "off": {
+          "fizzle_portal_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "butter_fingers",
+        "label_ar": "الأغراض تطيح من يدك",
+        "set": {
+          "butter_fingers_trap_weight": "medium"
+        },
+        "off": {
+          "butter_fingers_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "cube_confetti",
+        "label_ar": "انفجار مكعبات",
+        "set": {
+          "cube_confetti_trap_weight": "medium"
+        },
+        "off": {
+          "cube_confetti_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "slippery_floor",
+        "label_ar": "أرض زلقة",
+        "set": {
+          "slippery_floor_trap_weight": "medium"
+        },
+        "off": {
+          "slippery_floor_trap_weight": "none"
+        },
+        "default": true
+      }
+    ]
+  }
 }

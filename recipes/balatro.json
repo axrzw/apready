@@ -86,7 +86,7 @@
     {
       "key": "goal",
       "label_ar": "متى تخلص",
-      "help_ar": "",
+      "help_ar": "وش لازم تسوي عشان تخلص. «عدد Decks» يعني تفوز جولة كاملة بكذا Deck.",
       "default": "beat_decks",
       "choices": [
         {
@@ -114,7 +114,7 @@
     {
       "key": "decks_win_goal",
       "label_ar": "كم Deck",
-      "help_ar": "لو الهدف الـ Decks",
+      "help_ar": "لو الهدف «عدد Decks»: كم جولة تفوز فيها (كل جولة بـ Deck). 3 تقريباً ساعتين.",
       "default": 4,
       "min": 1,
       "max": 15
@@ -122,7 +122,7 @@
     {
       "key": "ante_win_goal",
       "label_ar": "أي Ante",
-      "help_ar": "لو الهدف Ante",
+      "help_ar": "لو الهدف «Ante»: لين أي Ante توصل. Ante 8 هي نهاية الجولة العادية.",
       "default": 12,
       "min": 1,
       "max": 38
@@ -156,5 +156,18 @@
     "ركّز على الـ stakes اللي تنفتح لك أول."
   ],
   "dl_fit": 2,
-  "dl_fit_ar": "تخسر جولة = موتة. ممتع بس لا يكون معك ناس يلعبون ألعاب صعبة."
+  "dl_fit_ar": "تخسر جولة = موتة. ممتع بس لا يكون معك ناس يلعبون ألعاب صعبة.",
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_amount": "no_traps"
+      },
+      "some": {
+        "trap_amount": "low_amount"
+      },
+      "lots": {
+        "trap_amount": "high_amount"
+      }
+    }
+  }
 }

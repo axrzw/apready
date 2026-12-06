@@ -61,7 +61,7 @@
     {
       "key": "additional_song_count",
       "label_ar": "كم أغنية",
-      "help_ar": "أكثر = أطول",
+      "help_ar": "كم أغنية تكون في الجولة. كل أغنية تشيكات. أكثر = جولة أطول.",
       "default": 40,
       "min": 15,
       "max": 800
@@ -69,7 +69,7 @@
     {
       "key": "song_difficulty_mode",
       "label_ar": "صعوبة الأغاني",
-      "help_ar": "",
+      "help_ar": "صعوبة الأغاني اللي تطلع لك. «أي صعوبة» يخلطها.",
       "default": "Any",
       "choices": [
         {
@@ -101,7 +101,7 @@
     {
       "key": "grade_needed",
       "label_ar": "أقل تقييم عشان تاخذ التشيك",
-      "help_ar": "",
+      "help_ar": "أقل تقييم لازم تجيبه في الأغنية عشان تحسب. «أي تقييم» أسهل.",
       "default": "Any",
       "choices": [
         {
@@ -133,7 +133,7 @@
     {
       "key": "dlc_packs",
       "label_ar": "إضافات عندك",
-      "help_ar": "علّم بس لو عندك الإضافة",
+      "help_ar": "علّم الإضافات اللي عندك بس. أغانيها تدخل الجولة، وبدونها ما تقدر تلعبها.",
       "multi": true,
       "default": [],
       "choices": [
@@ -146,7 +146,7 @@
     {
       "key": "starting_song_count",
       "label_ar": "كم أغنية تبدأ فيها",
-      "help_ar": "",
+      "help_ar": "كم أغنية مفتوحة لك من البداية. الباقي يجيك من الشباب.",
       "default": 5,
       "min": 3,
       "max": 10,
@@ -155,7 +155,7 @@
     {
       "key": "music_sheet_win_count_percentage",
       "label_ar": "كم ٪ من أوراق النوتة تحتاج",
-      "help_ar": "",
+      "help_ar": "تجمع أوراق نوتة عشان تفتح الأغنية الأخيرة. كم بالمية منها تحتاج. أقل = أسرع.",
       "default": 80,
       "min": 50,
       "max": 100,
@@ -164,7 +164,7 @@
     {
       "key": "streamer_mode_enabled",
       "label_ar": "وضع الستريم (أغاني آمنة للبث)",
-      "help_ar": "",
+      "help_ar": "يشيل الأغاني اللي ممكن تجيب مشاكل حقوق لو تبث.",
       "default": false,
       "advanced": true
     }
@@ -191,5 +191,76 @@
     "حلوة لو تبي شي خفيف."
   ],
   "dl_fit": 2,
-  "dl_fit_ar": "تفشل الأغنية = موتة. خفيفة وممتعة."
+  "dl_fit_ar": "تفشل الأغنية = موتة. خفيفة وممتعة.",
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_count_percentage": 0
+      },
+      "some": {
+        "trap_count_percentage": 15
+      },
+      "lots": {
+        "trap_count_percentage": 35
+      }
+    },
+    "types_key": "chosen_traps",
+    "types": [
+      {
+        "value": "Bad Apple Trap",
+        "label_ar": "Bad Apple",
+        "default": true
+      },
+      {
+        "value": "Pixelate Trap",
+        "label_ar": "بكسلة",
+        "default": true
+      },
+      {
+        "value": "Ripple Trap",
+        "label_ar": "تموّج",
+        "default": true
+      },
+      {
+        "value": "Vignette Trap",
+        "label_ar": "أطراف سوداء",
+        "default": true
+      },
+      {
+        "value": "Chromatic Aberration Trap",
+        "label_ar": "ألوان مزغللة",
+        "default": true
+      },
+      {
+        "value": "Background Freeze Trap",
+        "label_ar": "الخلفية توقف",
+        "default": true
+      },
+      {
+        "value": "Gray Scale Trap",
+        "label_ar": "أبيض وأسود",
+        "default": true
+      },
+      {
+        "value": "Focus Line Trap",
+        "label_ar": "خطوط سرعة",
+        "default": true
+      },
+      {
+        "value": "Nyaa SFX Trap",
+        "label_ar": "صوت Nyaa (يبي DLC)",
+        "default": false
+      },
+      {
+        "value": "Error SFX Trap",
+        "label_ar": "صوت Error (يبي DLC)",
+        "default": false
+      },
+      {
+        "value": "Beefcake SFX Trap",
+        "label_ar": "صوت Beefcake (يبي DLC)",
+        "default": false
+      }
+    ]
+  }
 }

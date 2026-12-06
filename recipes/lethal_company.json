@@ -45,7 +45,7 @@
     {
       "key": "game_mode",
       "label_ar": "متى تخلص",
-      "help_ar": "",
+      "help_ar": "وش لازم تسوون عشان تخلصون: جائزة من كل قمر، أو صناديق AP، أو رصيد للشركة.",
       "default": "trophy",
       "choices": [
         {
@@ -65,7 +65,7 @@
     {
       "key": "collectathon_scrap_goal",
       "label_ar": "كم صندوق AP",
-      "help_ar": "لو الهدف الصناديق",
+      "help_ar": "لو الهدف «صناديق AP»: كم صندوق لازم تجمعون.",
       "default": 10,
       "min": 3,
       "max": 99,
@@ -74,7 +74,7 @@
     {
       "key": "all_moon_required_grade",
       "label_ar": "التقييم المطلوب في القمر",
-      "help_ar": "",
+      "help_ar": "لو الهدف «جائزة من كل قمر»: أقل تقييم لازم تاخذه في القمر عشان يحسب. F أسهل، S أصعب.",
       "default": "B",
       "advanced": true,
       "choices": [
@@ -108,7 +108,7 @@
       "key": "death_link_percent_scrap_lost",
       "label_ar": "كم ٪ خردة تخسرون",
       "deathlink": true,
-      "help_ar": "لما يموت آخر واحد بسبب Death Link",
+      "help_ar": "لما يموت آخر واحد منكم بسبب Death Link: كم بالمية من الخردة تخسرونها.",
       "default": 50,
       "min": 0,
       "max": 100
@@ -137,5 +137,56 @@
     "اكتب عنوان الروم في اللعبة نفسها."
   ],
   "dl_fit": 3,
-  "dl_fit_ar": "تموتون كثير ومع بعض: Death Link هنا فوضى حلوة."
+  "dl_fit_ar": "تموتون كثير ومع بعض: Death Link هنا فوضى حلوة.",
+  "traps": {
+    "amount": {
+      "none": {},
+      "some": {},
+      "lots": {}
+    },
+    "types": [
+      {
+        "value": "time",
+        "label_ar": "وقت أقل في اليوم",
+        "set": {
+          "time_trap": {
+            "some": 30,
+            "lots": 60
+          }
+        },
+        "off": {
+          "time_trap": 0
+        },
+        "default": true
+      },
+      {
+        "value": "bracken",
+        "label_ar": "Bracken يطلع لك",
+        "set": {
+          "bracken_trap": {
+            "some": 8,
+            "lots": 25
+          }
+        },
+        "off": {
+          "bracken_trap": 0
+        },
+        "default": true
+      },
+      {
+        "value": "haunt",
+        "label_ar": "تنلعن (Haunt)",
+        "set": {
+          "haunt_trap": {
+            "some": 4,
+            "lots": 15
+          }
+        },
+        "off": {
+          "haunt_trap": 0
+        },
+        "default": true
+      }
+    ]
+  }
 }

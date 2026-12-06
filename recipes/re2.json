@@ -76,7 +76,7 @@
     {
       "key": "character",
       "label_ar": "الشخصية",
-      "help_ar": "لازم تبدأ القيم بنفس الشخصية",
+      "help_ar": "الشخصية اللي تلعب فيها (Leon أو Claire). لازم تبدأ اللعبة بنفس الشخصية اللي اخترتها هنا.",
       "default": "leon",
       "choices": [
         {
@@ -92,7 +92,7 @@
     {
       "key": "scenario",
       "label_ar": "السيناريو",
-      "help_ar": "A الأول، B الثاني",
+      "help_ar": "A هو أول سيناريو (العادي). B هو السيناريو الثاني بعد ما تخلص A.",
       "default": "a",
       "choices": [
         {
@@ -108,7 +108,7 @@
     {
       "key": "difficulty",
       "label_ar": "الصعوبة",
-      "help_ar": "لازم تلعب بنفس الصعوبة داخل اللعبة",
+      "help_ar": "لازم تختار نفس الصعوبة داخل اللعبة، وإلا التشيكات ما تنحسب صح.",
       "default": "standard",
       "choices": [
         {
@@ -135,14 +135,14 @@
     {
       "key": "allow_progression_in_labs",
       "label_ar": "أغراض مهمة في المختبر",
-      "help_ar": "لو لا، ما ينحط شي مهم في آخر منطقة (أقل انتظار)",
+      "help_ar": "لو مطفي: ما ينحط أي غرض مهم (لك أو للشباب) في المختبر، آخر منطقة في اللعبة. كذا الشباب ما ينتظرونك لين آخر اللعبة.",
       "default": false,
       "advanced": true
     },
     {
       "key": "cross_scenario_weapons",
       "label_ar": "خلط الأسلحة",
-      "help_ar": "يخلط أسلحة السيناريوهات الأربعة",
+      "help_ar": "أسلحة Leon و Claire من السيناريوهات الأربعة تختلط، فممكن يجيك سلاح الشخصية الثانية.",
       "default": "none",
       "choices": [
         {
@@ -201,5 +201,44 @@
     "الخريطة تبيّن وين الأغراض."
   ],
   "dl_fit": 2,
-  "dl_fit_ar": "الموت متوقع بس مو كثير: Death Link يزيد الرعب."
+  "dl_fit_ar": "الموت متوقع بس مو كثير: Death Link يزيد الرعب.",
+  "traps": {
+    "amount": {
+      "none": {},
+      "some": {},
+      "lots": {}
+    },
+    "types": [
+      {
+        "value": "damage",
+        "label_ar": "ضربة (ما تقتل)",
+        "set": {
+          "add_damage_traps": "true",
+          "damage_trap_count": {
+            "some": 5,
+            "lots": 15
+          }
+        },
+        "off": {
+          "add_damage_traps": "false"
+        },
+        "default": true
+      },
+      {
+        "value": "poison",
+        "label_ar": "تسمم",
+        "set": {
+          "add_poison_traps": "true",
+          "poison_trap_count": {
+            "some": 5,
+            "lots": 15
+          }
+        },
+        "off": {
+          "add_poison_traps": "false"
+        },
+        "default": true
+      }
+    ]
+  }
 }

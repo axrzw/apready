@@ -45,13 +45,13 @@
     {
       "key": "quota_goal",
       "label_ar": "الهدف: تخلّص عدد من الكوتا",
-      "help_ar": "",
+      "help_ar": "تخلص لما توصل عدد من الكوتا (كل كم يوم لازم تجيب مشاهدات معيّنة).",
       "default": true
     },
     {
       "key": "quota_count",
       "label_ar": "كم كوتا",
-      "help_ar": "",
+      "help_ar": "لو الهدف الكوتا: كم كوتا لازم تعدّيها.",
       "default": 5,
       "min": 1,
       "max": 21
@@ -59,14 +59,14 @@
     {
       "key": "views_goal",
       "label_ar": "الهدف: توصل لعدد مشاهدات",
-      "help_ar": "",
+      "help_ar": "تخلص لما توصل عدد مشاهدات معيّن بفيديوهاتكم.",
       "default": false,
       "advanced": true
     },
     {
       "key": "hat_collector",
       "label_ar": "الهدف: تشتري قبعات",
-      "help_ar": "",
+      "help_ar": "تخلص لما تشتري كل القبعات من المحل.",
       "default": false,
       "advanced": true
     }

@@ -76,7 +76,7 @@
     {
       "key": "goal_mode",
       "label_ar": "متى تخلص",
-      "help_ar": "",
+      "help_ar": "وش لازم تسوي عشان تخلص. «عدد مراحل» أبسط شي.",
       "default": "level_completion",
       "choices": [
         {
@@ -196,7 +196,7 @@
     {
       "key": "goal_amount",
       "label_ar": "كم مرحلة",
-      "help_ar": "لو الهدف عدد مراحل",
+      "help_ar": "لو الهدف «عدد مراحل»: كم مرحلة تخلّص.",
       "default": 5,
       "min": 1,
       "max": 22
@@ -204,7 +204,7 @@
     {
       "key": "starting_location",
       "label_ar": "مرحلة البداية",
-      "help_ar": "",
+      "help_ar": "أول مرحلة مفتوحة لك. الباقي يجيك أغراض.",
       "default": "ica_facility",
       "choices": [
         {
@@ -300,7 +300,7 @@
     {
       "key": "included_s1_locations",
       "label_ar": "مراحل HITMAN 1",
-      "help_ar": "",
+      "help_ar": "أي مراحل من HITMAN 1 تدخل الجولة. علّم اللي عندك بس.",
       "multi": true,
       "default": [
         "ica_facility",
@@ -345,7 +345,7 @@
     {
       "key": "included_s2_locations",
       "label_ar": "مراحل HITMAN 2",
-      "help_ar": "",
+      "help_ar": "أي مراحل من HITMAN 2 تدخل الجولة. علّم اللي عندك بس.",
       "multi": true,
       "default": [
         "hawkes_bay",
@@ -385,7 +385,7 @@
     {
       "key": "included_s3_locations",
       "label_ar": "مراحل HITMAN 3",
-      "help_ar": "",
+      "help_ar": "أي مراحل من HITMAN 3 تدخل الجولة. علّم اللي عندك بس.",
       "multi": true,
       "default": [
         "dubai",
@@ -430,7 +430,7 @@
     {
       "key": "included_s2_dlc_locations",
       "label_ar": "مراحل إضافات HITMAN 2",
-      "help_ar": "لو عندك الـ DLC",
+      "help_ar": "مراحل إضافات HITMAN 2 (New York و Haven Island). علّمها بس لو عندك الإضافة.",
       "multi": true,
       "advanced": true,
       "default": [],

@@ -68,7 +68,7 @@
     {
       "key": "goal",
       "label_ar": "متى تخلص",
-      "help_ar": "",
+      "help_ar": "كم فلوس تجمع في وضع Double or Nothing عشان تخلص. 70 ألف هي نهاية اللعبة العادية.",
       "default": "140k",
       "choices": [
         {
@@ -109,5 +109,29 @@
     "Death Link يتفعل من مربع الاتصال داخل اللعبة."
   ],
   "dl_fit": 3,
-  "dl_fit_ar": "كل جولة فيها موت، فالـ Death Link هنا قمة الضحك."
+  "dl_fit_ar": "كل جولة فيها موت، فالـ Death Link هنا قمة الضحك.",
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_fill_percentage": 0
+      },
+      "some": {
+        "trap_fill_percentage": 10
+      },
+      "lots": {
+        "trap_fill_percentage": 30
+      }
+    },
+    "types_key": "included_traps",
+    "types": [
+      {
+        "value": "Stolen Package Trap",
+        "label_ar": "صندوقك يجي فاضي"
+      },
+      {
+        "value": "Schrodinger's Bullet Trap",
+        "label_ar": "الطلقة تتغير عشوائي"
+      }
+    ]
+  }
 }

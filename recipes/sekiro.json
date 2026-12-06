@@ -50,7 +50,7 @@
     {
       "key": "goal_option",
       "label_ar": "الهدف",
-      "help_ar": "shura أقصر: تخلص لما تطيع Owl بعد أول غزو. اختيار النهاية تسويه انت داخل اللعبة",
+      "help_ar": "«اللعبة كاملة»: القصة لين النهاية. «Shura» أقصر: تخلص لما تطيع Owl بعد أول هجوم على القلعة. انتبه: اختيار النهاية تسويه أنت داخل اللعبة.",
       "default": "full_game",
       "choices": [
         {
@@ -145,14 +145,14 @@
     {
       "key": "randomize_skills_and_prosthetics",
       "label_ar": "خلط المهارات والأدوات",
-      "help_ar": "",
+      "help_ar": "المهارات والأدوات في شجرة المهارات تتبدل أماكنها.",
       "default": false,
       "advanced": true
     },
     {
       "key": "remove_headless_slow_walk",
       "label_ar": "بدون بطء الـ Headless",
-      "help_ar": "قرب الـ Headless ما يبطّئك",
+      "help_ar": "لما تقرب من الـ Headless ما يبطّئك.",
       "default": true,
       "advanced": true
     }
@@ -193,5 +193,18 @@
   "dl_fit_ar": "أصعب لعبة في المكتبة: Death Link بدون موتات مجانية يعذّب الكل.",
   "fixed_options": {
     "enemy_randomizer": false
+  },
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_difficulty": "no_traps"
+      },
+      "some": {
+        "trap_difficulty": "easy"
+      },
+      "lots": {
+        "trap_difficulty": "hard"
+      }
+    }
   }
 }

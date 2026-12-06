@@ -185,6 +185,12 @@
   .opt { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:11px 0; border-bottom:1px solid var(--line); }
   .opt:last-child { border-bottom:0; }
   .opt .l small { display:block; color:var(--dim); font-size:13px; }
+  .opt .l small.tip { display:none; margin-top:4px; line-height:1.6; max-width:520px; }
+  .opt .l.open small.tip { display:block; }
+  .qbtn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; margin-inline-start:6px;
+          border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--dim); cursor:pointer; padding:0;
+          vertical-align:middle; font:600 12px/1 inherit; }
+  .qbtn:hover, .opt .l.open .qbtn { color:var(--text); border-color:#45506a; }
   .opt select { max-width:320px; }
   .multi-opt { flex-direction:column; align-items:stretch; }
   .multi { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:6px 14px; margin-top:8px; }
@@ -808,8 +814,18 @@ function drawLibrary() {
 }
 
 // ---------- one game ----------
+// an option's name, and its explanation only when the player presses «؟» (owner: the settings must not look crowded)
+function optLabel(title, help) {
+  const l = h("div", {class: "l"}, bidi(clean(title)));
+  if (help) {
+    const b = h("button", {class: "qbtn", type: "button", title: "وش هذا؟", "aria-label": "وش هذا؟",
+                           onclick: e => { e.preventDefault(); l.classList.toggle("open"); }}, "؟");
+    l.append(b, h("small", {class: "tip"}, bidi(clean(help))));
+  }
+  return l;
+}
 function optRow(o, val) {
-  const label = h("div", {class: "l"}, bidi(clean(o.label_ar || o.key)), o.help_ar ? h("small", {}, bidi(clean(o.help_ar))) : "");
+  const label = optLabel(o.label_ar || o.key, o.help_ar);
   if (o.multi) {
     const picked = new Set(Array.isArray(val) ? val : []);
     const box = h("div", {class: "multi"}, ...o.choices.map(c => {
@@ -1169,7 +1185,7 @@ const RULE_ROWS = [
 function drawRules() {
   const r = S.room_rules || {};
   $("rulesBox").replaceChildren(...RULE_ROWS.map(([k, t, help, choices]) => {
-    const label = h("div", {class: "l"}, t, h("small", {}, help));
+    const label = optLabel(t, help);
     let input;
     if (choices) {
       input = h("select", {onchange: e => saveRules(k, Number(e.target.value))},

@@ -63,7 +63,7 @@
     {
       "key": "goal",
       "label_ar": "متى تخلص",
-      "help_ar": "",
+      "help_ar": "وش لازم تسوي عشان تخلص. «كل المراحل» أطول، «مراحل الزعماء بس» أقصر.",
       "default": "complete_all_levels",
       "choices": [
         {
@@ -79,7 +79,7 @@
     {
       "key": "difficulty",
       "label_ar": "الصعوبة",
-      "help_ar": "",
+      "help_ar": "صعوبة اللعبة نفسها (كم يضربونك وكم وحش). العادي هو الوسط.",
       "default": "medium",
       "choices": [
         {
@@ -107,25 +107,25 @@
     {
       "key": "episode1",
       "label_ar": "الحلقة 1: Knee-Deep in the Dead",
-      "help_ar": "",
+      "help_ar": "يدخل مراحل الحلقة الأولى في الجولة.",
       "default": true
     },
     {
       "key": "episode2",
       "label_ar": "الحلقة 2: The Shores of Hell",
-      "help_ar": "",
+      "help_ar": "يدخل مراحل الحلقة الثانية في الجولة.",
       "default": true
     },
     {
       "key": "episode3",
       "label_ar": "الحلقة 3: Inferno",
-      "help_ar": "",
+      "help_ar": "يدخل مراحل الحلقة الثالثة في الجولة.",
       "default": true
     },
     {
       "key": "episode4",
       "label_ar": "الحلقة 4: Thy Flesh Consumed",
-      "help_ar": "",
+      "help_ar": "الحلقة الرابعة (أصعب)، تجي مع نسخة Ultimate DOOM.",
       "default": false
     },
     {
@@ -138,7 +138,7 @@
     {
       "key": "random_monsters",
       "label_ar": "الوحوش",
-      "help_ar": "",
+      "help_ar": "«زي اللعبة»: الوحوش في أماكنها. «مخلوطة»: نفس الوحوش بس أماكنها تتغير. «عشوائية»: وحوش ثانية تطلع لك.",
       "default": "shuffle",
       "advanced": true,
       "choices": [
@@ -163,7 +163,7 @@
     {
       "key": "flip_levels",
       "label_ar": "قلب المراحل",
-      "help_ar": "",
+      "help_ar": "يقلب المراحل يمين ويسار عشان تحس إنها جديدة.",
       "default": "vanilla",
       "advanced": true,
       "choices": [

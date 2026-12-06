@@ -121,7 +121,7 @@
     {
       "key": "nightlord_count",
       "label_ar": "كم Nightlord",
-      "help_ar": "لو الهدف عدد. 3 جولة قصيرة، 4 عادية.",
+      "help_ar": "لو الهدف «عدد»: كم Nightlord تذبح. 3 جولة قصيرة، 4 عادية.",
       "default": 3,
       "min": 1,
       "max": 10
@@ -135,13 +135,13 @@
     {
       "key": "include_everdark",
       "label_ar": "Everdark Sovereigns",
-      "help_ar": "نسخ أصعب من الـ Nightlords، تشيكات زيادة.",
+      "help_ar": "Everdark Sovereigns: نسخ أصعب من الـ Nightlords. لو شغّال، ذبحهم يصير تشيكات زيادة.",
       "default": false
     },
     {
       "key": "heolstor_unlock_count",
       "label_ar": "كم Nightlord قبل Heolstor",
-      "help_ar": "",
+      "help_ar": "Heolstor هو البوس الأخير. كم Nightlord لازم تذبح قبل ما ينفتح لك.",
       "default": 3,
       "min": 1,
       "max": 9,
@@ -150,7 +150,7 @@
     {
       "key": "starting_nightfarers",
       "label_ar": "كم شخصية تبدأ فيها",
-      "help_ar": "الباقين يجونك أغراض من الشباب.",
+      "help_ar": "كم شخصية (Nightfarer) مفتوحة لك من البداية. الباقين يجونك أغراض من الشباب.",
       "default": 1,
       "min": 1,
       "max": 10,
@@ -159,7 +159,7 @@
     {
       "key": "invader_count",
       "label_ar": "تشيكات الغزاة",
-      "help_ar": "بعد 5، تحتاج Deep of Night.",
+      "help_ar": "كم تشيك من ذبح الغزاة (Invaders). بعد أول 5، تحتاج رحلة Deep of Night مفتوحة.",
       "default": 10,
       "min": 0,
       "max": 70,
@@ -169,7 +169,7 @@
       "key": "death_link_mode",
       "label_ar": "وش يسوي Death Link فيك",
       "deathlink": true,
-      "help_ar": "",
+      "help_ar": "لما أحد من الشباب يموت: «ينقص من دمك» نسبة، «تموت على طول»، أو «حظ» يا تموت يا لا.",
       "default": "percent",
       "choices": [
         {
@@ -190,7 +190,7 @@
       "key": "death_link_percent",
       "label_ar": "كم ينقص من دمك (%)",
       "deathlink": true,
-      "help_ar": "",
+      "help_ar": "لو اخترت «ينقص من دمك»: كم بالمية من دمك يروح. 50 = نص دمك.",
       "default": 50,
       "min": 1,
       "max": 100

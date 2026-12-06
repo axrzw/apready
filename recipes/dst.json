@@ -62,7 +62,7 @@
     {
       "key": "goal",
       "label_ar": "متى تخلص",
-      "help_ar": "",
+      "help_ar": "وش لازم تسوون عشان تخلصون: تعيشون عدد أيام، أو تقتلون بوس، أو كل البوسات المطلوبة.",
       "default": "survival",
       "choices": [
         {
@@ -82,7 +82,7 @@
     {
       "key": "cave_regions",
       "label_ar": "الكهوف",
-      "help_ar": "كم تدخل الكهوف في اللعبة",
+      "help_ar": "كم تدخل الكهوف في الجولة. «لا» أسهل وأقصر، «كاملة» فيها تشيكات أكثر وأخطر.",
       "default": "auto",
       "advanced": true,
       "choices": [
@@ -107,7 +107,7 @@
     {
       "key": "ocean_regions",
       "label_ar": "البحر",
-      "help_ar": "",
+      "help_ar": "كم يدخل البحر في الجولة (تحتاج قارب). «لا» أسهل وأقصر.",
       "default": "auto",
       "advanced": true,
       "choices": [
@@ -172,5 +172,45 @@
     "اختار زعيم نهائي يناسب وقتكم."
   ],
   "dl_fit": 2,
-  "dl_fit_ar": "الموت في Don't Starve مكلف، بس مع الشباب يصير قصة."
+  "dl_fit_ar": "الموت في Don't Starve مكلف، بس مع الشباب يصير قصة.",
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_items": 0,
+        "season_trap_items": 0
+      },
+      "some": {},
+      "lots": {}
+    },
+    "types": [
+      {
+        "value": "regular",
+        "label_ar": "أفخاخ عادية",
+        "set": {
+          "trap_items": {
+            "some": 20,
+            "lots": 50
+          }
+        },
+        "off": {
+          "trap_items": 0
+        },
+        "default": true
+      },
+      {
+        "value": "season",
+        "label_ar": "تغيّر الموسم",
+        "set": {
+          "season_trap_items": {
+            "some": 10,
+            "lots": 30
+          }
+        },
+        "off": {
+          "season_trap_items": 0
+        },
+        "default": false
+      }
+    ]
+  }
 }

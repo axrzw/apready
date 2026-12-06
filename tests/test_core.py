@@ -717,3 +717,29 @@ def test_room_rules_go_into_host_yaml(tmp_path):
     fresh.parent.mkdir()
     host.write_server_options(fresh, {"hint_cost": 5})
     assert fresh.read_text(encoding="utf-8") == "server_options:\n  hint_cost: 5\n"
+
+
+def test_traps_level_and_types_per_game():
+    """One «الأفخاخ» question (none/some/lots) and «أنواع الأفخاخ» for every game with traps, written the way each
+    apworld wants them."""
+    from app import recipes as rec
+    R = rec.load_all()
+    keys = lambda rid: [o["key"] for o in R[rid]["options"]]
+    assert "mrap_traps" in keys("peak") and "mrap_trap_types" in keys("peak") and "mrap_traps" not in keys("hitman")
+    y = rec.build_yaml(R["peak"], "A", {}, True)
+    assert "trap_percentage: 10" in y and "blackout_trap_weight: medium" in y and "instant_death_trap_weight: none" in y
+    assert "mrap_" not in y
+    none = rec.build_yaml(R["peak"], "A", {"mrap_traps": "none"}, True)
+    assert "trap_percentage: 0" in none and "blackout_trap_weight: none" in none
+    # no type picked = no traps
+    assert "trap_percentage: 0" in rec.build_yaml(R["peak"], "A", {"mrap_trap_types": []}, True)
+    lots = rec.build_yaml(R["re2"], "A", {"mrap_traps": "lots", "mrap_trap_types": ["poison"]}, True)
+    assert "add_poison_traps: true" in lots and "poison_trap_count: 15" in lots and "add_damage_traps: false" in lots
+    ts = rec.build_yaml(R["timespinner"], "A", {"mrap_trap_types": ["Bee Trap", "nope"]}, True)
+    assert 'traps: ["Bee Trap"]' in ts and "trap_chance: 10" in ts
+    w = rec.build_yaml(R["the_witness"], "A", {"mrap_trap_types": ["slow", "bonk"]}, True)
+    assert 'trap_weights: {"Slowness": 6, "Power Surge": 0, "Bonk": 1}' in w
+    assert "trap_amount: no_traps" in rec.build_yaml(R["balatro"], "A", {"mrap_traps": "none"}, True)
+    assert "bad_effects: true" in rec.build_yaml(R["noita"], "A", {}, True)
+    # the advanced box still wins
+    assert "trap_percentage: 77" in rec.build_yaml(R["peak"], "A", {}, True, "trap_percentage: 77")

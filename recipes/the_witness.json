@@ -49,7 +49,7 @@
     {
       "key": "victory_condition",
       "label_ar": "متى تخلص",
-      "help_ar": "",
+      "help_ar": "وش لازم تسوي عشان تخلص. «صندوق الجبل (قصير)» أسرع، و Challenge أصعب.",
       "default": "elevator",
       "choices": [
         {
@@ -77,7 +77,7 @@
     {
       "key": "puzzle_randomization",
       "label_ar": "صعوبة الألغاز",
-      "help_ar": "",
+      "help_ar": "شكل الألغاز. «عادية» ألغاز جديدة بصعوبة معقولة. «خبير» صعبة جداً.",
       "default": "sigma_normal",
       "choices": [
         {
@@ -101,7 +101,7 @@
     {
       "key": "shuffle_doors",
       "label_ar": "الأبواب",
-      "help_ar": "تحتاج غرض عشان تفتح الأبواب",
+      "help_ar": "الأبواب ما تنفتح إلا بغرض يجيك. يطوّل ويخلي الجزيرة تنفتح شوي شوي.",
       "default": "off",
       "advanced": true,
       "choices": [
@@ -126,7 +126,7 @@
     {
       "key": "mountain_lasers",
       "label_ar": "كم ليزر عشان تدخل الجبل",
-      "help_ar": "",
+      "help_ar": "كم ليزر لازم تشغّل عشان تدخل الجبل (النهاية). أقل = أقصر.",
       "default": 7,
       "min": 1,
       "max": 11,
@@ -135,7 +135,7 @@
     {
       "key": "puzzle_skip_amount",
       "label_ar": "كم تخطي لغز",
-      "help_ar": "",
+      "help_ar": "كم مرة تقدر تتخطى لغز ما قدرت عليه.",
       "default": 10,
       "min": 0,
       "max": 30,
@@ -182,5 +182,53 @@
     "لا تسكّر نافذة الراندومايزر."
   ],
   "dl_fit": 1,
-  "dl_fit_ar": "الموت هنا = تغلط في لغز. ممكن يزعج الشباب، خلّ الغلطات المجانية."
+  "dl_fit_ar": "الموت هنا = تغلط في لغز. ممكن يزعج الشباب، خلّ الغلطات المجانية.",
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_percentage": 0
+      },
+      "some": {
+        "trap_percentage": 20
+      },
+      "lots": {
+        "trap_percentage": 50
+      }
+    },
+    "types": [
+      {
+        "value": "slow",
+        "label_ar": "بطء",
+        "set": {
+          "trap_weights.Slowness": 6
+        },
+        "off": {
+          "trap_weights.Slowness": 0
+        },
+        "default": true
+      },
+      {
+        "value": "surge",
+        "label_ar": "الكهرباء تطيح (Power Surge)",
+        "set": {
+          "trap_weights.Power Surge": 2
+        },
+        "off": {
+          "trap_weights.Power Surge": 0
+        },
+        "default": true
+      },
+      {
+        "value": "bonk",
+        "label_ar": "Bonk",
+        "set": {
+          "trap_weights.Bonk": 1
+        },
+        "off": {
+          "trap_weights.Bonk": 0
+        },
+        "default": true
+      }
+    ]
+  }
 }

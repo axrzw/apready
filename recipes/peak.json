@@ -62,7 +62,7 @@
     {
       "key": "goals",
       "label_ar": "متى تخلص",
-      "help_ar": "لازم تخلّص كل اللي تعلّمه",
+      "help_ar": "وش لازم تسوون عشان تخلصون. لو علّمت أكثر من وحدة، لازم تخلّصونها كلها.",
       "multi": true,
       "default": [
         "Reach Peak"
@@ -90,7 +90,7 @@
       "key": "death_link_send_behavior",
       "label_ar": "متى يرسل Death Link",
       "deathlink": true,
-      "help_ar": "",
+      "help_ar": "متى ينحسب موت ويرسل للشباب: أي واحد منكم يموت، أو لما تموتون كلكم.",
       "default": "any_player_dies",
       "choices": [
         {
@@ -107,7 +107,7 @@
       "key": "death_link_behavior",
       "label_ar": "وش يصير لما يجيكم Death Link",
       "deathlink": true,
-      "help_ar": "",
+      "help_ar": "لما يجيكم موت من الشباب: يموت واحد منكم عشوائي، أو ترجعون كلكم لآخر نقطة.",
       "default": "kill_random_player",
       "choices": [
         {
@@ -142,5 +142,185 @@
     "تلعبونها مع بعض في نفس العالم."
   ],
   "dl_fit": 3,
-  "dl_fit_ar": "تطيحون من الجبل مع بعض: Death Link هنا يضحك."
+  "dl_fit_ar": "تطيحون من الجبل مع بعض: Death Link هنا يضحك.",
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_percentage": 0
+      },
+      "some": {
+        "trap_percentage": 10
+      },
+      "lots": {
+        "trap_percentage": 30
+      }
+    },
+    "types": [
+      {
+        "value": "deadly",
+        "label_ar": "تقتل على طول",
+        "set": {
+          "instant_death_trap_weight": "medium",
+          "emergency_rescue_trap_weight": "medium",
+          "instant_crystal_trap_weight": "medium",
+          "skeleton_trap_weight": "medium"
+        },
+        "off": {
+          "instant_death_trap_weight": "none",
+          "emergency_rescue_trap_weight": "none",
+          "instant_crystal_trap_weight": "none",
+          "skeleton_trap_weight": "none"
+        },
+        "default": false
+      },
+      {
+        "value": "screen",
+        "label_ar": "الشاشة والتحكم",
+        "set": {
+          "blackout_trap_weight": "medium",
+          "zoom_trap_weight": "medium",
+          "screen_flip_trap_weight": "medium",
+          "pixel_trap_weight": "medium",
+          "inverted_mouse_trap_weight": "medium",
+          "chaos_control_trap_weight": "medium"
+        },
+        "off": {
+          "blackout_trap_weight": "none",
+          "zoom_trap_weight": "none",
+          "screen_flip_trap_weight": "none",
+          "pixel_trap_weight": "none",
+          "inverted_mouse_trap_weight": "none",
+          "chaos_control_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "afflictions",
+        "label_ar": "أمراض (سم، برد، جوع، نوم...)",
+        "set": {
+          "minor_poison_trap_weight": "medium",
+          "poison_trap_weight": "medium",
+          "deadly_poison_trap_weight": "medium",
+          "nap_time_trap_weight": "medium",
+          "hungry_hungry_camper_trap_weight": "medium",
+          "freeze_trap_weight": "medium",
+          "cold_trap_weight": "medium",
+          "hot_trap_weight": "medium",
+          "injury_trap_weight": "medium",
+          "fungal_infection_trap_weight": "medium",
+          "turn_to_stone_trap_weight": "medium",
+          "stamina_drain_trap_weight": "medium"
+        },
+        "off": {
+          "minor_poison_trap_weight": "none",
+          "poison_trap_weight": "none",
+          "deadly_poison_trap_weight": "none",
+          "nap_time_trap_weight": "none",
+          "hungry_hungry_camper_trap_weight": "none",
+          "freeze_trap_weight": "none",
+          "cold_trap_weight": "none",
+          "hot_trap_weight": "none",
+          "injury_trap_weight": "none",
+          "fungal_infection_trap_weight": "none",
+          "turn_to_stone_trap_weight": "none",
+          "stamina_drain_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "monsters",
+        "label_ar": "وحوش ومطاردة",
+        "set": {
+          "zombie_horde_trap_weight": "medium",
+          "beetle_horde_trap_weight": "medium",
+          "scoutmaster_trap_weight": "medium",
+          "ghost_trap_weight": "medium",
+          "frog_trap_weight": "medium",
+          "tumbleweed_trap_weight": "medium"
+        },
+        "off": {
+          "zombie_horde_trap_weight": "none",
+          "beetle_horde_trap_weight": "none",
+          "scoutmaster_trap_weight": "none",
+          "ghost_trap_weight": "none",
+          "frog_trap_weight": "none",
+          "tumbleweed_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "weather",
+        "label_ar": "طقس وانفجارات",
+        "set": {
+          "tornado_trap_weight": "medium",
+          "gust_trap_weight": "medium",
+          "rain_trap_weight": "medium",
+          "storm_trap_weight": "medium",
+          "eruption_trap_weight": "medium",
+          "explosion_trap_weight": "medium",
+          "poison_cloud_trap_weight": "medium",
+          "frost_cloud_trap_weight": "medium",
+          "sleep_trap_weight": "medium",
+          "curse_trap_weight": "medium",
+          "cursed_ball_trap_weight": "medium"
+        },
+        "off": {
+          "tornado_trap_weight": "none",
+          "gust_trap_weight": "none",
+          "rain_trap_weight": "none",
+          "storm_trap_weight": "none",
+          "eruption_trap_weight": "none",
+          "explosion_trap_weight": "none",
+          "poison_cloud_trap_weight": "none",
+          "frost_cloud_trap_weight": "none",
+          "sleep_trap_weight": "none",
+          "curse_trap_weight": "none",
+          "cursed_ball_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "items",
+        "label_ar": "أغراضك (تطيح، تنرمي، تنطبخ)",
+        "set": {
+          "banana_peel_trap_weight": "medium",
+          "cactus_ball_trap_weight": "medium",
+          "yeet_trap_weight": "medium",
+          "mandrake_trap_weight": "medium",
+          "drop_everything_trap_weight": "medium",
+          "well_done_trap_weight": "medium",
+          "balloon_trap_weight": "medium",
+          "slip_trap_weight": "medium",
+          "swap_trap_weight": "medium"
+        },
+        "off": {
+          "banana_peel_trap_weight": "none",
+          "cactus_ball_trap_weight": "none",
+          "yeet_trap_weight": "none",
+          "mandrake_trap_weight": "none",
+          "drop_everything_trap_weight": "none",
+          "well_done_trap_weight": "none",
+          "balloon_trap_weight": "none",
+          "slip_trap_weight": "none",
+          "swap_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "trivia",
+        "label_ar": "أسئلة وألعاب",
+        "set": {
+          "pokemon_trivia_trap_weight": "medium",
+          "custom_trivia_trap_weight": "medium",
+          "pokemon_count_trap_weight": "medium"
+        },
+        "off": {
+          "pokemon_trivia_trap_weight": "none",
+          "custom_trivia_trap_weight": "none",
+          "pokemon_count_trap_weight": "none"
+        },
+        "default": false
+      }
+    ]
+  }
 }

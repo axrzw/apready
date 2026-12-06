@@ -149,7 +149,7 @@
     {
       "key": "ending",
       "label_ar": "متى تخلص",
-      "help_ar": "",
+      "help_ar": "أي نهاية تخلّص اللعبة. «أي نهاية» أسهل. النهاية C تحتاج تسوي أشياء زيادة.",
       "default": "any_ending",
       "choices": [
         {
@@ -169,7 +169,7 @@
     {
       "key": "difficulty",
       "label_ar": "الصعوبة",
-      "help_ar": "",
+      "help_ar": "صعوبة المنطق: كم يفترض إنك تعرف حركات صعبة توصل فيها لأماكن. «سهلة» تناسب الكل.",
       "default": "normal",
       "choices": [
         {
@@ -189,7 +189,7 @@
     {
       "key": "starting_location",
       "label_ar": "وين تبدأ",
-      "help_ar": "",
+      "help_ar": "من وين تبدأ اللعبة. Brotherhood هي البداية الأصلية.",
       "default": "brotherhood",
       "advanced": true,
       "choices": [

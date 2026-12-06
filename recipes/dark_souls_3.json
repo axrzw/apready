@@ -60,7 +60,7 @@
     {
       "key": "enable_dlc",
       "label_ar": "عندي الإضافتين (Ashes of Ariandel و The Ringed City)",
-      "help_ar": "شغّله بس لو عندك الإضافتين",
+      "help_ar": "شغّله بس لو عندك الإضافتين. ما عندك؟ خله مطفي وإلا أغراضها ما تطلع لك.",
       "default": false
     },
     {
@@ -131,21 +131,21 @@
     {
       "key": "auto_equip",
       "label_ar": "يلبس الأغراض اللي توصلك لحاله",
-      "help_ar": "",
+      "help_ar": "أي سلاح أو درع يوصلك يلبسه لحاله. مريح بس أحياناً يغيّر شي تبيه.",
       "default": false,
       "advanced": true
     },
     {
       "key": "no_weapon_requirements",
       "label_ar": "بدون شروط الأسلحة",
-      "help_ar": "تقدر تستخدم أي سلاح بدون ما تحتاج القوة المطلوبة",
+      "help_ar": "تقدر تستخدم أي سلاح حتى لو ما عندك القوة أو المهارة المطلوبة.",
       "default": false,
       "advanced": true
     },
     {
       "key": "enable_ngp",
       "label_ar": "تشيكات NG+",
-      "help_ar": "",
+      "help_ar": "يضيف تشيكات أغراض NG+ (اللي ما تطلع إلا في الدورة الثانية). يطوّل كثير، خله مطفي.",
       "default": false,
       "advanced": true
     }

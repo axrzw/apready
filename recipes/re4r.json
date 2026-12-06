@@ -89,7 +89,7 @@
       "app_only": true,
       "default": false,
       "label_ar": "عندي إضافة Treasure Map: Expansion",
-      "help_ar": "شغّله بس لو عندك الإضافة",
+      "help_ar": "شغّله بس لو عندك الإضافة: 36 كنز زيادة. ما عندك؟ البرنامج يشيلها، وتضغط Patch Anyway في البرنامج.",
       "if_off": {
         "exclude_locations": [
           "T.DLC"
@@ -110,7 +110,7 @@
     "جهّز الباتش من الـ Wizard لكل سيد جديد.",
     "لا تشغّل زر Treasure Map وأنت ما عندك الإضافة: أغراضها ما تطلع لك وتعلقون."
   ],
-  "checks_count_ar": "456 check في قصة Leon (455 على Hardcore و Professional).",
+  "checks_count_ar": "456 تشيك في قصة Leon (455 على Hardcore و Professional).",
   "length": "long",
   "genres": [
     "horror",
