@@ -74,13 +74,13 @@
     {
       "key": "hexagon_quest",
       "label_ar": "هدف Hexagon Quest",
-      "help_ar": "تجمع Gold Questagons بدل النهاية العادية (أقصر)",
+      "help_ar": "بدل النهاية العادية: تجمع قطع Gold Questagon وتخلص. أقصر.",
       "default": false
     },
     {
       "key": "hexagon_goal",
       "label_ar": "كم Questagon",
-      "help_ar": "",
+      "help_ar": "لو الهدف Hexagon Quest: كم قطعة Questagon لازم تجمع.",
       "default": 20,
       "min": 1,
       "max": 100,
@@ -89,7 +89,7 @@
     {
       "key": "entrance_rando",
       "label_ar": "خلط المداخل",
-      "help_ar": "",
+      "help_ar": "كل باب ومدخل يوديك لمكان غير مكانه. ممتع بس تضيع، يبي خريطة.",
       "default": "no",
       "advanced": true,
       "choices": [
@@ -133,5 +133,18 @@
     "الخريطة تساعد كثير."
   ],
   "dl_fit": 2,
-  "dl_fit_ar": "الموت متوسط: Death Link مقبول."
+  "dl_fit_ar": "الموت متوسط: Death Link مقبول.",
+  "traps": {
+    "amount": {
+      "none": {
+        "fool_traps": "off"
+      },
+      "some": {
+        "fool_traps": "normal"
+      },
+      "lots": {
+        "fool_traps": "double"
+      }
+    }
+  }
 }

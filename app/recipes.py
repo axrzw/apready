@@ -63,10 +63,10 @@ def validate(r: dict, source: str = "") -> dict:
 # Options every Archipelago world understands. Shown under "advanced".
 COMMON_OPTIONS = [
     {"key": "progression_balancing", "label_ar": "توازن التقدم",
-     "help_ar": "كل ما زاد، تجيك أغراضك المهمة أبكر وتعلق أقل (0 لين 99)",
+     "help_ar": "كل ما زاد، أغراضك المهمة تجيك أبكر من عوالم الشباب وتعلق أقل. 50 عادي، 0 لين 99.",
      "default": 50, "min": 0, "max": 99, "advanced": True},
     {"key": "accessibility", "label_ar": "ضمان الوصول",
-     "help_ar": "full: كل الأماكن توصل لها. minimal: بس اللي يكفي تخلص اللعبة",
+     "help_ar": "full: تقدر توصل لكل الأماكن في عالمك. minimal: مضمون بس اللي يكفي تخلص، وممكن أماكن ما توصل لها أبد. خله full.",
      "default": "full", "choices": ["full", "minimal"], "advanced": True},
 ]
 
@@ -81,6 +81,69 @@ FREE_DEATHS = {"key": "free_deaths", "app_only": True, "deathlink": True, "defau
                           "(127.0.0.1...) مو عنوان الروم"}
 
 
+# Traps (owner: "an option for traps and their types, or all, or none"). Every apworld names its traps its own way,
+# so a recipe describes them in "traps": {"amount": {"none"|"some"|"lots": {option: value}},
+#   "types": [{"value", "label_ar", "set": {option: value | {"some": v, "lots": v}}, "off": {option: value},
+#              "default": bool}],  (an option "a.b" is key b inside the dict option a: The Witness trap_weights)
+#   "types_key": option}  (instead of set/off: the picked values are written as that option's list).
+# The page gets two app-only questions: «الأفخاخ» and «أنواع الأفخاخ» (advanced); apply_traps writes the options.
+TRAP_LEVELS = [{"value": "none", "label_ar": "بدون أفخاخ"}, {"value": "some", "label_ar": "شوي"},
+               {"value": "lots", "label_ar": "كثير"}]
+
+
+def trap_options(r: dict) -> list:
+    t = r.get("traps")
+    if not t:
+        return []
+    out = [{"key": "mrap_traps", "app_only": True, "label_ar": "الأفخاخ",
+            "help_ar": t.get("help_ar") or "أغراض تجيك من الشباب وتخرّب عليك شوي (تكون مكان أغراض ما لها قيمة).",
+            "default": t.get("default", "some"), "choices": [dict(c) for c in TRAP_LEVELS]}]
+    if t.get("types"):
+        out.append({"key": "mrap_trap_types", "app_only": True, "multi": True, "advanced": True,
+                    "label_ar": "أنواع الأفخاخ", "help_ar": "علّم الأنواع اللي تبيها. ولا واحد = بدون أفخاخ.",
+                    "default": [x["value"] for x in t["types"] if x.get("default", True)],
+                    "choices": [{"value": x["value"], "label_ar": x["label_ar"]} for x in t["types"]]})
+    return out
+
+
+def _put(out: dict, key: str, val):
+    if "." in key:
+        k, sub = key.split(".", 1)
+        d = out.get(k) if isinstance(out.get(k), dict) else {}
+        out[k] = dict(d, **{sub: val})
+    else:
+        out[key] = val
+
+
+def apply_traps(r: dict, chosen: dict) -> dict:
+    """The apworld options for the trap level and types the player picked."""
+    t = r.get("traps")
+    if not t:
+        return {}
+    level = chosen.get("mrap_traps", t.get("default", "some"))
+    if level not in ("none", "some", "lots"):
+        level = t.get("default", "some")
+    types = t.get("types") or []
+    picked = chosen.get("mrap_trap_types")
+    if not isinstance(picked, list):
+        picked = [x["value"] for x in types if x.get("default", True)]
+    picked = [v for v in picked if any(x["value"] == v for x in types)]
+    if types and not picked:
+        level = "none"
+    out = {}
+    for k, v in (t.get("amount", {}).get(level) or {}).items():
+        _put(out, k, v)
+    if t.get("types_key"):
+        if level != "none":
+            out[t["types_key"]] = picked
+        return out
+    for x in types:
+        on = level != "none" and x["value"] in picked
+        for k, v in (x.get("set", {}) if on else x.get("off", {})).items():
+            _put(out, k, v.get(level, v.get("some")) if isinstance(v, dict) else v)
+    return out
+
+
 def death_link_live(r: dict) -> bool:
     return bool(r.get("death_link_key", "death_link")) or bool(r.get("death_link_in_mod"))
 
@@ -90,6 +153,8 @@ def _prepare(r: dict) -> dict:
     extra = []
     if death_link_live(r) and not r.get("free_deaths_native") and "free_deaths" not in keys:
         extra.append(dict(FREE_DEATHS))
+    if r.get("traps") and "mrap_traps" not in keys:
+        extra += trap_options(r)
     r["options"] = r.get("options", []) + extra + [dict(o) for o in COMMON_OPTIONS if o["key"] not in keys]
     return r
 
@@ -246,6 +311,7 @@ def build_yaml(recipe: dict, player_name: str, chosen: dict, death_link: bool,
     if dl_key:
         values[dl_key] = death_link
     values.update(recipe.get("fixed_options", {}))
+    values.update(apply_traps(recipe, chosen))
     values.update(added)
     extra = parse_extra(extra_text)
     for k, x in added.items():  # a list typed in the advanced box adds to ours, never drops it

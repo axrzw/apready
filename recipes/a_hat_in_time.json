@@ -68,7 +68,7 @@
     {
       "key": "EndGoal",
       "label_ar": "متى تخلص",
-      "help_ar": "",
+      "help_ar": "وش تسوي عشان تخلص. Mustache Girl هو الأساسي. الباقيات تحتاج إضافتها.",
       "default": "finale",
       "choices": [
         {
@@ -95,26 +95,26 @@
     {
       "key": "EnableDLC1",
       "label_ar": "عندي إضافة Seal the Deal (The Arctic Cruise)",
-      "help_ar": "شغّله بس لو عندك الإضافة",
+      "help_ar": "شغّله بس لو عندك الإضافة: تزيد مراحل وتشيكات السفينة. ما عندك؟ خله مطفي وإلا أغراضها ما تطلع لك.",
       "default": false
     },
     {
       "key": "EnableDLC2",
       "label_ar": "عندي إضافة Nyakuza Metro",
-      "help_ar": "شغّله بس لو عندك الإضافة",
+      "help_ar": "شغّله بس لو عندك الإضافة: تزيد مراحل المترو وتشيكاته. ما عندك؟ خله مطفي.",
       "default": false
     },
     {
       "key": "EnableDeathWish",
       "label_ar": "عقود Death Wish (إضافة Seal the Deal)",
-      "help_ar": "تحديات صعبة إضافية، تحتاج الإضافة",
+      "help_ar": "تحديات صعبة زيادة (عقود Death Wish). تحتاج إضافة Seal the Deal.",
       "default": false,
       "advanced": true
     },
     {
       "key": "ActRandomizer",
       "label_ar": "خلط المراحل (Acts)",
-      "help_ar": "",
+      "help_ar": "كل لوحة في السفينة تفتح مرحلة غير مرحلتها الأصلية. «خفيف»: بعضها يتبدل وما يلخبطك. «كله»: كل المراحل تتبدل، ممتع بس يتوه.",
       "default": "light",
       "advanced": true,
       "choices": [
@@ -135,7 +135,7 @@
     {
       "key": "LogicDifficulty",
       "label_ar": "صعوبة المنطق",
-      "help_ar": "",
+      "help_ar": "كم حركات صعبة يفترض اللعبة إنك تعرفها عشان توصل لأماكن بدون الغرض المعتاد. «عادي» يناسب الكل.",
       "default": "normal",
       "advanced": true,
       "choices": [
@@ -200,5 +200,62 @@
     "الإضافات تزيد الطول كثير، خلها لجولة ثانية."
   ],
   "dl_fit": 2,
-  "dl_fit_ar": "الموت نادر، فلما يصير يضحّك وما يخرّب كثير."
+  "dl_fit_ar": "الموت نادر، فلما يصير يضحّك وما يخرّب كثير.",
+  "traps": {
+    "amount": {
+      "none": {
+        "TrapChance": 0
+      },
+      "some": {
+        "TrapChance": 15
+      },
+      "lots": {
+        "TrapChance": 40
+      }
+    },
+    "types": [
+      {
+        "value": "baby",
+        "label_ar": "أطفال في يدك (تفقد توازنك)",
+        "set": {
+          "BabyTrapWeight": {
+            "some": 40,
+            "lots": 40
+          }
+        },
+        "off": {
+          "BabyTrapWeight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "laser",
+        "label_ar": "ليزرات Snatcher",
+        "set": {
+          "LaserTrapWeight": {
+            "some": 40,
+            "lots": 40
+          }
+        },
+        "off": {
+          "LaserTrapWeight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "parade",
+        "label_ar": "بومات الفرقة تلاحقك",
+        "set": {
+          "ParadeTrapWeight": {
+            "some": 20,
+            "lots": 20
+          }
+        },
+        "off": {
+          "ParadeTrapWeight": 0
+        },
+        "default": true
+      }
+    ]
+  }
 }

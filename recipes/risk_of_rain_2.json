@@ -82,7 +82,7 @@
     {
       "key": "goal",
       "label_ar": "طريقة اللعب",
-      "help_ar": "",
+      "help_ar": "«استكشاف»: كل ماب فيه تشيكات (صناديق، مزارات)، والمابات تنفتح بأغراض. «كلاسيك»: كل كم غرض تلقطه يرسل تشيك.",
       "default": "explore",
       "choices": [
         {
@@ -98,7 +98,7 @@
     {
       "key": "victory",
       "label_ar": "متى تخلص",
-      "help_ar": "نهايات الإضافات تشغّل زر الإضافة لحالها",
+      "help_ar": "وش لازم تسوي عشان تخلص. لو اخترت نهاية إضافة، زر الإضافة يتشغّل لحاله.",
       "default": "any",
       "choices": [
         {
@@ -132,19 +132,19 @@
     {
       "key": "dlc_sotv",
       "label_ar": "عندي إضافة Survivors of the Void",
-      "help_ar": "شغّله بس لو عندك الإضافة",
+      "help_ar": "شغّله بس لو عندك الإضافة. ما عندك؟ خله مطفي.",
       "default": false
     },
     {
       "key": "dlc_sots",
       "label_ar": "عندي إضافة Seekers of the Storm",
-      "help_ar": "شغّله بس لو عندك الإضافة",
+      "help_ar": "شغّله بس لو عندك الإضافة. ما عندك؟ خله مطفي.",
       "default": false
     },
     {
       "key": "total_locations",
       "label_ar": "كم تشيك (كلاسيك)",
-      "help_ar": "لطريقة الكلاسيك بس",
+      "help_ar": "لطريقة «كلاسيك» بس: كم تشيك في الجولة. كل تشيك = كم غرض تلقطه. أكثر = أطول.",
       "default": 40,
       "min": 40,
       "max": 250,
@@ -174,5 +174,76 @@
     "الكلاسيك أسهل أول مرة."
   ],
   "dl_fit": 2,
-  "dl_fit_ar": "الموت ينهي الجولة: مع الشباب في نفس اللوبي أحلى."
+  "dl_fit_ar": "الموت ينهي الجولة: مع الشباب في نفس اللوبي أحلى.",
+  "traps": {
+    "amount": {
+      "none": {
+        "enable_trap": false
+      },
+      "some": {
+        "enable_trap": true
+      },
+      "lots": {
+        "enable_trap": true
+      }
+    },
+    "types": [
+      {
+        "value": "mountain",
+        "label_ar": "تحدي الجبل",
+        "set": {
+          "mountain_trap": {
+            "some": 5,
+            "lots": 20
+          }
+        },
+        "off": {
+          "mountain_trap": 0
+        },
+        "default": true
+      },
+      {
+        "value": "time_warp",
+        "label_ar": "الوقت يتقدم",
+        "set": {
+          "time_warp_trap": {
+            "some": 20,
+            "lots": 40
+          }
+        },
+        "off": {
+          "time_warp_trap": 0
+        },
+        "default": true
+      },
+      {
+        "value": "combat",
+        "label_ar": "وحوش زيادة",
+        "set": {
+          "combat_trap": {
+            "some": 20,
+            "lots": 40
+          }
+        },
+        "off": {
+          "combat_trap": 0
+        },
+        "default": true
+      },
+      {
+        "value": "teleport",
+        "label_ar": "ينقلك لمكان ثاني",
+        "set": {
+          "teleport_trap": {
+            "some": 20,
+            "lots": 40
+          }
+        },
+        "off": {
+          "teleport_trap": 0
+        },
+        "default": true
+      }
+    ]
+  }
 }

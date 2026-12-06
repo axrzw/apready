@@ -58,14 +58,14 @@
   "options": [
     {
       "key": "consumable_checks",
-      "label_ar": "الذخيرة والعلاج checks",
-      "help_ar": "كل ذخيرة وعشبة في الخريطة check (~450 زيادة). طفّه للعبة أقصر",
+      "label_ar": "الذخيرة والعلاج تشيكات",
+      "help_ar": "كل ذخيرة وعشبة في الخريطة تصير تشيك (تقريباً 450 زيادة). طفّه لو تبي جولة أقصر.",
       "default": true
     },
     {
       "key": "starting_weapon",
       "label_ar": "سلاح إضافي في البداية",
-      "help_ar": "",
+      "help_ar": "سلاح زيادة تبدأ فيه عشان البداية ما تكون صعبة.",
       "default": "vanilla",
       "choices": [
         {
@@ -85,7 +85,7 @@
     {
       "key": "random_enemy_health",
       "label_ar": "صحة الأعداء عشوائية",
-      "help_ar": "",
+      "help_ar": "صحة الأعداء تتغير عشوائي. «لا» = عادي، «فوضى» = ما تدري وش يجيك.",
       "default": "off",
       "choices": [
         {
@@ -113,40 +113,40 @@
     },
     {
       "key": "merchant_checks",
-      "label_ar": "checks التاجر",
-      "help_ar": "أول شراء لكل غرض من التاجر يرسل check",
+      "label_ar": "تشيكات التاجر",
+      "help_ar": "أول مرة تشتري كل غرض من التاجر ترسل تشيك.",
       "default": true,
       "advanced": true
     },
     {
       "key": "boss_checks",
-      "label_ar": "checks البوسات",
-      "help_ar": "",
+      "label_ar": "تشيكات البوسات",
+      "help_ar": "ذبح البوسات يعطيك تشيكات زيادة.",
       "default": true,
       "advanced": true
     },
     {
       "key": "shooting_gallery_checks",
-      "label_ar": "checks ميدان الرماية",
-      "help_ar": "",
+      "label_ar": "تشيكات ميدان الرماية",
+      "help_ar": "ميدان الرماية (الجوايز) يعطي تشيكات. يطوّل شوي.",
       "default": true,
       "advanced": true
     }
   ],
   "guide_ar": [
     "اضغط ▶ العب: ينفتح كلاينت RE4 UHD متصل بالروم، وتشتغل اللعبة.",
-    "ابدأ New Game على Normal أو Professional (Easy ما ينفع). كل multiworld جديد يبي New Game جديد.",
+    "ابدأ New Game على Normal أو Professional (Easy ما ينفع). كل روم جديد يبي New Game جديد.",
     "قبل ما تتحرك استنى رسالة «Save linked to this Archipelago seed» فوق يسار.",
     "لو علقت ورا باب، استخدم !hint في الكلاينت تشوف وين أغراضك."
   ],
   "checks_ar": "المفاتيح، والأسلحة اللي في الخريطة، والكنوز، والذخيرة والأعشاب، والبيزيتا، وأول شراء من التاجر، والبوسات، وميدان الرماية. ينرسل لحاله أول ما تسويه، وتطلع لك رسالة.",
   "avoid_ar": [
     "لا تلعب على Easy.",
-    "كل multiworld يبي New Game جديد.",
+    "كل روم يبي New Game جديد.",
     "لا تتحرك قبل رسالة Save linked فوق يسار.",
     "القرية والقلعة والجزيرة تتقفل وراك. لو فات شي مهم: F1 > Trainer > Area Jump."
   ],
-  "checks_count_ar": "حوالي 750 check، وحوالي 250 لو طفيت الذخيرة والعلاج.",
+  "checks_count_ar": "حوالي 750 تشيك، وحوالي 250 لو طفيت الذخيرة والعلاج.",
   "length": "long",
   "genres": [
     "horror",

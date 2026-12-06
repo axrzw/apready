@@ -62,7 +62,7 @@
     {
       "key": "difficulty",
       "label_ar": "الصعوبة",
-      "help_ar": "",
+      "help_ar": "صعوبة اللعبة نفسها (كم يضربونك وكم وحش). العادي هو الوسط.",
       "default": "medium",
       "choices": [
         {
@@ -90,25 +90,25 @@
     {
       "key": "episode1",
       "label_ar": "المراحل 1-11 (Subterranean و Outpost)",
-      "help_ar": "",
+      "help_ar": "يدخل المراحل 1 إلى 11 في الجولة.",
       "default": true
     },
     {
       "key": "episode2",
       "label_ar": "المراحل 12-20 (City)",
-      "help_ar": "",
+      "help_ar": "يدخل المراحل 12 إلى 20 (المدينة) في الجولة.",
       "default": true
     },
     {
       "key": "episode3",
       "label_ar": "المراحل 21-30 (Hell)",
-      "help_ar": "",
+      "help_ar": "يدخل المراحل 21 إلى 30 (الجحيم) في الجولة.",
       "default": true
     },
     {
       "key": "episode4",
       "label_ar": "المراحل السرية (31 و 32)",
-      "help_ar": "",
+      "help_ar": "يدخل المرحلتين السريتين 31 و 32 (Wolfenstein).",
       "default": false
     },
     {
@@ -121,7 +121,7 @@
     {
       "key": "random_monsters",
       "label_ar": "الوحوش",
-      "help_ar": "",
+      "help_ar": "«زي اللعبة»: الوحوش في أماكنها. «مخلوطة»: نفس الوحوش بس أماكنها تتغير. «عشوائية»: وحوش ثانية تطلع لك.",
       "default": "random_balanced",
       "advanced": true,
       "choices": [
@@ -146,7 +146,7 @@
     {
       "key": "flip_levels",
       "label_ar": "قلب المراحل",
-      "help_ar": "",
+      "help_ar": "يقلب المراحل يمين ويسار عشان تحس إنها جديدة.",
       "default": "vanilla",
       "advanced": true,
       "choices": [

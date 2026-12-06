@@ -62,7 +62,7 @@
     {
       "key": "goal",
       "label_ar": "متى تخلص",
-      "help_ar": "",
+      "help_ar": "وش لازم تسوي عشان تخلص. «كل المراحل» أطول، «مراحل الزعماء بس» أقصر.",
       "default": "complete_all_levels",
       "choices": [
         {
@@ -78,7 +78,7 @@
     {
       "key": "difficulty",
       "label_ar": "الصعوبة",
-      "help_ar": "",
+      "help_ar": "صعوبة اللعبة نفسها (كم يضربونك وكم وحش). العادي هو الوسط.",
       "default": "medium",
       "choices": [
         {
@@ -106,31 +106,31 @@
     {
       "key": "episode1",
       "label_ar": "الحلقة 1: City of the Damned",
-      "help_ar": "",
+      "help_ar": "يدخل مراحل الحلقة الأولى.",
       "default": true
     },
     {
       "key": "episode2",
       "label_ar": "الحلقة 2: Hell's Maw",
-      "help_ar": "",
+      "help_ar": "يدخل مراحل الحلقة الثانية.",
       "default": true
     },
     {
       "key": "episode3",
       "label_ar": "الحلقة 3: The Dome of D'Sparil",
-      "help_ar": "",
+      "help_ar": "يدخل مراحل الحلقة الثالثة.",
       "default": true
     },
     {
       "key": "episode4",
       "label_ar": "الحلقة 4: The Ossuary",
-      "help_ar": "",
+      "help_ar": "الحلقة الرابعة (من نسخة Shadow of the Serpent Riders).",
       "default": false
     },
     {
       "key": "episode5",
       "label_ar": "الحلقة 5: The Stagnant Demesne",
-      "help_ar": "",
+      "help_ar": "الحلقة الخامسة (من نسخة Shadow of the Serpent Riders).",
       "default": false
     },
     {

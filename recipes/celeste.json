@@ -69,7 +69,7 @@
     {
       "key": "goal_area",
       "label_ar": "متى تخلص",
-      "help_ar": "",
+      "help_ar": "أي مرحلة تخلّصها عشان تفوز. The Summit (A) هي النهاية العادية.",
       "default": "the_summit_a",
       "choices": [
         {
@@ -113,7 +113,7 @@
     {
       "key": "total_strawberries",
       "label_ar": "كم فراولة في اللعبة",
-      "help_ar": "",
+      "help_ar": "كم فراولة تكون موجودة كتشيكات في اللعبة.",
       "default": 50,
       "min": 0,
       "max": 202
@@ -121,7 +121,7 @@
     {
       "key": "strawberries_required_percentage",
       "label_ar": "كم بالمية من الفراولة تحتاج عشان تخلص",
-      "help_ar": "",
+      "help_ar": "كم بالمية منها لازم تجمع قبل ما تقدر تفتح مرحلة الهدف. 0 = ما تحتاج فراولة.",
       "default": 80,
       "min": 0,
       "max": 100
@@ -129,21 +129,21 @@
     {
       "key": "include_core",
       "label_ar": "المرحلة 8 (Core)",
-      "help_ar": "",
+      "help_ar": "يدخل المرحلة 8 (Core) في الجولة. صعبة شوي.",
       "default": false,
       "advanced": true
     },
     {
       "key": "include_b_sides",
       "label_ar": "مراحل B-Side",
-      "help_ar": "",
+      "help_ar": "يدخل مراحل B-Side: نسخ أصعب من كل مرحلة. للي يعرف Celeste زين.",
       "default": false,
       "advanced": true
     },
     {
       "key": "include_c_sides",
       "label_ar": "مراحل C-Side",
-      "help_ar": "",
+      "help_ar": "يدخل مراحل C-Side: أصعب شي في اللعبة.",
       "default": false,
       "advanced": true
     },
@@ -188,5 +188,152 @@
     "standalone",
     "epic"
   ],
-  "exe": "Celeste.exe"
+  "exe": "Celeste.exe",
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_fill_percentage": 0
+      },
+      "some": {
+        "trap_fill_percentage": 15
+      },
+      "lots": {
+        "trap_fill_percentage": 40
+      }
+    },
+    "types": [
+      {
+        "value": "bald",
+        "label_ar": "صلعة",
+        "set": {
+          "bald_trap_weight": "medium"
+        },
+        "off": {
+          "bald_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "literature",
+        "label_ar": "نص تقراه",
+        "set": {
+          "literature_trap_weight": "medium"
+        },
+        "off": {
+          "literature_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "stun",
+        "label_ar": "تجمّد لحظة",
+        "set": {
+          "stun_trap_weight": "medium"
+        },
+        "off": {
+          "stun_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "invisible",
+        "label_ar": "تختفي",
+        "set": {
+          "invisible_trap_weight": "medium"
+        },
+        "off": {
+          "invisible_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "fast",
+        "label_ar": "كل شي أسرع",
+        "set": {
+          "fast_trap_weight": "medium"
+        },
+        "off": {
+          "fast_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "slow",
+        "label_ar": "كل شي أبطأ",
+        "set": {
+          "slow_trap_weight": "medium"
+        },
+        "off": {
+          "slow_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "ice",
+        "label_ar": "أرض ثلج",
+        "set": {
+          "ice_trap_weight": "medium"
+        },
+        "off": {
+          "ice_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "reverse",
+        "label_ar": "التحكم معكوس",
+        "set": {
+          "reverse_trap_weight": "medium"
+        },
+        "off": {
+          "reverse_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "screen_flip",
+        "label_ar": "الشاشة مقلوبة",
+        "set": {
+          "screen_flip_trap_weight": "medium"
+        },
+        "off": {
+          "screen_flip_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "laughter",
+        "label_ar": "ضحك",
+        "set": {
+          "laughter_trap_weight": "medium"
+        },
+        "off": {
+          "laughter_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "hiccup",
+        "label_ar": "فواق (تنط لحالك)",
+        "set": {
+          "hiccup_trap_weight": "medium"
+        },
+        "off": {
+          "hiccup_trap_weight": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "zoom",
+        "label_ar": "زوم",
+        "set": {
+          "zoom_trap_weight": "medium"
+        },
+        "off": {
+          "zoom_trap_weight": "none"
+        },
+        "default": true
+      }
+    ]
+  }
 }

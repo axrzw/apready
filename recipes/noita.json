@@ -49,7 +49,7 @@
     {
       "key": "victory_condition",
       "label_ar": "متى تخلص",
-      "help_ar": "",
+      "help_ar": "وش لازم تسوي عشان تخلص. «الزعيم الأخير» هو الأساسي، والـ Orbs أطول وأصعب.",
       "default": "greed_ending",
       "choices": [
         {
@@ -69,7 +69,7 @@
     {
       "key": "path_option",
       "label_ar": "وين تكون التشيكات",
-      "help_ar": "",
+      "help_ar": "وين تكون التشيكات: الطريق الرئيسي بس (أقصر)، أو تشمل الأماكن الجانبية، أو العالم كله (طويل جداً).",
       "default": "side_path",
       "choices": [
         {
@@ -87,16 +87,9 @@
       ]
     },
     {
-      "key": "bad_effects",
-      "label_ar": "فخاخ",
-      "help_ar": "أغراض سيئة تجيك من الشباب",
-      "default": true,
-      "advanced": true
-    },
-    {
       "key": "orbs_as_checks",
       "label_ar": "الـ Orbs تشيكات",
-      "help_ar": "",
+      "help_ar": "الكرات (Orbs) اللي تلقاها تصير تشيكات. «لا» = عادي.",
       "default": "no_orbs",
       "advanced": true,
       "choices": [
@@ -121,7 +114,7 @@
     {
       "key": "bosses_as_checks",
       "label_ar": "الزعماء تشيكات",
-      "help_ar": "",
+      "help_ar": "ذبح الزعماء في العالم يعطيك تشيكات. «لا» = الزعماء عادي.",
       "default": "no_bosses",
       "advanced": true,
       "choices": [
@@ -178,5 +171,19 @@
     "steam",
     "standalone"
   ],
-  "exe": "noita.exe"
+  "exe": "noita.exe",
+  "traps": {
+    "amount": {
+      "none": {
+        "bad_effects": false
+      },
+      "some": {
+        "bad_effects": true
+      },
+      "lots": {
+        "bad_effects": true
+      }
+    },
+    "help_ar": "أشياء سيئة تصير في عالم Noita (نفس الشي في «شوي» و«كثير»)."
+  }
 }

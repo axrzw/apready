@@ -68,7 +68,7 @@
     {
       "key": "difficulty",
       "label_ar": "الصعوبة",
-      "help_ar": "لو اخترت صعوبة، لازم تلعب عليها وإلا ما تنحسب الـ checks",
+      "help_ar": "لو اخترت صعوبة، لازم تلعب عليها وإلا ما تنحسب التشيكات",
       "default": "any",
       "choices": [
         {
@@ -96,7 +96,7 @@
     {
       "key": "goal",
       "label_ar": "الهدف",
-      "help_ar": "وش لازم تسوي عشان تخلص",
+      "help_ar": "وش لازم تسوي عشان تخلص. «Dimitrescu بس» أقصر.",
       "default": "game_ending",
       "choices": [
         {
@@ -118,15 +118,15 @@
     "أول مرة: اضغط «جهّز اللعبة»، وينفتح لانشر RE Village. في تبويب Setup اختر English واضغط Install / update (واللعبة مقفلة).",
     "اضغط ▶ العب: البرنامج يكتب الاتصال داخل اللعبة، واللعبة تتصل لحالها.",
     "ابدأ New Game بنفس الصعوبة اللي اخترتها هنا. الـ DLC ما ينفع.",
-    "Insert يفتح قائمة المود (الـ checks والتلميحات والمساعدة)."
+    "Insert يفتح قائمة المود (التشيكات والتلميحات والمساعدة)."
   ],
   "checks_ar": "الأغراض في الخريطة، ومشتريات الـ Duke ووجباته، والصيد، وجوائز البوسات. ينرسل لحاله أول ما تسويه، وتطلع لك رسالة.",
   "avoid_ar": [
-    "العب على الصعوبة اللي اخترتها هنا، وإلا ما ينحسب ولا check.",
+    "العب على الصعوبة اللي اخترتها هنا، وإلا ما ينحسب ولا تشيك.",
     "ابدأ New Game. الـ DLC ما ينفع.",
     "لو غرض ناقص: قائمة Insert > Help > Give back all received items."
   ],
-  "checks_count_ar": "حوالي 500 check.",
+  "checks_count_ar": "حوالي 500 تشيك.",
   "length": "medium",
   "genres": [
     "horror",
@@ -137,5 +137,75 @@
     "تحتاج تركب من البرنامج حقها أول مرة."
   ],
   "dl_fit": 2,
-  "dl_fit_ar": "الموت متوقع بس مو كثير."
+  "dl_fit_ar": "الموت متوقع بس مو كثير.",
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_count": 0
+      },
+      "some": {
+        "trap_count": 6
+      },
+      "lots": {
+        "trap_count": 15
+      }
+    },
+    "types": [
+      {
+        "value": "bankrupt",
+        "label_ar": "تخسر 1000 Lei",
+        "set": {
+          "trap_bankrupt_weight": 5
+        },
+        "off": {
+          "trap_bankrupt_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "screamer",
+        "label_ar": "صرخة Bela",
+        "set": {
+          "trap_screamer_weight": 5
+        },
+        "off": {
+          "trap_screamer_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "jam",
+        "label_ar": "ما تقدر تطلع سلاح 15 ثانية",
+        "set": {
+          "trap_jam_weight": 5
+        },
+        "off": {
+          "trap_jam_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "damage",
+        "label_ar": "تخسر 30% من دمك (ما تقتل)",
+        "set": {
+          "trap_damage_weight": 5
+        },
+        "off": {
+          "trap_damage_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "empty_mag",
+        "label_ar": "مخزنك يفضى",
+        "set": {
+          "trap_empty_mag_weight": 5
+        },
+        "off": {
+          "trap_empty_mag_weight": 0
+        },
+        "default": true
+      }
+    ]
+  }
 }

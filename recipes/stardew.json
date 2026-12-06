@@ -68,7 +68,7 @@
     {
       "key": "goal",
       "label_ar": "الهدف",
-      "help_ar": "وش لازم تسوي عشان تخلص",
+      "help_ar": "وش لازم تسوي عشان تخلص. «آخر المنجم» أقصرها، و Perfection أطول شي.",
       "default": "community_center",
       "choices": [
         {
@@ -106,7 +106,7 @@
   ],
   "checks_ar": "الحزم (Bundles)، والمهمات، والمهارات، والمتحف، والمحلات، وأشياء ثانية حسب الخيارات. ينرسل لحاله أول ما تسويه، وتطلع لك رسالة.",
   "avoid_ar": [
-    "سوّ مزرعة جديدة لكل multiworld.",
+    "سوّ مزرعة جديدة لكل روم.",
     "لا تشغّل مودات ثانية مو مدعومة.",
     "شغّلها من زر العب (مع SMAPI)."
   ],
@@ -127,5 +127,18 @@
     "steam",
     "standalone"
   ],
-  "exe": "Stardew Valley.exe"
+  "exe": "Stardew Valley.exe",
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_difficulty": "no_traps"
+      },
+      "some": {
+        "trap_difficulty": "easy"
+      },
+      "lots": {
+        "trap_difficulty": "hard"
+      }
+    }
+  }
 }

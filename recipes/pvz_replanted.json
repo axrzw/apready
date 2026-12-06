@@ -70,7 +70,7 @@
     {
       "key": "adventure_levels_goal",
       "label_ar": "متى تخلص: كم مرحلة Adventure",
-      "help_ar": "",
+      "help_ar": "كم مرحلة من وضع Adventure لازم تخلّص عشان تفوز.",
       "default": 49,
       "min": 0,
       "max": 49
@@ -78,13 +78,13 @@
     {
       "key": "fast_goal",
       "label_ar": "هدف سريع",
-      "help_ar": "",
+      "help_ar": "يقصّر الهدف: تخلص أسرع بمراحل أقل.",
       "default": false
     },
     {
       "key": "minigame_levels",
       "label_ar": "Mini-games",
-      "help_ar": "",
+      "help_ar": "هل الـ Mini-games تدخل الجولة، وكيف تنفتح: بالترتيب، عشوائي، مفتوحة، أو بأغراض.",
       "default": "randomised_order",
       "advanced": true,
       "choices": [
@@ -113,7 +113,7 @@
     {
       "key": "puzzle_levels",
       "label_ar": "Puzzle",
-      "help_ar": "",
+      "help_ar": "هل مراحل الألغاز تدخل الجولة، وكيف تنفتح.",
       "default": "randomised_order",
       "advanced": true,
       "choices": [
@@ -142,7 +142,7 @@
     {
       "key": "survival_levels",
       "label_ar": "Survival",
-      "help_ar": "",
+      "help_ar": "هل مراحل الصمود (Survival) تدخل الجولة، وكيف تنفتح.",
       "default": "randomised_order",
       "advanced": true,
       "choices": [
@@ -188,5 +188,174 @@
     "النباتات تنفتح بأغراض: أول المراحل محدودة، عادي."
   ],
   "dl_fit": 2,
-  "dl_fit_ar": "تخسر مرحلة = موتة. خفيف."
+  "dl_fit_ar": "تخسر مرحلة = موتة. خفيف.",
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_percentage": 0
+      },
+      "some": {
+        "trap_percentage": 10
+      },
+      "lots": {
+        "trap_percentage": 30
+      }
+    },
+    "types": [
+      {
+        "value": "mower_deploy",
+        "label_ar": "جزازات العشب تنطلق",
+        "set": {
+          "mower_deploy_trap_weight": 50
+        },
+        "off": {
+          "mower_deploy_trap_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "seed_packet_cooldown",
+        "label_ar": "البذور تبرد",
+        "set": {
+          "seed_packet_cooldown_trap_weight": 50
+        },
+        "off": {
+          "seed_packet_cooldown_trap_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "zombie_ambush",
+        "label_ar": "كمين زومبي",
+        "set": {
+          "zombie_ambush_trap_weight": 50
+        },
+        "off": {
+          "zombie_ambush_trap_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "zombie_shuffle",
+        "label_ar": "الزومبي يغيرون الصف",
+        "set": {
+          "zombie_shuffle_trap_weight": 50
+        },
+        "off": {
+          "zombie_shuffle_trap_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "zombie_caffeine",
+        "label_ar": "زومبي أسرع",
+        "set": {
+          "zombie_caffeine_trap_weight": 50
+        },
+        "off": {
+          "zombie_caffeine_trap_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "zombie_growth_serum",
+        "label_ar": "زومبي أقوى",
+        "set": {
+          "zombie_growth_serum_trap_weight": 50
+        },
+        "off": {
+          "zombie_growth_serum_trap_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "invisighoul",
+        "label_ar": "زومبي مخفيين",
+        "set": {
+          "invisighoul_trap_weight": 50
+        },
+        "off": {
+          "invisighoul_trap_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "rv",
+        "label_ar": "كرفان يطيح على نباتاتك",
+        "set": {
+          "rv_trap_weight": 50
+        },
+        "off": {
+          "rv_trap_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "crater",
+        "label_ar": "حفر في الحديقة",
+        "set": {
+          "crater_trap_weight": 50
+        },
+        "off": {
+          "crater_trap_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "ladder",
+        "label_ar": "سلالم على النباتات",
+        "set": {
+          "ladder_trap_weight": 50
+        },
+        "off": {
+          "ladder_trap_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "lawn_flip",
+        "label_ar": "الحديقة تنقلب",
+        "set": {
+          "lawn_flip_trap_weight": 50
+        },
+        "off": {
+          "lawn_flip_trap_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "lawn_randomiser",
+        "label_ar": "نباتاتك تتغير",
+        "set": {
+          "lawn_randomiser_trap_weight": 50
+        },
+        "off": {
+          "lawn_randomiser_trap_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "seed_bank_randomiser",
+        "label_ar": "بذورك تتغير",
+        "set": {
+          "seed_bank_randomiser_trap_weight": 50
+        },
+        "off": {
+          "seed_bank_randomiser_trap_weight": 0
+        },
+        "default": true
+      },
+      {
+        "value": "paranoia",
+        "label_ar": "موسيقى Jack-in-the-Box",
+        "set": {
+          "paranoia_trap_weight": 50
+        },
+        "off": {
+          "paranoia_trap_weight": 0
+        },
+        "default": true
+      }
+    ]
+  }
 }

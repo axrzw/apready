@@ -116,7 +116,7 @@
     {
       "key": "Goal",
       "label_ar": "متى تخلص",
-      "help_ar": "",
+      "help_ar": "وش لازم تسوي عشان تخلص. «أي نهاية» أسهل. Godhome و Pantheon أصعب بكثير.",
       "default": "any",
       "choices": [
         {
@@ -152,7 +152,7 @@
     {
       "key": "WhitePalace",
       "label_ar": "White Palace",
-      "help_ar": "",
+      "help_ar": "White Palace مرحلة منصات صعبة. «بدونه» يشيل تشيكاتها كلها، أريح للأغلب.",
       "default": "exclude",
       "advanced": true,
       "choices": [
@@ -177,7 +177,7 @@
     {
       "key": "DeathLinkShade",
       "label_ar": "الشبح (Shade) لما تموت بالـ Death Link",
-      "help_ar": "",
+      "help_ar": "لما تموت بسبب الشباب، هل يطلع لك الشبح (Shade) اللي ياخذ فلوسك؟",
       "default": "shade",
       "deathlink": true,
       "choices": [

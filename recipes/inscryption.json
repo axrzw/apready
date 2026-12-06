@@ -41,7 +41,7 @@
     {
       "key": "goal",
       "label_ar": "متى تخلص",
-      "help_ar": "",
+      "help_ar": "«الفصل الأول بس» أقصر شي. القصة كاملة طويلة.",
       "default": "full_story_in_order",
       "choices": [
         {
@@ -61,13 +61,13 @@
     {
       "key": "skip_tutorial",
       "label_ar": "تخطي التعليم",
-      "help_ar": "",
+      "help_ar": "يتخطى التعليم في أول اللعبة.",
       "default": true
     },
     {
       "key": "randomize_deck",
       "label_ar": "خلط الكروت",
-      "help_ar": "",
+      "help_ar": "تتبدل كروتك. «بداية الدورة بس» أخف.",
       "default": "disable",
       "advanced": true,
       "choices": [
@@ -92,7 +92,7 @@
     {
       "key": "act1_death_link_behaviour",
       "label_ar": "وش تحسب موتة في الفصل الأول",
-      "help_ar": "",
+      "help_ar": "في الفصل الأول، وش يعتبر موت يرسل للشباب.",
       "default": "sacrificed",
       "deathlink": true,
       "choices": [

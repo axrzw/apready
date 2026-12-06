@@ -68,7 +68,7 @@
     {
       "key": "goal",
       "label_ar": "متى تخلص: البوسات اللي لازم تقتلهم",
-      "help_ar": "تقدر تختار أكثر من وحدة. بوسات الـ DLC تشغّل زر الإضافة لحالها",
+      "help_ar": "أي بوسات لازم تذبحها عشان تخلص. تقدر تختار أكثر من واحد. بوسات الإضافة تشغّل زر الإضافة لحالها.",
       "multi": true,
       "default": [
         "Final Boss"
@@ -190,7 +190,7 @@
     {
       "key": "enable_dlc",
       "label_ar": "عندي إضافة Shadow of the Erdtree",
-      "help_ar": "شغّله بس لو عندك الإضافة",
+      "help_ar": "شغّله بس لو عندك Shadow of the Erdtree. ما عندك؟ خله مطفي وإلا أغراضها ما تطلع لك.",
       "default": false
     },
     {
@@ -202,13 +202,13 @@
     {
       "key": "enemy_rando",
       "label_ar": "خلط الأعداء",
-      "help_ar": "",
+      "help_ar": "الأعداء والبوسات يتبدلون أماكنهم. البوس اللي يطلع مكان بوس يعطيك نفس الغرض.",
       "default": true
     },
     {
       "key": "world_logic",
       "label_ar": "فتح المناطق",
-      "help_ar": "open_world يحتاج المستضيف يسمح فيه",
+      "help_ar": "«كل منطقة تحتاج غرض»: تنفتح المناطق وحدة وحدة بأغراض. «عالم مفتوح»: كل شي مفتوح من البداية، بس Archipelago يرجّعها لحاله للأولى إلا لو المستضيف سمح فيها في إعدادات Archipelago عنده. خلها على الأولى.",
       "default": "region_lock",
       "advanced": true,
       "choices": [
@@ -235,5 +235,90 @@
     "علقتوا؟ صفحة الروم تعطيكم هنتات مجانية تقول وين الأغراض المهمة."
   ],
   "dl_fit": 2,
-  "dl_fit_ar": "تموت كثير، فاستخدم موتات مجانية. بدونها يتعب الشباب."
+  "dl_fit_ar": "تموت كثير، فاستخدم موتات مجانية. بدونها يتعب الشباب.",
+  "traps": {
+    "amount": {
+      "none": {
+        "total_trap_count": 0
+      },
+      "some": {
+        "total_trap_count": 20
+      },
+      "lots": {
+        "total_trap_count": 60
+      }
+    },
+    "types": [
+      {
+        "value": "status",
+        "label_ar": "حالة عشوائية (سم، نزيف...)",
+        "set": {
+          "status_trap_chance": {
+            "some": "med",
+            "lots": "high"
+          }
+        },
+        "off": {
+          "status_trap_chance": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "blindness",
+        "label_ar": "عمى شوي",
+        "set": {
+          "blindness_trap_chance": {
+            "some": "med",
+            "lots": "high"
+          }
+        },
+        "off": {
+          "blindness_trap_chance": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "blizzard",
+        "label_ar": "عاصفة ثلج",
+        "set": {
+          "blizzard_trap_chance": {
+            "some": "med",
+            "lots": "high"
+          }
+        },
+        "off": {
+          "blizzard_trap_chance": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "heavy",
+        "label_ar": "حمل ثقيل لين تموت",
+        "set": {
+          "heavy_trap_chance": {
+            "some": "med",
+            "lots": "high"
+          }
+        },
+        "off": {
+          "heavy_trap_chance": "none"
+        },
+        "default": true
+      },
+      {
+        "value": "ngplus",
+        "label_ar": "NG+ لين تموت (صعب)",
+        "set": {
+          "ngplus_trap_chance": {
+            "some": "med",
+            "lots": "high"
+          }
+        },
+        "off": {
+          "ngplus_trap_chance": "none"
+        },
+        "default": false
+      }
+    ]
+  }
 }

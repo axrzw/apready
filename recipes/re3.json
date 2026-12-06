@@ -82,14 +82,14 @@
     {
       "key": "allow_missable_locations",
       "label_ar": "أماكن تفوت",
-      "help_ar": "لو إيه، ممكن ينحط شي مهم في مكان ما ترجع له",
+      "help_ar": "لو شغّال: ممكن ينحط غرض مهم في مكان ما تقدر ترجع له بعد ما تعدّيه. خله مطفي.",
       "default": false,
       "advanced": true
     },
     {
       "key": "allow_progression_in_nest",
       "label_ar": "أغراض مهمة في NEST",
-      "help_ar": "لو لا، أقل انتظار في آخر اللعبة",
+      "help_ar": "لو مطفي: ما ينحط أي غرض مهم في NEST، آخر منطقة في اللعبة. كذا الشباب ما ينتظرونك لين الآخر.",
       "default": false,
       "advanced": true
     }
@@ -127,5 +127,59 @@
     "الخريطة تبيّن وين الأغراض."
   ],
   "dl_fit": 2,
-  "dl_fit_ar": "الموت متوقع بس مو كثير."
+  "dl_fit_ar": "الموت متوقع بس مو كثير.",
+  "traps": {
+    "amount": {
+      "none": {},
+      "some": {},
+      "lots": {}
+    },
+    "types": [
+      {
+        "value": "damage",
+        "label_ar": "ضربة (ما تقتل)",
+        "set": {
+          "add_damage_traps": "true",
+          "damage_trap_count": {
+            "some": 5,
+            "lots": 15
+          }
+        },
+        "off": {
+          "add_damage_traps": "false"
+        },
+        "default": true
+      },
+      {
+        "value": "parasite",
+        "label_ar": "طفيليات",
+        "set": {
+          "add_parasite_traps": "true",
+          "parasite_trap_count": {
+            "some": 5,
+            "lots": 15
+          }
+        },
+        "off": {
+          "add_parasite_traps": "false"
+        },
+        "default": true
+      },
+      {
+        "value": "puke",
+        "label_ar": "تستفرغ",
+        "set": {
+          "add_puke_traps": "true",
+          "puke_trap_count": {
+            "some": 5,
+            "lots": 15
+          }
+        },
+        "off": {
+          "add_puke_traps": "false"
+        },
+        "default": true
+      }
+    ]
+  }
 }

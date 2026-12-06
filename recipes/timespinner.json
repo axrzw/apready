@@ -45,19 +45,19 @@
     {
       "key": "inverted",
       "label_ar": "تبدأ في الماضي (Inverted)",
-      "help_ar": "",
+      "help_ar": "تبدأ في الماضي بدل الحاضر: البداية تختلف.",
       "default": false
     },
     {
       "key": "start_with_jewelry_box",
       "label_ar": "تبدأ مع Jewelry Box",
-      "help_ar": "",
+      "help_ar": "تبدأ ومعك Jewelry Box: تلبس أشياء زيادة من البداية.",
       "default": false
     },
     {
       "key": "boss_rando",
       "label_ar": "خلط الزعماء",
-      "help_ar": "",
+      "help_ar": "الزعماء يتبدلون. «قوتها على قد المكان» أعدل.",
       "default": "off",
       "advanced": true,
       "choices": [
@@ -78,7 +78,7 @@
     {
       "key": "enemy_rando",
       "label_ar": "خلط الأعداء",
-      "help_ar": "",
+      "help_ar": "الأعداء يتبدلون. «قوتها على قد المكان» أعدل.",
       "default": "off",
       "advanced": true,
       "choices": [
@@ -99,7 +99,7 @@
     {
       "key": "lore_checks",
       "label_ar": "الذكريات والمذكرات تشيكات",
-      "help_ar": "",
+      "help_ar": "قراءة الذكريات والمذكرات تصير تشيكات.",
       "default": false,
       "advanced": true
     }
@@ -130,5 +130,57 @@
     "steam",
     "standalone"
   ],
-  "exe": "Timespinner.exe"
+  "exe": "Timespinner.exe",
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_chance": 0
+      },
+      "some": {
+        "trap_chance": 10
+      },
+      "lots": {
+        "trap_chance": 30
+      }
+    },
+    "types_key": "traps",
+    "types": [
+      {
+        "value": "Meteor Sparrow Trap",
+        "label_ar": "عصافير نيزك"
+      },
+      {
+        "value": "Poison Trap",
+        "label_ar": "سم"
+      },
+      {
+        "value": "Chaos Trap",
+        "label_ar": "فوضى"
+      },
+      {
+        "value": "Neurotoxin Trap",
+        "label_ar": "سم أعصاب"
+      },
+      {
+        "value": "Bee Trap",
+        "label_ar": "نحل"
+      },
+      {
+        "value": "Throw Stun Trap",
+        "label_ar": "رمية تدوّخ"
+      },
+      {
+        "value": "Spider Trap",
+        "label_ar": "عناكب"
+      },
+      {
+        "value": "Lights Out Trap",
+        "label_ar": "الأنوار تطفى"
+      },
+      {
+        "value": "Palm Punch Trap",
+        "label_ar": "كف"
+      }
+    ]
+  }
 }

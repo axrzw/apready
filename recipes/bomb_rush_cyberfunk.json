@@ -42,7 +42,7 @@
     {
       "key": "starting_movestyle",
       "label_ar": "تبدأ بـ",
-      "help_ar": "",
+      "help_ar": "وش تتحرك فيه من البداية. الباقي يجيك أغراض.",
       "default": "bmx",
       "choices": [
         {
@@ -62,13 +62,13 @@
     {
       "key": "skip_intro",
       "label_ar": "تخطي البداية (هروب مركز الشرطة)",
-      "help_ar": "",
+      "help_ar": "يتخطى البداية (الهروب من مركز الشرطة) وتبدأ على طول.",
       "default": true
     },
     {
       "key": "logic",
       "label_ar": "المنطق",
-      "help_ar": "",
+      "help_ar": "«بدون قلتشات» أأمن: ما يطلب منك حركات غريبة توصل فيها لأماكن.",
       "default": "glitchless",
       "advanced": true,
       "choices": [
@@ -85,7 +85,7 @@
     {
       "key": "score_difficulty",
       "label_ar": "صعوبة تحديات النقاط",
-      "help_ar": "",
+      "help_ar": "تحديات النقاط في اللعبة: كم نقاط تحتاج عشان تاخذ التشيك. «عادية» أسهل.",
       "default": "normal",
       "advanced": true,
       "choices": [

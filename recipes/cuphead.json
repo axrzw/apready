@@ -76,7 +76,7 @@
     {
       "key": "mode",
       "label_ar": "متى تخلص",
-      "help_ar": "نهايات الإضافة تشغّل زر الإضافة لحالها",
+      "help_ar": "وش لازم تسوي عشان تخلص. لو اخترت نهاية الإضافة، زر الإضافة يتشغّل لحاله.",
       "default": "beat_devil",
       "choices": [
         {
@@ -124,13 +124,13 @@
     {
       "key": "use_dlc",
       "label_ar": "عندي إضافة The Delicious Last Course",
-      "help_ar": "شغّله بس لو عندك الإضافة",
+      "help_ar": "شغّله بس لو عندك الإضافة: تزيد الجزيرة الجديدة وبوساتها. ما عندك؟ خله مطفي وإلا أغراضها ما تطلع لك.",
       "default": false
     },
     {
       "key": "dlc_chalice",
       "label_ar": "Ms. Chalice (الإضافة)",
-      "help_ar": "كيف تحصل على الكعكة اللي تخليك تلعب Ms. Chalice",
+      "help_ar": "كيف تحصل على الكعكة اللي تخليك تلعب Ms. Chalice (من الإضافة).",
       "advanced": true,
       "default": "randomized",
       "choices": [
@@ -155,7 +155,7 @@
     {
       "key": "dlc_kingsleap",
       "label_ar": "The King's Leap (الإضافة)",
-      "help_ar": "مراحل الشطرنج",
+      "help_ar": "The King's Leap: مراحل الشطرنج في الإضافة. «بدون The Gauntlet» يشيل المرحلة الأخيرة الصعبة.",
       "advanced": true,
       "default": "exclude_gauntlet",
       "choices": [

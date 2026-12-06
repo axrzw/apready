@@ -54,7 +54,7 @@
     {
       "key": "goal",
       "label_ar": "متى تخلص",
-      "help_ar": "",
+      "help_ar": "وش لازم تسوي عشان تخلص. «تطلع بالصاروخ» هو نهاية اللعبة وأطولها.",
       "default": "launch",
       "choices": [
         {
@@ -78,7 +78,7 @@
     {
       "key": "swim_rule",
       "label_ar": "قد إيش تسبح بعمق",
-      "help_ar": "يحدد الأعماق اللي ممكن يطلب منك توصلها",
+      "help_ar": "لين أي عمق ممكن يطلب منك تسبح بدون مركبة. أعمق = أصعب.",
       "default": "easy",
       "advanced": true,
       "choices": [
@@ -111,7 +111,7 @@
     {
       "key": "free_samples",
       "label_ar": "تجيك نسخة مع كل مخطط",
-      "help_ar": "لما يوصلك مخطط (blueprint) يجيك الغرض نفسه بعد",
+      "help_ar": "لما يوصلك مخطط (Blueprint) من الشباب، يجيك معه الغرض نفسه جاهز وما تحتاج تصنعه.",
       "default": false,
       "advanced": true
     }

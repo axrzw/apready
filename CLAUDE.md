@@ -164,6 +164,11 @@ options[]        {key, label_ar, help_ar, default, choices?|min/max, advanced?}
                  A choice can carry `yaml` {apworld option: value}: written as is when picked (enemy shuffle modes).
                  A choice can carry `sets` {key: value}: picking it switches that option too (in the page
                  and in `effective_options`; Terraria's Calamity goals set calamity: true).
+traps{}          «الأفخاخ» (none/some/lots, app-only, default some) + «أنواع الأفخاخ» (advanced multi), made by
+                 `recipes.trap_options` and written by `apply_traps` (before the advanced box, which still wins):
+                 {"amount": {level: {option: value}}, "types": [{value, label_ar, set {option: v | {"some","lots"}},
+                 off {option: v}, default}], "types_key": option for OptionSet/List traps}; "a.b" = key b in dict
+                 option a (Witness trap_weights). No type picked = no traps. 24 games; every key checked in its apworld.
 not_equal [[a, b]] options the apworld refuses to see equal (Hitman goal/starting level): `a` moves.
 fix_if [{"if": {key: [values]}, "set": {...}}] combinations the apworld refuses (DST boss goal + no caves).
 build_yaml cleans every value (`clean_value`): numbers into min/max (empty = default), choices from the
@@ -378,6 +383,7 @@ Connect writes [ap] host/slot/password in C:/NRAP/flags.toml (host is host:port,
 the player presses Launch. Option names checked in the v0.8.19 apworld. Defaults: goal count 3, no DLC/Everdark,
 Death Link percent 50.
 
+### Games from the Archipelago games sheet still to add
 Hades (Polycosmos needs ModImporter + ModUtil + StyxScribe + Python and a file picker every
 run), ULTRAKILL (Thunderstore packages exist; check them), Supermarket Simulator (BepInEx 6 bleeding-edge build is not on
 GitHub releases), Silksong (.rar release), WEBFISHING (GDWeave, not BepInEx), TF2 MvM (server plugin), Deep Rock Galactic (mod.io).
