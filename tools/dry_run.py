@@ -94,6 +94,12 @@ def main(argv):
             Path(cmd[cmd.index("--game-path") + 1], "StardewModdingAPI.exe").write_text("")
         if "mod_loader_setup.gd" in " ".join(map(str, cmd)):
             Path(cmd[0]).with_name("Buckshot Roulette-vanilla.exe").write_text("")
+        if str(cmd[0]) == "msiexec":  # an MSI with INSTALLFOLDER=<dir>: what it installs (Nightreign's nrap.exe)
+            for a in cmd:
+                if str(a).startswith("INSTALLFOLDER="):
+                    d = Path(str(a).split("=", 1)[1].replace(chr(92), "/").rstrip("/"))
+                    d.mkdir(parents=True, exist_ok=True)
+                    (d / "nrap.exe").write_text("")
         if str(cmd[0]).endswith("MiniInstaller-win64.exe"):  # Everest's installer leaves everest-lib behind
             Path(cmd[0]).with_name("everest-lib").mkdir(exist_ok=True)
 
