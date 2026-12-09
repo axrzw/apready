@@ -134,3 +134,21 @@ locations are kept out of early spheres with progression balancing.
   `AFldBossBattleScript`; `ABtlActor::IsBoss()`. Tartarus: `AFldDungeonControlActor` (SetNextFieldFloor).
   0.2.0 logs when a rank-up screen / link-points screen / boss battle script object is created (NotifyOnNewObject).
   Fallback for the apworld if a link's arcana can't be read: count rank-up screens ("Social Link rank-up #N").
+
+## Reading the game without more test sessions (Dec 2026, owner: "too hard to set up each test")
+Source: rirurin's open P3R modding repos (rirurin/p3rpc.nativetypes `Xrd777.cs`, rirurin/p3rpc.slplus
+`SocialLink/*.cs`). No LICENSE file in either: don't copy their code; use the facts, or depend on their published
+Reloaded-II library mods. Their field offsets are from an older build (UGlobalWork::pCommunityWork 0x247D8 there,
+0x300D8 in the owner's dump): never hard-code offsets, use signatures or reflection.
+- Social Links: `UCommunityHandler::GetCmmEntry(handler, arcanaId)` returns `CmmPtr {u16 ArcanaId; CmmEntry* entry}`,
+  `CmmEntry {u16 Rank; u16 Points}`; ids 0..0x16 are vanilla. Signature (call site, indirect):
+  `E8 ?? ?? ?? ?? 48 63 AE ?? ?? ?? ?? 48 89 44 24 ??`. Handler = UGlobalWork -> pCommunityWork -> pCommunityHandle
+  (+0x30, reflected). Rank-up screen: `AUICmmRankUpDraw` Rank +0x2B8, ArcanaId +0x2D4 (older build).
+  => the real mod (C#, Reloaded-II like P5R's) reads every link's rank directly: no rank-up session needed.
+- Calendar: `UGlobalWork.Calendar {u32 DaysSinceApril1; ECldTimeZone TimeOfDay; ...}` (TimeOfDay 1 EarlyMorning ..
+  7 Night, 8 Shadow = Dark Hour, 9 Midnight). Full Moon bosses: a boss is beaten once the date is past its night
+  (the story can't go on otherwise) -> no boss session needed either; `AFldBossBattleScript` marks the fight.
+- Counters: 384 of them (the recorder watched 0..255). Flags sections 0-5 = 384/384/640/64/64/64 bytes (matches).
+- Tartarus floor: counter 213 (highest floor), seen in the owner's session.
+So the recon phase is done for the first playable version: floors (counter 213), Full Moons (date), Social Links
+(GetCmmEntry), social stats (counters, Academics seen moving 152/154). Next: the real Reloaded-II mod.
