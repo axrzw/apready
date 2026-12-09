@@ -1,0 +1,9 @@
+name: A
+game: Persona 3 Reload
+Persona 3 Reload:
+  goal: tartarus_floor
+  tartarus_top_floor: 264
+  tartarus_floor_step: 3
+  social_link_checks: every_rank
+  trap_percentage: 50
+  death_link: true

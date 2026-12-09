@@ -1,0 +1,2040 @@
+{
+ "game": "Persona 3 Reload",
+ "base": 3303000000,
+ "blocks": [
+  [
+   "Thebel",
+   2,
+   22
+  ],
+  [
+   "Arqa",
+   23,
+   68
+  ],
+  [
+   "Yabbashah",
+   69,
+   118
+  ],
+  [
+   "Tziah",
+   119,
+   172
+  ],
+  [
+   "Harabah",
+   173,
+   226
+  ],
+  [
+   "Adamah",
+   227,
+   264
+  ]
+ ],
+ "items": {
+  "Tartarus Pass: Arqa": {
+   "id": 3303000001,
+   "kind": "progression"
+  },
+  "Tartarus Pass: Yabbashah": {
+   "id": 3303000002,
+   "kind": "progression"
+  },
+  "Tartarus Pass: Tziah": {
+   "id": 3303000003,
+   "kind": "progression"
+  },
+  "Tartarus Pass: Harabah": {
+   "id": 3303000004,
+   "kind": "progression"
+  },
+  "Tartarus Pass: Adamah": {
+   "id": 3303000005,
+   "kind": "progression"
+  },
+  "Fusion: Fool": {
+   "id": 3303000006,
+   "kind": "useful"
+  },
+  "Fusion: Magician": {
+   "id": 3303000007,
+   "kind": "useful"
+  },
+  "Fusion: Priestess": {
+   "id": 3303000008,
+   "kind": "useful"
+  },
+  "Fusion: Empress": {
+   "id": 3303000009,
+   "kind": "useful"
+  },
+  "Fusion: Emperor": {
+   "id": 3303000010,
+   "kind": "useful"
+  },
+  "Fusion: Hierophant": {
+   "id": 3303000011,
+   "kind": "useful"
+  },
+  "Fusion: Lovers": {
+   "id": 3303000012,
+   "kind": "useful"
+  },
+  "Fusion: Chariot": {
+   "id": 3303000013,
+   "kind": "useful"
+  },
+  "Fusion: Justice": {
+   "id": 3303000014,
+   "kind": "useful"
+  },
+  "Fusion: Hermit": {
+   "id": 3303000015,
+   "kind": "useful"
+  },
+  "Fusion: Fortune": {
+   "id": 3303000016,
+   "kind": "useful"
+  },
+  "Fusion: Strength": {
+   "id": 3303000017,
+   "kind": "useful"
+  },
+  "Fusion: Hanged Man": {
+   "id": 3303000018,
+   "kind": "useful"
+  },
+  "Fusion: Death": {
+   "id": 3303000019,
+   "kind": "useful"
+  },
+  "Fusion: Temperance": {
+   "id": 3303000020,
+   "kind": "useful"
+  },
+  "Fusion: Devil": {
+   "id": 3303000021,
+   "kind": "useful"
+  },
+  "Fusion: Tower": {
+   "id": 3303000022,
+   "kind": "useful"
+  },
+  "Fusion: Star": {
+   "id": 3303000023,
+   "kind": "useful"
+  },
+  "Fusion: Moon": {
+   "id": 3303000024,
+   "kind": "useful"
+  },
+  "Fusion: Sun": {
+   "id": 3303000025,
+   "kind": "useful"
+  },
+  "Fusion: Judgement": {
+   "id": 3303000026,
+   "kind": "useful"
+  },
+  "Fusion: Aeon": {
+   "id": 3303000027,
+   "kind": "useful"
+  },
+  "Party: Yukari": {
+   "id": 3303000028,
+   "kind": "useful"
+  },
+  "Party: Junpei": {
+   "id": 3303000029,
+   "kind": "useful"
+  },
+  "Party: Akihiko": {
+   "id": 3303000030,
+   "kind": "useful"
+  },
+  "Party: Mitsuru": {
+   "id": 3303000031,
+   "kind": "useful"
+  },
+  "Party: Aigis": {
+   "id": 3303000032,
+   "kind": "useful"
+  },
+  "Party: Ken": {
+   "id": 3303000033,
+   "kind": "useful"
+  },
+  "Party: Koromaru": {
+   "id": 3303000034,
+   "kind": "useful"
+  },
+  "Party: Shinjiro": {
+   "id": 3303000035,
+   "kind": "useful"
+  },
+  "Random Skill Card": {
+   "id": 3303000036,
+   "kind": "useful"
+  },
+  "Random Accessory": {
+   "id": 3303000037,
+   "kind": "useful"
+  },
+  "Twilight Fragments x3": {
+   "id": 3303000038,
+   "kind": "useful"
+  },
+  "Weapon Upgrade": {
+   "id": 3303000039,
+   "kind": "useful"
+  },
+  "Armor Upgrade": {
+   "id": 3303000040,
+   "kind": "useful"
+  },
+  "Yen x5000": {
+   "id": 3303000041,
+   "kind": "filler"
+  },
+  "Yen x10000": {
+   "id": 3303000042,
+   "kind": "filler"
+  },
+  "Medicine Bundle": {
+   "id": 3303000043,
+   "kind": "filler"
+  },
+  "SP Bundle": {
+   "id": 3303000044,
+   "kind": "filler"
+  },
+  "Math Quiz Trap": {
+   "id": 3303000045,
+   "kind": "trap"
+  },
+  "Arrow Sequence Trap": {
+   "id": 3303000046,
+   "kind": "trap"
+  },
+  "Memory Trap": {
+   "id": 3303000047,
+   "kind": "trap"
+  },
+  "Reaction Trap": {
+   "id": 3303000048,
+   "kind": "trap"
+  },
+  "Fatigue Trap": {
+   "id": 3303000049,
+   "kind": "trap"
+  },
+  "Fear Trap": {
+   "id": 3303000050,
+   "kind": "trap"
+  },
+  "Yen Loss Trap": {
+   "id": 3303000051,
+   "kind": "trap"
+  }
+ },
+ "locations": {
+  "Full Moon: Magician": {
+   "id": 3303001000,
+   "region": "Story"
+  },
+  "Full Moon: Priestess": {
+   "id": 3303001001,
+   "region": "Story"
+  },
+  "Full Moon: Empress & Emperor": {
+   "id": 3303001002,
+   "region": "Story"
+  },
+  "Full Moon: Hierophant": {
+   "id": 3303001003,
+   "region": "Story"
+  },
+  "Full Moon: Lovers": {
+   "id": 3303001004,
+   "region": "Story"
+  },
+  "Full Moon: Chariot & Justice": {
+   "id": 3303001005,
+   "region": "Story"
+  },
+  "Full Moon: Hermit": {
+   "id": 3303001006,
+   "region": "Story"
+  },
+  "Full Moon: Fortune & Strength": {
+   "id": 3303001007,
+   "region": "Story"
+  },
+  "Full Moon: Hanged Man": {
+   "id": 3303001008,
+   "region": "Story"
+  },
+  "Tartarus: Reach 2F": {
+   "id": 3303002002,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 3F": {
+   "id": 3303002003,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 4F": {
+   "id": 3303002004,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 5F": {
+   "id": 3303002005,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 6F": {
+   "id": 3303002006,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 7F": {
+   "id": 3303002007,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 8F": {
+   "id": 3303002008,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 9F": {
+   "id": 3303002009,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 10F": {
+   "id": 3303002010,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 11F": {
+   "id": 3303002011,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 12F": {
+   "id": 3303002012,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 13F": {
+   "id": 3303002013,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 14F": {
+   "id": 3303002014,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 15F": {
+   "id": 3303002015,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 16F": {
+   "id": 3303002016,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 17F": {
+   "id": 3303002017,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 18F": {
+   "id": 3303002018,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 19F": {
+   "id": 3303002019,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 20F": {
+   "id": 3303002020,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 21F": {
+   "id": 3303002021,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 22F": {
+   "id": 3303002022,
+   "region": "Thebel"
+  },
+  "Tartarus: Reach 23F": {
+   "id": 3303002023,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 24F": {
+   "id": 3303002024,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 25F": {
+   "id": 3303002025,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 26F": {
+   "id": 3303002026,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 27F": {
+   "id": 3303002027,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 28F": {
+   "id": 3303002028,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 29F": {
+   "id": 3303002029,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 30F": {
+   "id": 3303002030,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 31F": {
+   "id": 3303002031,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 32F": {
+   "id": 3303002032,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 33F": {
+   "id": 3303002033,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 34F": {
+   "id": 3303002034,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 35F": {
+   "id": 3303002035,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 36F": {
+   "id": 3303002036,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 37F": {
+   "id": 3303002037,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 38F": {
+   "id": 3303002038,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 39F": {
+   "id": 3303002039,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 40F": {
+   "id": 3303002040,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 41F": {
+   "id": 3303002041,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 42F": {
+   "id": 3303002042,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 43F": {
+   "id": 3303002043,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 44F": {
+   "id": 3303002044,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 45F": {
+   "id": 3303002045,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 46F": {
+   "id": 3303002046,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 47F": {
+   "id": 3303002047,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 48F": {
+   "id": 3303002048,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 49F": {
+   "id": 3303002049,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 50F": {
+   "id": 3303002050,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 51F": {
+   "id": 3303002051,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 52F": {
+   "id": 3303002052,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 53F": {
+   "id": 3303002053,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 54F": {
+   "id": 3303002054,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 55F": {
+   "id": 3303002055,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 56F": {
+   "id": 3303002056,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 57F": {
+   "id": 3303002057,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 58F": {
+   "id": 3303002058,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 59F": {
+   "id": 3303002059,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 60F": {
+   "id": 3303002060,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 61F": {
+   "id": 3303002061,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 62F": {
+   "id": 3303002062,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 63F": {
+   "id": 3303002063,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 64F": {
+   "id": 3303002064,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 65F": {
+   "id": 3303002065,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 66F": {
+   "id": 3303002066,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 67F": {
+   "id": 3303002067,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 68F": {
+   "id": 3303002068,
+   "region": "Arqa"
+  },
+  "Tartarus: Reach 69F": {
+   "id": 3303002069,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 70F": {
+   "id": 3303002070,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 71F": {
+   "id": 3303002071,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 72F": {
+   "id": 3303002072,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 73F": {
+   "id": 3303002073,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 74F": {
+   "id": 3303002074,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 75F": {
+   "id": 3303002075,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 76F": {
+   "id": 3303002076,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 77F": {
+   "id": 3303002077,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 78F": {
+   "id": 3303002078,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 79F": {
+   "id": 3303002079,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 80F": {
+   "id": 3303002080,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 81F": {
+   "id": 3303002081,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 82F": {
+   "id": 3303002082,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 83F": {
+   "id": 3303002083,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 84F": {
+   "id": 3303002084,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 85F": {
+   "id": 3303002085,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 86F": {
+   "id": 3303002086,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 87F": {
+   "id": 3303002087,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 88F": {
+   "id": 3303002088,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 89F": {
+   "id": 3303002089,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 90F": {
+   "id": 3303002090,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 91F": {
+   "id": 3303002091,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 92F": {
+   "id": 3303002092,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 93F": {
+   "id": 3303002093,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 94F": {
+   "id": 3303002094,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 95F": {
+   "id": 3303002095,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 96F": {
+   "id": 3303002096,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 97F": {
+   "id": 3303002097,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 98F": {
+   "id": 3303002098,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 99F": {
+   "id": 3303002099,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 100F": {
+   "id": 3303002100,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 101F": {
+   "id": 3303002101,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 102F": {
+   "id": 3303002102,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 103F": {
+   "id": 3303002103,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 104F": {
+   "id": 3303002104,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 105F": {
+   "id": 3303002105,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 106F": {
+   "id": 3303002106,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 107F": {
+   "id": 3303002107,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 108F": {
+   "id": 3303002108,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 109F": {
+   "id": 3303002109,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 110F": {
+   "id": 3303002110,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 111F": {
+   "id": 3303002111,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 112F": {
+   "id": 3303002112,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 113F": {
+   "id": 3303002113,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 114F": {
+   "id": 3303002114,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 115F": {
+   "id": 3303002115,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 116F": {
+   "id": 3303002116,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 117F": {
+   "id": 3303002117,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 118F": {
+   "id": 3303002118,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Reach 119F": {
+   "id": 3303002119,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 120F": {
+   "id": 3303002120,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 121F": {
+   "id": 3303002121,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 122F": {
+   "id": 3303002122,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 123F": {
+   "id": 3303002123,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 124F": {
+   "id": 3303002124,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 125F": {
+   "id": 3303002125,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 126F": {
+   "id": 3303002126,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 127F": {
+   "id": 3303002127,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 128F": {
+   "id": 3303002128,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 129F": {
+   "id": 3303002129,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 130F": {
+   "id": 3303002130,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 131F": {
+   "id": 3303002131,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 132F": {
+   "id": 3303002132,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 133F": {
+   "id": 3303002133,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 134F": {
+   "id": 3303002134,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 135F": {
+   "id": 3303002135,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 136F": {
+   "id": 3303002136,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 137F": {
+   "id": 3303002137,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 138F": {
+   "id": 3303002138,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 139F": {
+   "id": 3303002139,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 140F": {
+   "id": 3303002140,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 141F": {
+   "id": 3303002141,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 142F": {
+   "id": 3303002142,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 143F": {
+   "id": 3303002143,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 144F": {
+   "id": 3303002144,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 145F": {
+   "id": 3303002145,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 146F": {
+   "id": 3303002146,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 147F": {
+   "id": 3303002147,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 148F": {
+   "id": 3303002148,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 149F": {
+   "id": 3303002149,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 150F": {
+   "id": 3303002150,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 151F": {
+   "id": 3303002151,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 152F": {
+   "id": 3303002152,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 153F": {
+   "id": 3303002153,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 154F": {
+   "id": 3303002154,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 155F": {
+   "id": 3303002155,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 156F": {
+   "id": 3303002156,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 157F": {
+   "id": 3303002157,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 158F": {
+   "id": 3303002158,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 159F": {
+   "id": 3303002159,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 160F": {
+   "id": 3303002160,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 161F": {
+   "id": 3303002161,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 162F": {
+   "id": 3303002162,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 163F": {
+   "id": 3303002163,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 164F": {
+   "id": 3303002164,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 165F": {
+   "id": 3303002165,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 166F": {
+   "id": 3303002166,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 167F": {
+   "id": 3303002167,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 168F": {
+   "id": 3303002168,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 169F": {
+   "id": 3303002169,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 170F": {
+   "id": 3303002170,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 171F": {
+   "id": 3303002171,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 172F": {
+   "id": 3303002172,
+   "region": "Tziah"
+  },
+  "Tartarus: Reach 173F": {
+   "id": 3303002173,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 174F": {
+   "id": 3303002174,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 175F": {
+   "id": 3303002175,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 176F": {
+   "id": 3303002176,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 177F": {
+   "id": 3303002177,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 178F": {
+   "id": 3303002178,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 179F": {
+   "id": 3303002179,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 180F": {
+   "id": 3303002180,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 181F": {
+   "id": 3303002181,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 182F": {
+   "id": 3303002182,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 183F": {
+   "id": 3303002183,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 184F": {
+   "id": 3303002184,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 185F": {
+   "id": 3303002185,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 186F": {
+   "id": 3303002186,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 187F": {
+   "id": 3303002187,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 188F": {
+   "id": 3303002188,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 189F": {
+   "id": 3303002189,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 190F": {
+   "id": 3303002190,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 191F": {
+   "id": 3303002191,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 192F": {
+   "id": 3303002192,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 193F": {
+   "id": 3303002193,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 194F": {
+   "id": 3303002194,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 195F": {
+   "id": 3303002195,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 196F": {
+   "id": 3303002196,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 197F": {
+   "id": 3303002197,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 198F": {
+   "id": 3303002198,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 199F": {
+   "id": 3303002199,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 200F": {
+   "id": 3303002200,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 201F": {
+   "id": 3303002201,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 202F": {
+   "id": 3303002202,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 203F": {
+   "id": 3303002203,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 204F": {
+   "id": 3303002204,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 205F": {
+   "id": 3303002205,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 206F": {
+   "id": 3303002206,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 207F": {
+   "id": 3303002207,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 208F": {
+   "id": 3303002208,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 209F": {
+   "id": 3303002209,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 210F": {
+   "id": 3303002210,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 211F": {
+   "id": 3303002211,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 212F": {
+   "id": 3303002212,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 213F": {
+   "id": 3303002213,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 214F": {
+   "id": 3303002214,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 215F": {
+   "id": 3303002215,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 216F": {
+   "id": 3303002216,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 217F": {
+   "id": 3303002217,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 218F": {
+   "id": 3303002218,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 219F": {
+   "id": 3303002219,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 220F": {
+   "id": 3303002220,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 221F": {
+   "id": 3303002221,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 222F": {
+   "id": 3303002222,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 223F": {
+   "id": 3303002223,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 224F": {
+   "id": 3303002224,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 225F": {
+   "id": 3303002225,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 226F": {
+   "id": 3303002226,
+   "region": "Harabah"
+  },
+  "Tartarus: Reach 227F": {
+   "id": 3303002227,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 228F": {
+   "id": 3303002228,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 229F": {
+   "id": 3303002229,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 230F": {
+   "id": 3303002230,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 231F": {
+   "id": 3303002231,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 232F": {
+   "id": 3303002232,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 233F": {
+   "id": 3303002233,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 234F": {
+   "id": 3303002234,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 235F": {
+   "id": 3303002235,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 236F": {
+   "id": 3303002236,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 237F": {
+   "id": 3303002237,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 238F": {
+   "id": 3303002238,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 239F": {
+   "id": 3303002239,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 240F": {
+   "id": 3303002240,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 241F": {
+   "id": 3303002241,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 242F": {
+   "id": 3303002242,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 243F": {
+   "id": 3303002243,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 244F": {
+   "id": 3303002244,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 245F": {
+   "id": 3303002245,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 246F": {
+   "id": 3303002246,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 247F": {
+   "id": 3303002247,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 248F": {
+   "id": 3303002248,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 249F": {
+   "id": 3303002249,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 250F": {
+   "id": 3303002250,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 251F": {
+   "id": 3303002251,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 252F": {
+   "id": 3303002252,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 253F": {
+   "id": 3303002253,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 254F": {
+   "id": 3303002254,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 255F": {
+   "id": 3303002255,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 256F": {
+   "id": 3303002256,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 257F": {
+   "id": 3303002257,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 258F": {
+   "id": 3303002258,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 259F": {
+   "id": 3303002259,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 260F": {
+   "id": 3303002260,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 261F": {
+   "id": 3303002261,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 262F": {
+   "id": 3303002262,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 263F": {
+   "id": 3303002263,
+   "region": "Adamah"
+  },
+  "Tartarus: Reach 264F": {
+   "id": 3303002264,
+   "region": "Adamah"
+  },
+  "Tartarus: Thebel Final Guardian": {
+   "id": 3303003000,
+   "region": "Thebel"
+  },
+  "Tartarus: Arqa Final Guardian": {
+   "id": 3303003001,
+   "region": "Arqa"
+  },
+  "Tartarus: Yabbashah Final Guardian": {
+   "id": 3303003002,
+   "region": "Yabbashah"
+  },
+  "Tartarus: Tziah Final Guardian": {
+   "id": 3303003003,
+   "region": "Tziah"
+  },
+  "Tartarus: Harabah Final Guardian": {
+   "id": 3303003004,
+   "region": "Harabah"
+  },
+  "Tartarus: Adamah Final Guardian": {
+   "id": 3303003005,
+   "region": "Adamah"
+  },
+  "Social Link: Magician Rank 2": {
+   "id": 3303004000,
+   "region": "Social Links"
+  },
+  "Social Link: Magician Rank 3": {
+   "id": 3303004001,
+   "region": "Social Links"
+  },
+  "Social Link: Magician Rank 4": {
+   "id": 3303004002,
+   "region": "Social Links"
+  },
+  "Social Link: Magician Rank 5": {
+   "id": 3303004003,
+   "region": "Social Links"
+  },
+  "Social Link: Magician Rank 6": {
+   "id": 3303004004,
+   "region": "Social Links"
+  },
+  "Social Link: Magician Rank 7": {
+   "id": 3303004005,
+   "region": "Social Links"
+  },
+  "Social Link: Magician Rank 8": {
+   "id": 3303004006,
+   "region": "Social Links"
+  },
+  "Social Link: Magician Rank 9": {
+   "id": 3303004007,
+   "region": "Social Links"
+  },
+  "Social Link: Magician Rank 10": {
+   "id": 3303004008,
+   "region": "Social Links"
+  },
+  "Social Link: Priestess Rank 2": {
+   "id": 3303004009,
+   "region": "Social Links"
+  },
+  "Social Link: Priestess Rank 3": {
+   "id": 3303004010,
+   "region": "Social Links"
+  },
+  "Social Link: Priestess Rank 4": {
+   "id": 3303004011,
+   "region": "Social Links"
+  },
+  "Social Link: Priestess Rank 5": {
+   "id": 3303004012,
+   "region": "Social Links"
+  },
+  "Social Link: Priestess Rank 6": {
+   "id": 3303004013,
+   "region": "Social Links"
+  },
+  "Social Link: Priestess Rank 7": {
+   "id": 3303004014,
+   "region": "Social Links"
+  },
+  "Social Link: Priestess Rank 8": {
+   "id": 3303004015,
+   "region": "Social Links"
+  },
+  "Social Link: Priestess Rank 9": {
+   "id": 3303004016,
+   "region": "Social Links"
+  },
+  "Social Link: Priestess Rank 10": {
+   "id": 3303004017,
+   "region": "Social Links"
+  },
+  "Social Link: Empress Rank 2": {
+   "id": 3303004018,
+   "region": "Social Links"
+  },
+  "Social Link: Empress Rank 3": {
+   "id": 3303004019,
+   "region": "Social Links"
+  },
+  "Social Link: Empress Rank 4": {
+   "id": 3303004020,
+   "region": "Social Links"
+  },
+  "Social Link: Empress Rank 5": {
+   "id": 3303004021,
+   "region": "Social Links"
+  },
+  "Social Link: Empress Rank 6": {
+   "id": 3303004022,
+   "region": "Social Links"
+  },
+  "Social Link: Empress Rank 7": {
+   "id": 3303004023,
+   "region": "Social Links"
+  },
+  "Social Link: Empress Rank 8": {
+   "id": 3303004024,
+   "region": "Social Links"
+  },
+  "Social Link: Empress Rank 9": {
+   "id": 3303004025,
+   "region": "Social Links"
+  },
+  "Social Link: Empress Rank 10": {
+   "id": 3303004026,
+   "region": "Social Links"
+  },
+  "Social Link: Emperor Rank 2": {
+   "id": 3303004027,
+   "region": "Social Links"
+  },
+  "Social Link: Emperor Rank 3": {
+   "id": 3303004028,
+   "region": "Social Links"
+  },
+  "Social Link: Emperor Rank 4": {
+   "id": 3303004029,
+   "region": "Social Links"
+  },
+  "Social Link: Emperor Rank 5": {
+   "id": 3303004030,
+   "region": "Social Links"
+  },
+  "Social Link: Emperor Rank 6": {
+   "id": 3303004031,
+   "region": "Social Links"
+  },
+  "Social Link: Emperor Rank 7": {
+   "id": 3303004032,
+   "region": "Social Links"
+  },
+  "Social Link: Emperor Rank 8": {
+   "id": 3303004033,
+   "region": "Social Links"
+  },
+  "Social Link: Emperor Rank 9": {
+   "id": 3303004034,
+   "region": "Social Links"
+  },
+  "Social Link: Emperor Rank 10": {
+   "id": 3303004035,
+   "region": "Social Links"
+  },
+  "Social Link: Hierophant Rank 2": {
+   "id": 3303004036,
+   "region": "Social Links"
+  },
+  "Social Link: Hierophant Rank 3": {
+   "id": 3303004037,
+   "region": "Social Links"
+  },
+  "Social Link: Hierophant Rank 4": {
+   "id": 3303004038,
+   "region": "Social Links"
+  },
+  "Social Link: Hierophant Rank 5": {
+   "id": 3303004039,
+   "region": "Social Links"
+  },
+  "Social Link: Hierophant Rank 6": {
+   "id": 3303004040,
+   "region": "Social Links"
+  },
+  "Social Link: Hierophant Rank 7": {
+   "id": 3303004041,
+   "region": "Social Links"
+  },
+  "Social Link: Hierophant Rank 8": {
+   "id": 3303004042,
+   "region": "Social Links"
+  },
+  "Social Link: Hierophant Rank 9": {
+   "id": 3303004043,
+   "region": "Social Links"
+  },
+  "Social Link: Hierophant Rank 10": {
+   "id": 3303004044,
+   "region": "Social Links"
+  },
+  "Social Link: Lovers Rank 2": {
+   "id": 3303004045,
+   "region": "Social Links"
+  },
+  "Social Link: Lovers Rank 3": {
+   "id": 3303004046,
+   "region": "Social Links"
+  },
+  "Social Link: Lovers Rank 4": {
+   "id": 3303004047,
+   "region": "Social Links"
+  },
+  "Social Link: Lovers Rank 5": {
+   "id": 3303004048,
+   "region": "Social Links"
+  },
+  "Social Link: Lovers Rank 6": {
+   "id": 3303004049,
+   "region": "Social Links"
+  },
+  "Social Link: Lovers Rank 7": {
+   "id": 3303004050,
+   "region": "Social Links"
+  },
+  "Social Link: Lovers Rank 8": {
+   "id": 3303004051,
+   "region": "Social Links"
+  },
+  "Social Link: Lovers Rank 9": {
+   "id": 3303004052,
+   "region": "Social Links"
+  },
+  "Social Link: Lovers Rank 10": {
+   "id": 3303004053,
+   "region": "Social Links"
+  },
+  "Social Link: Chariot Rank 2": {
+   "id": 3303004054,
+   "region": "Social Links"
+  },
+  "Social Link: Chariot Rank 3": {
+   "id": 3303004055,
+   "region": "Social Links"
+  },
+  "Social Link: Chariot Rank 4": {
+   "id": 3303004056,
+   "region": "Social Links"
+  },
+  "Social Link: Chariot Rank 5": {
+   "id": 3303004057,
+   "region": "Social Links"
+  },
+  "Social Link: Chariot Rank 6": {
+   "id": 3303004058,
+   "region": "Social Links"
+  },
+  "Social Link: Chariot Rank 7": {
+   "id": 3303004059,
+   "region": "Social Links"
+  },
+  "Social Link: Chariot Rank 8": {
+   "id": 3303004060,
+   "region": "Social Links"
+  },
+  "Social Link: Chariot Rank 9": {
+   "id": 3303004061,
+   "region": "Social Links"
+  },
+  "Social Link: Chariot Rank 10": {
+   "id": 3303004062,
+   "region": "Social Links"
+  },
+  "Social Link: Justice Rank 2": {
+   "id": 3303004063,
+   "region": "Social Links"
+  },
+  "Social Link: Justice Rank 3": {
+   "id": 3303004064,
+   "region": "Social Links"
+  },
+  "Social Link: Justice Rank 4": {
+   "id": 3303004065,
+   "region": "Social Links"
+  },
+  "Social Link: Justice Rank 5": {
+   "id": 3303004066,
+   "region": "Social Links"
+  },
+  "Social Link: Justice Rank 6": {
+   "id": 3303004067,
+   "region": "Social Links"
+  },
+  "Social Link: Justice Rank 7": {
+   "id": 3303004068,
+   "region": "Social Links"
+  },
+  "Social Link: Justice Rank 8": {
+   "id": 3303004069,
+   "region": "Social Links"
+  },
+  "Social Link: Justice Rank 9": {
+   "id": 3303004070,
+   "region": "Social Links"
+  },
+  "Social Link: Justice Rank 10": {
+   "id": 3303004071,
+   "region": "Social Links"
+  },
+  "Social Link: Hermit Rank 2": {
+   "id": 3303004072,
+   "region": "Social Links"
+  },
+  "Social Link: Hermit Rank 3": {
+   "id": 3303004073,
+   "region": "Social Links"
+  },
+  "Social Link: Hermit Rank 4": {
+   "id": 3303004074,
+   "region": "Social Links"
+  },
+  "Social Link: Hermit Rank 5": {
+   "id": 3303004075,
+   "region": "Social Links"
+  },
+  "Social Link: Hermit Rank 6": {
+   "id": 3303004076,
+   "region": "Social Links"
+  },
+  "Social Link: Hermit Rank 7": {
+   "id": 3303004077,
+   "region": "Social Links"
+  },
+  "Social Link: Hermit Rank 8": {
+   "id": 3303004078,
+   "region": "Social Links"
+  },
+  "Social Link: Hermit Rank 9": {
+   "id": 3303004079,
+   "region": "Social Links"
+  },
+  "Social Link: Hermit Rank 10": {
+   "id": 3303004080,
+   "region": "Social Links"
+  },
+  "Social Link: Fortune Rank 2": {
+   "id": 3303004081,
+   "region": "Social Links"
+  },
+  "Social Link: Fortune Rank 3": {
+   "id": 3303004082,
+   "region": "Social Links"
+  },
+  "Social Link: Fortune Rank 4": {
+   "id": 3303004083,
+   "region": "Social Links"
+  },
+  "Social Link: Fortune Rank 5": {
+   "id": 3303004084,
+   "region": "Social Links"
+  },
+  "Social Link: Fortune Rank 6": {
+   "id": 3303004085,
+   "region": "Social Links"
+  },
+  "Social Link: Fortune Rank 7": {
+   "id": 3303004086,
+   "region": "Social Links"
+  },
+  "Social Link: Fortune Rank 8": {
+   "id": 3303004087,
+   "region": "Social Links"
+  },
+  "Social Link: Fortune Rank 9": {
+   "id": 3303004088,
+   "region": "Social Links"
+  },
+  "Social Link: Fortune Rank 10": {
+   "id": 3303004089,
+   "region": "Social Links"
+  },
+  "Social Link: Strength Rank 2": {
+   "id": 3303004090,
+   "region": "Social Links"
+  },
+  "Social Link: Strength Rank 3": {
+   "id": 3303004091,
+   "region": "Social Links"
+  },
+  "Social Link: Strength Rank 4": {
+   "id": 3303004092,
+   "region": "Social Links"
+  },
+  "Social Link: Strength Rank 5": {
+   "id": 3303004093,
+   "region": "Social Links"
+  },
+  "Social Link: Strength Rank 6": {
+   "id": 3303004094,
+   "region": "Social Links"
+  },
+  "Social Link: Strength Rank 7": {
+   "id": 3303004095,
+   "region": "Social Links"
+  },
+  "Social Link: Strength Rank 8": {
+   "id": 3303004096,
+   "region": "Social Links"
+  },
+  "Social Link: Strength Rank 9": {
+   "id": 3303004097,
+   "region": "Social Links"
+  },
+  "Social Link: Strength Rank 10": {
+   "id": 3303004098,
+   "region": "Social Links"
+  },
+  "Social Link: Hanged Man Rank 2": {
+   "id": 3303004099,
+   "region": "Social Links"
+  },
+  "Social Link: Hanged Man Rank 3": {
+   "id": 3303004100,
+   "region": "Social Links"
+  },
+  "Social Link: Hanged Man Rank 4": {
+   "id": 3303004101,
+   "region": "Social Links"
+  },
+  "Social Link: Hanged Man Rank 5": {
+   "id": 3303004102,
+   "region": "Social Links"
+  },
+  "Social Link: Hanged Man Rank 6": {
+   "id": 3303004103,
+   "region": "Social Links"
+  },
+  "Social Link: Hanged Man Rank 7": {
+   "id": 3303004104,
+   "region": "Social Links"
+  },
+  "Social Link: Hanged Man Rank 8": {
+   "id": 3303004105,
+   "region": "Social Links"
+  },
+  "Social Link: Hanged Man Rank 9": {
+   "id": 3303004106,
+   "region": "Social Links"
+  },
+  "Social Link: Hanged Man Rank 10": {
+   "id": 3303004107,
+   "region": "Social Links"
+  },
+  "Social Link: Temperance Rank 2": {
+   "id": 3303004108,
+   "region": "Social Links"
+  },
+  "Social Link: Temperance Rank 3": {
+   "id": 3303004109,
+   "region": "Social Links"
+  },
+  "Social Link: Temperance Rank 4": {
+   "id": 3303004110,
+   "region": "Social Links"
+  },
+  "Social Link: Temperance Rank 5": {
+   "id": 3303004111,
+   "region": "Social Links"
+  },
+  "Social Link: Temperance Rank 6": {
+   "id": 3303004112,
+   "region": "Social Links"
+  },
+  "Social Link: Temperance Rank 7": {
+   "id": 3303004113,
+   "region": "Social Links"
+  },
+  "Social Link: Temperance Rank 8": {
+   "id": 3303004114,
+   "region": "Social Links"
+  },
+  "Social Link: Temperance Rank 9": {
+   "id": 3303004115,
+   "region": "Social Links"
+  },
+  "Social Link: Temperance Rank 10": {
+   "id": 3303004116,
+   "region": "Social Links"
+  },
+  "Social Link: Devil Rank 2": {
+   "id": 3303004117,
+   "region": "Social Links"
+  },
+  "Social Link: Devil Rank 3": {
+   "id": 3303004118,
+   "region": "Social Links"
+  },
+  "Social Link: Devil Rank 4": {
+   "id": 3303004119,
+   "region": "Social Links"
+  },
+  "Social Link: Devil Rank 5": {
+   "id": 3303004120,
+   "region": "Social Links"
+  },
+  "Social Link: Devil Rank 6": {
+   "id": 3303004121,
+   "region": "Social Links"
+  },
+  "Social Link: Devil Rank 7": {
+   "id": 3303004122,
+   "region": "Social Links"
+  },
+  "Social Link: Devil Rank 8": {
+   "id": 3303004123,
+   "region": "Social Links"
+  },
+  "Social Link: Devil Rank 9": {
+   "id": 3303004124,
+   "region": "Social Links"
+  },
+  "Social Link: Devil Rank 10": {
+   "id": 3303004125,
+   "region": "Social Links"
+  },
+  "Social Link: Tower Rank 2": {
+   "id": 3303004126,
+   "region": "Social Links"
+  },
+  "Social Link: Tower Rank 3": {
+   "id": 3303004127,
+   "region": "Social Links"
+  },
+  "Social Link: Tower Rank 4": {
+   "id": 3303004128,
+   "region": "Social Links"
+  },
+  "Social Link: Tower Rank 5": {
+   "id": 3303004129,
+   "region": "Social Links"
+  },
+  "Social Link: Tower Rank 6": {
+   "id": 3303004130,
+   "region": "Social Links"
+  },
+  "Social Link: Tower Rank 7": {
+   "id": 3303004131,
+   "region": "Social Links"
+  },
+  "Social Link: Tower Rank 8": {
+   "id": 3303004132,
+   "region": "Social Links"
+  },
+  "Social Link: Tower Rank 9": {
+   "id": 3303004133,
+   "region": "Social Links"
+  },
+  "Social Link: Tower Rank 10": {
+   "id": 3303004134,
+   "region": "Social Links"
+  },
+  "Social Link: Star Rank 2": {
+   "id": 3303004135,
+   "region": "Social Links"
+  },
+  "Social Link: Star Rank 3": {
+   "id": 3303004136,
+   "region": "Social Links"
+  },
+  "Social Link: Star Rank 4": {
+   "id": 3303004137,
+   "region": "Social Links"
+  },
+  "Social Link: Star Rank 5": {
+   "id": 3303004138,
+   "region": "Social Links"
+  },
+  "Social Link: Star Rank 6": {
+   "id": 3303004139,
+   "region": "Social Links"
+  },
+  "Social Link: Star Rank 7": {
+   "id": 3303004140,
+   "region": "Social Links"
+  },
+  "Social Link: Star Rank 8": {
+   "id": 3303004141,
+   "region": "Social Links"
+  },
+  "Social Link: Star Rank 9": {
+   "id": 3303004142,
+   "region": "Social Links"
+  },
+  "Social Link: Star Rank 10": {
+   "id": 3303004143,
+   "region": "Social Links"
+  },
+  "Social Link: Moon Rank 2": {
+   "id": 3303004144,
+   "region": "Social Links"
+  },
+  "Social Link: Moon Rank 3": {
+   "id": 3303004145,
+   "region": "Social Links"
+  },
+  "Social Link: Moon Rank 4": {
+   "id": 3303004146,
+   "region": "Social Links"
+  },
+  "Social Link: Moon Rank 5": {
+   "id": 3303004147,
+   "region": "Social Links"
+  },
+  "Social Link: Moon Rank 6": {
+   "id": 3303004148,
+   "region": "Social Links"
+  },
+  "Social Link: Moon Rank 7": {
+   "id": 3303004149,
+   "region": "Social Links"
+  },
+  "Social Link: Moon Rank 8": {
+   "id": 3303004150,
+   "region": "Social Links"
+  },
+  "Social Link: Moon Rank 9": {
+   "id": 3303004151,
+   "region": "Social Links"
+  },
+  "Social Link: Moon Rank 10": {
+   "id": 3303004152,
+   "region": "Social Links"
+  },
+  "Social Link: Sun Rank 2": {
+   "id": 3303004153,
+   "region": "Social Links"
+  },
+  "Social Link: Sun Rank 3": {
+   "id": 3303004154,
+   "region": "Social Links"
+  },
+  "Social Link: Sun Rank 4": {
+   "id": 3303004155,
+   "region": "Social Links"
+  },
+  "Social Link: Sun Rank 5": {
+   "id": 3303004156,
+   "region": "Social Links"
+  },
+  "Social Link: Sun Rank 6": {
+   "id": 3303004157,
+   "region": "Social Links"
+  },
+  "Social Link: Sun Rank 7": {
+   "id": 3303004158,
+   "region": "Social Links"
+  },
+  "Social Link: Sun Rank 8": {
+   "id": 3303004159,
+   "region": "Social Links"
+  },
+  "Social Link: Sun Rank 9": {
+   "id": 3303004160,
+   "region": "Social Links"
+  },
+  "Social Link: Sun Rank 10": {
+   "id": 3303004161,
+   "region": "Social Links"
+  },
+  "Social Link: Aeon Rank 2": {
+   "id": 3303004162,
+   "region": "Social Links"
+  },
+  "Social Link: Aeon Rank 3": {
+   "id": 3303004163,
+   "region": "Social Links"
+  },
+  "Social Link: Aeon Rank 4": {
+   "id": 3303004164,
+   "region": "Social Links"
+  },
+  "Social Link: Aeon Rank 5": {
+   "id": 3303004165,
+   "region": "Social Links"
+  },
+  "Social Link: Aeon Rank 6": {
+   "id": 3303004166,
+   "region": "Social Links"
+  },
+  "Social Link: Aeon Rank 7": {
+   "id": 3303004167,
+   "region": "Social Links"
+  },
+  "Social Link: Aeon Rank 8": {
+   "id": 3303004168,
+   "region": "Social Links"
+  },
+  "Social Link: Aeon Rank 9": {
+   "id": 3303004169,
+   "region": "Social Links"
+  },
+  "Social Link: Aeon Rank 10": {
+   "id": 3303004170,
+   "region": "Social Links"
+  }
+ }
+}

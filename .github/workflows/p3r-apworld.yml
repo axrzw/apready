@@ -1,0 +1,41 @@
+name: p3r-apworld
+# Persona 3 Reload apworld (ports/persona3reload): its tests and real generations against the latest Archipelago release.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["ports/persona3reload/apworld/**", ".github/workflows/p3r-apworld.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Archipelago (latest release)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          tag=$(gh api repos/ArchipelagoMW/Archipelago/releases/latest --jq .tag_name)
+          echo "Archipelago $tag"
+          git clone -q --depth 1 --branch "$tag" https://github.com/ArchipelagoMW/Archipelago ap
+          cp -r ports/persona3reload/apworld/p3r ap/worlds/p3r
+          cd ap
+          pip install -q pytest pytest-subtests
+          python ModuleUpdate.py --yes --force
+      - name: World tests
+        run: cd ap && python -m pytest -q worlds/p3r
+      - name: Archipelago's general tests for this world
+        run: cd ap && python -m pytest -q test/general -k "not webhost" -p no:cacheprovider 2>&1 | tail -30
+      - name: Generate (1 player, then 4 players with odd options)
+        run: |
+          cd ap
+          mkdir -p solo multi out
+          cp ../ports/persona3reload/apworld/yamls/solo.yaml solo/
+          cp ../ports/persona3reload/apworld/yamls/*.yaml multi/
+          python Generate.py --player_files_path solo --outputpath out --skip_output 2>&1 | tail -5
+          python Generate.py --player_files_path multi --outputpath out 2>&1 | tail -8
+          ls -la out
+      - name: Package p3r.apworld
+        run: |
+          cd ports/persona3reload/apworld && zip -qr p3r.apworld p3r -x "*/__pycache__/*" && ls -la p3r.apworld
+      - uses: actions/upload-artifact@v4
+        with: {name: p3r-apworld, path: ports/persona3reload/apworld/p3r.apworld}

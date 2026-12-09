@@ -1,0 +1,9 @@
+name: C
+game: Persona 3 Reload
+Persona 3 Reload:
+  goal: full_moons
+  full_moon_count: 1
+  tartarus_top_floor: 10
+  tartarus_floor_step: 0
+  social_link_checks: "off"
+  starting_fusion_arcana: 0
