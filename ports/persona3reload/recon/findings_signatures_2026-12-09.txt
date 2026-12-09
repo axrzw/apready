@@ -1,0 +1,302 @@
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UGlobalWork : public UGameInstance
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void SetSequenceParam_KEY_FREE_EVENT(EGWorkSeqType Type, int32 major, int32 Minor, int32 mKfEvent);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void SetSequenceParam_DEBUG(EGWorkSeqType Type, int32 major, int32 Minor, int32 mKfEvent, FString Tag);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void SetSequenceParam(EGWorkSeqType Type, int32 major, int32 Minor);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GetSequenceParam_DEBUG(EGWorkSeqType& Type, int32& major, int32& Minor, int32& mKfEvent, FString& Tag);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GetSequenceParam(EGWorkSeqType& Type, int32& major, int32& Minor, int32& mKfEvent);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UGlobalWorkBpLib : public UBlueprintFunctionLibrary
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkSetPartyOUT(int32 PCID);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkSetPartyIN(int32 PCID);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkSetMoney(int32 SetMoeny);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkSetCounterValue(int32 CntNo, int32 Value);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkSetCounter(FName CntName, int32 Value);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GWorkIsPartyExists(int32 PCID);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GWorkIsJapaneseLanguage();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GWorkIsFullHpSpAllPartyMember();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GWorkIsEFIGSLanguages();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GWorkIsAsiaLanguages();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkIncCounterValue(int32 CntNo);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkIncCounter(FName CntName);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     float GWorkGetRealTimeDelta();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     int32 GWorkGetPartyID(int32 Index);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     int32 GWorkGetMoney();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     float GWorkGetMaxFPS();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     int32 GWorkGetCounterValue(int32 CntNo);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     int32 GWorkGetCounter(FName CntName);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkFullRecoveryAllPartyMember();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkFlagSetValue(int32 Index, EGWorkOnOffEnum& OnOff);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkFlagSet(FName FlagName, EGWorkOnOffEnum& OnOff);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkFlagOnValue(int32 Index);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkFlagOn(FName FlagName);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkFlagOffValue(int32 Index);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkFlagOff(FName FlagName);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkFlagChkValue(int32 Index, EGWorkOnOffEnum& OnOff);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkFlagChk(FName FlagName, EGWorkOnOffEnum& OnOff);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkDecCounterValue(int32 CntNo);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkDecCounter(FName CntName);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkCreateTrophyManagere();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkCreateSignedInDialog();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkCreateMessageDialog();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkCreateLeaderBoardManagere();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void GWorkCreateErrorDialog();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GWorkCheckPartyFull();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     int32 GWorkAddMoney(int32 SetMoeny);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x28
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UHandwritingSubsystem : public UGameInstanceSubsystem
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UAtlHandwritingDataAsset* HandwritingDataAsset;                             // 0x0030 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TMap<class EAtlEvtHandwritingType, class TSoftClassPtr<AHandwritingEffectBase>> PreloadedHandwritingEffectObjMap; // 0x0038 (size: 0x50)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TMap<class EAtlEvtHandwritingType, class TSoftClassPtr<AHandwritingEffectBase>> PreloadedHandwritingEffectObjMap_Field; // 0x0088 (size: 0x50)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TMap<class EAtlEvtHandwritingType, class TSoftClassPtr<AHandwritingEffectBase>> PreloadedHandwritingEffectObjMap_Event; // 0x00D8 (size: 0x50)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TSubclassOf<class AHandwritingSpawner> HandwritingSpawnerDefaultClass;            // 0x0128 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<class TSubclassOf<AHandwritingSpawner>> HandwritingSpawnerClassArray;      // 0x0130 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UUILayoutDataTable* LayoutDataTable;                                        // 0x0140 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class AHandwritingSpawner* SpawnHandwritingAttachedNpc(EAtlHandwritingGroupType GroupType, EAtlEvtHandwritingType Type, class ANpcBaseCore* NpcBase, FName AttachSocketName, EHandwritingSpawnRules InSpawnRule, const FAtlHandwritingNiagaraRequestParam& InParam, bool bAutoDestroySpawner, bool InbLoop);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class AHandwritingSpawner* SpawnHandwritingAttached(EAtlHandwritingGroupType GroupType, EAtlEvtHandwritingType Type, class ACharacter* Character, FName AttachSocketName, EHandwritingSpawnRules InSpawnRule, const FAtlHandwritingNiagaraRequestParam& InParam, bool bAutoDestroySpawner, bool InbLoop);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class AHandwritingSpawner* SpawnHandwritingAtLocation(const class UObject* WorldContextObject, EAtlHandwritingGroupType GroupType, EAtlEvtHandwritingType Type, const FAtlHandwritingNiagaraRequestParam& InParam, bool bAutoDestroySpawner, bool InbLoop);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool IsPolandLanguage();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GetAdjustedWoofLayoutData(FVector& OutPosition1, FVector& OutPosition2, FVector& OutPosition3, FVector& OutPosition4);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GetAdjustedWhineLayoutData(FVector& OutPosition, FVector& OutScale, float& OutSize);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GetAdjustedQuestionLayoutData(FVector& OutPosition1, FVector& OutPosition2, FVector& OutPosition3);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GetAdjustedLayoutScale(EHandwritingLayout InIndex, float& OutScale);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GetAdjustedLayoutRotation(EHandwritingLayout InIndex, float& OutAngle);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GetAdjustedLayoutPosition(EHandwritingLayout InIndex, FVector& OutPosition);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GetAdjustedLayoutData(EHandwritingLayout InIndex, FVector& OutPosition, float& OutAngle, float& OutScale);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GetAdjustedExclamationQuestionLayoutData(FVector& OutPosition1, FVector& OutPosition2, FVector& OutScale, float& OutScaleFloat);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GetAdjustedDoubleExclamationLayoutData(FVector& OutPosition1, FVector& OutPosition2);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GetAdjustedCallingLayoutData(float& OutScale1, float& OutScale2, float& OutScale3);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool GetAdjustedAllLayoutData(EHandwritingLayout InIndexPosRot, FVector& OutPosition, float& OutAngle, EHandwritingLayout InIndexScale, FVector& OutScale, float& OutSize);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x148
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UHeroParameterDataAsset : public UAppMultiDataAsset
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<FHeroParameterTable> Tables;                                               // 0x0030 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x40
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UHeroParameterHandle : public UObject
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UHeroParameterDataAsset* pDataAsset;                                        // 0x0030 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UDataTable* pParameterNameTable;                                            // 0x0038 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x40
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UHiddenArbeitDataAsset : public UAppDataAsset
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<FHiddenArbeitData> Data;                                                   // 0x0030 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x40
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UHolidayEventDataAsset : public UAppMultiDataAsset
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<FHolidayEventDataTable> Tables;                                            // 0x0030 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x40
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UHolidayScheduleDataAsset : public UAppDataAsset
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<FHolidayScheduleData> Table;                                               // 0x0030 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x40
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UHttpBpLib : public UBlueprintFunctionLibrary
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void SpawnHttpActor(FString BPActorReferencePath, FString Arg);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void PostTeamsMessage(FString URL, FString Title, FString Text);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x28
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UIKAnimInstanceBase : public UAnimInstance
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     float MoveSpeed;                                                                  // 0x02B8 (size: 0x4)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool bUsingFootIK;                                                                // 0x02BC (size: 0x1)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool bEnableFootIK;                                                               // 0x02BD (size: 0x1)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     FVector LeftFootOffset;                                                           // 0x02E0 (size: 0xC)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     FVector RightFootOffset;                                                          // 0x02EC (size: 0xC)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     float RotationOffsetInterpSpeed;                                                  // 0x02F8 (size: 0x4)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     float ZOffsetInterpSpeed;                                                         // 0x02FC (size: 0x4)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     float PelvisOffset;                                                               // 0x0300 (size: 0x4)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     FVector MinLimitStanding;                                                         // 0x0304 (size: 0xC)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     FVector MaxLimitStanding;                                                         // 0x0310 (size: 0xC)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     FName LeftFootIKSocketName;                                                       // 0x031C (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     FName RightFootIKSocketName;                                                      // 0x0324 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void UpdateLocomotionTick(float DeltaSeconds);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x330
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UItemNameListTable : public UAppDataAsset
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<FString> Data;                                                             // 0x0030 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x40
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UItemShopLineUpListTable : public UAppDataAsset
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<FItemShopLineUpList> Data;                                                 // 0x0030 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x40
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UKernelBpLib : public UBlueprintFunctionLibrary
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void StopLoadingScreen();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void StartLoadingScreen(const class UObject* WorldContextObject, bool bPlayUntilStopped, float PlayTime);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void StartBfPath(const class UObject* WorldContextObject, FString BfAssetPath, FString BmdAssetPath, int32 ProcNo, FLatentActionInfo LatentInfo, int32& Result);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void StartBfEx(const class UObject* WorldContextObject, TSoftObjectPtr<UBfAsset> InBfAsset, TSoftObjectPtr<UBmdAsset> InBmdAsset, int32 ProcNo, bool PlayerStop, bool BmdSearchOff, FLatentActionInfo LatentInfo, int32& Result);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void StartBf(const class UObject* WorldContextObject, TSoftObjectPtr<UBfAsset> InAsset, int32 ProcNo, bool PlayerStop, bool BmdSearchOff, FLatentActionInfo LatentInfo, int32& Result);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void SetTestMap(const class UObject* WorldContextObject, FTransform Location);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void SetTestCharacter(const class UObject* WorldContextObject, TSubclassOf<class ACharacter> In, FTransform Location);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool IsInEditor();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x28
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UKernelResource : public UGameInstanceSubsystem
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<class UFont*> _Font;                                                       // 0x0040 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UFont* _DevelopmentFont;                                                    // 0x0050 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<class UTextureRenderTarget2D*> _RenderTarget;                              // 0x0058 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UAssetLoader* _LoadHandle;                                                  // 0x0068 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x78
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UKernelWidget : public UUserWidget
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x260
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class ULeaderBoardManager : public UObject
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x1F8
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class ULipsyncAppObserverSpeakWatcher : public UObject
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TWeakObjectPtr<class ULipsyncAppObserverSubsystem> LipsyncAppObserverSubsystem;   // 0x0030 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x38
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class ULipsyncAppObserverSubsystem : public UGameInstanceSubsystem
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     FLipsyncAppObserverSubsystemLipsyncAppObserveDelegate LipsyncAppObserveDelegate;  // 0x0030 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void LipsyncAppObserveDelegate(ELipSyncAppStateType LipSyncAppStateType, const FLipsyncAppListener& LipsyncParam);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TMap<uint32, FLipsyncAppListener> SpeakCharacterMap;                              // 0x0040 (size: 0x50)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class ULipsyncAppObserverSpeakWatcher* SpeakWatcher;                              // 0x0090 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void StopAllSpeakCharacter();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void StartSpeakCharacter(EAppCharCategoryType CharcterCategoryType, int32 CharaIndexID, int32 SoundMajorID, int32 SoundMinorID, bool bOverride);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool IsSpeakingCharacter(EAppCharCategoryType CharcterCategoryType, int32 CharaIndexID);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     FCriLipsMorphTargetBlendAmountAsJapanese getLipsyncLiveInfo(int32 SoundMajorID, int32 SoundMinorID);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void FinishSpeakCharacterFromSoundID(int32 SoundMajorID, int32 SoundMinorID);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void FinishSpeakCharacter(EAppCharCategoryType CharcterCategoryType, int32 CharaIndexID);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x98
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class ULoading : public UObject
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class ALoadingDraw* pLoadingDraw;                                                 // 0x0030 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TSubclassOf<class ALoadingDraw> LoadingDrawClass;                                 // 0x0038 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UAssetLoader* pAssetLoader;                                                 // 0x0040 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void Start(ECldTimeZone Time);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void SpawnDrawActor(class ALoadingDraw* LoadingDraw);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     void End();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x48
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UMailIncomingDataAsset : public UAppMultiDataAsset
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TMap<int32, FMailIncomingItem> Data;                                              // 0x0030 (size: 0x50)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x80
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UMaterialItemListTable : public UAppDataAsset
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<FMaterialItemList> Data;                                                   // 0x0030 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x40
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UMessageDialog : public UObject
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x48
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UMiniMapAssetLoader : public UObject
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UAssetLoader* pAssetLoader;                                                 // 0x0028 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool bLoadedFlag;                                                                 // 0x0030 (size: 0x1)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UTexture* pMapTex;                                                          // 0x0038 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UMiniMapIconListTable* pFldMiniMapIconTable;                                // 0x0040 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UTexture* pMapParts;                                                        // 0x0048 (size: 0x410)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UTexture* pWallTex;                                                         // 0x0458 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class USprAsset* pPartMaskSpr;                                                    // 0x0460 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     EFldType EFldType;                                                                // 0x0468 (size: 0x1)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UTexture* GetWallTex();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TMap<int32, int32> GetTartarusMapPartIndexList(int32 Index);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class USprAsset* GetPartMaskSpr();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<uint8> GetPartList(int32 Index);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UTexture* GetMapTexture();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UTexture* GetMapTex();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UTexture* GetMapParts(int32 Index);
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     EFldType GetFldType();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UMiniMapIconListTable* GetFldMiniMapIconTable();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UAssetLoader* GetAssetLoader();
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x10A8
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UMiniMapIconListTable : public UAppDataAsset
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<FMiniMapIconList> Data;                                                    // 0x0030 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x40
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UMiniMapInfoDataAsset : public UAppDataAsset
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<FMiniMapInfoTable> Data;                                                   // 0x0030 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x40
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UMiniMapOffsetDataAsset : public UAppDataAsset
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<FMiniMapOffsetTable> Data;                                                 // 0x0030 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x40
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UModelCaptureLayoutDataAsset : public UAppDataAsset
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     FModelCaptureEnvironment Environment;                                             // 0x0030 (size: 0x20)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<FModelCaptureLayoutItem> Data;                                             // 0x0050 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x60
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UModelTestComp : public UActorComponent
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UDebugMenu* mpDebugMenu;                                                    // 0x00B0 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TSubclassOf<class ACharacter> mCharClass;                                         // 0x00C0 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class USprAsset* mpTestSpr;                                                       // 0x00D8 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UMaterial* mpTestMaterial;                                                  // 0x00E0 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UMaterialInstanceDynamic* mpTestMID;                                        // 0x00E8 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<class UMaterialInterface*> mMatPushPopArray;                               // 0x00F0 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<class UMaterialInstanceDynamic*> mMatArray;                                // 0x0100 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UAnimController* mpAnimController;                                          // 0x0120 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class ACharacter* mpTestSpawnCharacter;                                           // 0x0128 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<class UAnimSequence*> mTestAnimSeqArray;                                   // 0x0130 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<class ACharacter*> mAiCharArray;                                           // 0x0170 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class ACineCameraActor* mpCamera;                                                 // 0x0180 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class USceneCaptureComponent2D* mpSceneCaptureComp;                               // 0x0188 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UCollisionActor* mpCollisionActor;                                          // 0x0190 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class USphereComponent* mpAttachTestSphere;                                       // 0x0198 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UStaticMeshComponent* mpMeshComp;                                           // 0x01A8 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class APointLight* mpLight;                                                       // 0x01B0 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UAssetLoader* mpAssetLoader;                                                // 0x01B8 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class APostProcessVolume* mpPostProcessVolume;                                    // 0x01D0 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UMaterial* mpCaptureDrawMat;                                                // 0x01D8 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<class UMaterial*> mTestMatArray;                                           // 0x01E0 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<class UMaterialInstanceDynamic*> mTestMidArray;                            // 0x01F0 (size: 0x10)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class USprAsset* mpDrawTestSpr;                                                   // 0x0200 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     class UTestActorComponent* mTestComponent;                                        // 0x0210 (size: 0x8)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     bool InputActivate;                                                               // 0x0218 (size: 0x1)
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: }; // Size: 0x220
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: 
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: class UMoonAgeProbabilityDataAsset : public UAppDataAsset
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp: {
+2026-12-09 16:03:58  CXXHeaderDump\xrd777.hpp:     TArray<FMoonAgeProbabilityItem> Data;                                             // 0x0030 (size: 0x10)
+2026-12-09 16:03:58  -- 301 lines

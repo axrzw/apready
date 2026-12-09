@@ -97,3 +97,13 @@ locations are kept out of early spheres with progression balancing.
 2. Flag discovery: `recon/P3RAPRecon` (UE4SS Lua, ready); the owner plays 20-30 minutes with F7 marks and sends the log.
 3. The real mod: checks + grants first (sphere 1 playable: Thebel floors + social links), then the blocks.
 4. My Ready AP recipe (Reloaded-II install, mod zip, connect file, launch) and a dry run.
+
+## Findings from the owner's PC (Dec 2026, recorder 0.1.3-0.1.6)
+- `UGlobalWorkBpLib` (from UE4SS's CXX header dump, `recon/findings_signatures_2026-12-09.txt`):
+  `GWorkFlagChkValue(int32 Index, EGWorkOnOffEnum& OnOff)`, `GWorkFlagChk(FName, EGWorkOnOffEnum&)`,
+  `GWorkFlagOnValue/OffValue(int32)`, `int32 GWorkGetCounterValue(int32 CntNo)`, `GWorkGetCounter(FName)`,
+  `int32 GWorkGetMoney()`, `int32 GWorkGetPartyID(int32 Index)`, `GWorkIsPartyExists(int32 PCID)`. No world context.
+- `UGlobalWork : UGameInstance` has `GetSequenceParam(EGWorkSeqType&, int32& major, int32& Minor, int32& mKfEvent)`:
+  the story position.
+- UE4SS 3.0.1 Lua: an out parameter takes a table and comes back as `t.<ParamName>`; a wrong argument count throws;
+  a number passed as an FName crashed the game (0.1.4). The player controller class is `ItfController`.
