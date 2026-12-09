@@ -213,7 +213,7 @@ Placeholders: `{steam} {sourcemods} {game_dir} {ap_dir} {custom_worlds} {tools} 
 `bools` (keys to write as JSON true/false).
 
 ## Status (Nov 2026)
-47 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
+48 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
 (Minecraft: Java edition, the card says «مو من ستيم»). The Nov 2026
 work (PR #1, branch `claude/claude-md-recipes-review-j78ner`) did:
 - Checked every recipe against its sources and the real release files: repo, asset globs,
@@ -382,6 +382,22 @@ itself), `NightreignArchipelago.msi` with `/passive INSTALLFOLDER=C:\NRAP\` (per
 Connect writes [ap] host/slot/password in C:/NRAP/flags.toml (host is host:port, no scheme). Launch = C:/NRAP/nrap.exe,
 the player presses Launch. Option names checked in the v0.8.19 apworld. Defaults: goal count 3, no DLC/Everdark,
 Death Link percent 50.
+
+### Persona (owner, Dec 2026)
+- Persona 5 Royal (recipe `p5r`, alpha): LuigiARC/Archipelago-P5R `p5r-luigiarc.apworld` + LuigiARC/Persona5AP.Client
+  `Persona.5.AP.zip`, both pinned V0.3.0 (they must match). Reloaded-II `Release.zip` into {tools}/reloaded with
+  `portable.txt` (then Mods/, Apps/, User/Mods/ live next to Reloaded-II.exe: LoaderConfig portable mode). The mod
+  goes to Mods/luigi.p5r.archipelago; connect merges Config.json in User/Mods/luigi.p5r.archipelago (ServerAddress,
+  SlotName, ServerPassword, ConnectOnStartup), so no typing. One manual step: add P5R.exe in Reloaded-II, enable the
+  mod and accept its dependencies (p5rpc.modloader, crifs.v2.hook, sharedlib hooks, BF emulator). Death Link is
+  nonlethal damage (death_link_damage_percent). Maruki's palace end is known broken (author's note).
+- Persona 3 Reload: no support anywhere, so we're building it with the archipelago-port skill in
+  `ports/persona3reload/` (design.md; apworld draft `apworld/p3r`: Full Moons, Tartarus floors up to a chosen top
+  floor + block guardians, Social Link ranks; passes per block, fusion per arcana, party, mini-game traps like SA2B,
+  in-game check markers like the RE4R mod). CI `p3r-apworld.yml` runs its tests, Archipelago's general tests and real
+  1/4-player generations on the latest Archipelago release (all pass). Next: a Reloaded-II flag-logger mod the owner
+  runs to find the game's flags, then the real mod. Block floor ranges in data_tables.py are unverified.
+- osu!: see "Wanted next". MultiworldGG ships Windows only as Setup.MultiworldGG.<v>.exe (no apworld assets).
 
 ### Games from the Archipelago games sheet still to add
 Hades (Polycosmos needs ModImporter + ModUtil + StyxScribe + Python and a file picker every

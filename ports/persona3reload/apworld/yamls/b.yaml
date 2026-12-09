@@ -1,0 +1,9 @@
+name: B
+game: Persona 3 Reload
+Persona 3 Reload:
+  goal: nyx
+  tartarus_floor_step: 0
+  social_link_checks: "off"
+  party_locks: false
+  starting_fusion_arcana: 22
+  enabled_traps: []
