@@ -36,10 +36,22 @@
       "label": "UE4SS على محرك اللعبة (4.27)"
     },
     {
+      "type": "ini_set",
+      "path": "{game_dir}/P3R/Binaries/Win64/UE4SS-settings.ini",
+      "section": "Debug",
+      "values": {
+        "ConsoleEnabled": "0",
+        "GuiConsoleEnabled": "0",
+        "GuiConsoleVisible": "0"
+      },
+      "quote": false,
+      "label": "UE4SS بدون نافذة التصحيح (أخف على اللعبة)"
+    },
+    {
       "type": "github_file",
       "repo": "axrzw/apready",
       "branch": "main",
-      "path": "ports/persona3reload/recon/P3RAPRecon-0.1.1.zip",
+      "path": "ports/persona3reload/recon/P3RAPRecon-0.1.2.zip",
       "extract": true,
       "to": "{game_dir}/P3R/Binaries/Win64/Mods",
       "check": "{game_dir}/P3R/Binaries/Win64/Mods/P3RAPRecon/Scripts/main.lua",
@@ -71,7 +83,8 @@
   "avoid_ar": [
     "لا تشغّلها أونلاين أو بوضع Rush طول الوقت: نبي اللعب العادي.",
     "لو اللعبة ما فتحت بعد التركيب، احذف dwmapi.dll من مجلد P3R\\P3R\\Binaries\\Win64 وقل لنا.",
-    "النسخة الأولى ركّبت في مكان غلط (P3R\\Binaries): تقدر تحذف هذاك المجلد، ما يضر."
+    "النسخة الأولى ركّبت في مكان غلط (P3R\\Binaries): تقدر تحذف هذاك المجلد، ما يضر.",
+    "لو اللعبة تعلّق: احذف ملف enabled.txt من مجلد P3RAPRecon، يطفي المسجّل."
   ],
   "tips_ar": [
     "F7 بعد كل حدث مهم: كذا نعرف أي رقم يخص أي شي."

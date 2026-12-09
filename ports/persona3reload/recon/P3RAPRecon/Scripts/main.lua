@@ -5,7 +5,7 @@
 --   dungeon.txt    what the Tartarus controller holds (floor numbers), each time it changes
 --   marks.txt      F7 = "I just did something" (beat a boss, reached a floor, ranked up a link): a numbered mark
 -- Send the recon_*.txt files back. UE4SS.log (in Win64) says where they are written.
-local VERSION = "0.1.1"
+local VERSION = "0.1.2"
 -- where this mod lives (..\Mods\P3RAPRecon\): the logs go right there, as recon_*.txt. 0.1.0 wrote to a path
 -- relative to the game's start folder and made a subfolder, which silently failed on some PCs.
 local here = (debug.getinfo(1, "S").source or ""):gsub("^@", "")
@@ -51,7 +51,9 @@ local SECTIONS = {{0, 3072}, {1, 3072}, {2, 5120}, {3, 512}, {4, 512}, {5, 512}}
 local ids = {}
 for _, s in ipairs(SECTIONS) do for b = 0, s[2] - 1 do ids[#ids + 1] = (s[1] << 28) | b end end
 local state, first_pass, pos = {}, true, 1
-local CHUNK = 800  -- flags read per tick (every 200 ms): a full sweep in about 3 s
+-- 0.1.1 read 800 flags every 200 ms on the game thread and the game stuttered: now 40 every 100 ms (400 a second,
+-- about 1 ms of work per tick), a full sweep in about 30 s. The F7 marks keep the order of events clear.
+local CHUNK = 40
 
 local function today()
     local d = safe(function() return lib:GWorkGetDay() end) or safe(function() return lib:GWorkGetDate() end)
@@ -89,9 +91,17 @@ end
 
 -- 3) Tartarus: dump the dungeon controller's number properties when they change
 local last_dump = ""
+local actor, next_search = nil, 0
 local function dungeon()
-    local a = safe(function() return FindFirstOf("FldDungeonControlActor") end)
-    if not a or not a:IsValid() then return end
+    -- FindFirstOf walks every object in the game: look again at most every 20 s, and keep the actor while valid
+    if not actor or not safe(function() return actor:IsValid() end) then
+        actor = nil
+        if os.clock() < next_search then return end
+        next_search = os.clock() + 20
+        actor = safe(function() return FindFirstOf("FldDungeonControlActor") end)
+        if not actor or not actor:IsValid() then actor = nil; return end
+    end
+    local a = actor
     local parts = {}
     safe(function() a:GetClass():ForEachProperty(function(p)
         local cls = p:GetClass():GetFName():ToString()
@@ -113,5 +123,5 @@ RegisterKeyBind(Key.F7, function()
     print("[P3RAPRecon] mark " .. mark .. "\n")
 end)
 
-LoopAsync(200, function() ExecuteInGameThread(function() safe(sweep) end); return false end)
-LoopAsync(3000, function() ExecuteInGameThread(function() safe(dungeon) end); return false end)
+LoopAsync(100, function() ExecuteInGameThread(function() safe(sweep) end); return false end)
+LoopAsync(5000, function() ExecuteInGameThread(function() safe(dungeon) end); return false end)
