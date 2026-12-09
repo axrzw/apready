@@ -1,0 +1,15 @@
+# P3RAPRecon (Persona 3 Reload)
+
+A UE4SS Lua mod that only watches: it finds which game flags change when you beat a Full Moon boss, reach a
+Tartarus floor or rank up a Social Link, so the Archipelago mod can detect those. It never changes the game.
+
+## Install (My Ready AP does this; by hand:)
+1. UE4SS 3.0.1 (https://github.com/UE4SS-RE/RE-UE4SS/releases, `UE4SS_v3.0.1.zip`) into
+   `P3R\Binaries\Win64\`.
+2. In `Win64\UE4SS-settings.ini`, `[EngineVersionOverride]`: `MajorVersion = 4`, `MinorVersion = 27`
+   (P3R's engine isn't detected by itself).
+3. Copy `P3RAPRecon\` into `Win64\Mods\` and add `P3RAPRecon : 1` to `Win64\Mods\mods.txt`.
+
+## Use
+Play normally. Right after something worth a check (a boss down, a new floor, a Social Link rank), press **F7**.
+Send back `Win64\Mods\P3RAPRecon\recon\` (functions.txt, flags.txt, dungeon.txt, marks.txt).

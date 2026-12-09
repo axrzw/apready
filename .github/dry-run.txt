@@ -1,2 +1,2 @@
 # recipe ids for the dry-run workflow (empty = every recipe)
-p5r
+p3r_recon

@@ -1,0 +1,85 @@
+{
+  "id": "p3r_recon",
+  "name": "Persona 3 Reload (تجهيز المود)",
+  "name_ar": "بيرسونا 3 ريلود: المسجّل",
+  "game": "Persona 3 Reload",
+  "steam_appid": 2161700,
+  "verified": false,
+  "library_hidden": true,
+  "art_appid": 2161700,
+  "notes_ar": "مو جولة Archipelago للحين: هذا «المسجّل» اللي نحتاجه عشان نبني مود Archipelago للعبة. يركّب UE4SS ومود صغير يسجّل وش يتغيّر في اللعبة وأنت تلعب. ما يغيّر شي في اللعبة ولا حفظك.",
+  "sources": [
+    "https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v3.0.1",
+    "https://github.com/axrzw/apready/tree/main/ports/persona3reload"
+  ],
+  "apworld": [],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "UE4SS-RE/RE-UE4SS",
+      "asset": "UE4SS_v3.0.1.zip",
+      "tag": "v3.0.1",
+      "extract": true,
+      "to": "{game_dir}/Binaries/Win64",
+      "check": "{game_dir}/Binaries/Win64/UE4SS.dll",
+      "label": "UE4SS 3.0.1"
+    },
+    {
+      "type": "ini_set",
+      "path": "{game_dir}/Binaries/Win64/UE4SS-settings.ini",
+      "section": "EngineVersionOverride",
+      "values": {
+        "MajorVersion": "4",
+        "MinorVersion": "27"
+      },
+      "quote": false,
+      "label": "UE4SS على محرك اللعبة (4.27)"
+    },
+    {
+      "type": "github_file",
+      "repo": "axrzw/apready",
+      "branch": "main",
+      "path": "ports/persona3reload/recon/P3RAPRecon-0.1.0.zip",
+      "extract": true,
+      "to": "{game_dir}/Binaries/Win64/Mods",
+      "check": "{game_dir}/Binaries/Win64/Mods/P3RAPRecon/Scripts/main.lua",
+      "label": "المسجّل (P3RAPRecon)"
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "label": "Persona 3 Reload"
+    },
+    {
+      "type": "manual",
+      "id": "recon_play",
+      "every_time": true,
+      "open_folder": "{game_dir}/Binaries/Win64/Mods/P3RAPRecon/recon",
+      "text_ar": "العب عادي (حفظ قديم أو جديد). كل ما سويت شي مهم (ذبحت بوس، وصلت طابق جديد في Tartarus، رفعت رانك Social Link، خلّصت طلب Elizabeth) اضغط F7 على طول. لما تخلص سكّر اللعبة، واضغط «العب» مرة ثانية يفتح لك مجلد recon: ارسل كل اللي فيه."
+    }
+  ],
+  "options": [],
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يركّب UE4SS والمسجّل في مجلد اللعبة.",
+    "اضغط ▶ العب: اللعبة تفتح من ستيم.",
+    "العب 20 لين 30 دقيقة، واضغط F7 بعد كل شي مهم تسويه.",
+    "سكّر اللعبة وارسل ملفات مجلد recon."
+  ],
+  "checks_ar": "ما فيه تشيكات: هذا مسجّل بس، يجهّز للمود الحقيقي.",
+  "avoid_ar": [
+    "لو اللعبة ما فتحت بعد التركيب، احذف dwmapi.dll من مجلد Binaries/Win64 وقل لنا.",
+    "لا تشغّلها أونلاين أو بوضع Rush طول الوقت: نبي اللعب العادي."
+  ],
+  "tips_ar": [
+    "F7 بعد كل حدث مهم: كذا نعرف أي رقم يخص أي شي."
+  ],
+  "length": "short",
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "death_link_key": null,
+  "checks_count_ar": "ولا تشيك: هذا للتجهيز بس."
+}
