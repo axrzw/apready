@@ -5,21 +5,32 @@
 --   dungeon.txt    what the Tartarus controller holds (floor numbers), each time it changes
 --   marks.txt      F7 = "I just did something" (beat a boss, reached a floor, ranked up a link): a numbered mark
 -- Send the recon_*.txt files back. UE4SS.log (in Win64) says where they are written.
-local VERSION = "0.1.2"
+local VERSION = "0.1.3"
 -- where this mod lives (..\Mods\P3RAPRecon\): the logs go right there, as recon_*.txt. 0.1.0 wrote to a path
 -- relative to the game's start folder and made a subfolder, which silently failed on some PCs.
-local here = (debug.getinfo(1, "S").source or ""):gsub("^@", "")
-local DIR = here:match("^(.*[\\/])Scripts[\\/][^\\/]*$") or ""
-local warned = false
+-- 0.1.3: where to write is picked once, from the first place that takes a file: next to this script, the UE4SS
+-- Mods folder seen from the game's folder, then %TEMP%. UE4SS.log says which one ("writing to ...").
+local function script_dir()
+    local ok, info = pcall(function() return debug.getinfo(1, "S") end)
+    local src = ok and info and info.source or ""
+    return (src:gsub("^@", "")):match("^(.*[\\/])Scripts[\\/][^\\/]*$")
+end
+local candidates = {}
+local sd = script_dir()
+if sd then candidates[#candidates + 1] = sd end
+candidates[#candidates + 1] = "Mods\\P3RAPRecon\\"
+local tmp = os.getenv("TEMP") or os.getenv("TMP")
+if tmp then candidates[#candidates + 1] = tmp .. "\\P3RAPRecon_" end
+local DIR = nil
+for _, c in ipairs(candidates) do
+    local f = io.open(c .. "recon_marks.txt", "a")
+    if f then f:close(); DIR = c; break end
+end
+DIR = DIR or ""
 
 local function out(file, line)
     local f = io.open(DIR .. "recon_" .. file, "a")
-    if f then
-        f:write(os.date("%Y-%m-%d %H:%M:%S") .. "  " .. line .. "\n"); f:close()
-    elseif not warned then
-        warned = true
-        print("[P3RAPRecon] can't write to " .. DIR .. " (" .. file .. ")\n")
-    end
+    if f then f:write(os.date("%Y-%m-%d %H:%M:%S") .. "  " .. line .. "\n"); f:close() end
 end
 local function safe(fn, ...) local ok, r = pcall(fn, ...); if ok then return r end; return nil end
 
