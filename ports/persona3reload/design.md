@@ -112,3 +112,13 @@ locations are kept out of early spheres with progression balancing.
 - Story position `GetSequenceParam`: title screen type=1 major=101 minor=101; in the field after loading major=201
   minor=102 kf=-1. `GWorkGetCounterValue` 0..255 works; after load e.g. counter 94 = 54000, 155 = 113,
   115-132 = 3, 133-138 = 5 (meanings still unknown).
+- Tartarus session (0.1.7, 17 min, F7 at many floors; 0.1.7 logged OnOff inverted, read "off" as on):
+  - **counter 213 = highest Tartarus floor reached**: 14 -> 15 at the moment story minor became 239, -> 16 at
+    minor 240. This is the floor check: send "Floor N" when counter 213 >= N.
+  - story `major=299` = in Tartarus; `minor` = 224 + current floor (minor 239 = floor 15, 240 = floor 16; the
+    player rode the teleporter to floor 6 = minor 230 and climbed). Back in the field: major 201.
+  - counter 221 gained bit 15 then bit 16 at the same moments (a reached-floors bitmask, partly; bits 0-6 and 12
+    were not set: unclear). Flags 0x2000072D + floor turned on when arriving at floors 12, 15, 16.
+  - counter 90 (+9) and 89 (+6) rose during the climb: likely battles / shadows (to confirm).
+  - leaving to the title screen: every counter back to 0 and the flags to their title values (the reader must
+    ignore that, as 0.1.8 does for loads).
