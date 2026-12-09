@@ -391,7 +391,9 @@ GitHub releases), Silksong (.rar release), WEBFISHING (GDWeave, not BepInEx), TF
 ## Adding a game
 See ADDING_GAMES.md. For a game with NO Archipelago support yet, the project skill
 `.claude/skills/archipelago-port` (engine detection, apworld + mod templates for any engine, wiring the recipe).
-Recipe page fields: `length` short|medium|long, `genres` [action horror puzzle chill coop], `beginner`, `dl_fit` 1-3
+Recipe page fields: `library_hidden` (off the main list, still found by search; owner, Dec 2026: A Short Hike, A Hat in
+Time, Brotato, Bomb Rush Cyberfunk, Heretic, Muck, Noita, Muse Dash, Valheim, TUNIC, Timespinner, The Witness; keep them
+out of PACKS too), `length` short|medium|long, `genres` [action horror puzzle chill coop], `beginner`, `dl_fit` 1-3
 + `dl_fit_ar`, `tips_ar`, `art_appid`, `stores` + `exe`. Copy the closest recipe, fill in the fields, run `pytest`, and test it.
 
 ## Commands
@@ -405,6 +407,10 @@ Recipe page fields: `length` short|medium|long, `genres` [action horror puzzle c
 - More Resident Evil parts. RE9 (Requiem) is added from LechapelierHD/Re9-archipelago.
   No Archipelago support found for the RE1 / RE0 remasters (Nov 2026). Check again later.
 - Portal 1: no Archipelago support found yet (Nov 2026). Check again later.
+- osu! (owner asked, Dec 2026): the only world is inside MultiworldGG (MultiworldGG/MultiworldGG worlds/osu, v1.3.2), no
+  standalone .apworld release; its client needs aiohttp (not in Archipelago's frozen build) and every player must
+  make an osu! OAuth app (client id/secret + player id). Scores come from the official osu! API: no ban risk. Not
+  added yet; waiting on the owner.
 - Black Ops 4 Zombies: no Archipelago support (only an empty MordeyMay repo, Dec 2026); Battle.net only, no mod
   tools, anti-tamper, so no mod. Owner REJECTED the honor-system "challenges" idea (Manual-style check buttons,
   for BO4 / Valorant / Deadlock): don't propose it again. Online games with anti-cheat stay out.

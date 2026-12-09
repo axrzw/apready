@@ -134,5 +134,6 @@
     "MoreMap مود حلو لو تبي تعرف وين الأغراض."
   ],
   "dl_fit": 3,
-  "dl_fit_ar": "نادر تموت، فالـ Death Link ممتع وما يزعج."
+  "dl_fit_ar": "نادر تموت، فالـ Death Link ممتع وما يزعج.",
+  "library_hidden": true
 }

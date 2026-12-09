@@ -257,5 +257,6 @@
         "default": true
       }
     ]
-  }
+  },
+  "library_hidden": true
 }
