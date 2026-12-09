@@ -9,12 +9,13 @@ class Goal(Choice):
     """What ends your game.
     full_moons: defeat this many Full Moon bosses (full_moon_count).
     tartarus_floor: reach the top floor you chose (tartarus_top_floor).
-    nyx: finish the story."""
+    nyx: finish the story.
+    Mod P3RAP 0.1 can only detect tartarus_floor; the others need a later version."""
     display_name = "Goal"
     option_full_moons = 0
     option_tartarus_floor = 1
     option_nyx = 2
-    default = 0
+    default = 1
 
 
 class FullMoonCount(Range):
@@ -42,25 +43,31 @@ class TartarusFloorStep(Range):
     default = 5
 
 
+class FullMoonChecks(Toggle):
+    """Full Moon bosses as checks (always on when the goal is full_moons). Not detected by mod P3RAP 0.1 yet."""
+    display_name = "Full Moon Checks"
+
+
 class SocialLinkChecks(Choice):
-    """Social Link rank-ups as checks: off, ranks 4/7/10, or every rank (2-10)."""
+    """Social Link rank-ups as checks: off, ranks 4/7/10, or every rank (2-10). Not detected by mod P3RAP 0.1 yet."""
     display_name = "Social Link Checks"
     option_off = 0
     option_every_three = 1
     option_every_rank = 2
-    default = 1
+    default = 0
 
 
 class StartingFusionArcana(Range):
-    """Arcana you can fuse from the start; the rest come as items."""
+    """Arcana you can fuse from the start; the rest come as items. 22 = all (mod P3RAP 0.1 can't lock fusion yet)."""
     display_name = "Starting Fusion Arcana"
     range_start = 0
     range_end = 22
-    default = 3
+    default = 22
 
 
-class PartyLocks(DefaultOnToggle):
-    """Party members can't join you in Tartarus until their item arrives (story fights keep their party)."""
+class PartyLocks(Toggle):
+    """Party members can't join you in Tartarus until their item arrives (story fights keep their party).
+    Mod P3RAP 0.1 can't lock the party yet."""
     display_name = "Party Locks"
 
 
@@ -81,7 +88,7 @@ class EnabledTraps(OptionSet):
     """Which traps can appear. Mini-game traps open a short game you must clear (math, arrows, memory, reaction)."""
     display_name = "Enabled Traps"
     valid_keys = frozenset(TRAPS)
-    default = frozenset(TRAPS)
+    default = frozenset({"Yen Loss Trap"})  # the only trap mod P3RAP 0.1 can do
 
 
 class DeathLinkMode(Choice):
@@ -113,6 +120,7 @@ class DeathLinkAmnesty(Range):
 class P3ROptions(PerGameCommonOptions):
     goal: Goal
     full_moon_count: FullMoonCount
+    full_moon_checks: FullMoonChecks
     tartarus_top_floor: TartarusTopFloor
     tartarus_floor_step: TartarusFloorStep
     social_link_checks: SocialLinkChecks

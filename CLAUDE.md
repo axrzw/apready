@@ -213,7 +213,7 @@ Placeholders: `{steam} {sourcemods} {game_dir} {ap_dir} {custom_worlds} {tools} 
 `bools` (keys to write as JSON true/false).
 
 ## Status (Nov 2026)
-48 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
+49 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
 (Minecraft: Java edition, the card says «مو من ستيم»). The Nov 2026
 work (PR #1, branch `claude/claude-md-recipes-review-j78ner`) did:
 - Checked every recipe against its sources and the real release files: repo, asset globs,
@@ -400,7 +400,14 @@ Death Link percent 50.
   `ports/persona3reload/recon` (0.2.0; never delete old zip names). Found: flags via `GWorkFlagChkValue(id, out)` (0 = on),
   counter 213 = highest Tartarus floor, story position `GetSequenceParam`; Social Links/calendar from rirurin's
   documented structures (no LICENSE: facts only). design.md "Reading the game without more test sessions" has it all.
-  Next: the real Reloaded-II C# mod (like P5R's). Block floor ranges in data_tables.py are unverified.
+  First playable (Dec 2026): recipe `p3r` = UE4SS 3.0.1 + mod `ports/persona3reload/mod/P3RAP` (Lua: counter 213, story,
+  money; gives Yen/heal/Yen Loss by number per seed; notes game overs via UIGameOverPoem) + "Persona 3 Reload Client"
+  (`apworld/p3r/client.py`, a Launcher component; rules in `bridge.py`: floor/guardian checks, a block's floors count
+  once all its passes are in, goal tartarus_floor, Death Link sent only). They share text files in the mod folder.
+  `python ports/persona3reload/build_release.py` -> `release/p3r-<v>.apworld` + `P3RAP-<v>.zip` (test checks they match;
+  never delete old ones). CI p3r-apworld.yml also runs the client against a real MultiServer and the mod with UE4SS
+  faked. Not yet: Full Moons, Social Links (need native GetCmmEntry: the later Reloaded-II C# mod), receiving Death
+  Link, fusion/party locks. Block floor ranges in data_tables.py are unverified.
 - osu!: see "Wanted next". MultiworldGG ships Windows only as Setup.MultiworldGG.<v>.exe (no apworld assets).
 
 ### Games from the Archipelago games sheet still to add

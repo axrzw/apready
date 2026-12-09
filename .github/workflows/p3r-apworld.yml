@@ -3,7 +3,7 @@ name: p3r-apworld
 on:
   workflow_dispatch:
   push:
-    paths: ["ports/persona3reload/apworld/**", ".github/workflows/p3r-apworld.yml"]
+    paths: ["ports/persona3reload/apworld/**", "ports/persona3reload/mod/**", "ports/persona3reload/release/**", ".github/workflows/p3r-apworld.yml"]
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -39,3 +39,15 @@ jobs:
           cd ports/persona3reload/apworld && zip -qr p3r.apworld p3r -x "*/__pycache__/*" && ls -la p3r.apworld
       - uses: actions/upload-artifact@v4
         with: {name: p3r-apworld, path: ports/persona3reload/apworld/p3r.apworld}
+      - name: Client against a real server (game files faked)
+        run: |
+          cd ap
+          mkdir -p e2e_in e2e_out
+          cp ../ports/persona3reload/apworld/yamls_e2e/solo.yaml e2e_in/
+          python Generate.py --player_files_path e2e_in --outputpath e2e_out 2>&1 | tail -3
+          python ../ports/persona3reload/apworld/ci/client_e2e.py "$(ls e2e_out/AP_*.zip)" "$PWD/fake_mod"
+      - name: Mod (UE4SS faked)
+        run: |
+          sudo apt-get install -y -qq lua5.4 >/dev/null
+          cp -r ports/persona3reload/mod/P3RAP /tmp/p3rap
+          lua5.4 ports/persona3reload/mod/test_mod.lua /tmp/p3rap
