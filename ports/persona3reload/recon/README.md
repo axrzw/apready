@@ -13,3 +13,7 @@ Tartarus floor or rank up a Social Link, so the Archipelago mod can detect those
 ## Use
 Play normally. Right after something worth a check (a boss down, a new floor, a Social Link rank), press **F7**.
 Send back the `recon_*.txt` files in `Win64\Mods\P3RAPRecon\`.
+
+## Versions
+The recipe names a versioned zip (`P3RAPRecon-<version>.zip`) so a new version re-downloads. Never delete an older
+zip: an app that synced the older recipe still asks for it. Older names are copies of the newest one.
