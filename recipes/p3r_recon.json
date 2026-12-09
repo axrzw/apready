@@ -20,13 +20,13 @@
       "asset": "UE4SS_v3.0.1.zip",
       "tag": "v3.0.1",
       "extract": true,
-      "to": "{game_dir}/Binaries/Win64",
-      "check": "{game_dir}/Binaries/Win64/UE4SS.dll",
+      "to": "{game_dir}/P3R/Binaries/Win64",
+      "check": "{game_dir}/P3R/Binaries/Win64/UE4SS.dll",
       "label": "UE4SS 3.0.1"
     },
     {
       "type": "ini_set",
-      "path": "{game_dir}/Binaries/Win64/UE4SS-settings.ini",
+      "path": "{game_dir}/P3R/Binaries/Win64/UE4SS-settings.ini",
       "section": "EngineVersionOverride",
       "values": {
         "MajorVersion": "4",
@@ -41,8 +41,8 @@
       "branch": "main",
       "path": "ports/persona3reload/recon/P3RAPRecon-0.1.1.zip",
       "extract": true,
-      "to": "{game_dir}/Binaries/Win64/Mods",
-      "check": "{game_dir}/Binaries/Win64/Mods/P3RAPRecon/Scripts/main.lua",
+      "to": "{game_dir}/P3R/Binaries/Win64/Mods",
+      "check": "{game_dir}/P3R/Binaries/Win64/Mods/P3RAPRecon/Scripts/main.lua",
       "label": "المسجّل (P3RAPRecon)"
     }
   ],
@@ -56,7 +56,7 @@
       "type": "manual",
       "id": "recon_play",
       "every_time": true,
-      "open_folder": "{game_dir}/Binaries/Win64/Mods/P3RAPRecon",
+      "open_folder": "{game_dir}/P3R/Binaries/Win64/Mods/P3RAPRecon",
       "text_ar": "العب عادي (حفظ قديم أو جديد). كل ما سويت شي مهم (ذبحت بوس أو Shadow قوي، وصلت طابق جديد في Tartarus، رفعت رانك Social Link) اضغط F7 على طول. لما تخلص سكّر اللعبة، واضغط «العب» مرة ثانية يفتح لك مجلد المسجّل: ارسل ملفات recon_ اللي فيه."
     }
   ],
@@ -69,8 +69,9 @@
   ],
   "checks_ar": "ما فيه تشيكات: هذا مسجّل بس، يجهّز للمود الحقيقي.",
   "avoid_ar": [
-    "لو اللعبة ما فتحت بعد التركيب، احذف dwmapi.dll من مجلد Binaries/Win64 وقل لنا.",
-    "لا تشغّلها أونلاين أو بوضع Rush طول الوقت: نبي اللعب العادي."
+    "لا تشغّلها أونلاين أو بوضع Rush طول الوقت: نبي اللعب العادي.",
+    "لو اللعبة ما فتحت بعد التركيب، احذف dwmapi.dll من مجلد P3R\\P3R\\Binaries\\Win64 وقل لنا.",
+    "النسخة الأولى ركّبت في مكان غلط (P3R\\Binaries): تقدر تحذف هذاك المجلد، ما يضر."
   ],
   "tips_ar": [
     "F7 بعد كل حدث مهم: كذا نعرف أي رقم يخص أي شي."
@@ -82,5 +83,6 @@
   "beginner": false,
   "death_link_key": null,
   "checks_count_ar": "ولا تشيك: هذا للتجهيز بس.",
-  "no_room": true
+  "no_room": true,
+  "exe": "P3R/Binaries/Win64/P3R.exe"
 }
