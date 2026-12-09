@@ -122,7 +122,8 @@ locations are kept out of early spheres with progression balancing.
   - counter 90 (+9) and 89 (+6) rose during the climb: likely battles / shadows (to confirm).
   - leaving to the title screen: every counter back to 0 and the flags to their title values (the reader must
     ignore that, as 0.1.8 does for loads).
-- Social Link session (0.1.8, new save, early April, kf 150 -> 175): no single flag/counter clearly = "rank".
+- "Social Link" session (0.1.8, new save, early April, kf 150 -> 175): the owner's F7s were NOT rank-ups but
+  right answers in class (Academics). So counters 152/154 are probably Academics points / class answers. No link rank yet.
   Around both rank-ups: flags 0x5000000D / 0x5000000E and 0x0000000D turn on for ~30 s (an event/UI state, not a
   rank); 0x4000014A, 0x4000018A/C/D/E, 0x000003E9, 0x20000146 turned on and stayed; counters 152 (0->1->2) and
   154 (1->2->3) rose a minute before each mark. Ranks are probably kept in their own structure: 0.1.9 copies the
