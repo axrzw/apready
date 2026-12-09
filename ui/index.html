@@ -1064,6 +1064,9 @@ function drawWhere() {
 }
 function setup() { if (cur) runTask("/api/setup", {game: cur.id, options: collect().options}, "taskWrap", () => { $("step1").classList.add("done"); refresh(); }); }
 async function play() {
+  if (cur && cur.no_room) {  // a tool that needs no room (the Persona 3 recorder): just set it up and start the game
+    return runTask("/api/play", {game: cur.id, options: collect().options}, "taskWrap");
+  }
   if (needName()) return;
   const room = $("room").value.trim();
   if (!room) { $("room").classList.add("bad"); $("room").focus(); return toast("الصق رابط الروم", "اللي أرسله المستضيف من archipelago.gg", "bad"); }
