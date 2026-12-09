@@ -3,10 +3,9 @@
 --   functions.txt  every function of the game's GlobalWorkBpLib (the game-state library) with its parameters
 --   flags.txt      every story/progress flag that turns on or off, with the time and the in-game date
 --   dungeon.txt    what the Tartarus controller holds (floor numbers), each time it changes
---   counters.txt   game counters (0..255) that change; hooks.txt  flags/counters set by game scripts
 --   marks.txt      F7 = "I just did something" (beat a boss, reached a floor, ranked up a link): a numbered mark
 -- Send the recon_*.txt files back. UE4SS.log (in Win64) says where they are written.
-local VERSION = "0.1.4"
+local VERSION = "0.1.5"
 -- where this mod lives (..\Mods\P3RAPRecon\): the logs go right there, as recon_*.txt. 0.1.0 wrote to a path
 -- relative to the game's start folder and made a subfolder, which silently failed on some PCs.
 -- 0.1.3: where to write is picked once, from the first place that takes a file: next to this script, the UE4SS
@@ -74,12 +73,9 @@ local CHUNK = 40
 local function today() return "" end  -- GlobalWorkBpLib has no date function (0.1.3 functions.txt)
 
 -- 0.1.3 recorded no flag change in 49 minutes: every read probably failed and was skipped in silence.
--- 0.1.4 tries several ways to ask, keeps the first that answers, and writes how the first sweep went.
+-- 0.1.5 writes what the call answers (or its error) and how the first sweep went.
 local FORMS = {
     {"GWorkFlagChk(id)", function(id) return lib:GWorkFlagChk(id) end},
-    {"GWorkFlagChkValue(id)", function(id) return lib:GWorkFlagChkValue(id) end},
-    {"GWorkFlagChk(sec,bit)", function(id) return lib:GWorkFlagChk(id >> 28, id & 0xFFFFFFF) end},
-    {"GWorkFlagChkValue(sec,bit)", function(id) return lib:GWorkFlagChkValue(id >> 28, id & 0xFFFFFFF) end},
 }
 local form, form_tried, errs = nil, false, {}
 local stats = {on = 0, off = 0, other = 0, none = 0}
@@ -95,6 +91,7 @@ end
 local function pick_form()
     form_tried = true
     for _, f in ipairs(FORMS) do
+        out("marks.txt", "trying " .. f[1])
         local hits, kinds = 0, {}
         for _, id in ipairs({0, 1, 2, 5, 100, (1 << 28) | 3, (2 << 28) | 7}) do
             local ok, r = pcall(f[2], id)
@@ -180,47 +177,9 @@ local function dungeon()
     if line ~= last_dump then last_dump = line; out("dungeon.txt", line) end
 end
 
--- 4) counters (0.1.4): GWorkGetCounter(i) for i 0..255, every 5 s, changes go to counters.txt
-local counters, c_form, c_tried = {}, nil, false
-local function counters_tick()
-    if not lib then return end
-    if not c_tried then
-        c_tried = true
-        for _, f in ipairs({
-            {"GWorkGetCounter", function(i) return lib:GWorkGetCounter(i) end},
-            {"GWorkGetCounterValue", function(i) return lib:GWorkGetCounterValue(i) end},
-        }) do
-            local ok, r = pcall(f[2], 1)
-            out("marks.txt", "try " .. f[1] .. "(1) -> " .. (ok and (type(r) .. "=" .. tostring(r)) or ("error " .. tostring(r))))
-            if ok and not c_form and (type(r) == "number" or (type(r) == "userdata" and safe(function() return r:get() end))) then c_form = f end
-        end
-        out("marks.txt", "counter reader: " .. (c_form and c_form[1] or "NONE WORKS"))
-    end
-    if not c_form then return end
-    for i = 0, 255 do
-        local ok, r = pcall(c_form[2], i)
-        if ok then
-            if type(r) ~= "number" then r = safe(function() return r:get() end) end
-            if r ~= nil and counters[i] ~= nil and counters[i] ~= r then
-                out("counters.txt", string.format("counter %d: %s -> %s", i, tostring(counters[i]), tostring(r)))
-            end
-            if r ~= nil then counters[i] = r end
-        end
-    end
-end
-
--- 5) hooks (0.1.4): when a game script sets a flag or counter through the library, write it down with its numbers
-local function arg(v) local g = safe(function() return v:get() end); if g == nil then g = v end; return tostring(g) end
-for _, name in ipairs({"GWorkFlagOn", "GWorkFlagOff", "GWorkFlagSet", "GWorkFlagOnValue", "GWorkFlagOffValue",
-        "GWorkFlagSetValue", "GWorkSetCounter", "GWorkSetCounterValue", "GWorkIncCounter", "GWorkIncCounterValue",
-        "GWorkAddMoney", "GWorkSetPartyIN"}) do
-    local ok, err = pcall(function()
-        RegisterHook(CLASS_PATH .. ":" .. name, function(self, a, b, c)
-            out("hooks.txt", name .. "(" .. arg(a) .. (b and (", " .. arg(b)) or "") .. (c and (", " .. arg(c)) or "") .. ")")
-        end)
-    end)
-    if not ok then out("marks.txt", "hook " .. name .. " failed: " .. tostring(err)) end
-end
+-- 0.1.4 also called GWorkFlagChkValue, GWorkFlagChk with two numbers, GWorkGetCounter(Value) and hooked 12 setters:
+-- the game crashed (EXCEPTION_ACCESS_VIOLATION inside UE4SS). 0.1.5 only makes the call 0.1.3 made for 49 minutes
+-- without trouble, and writes what it answers. The others come back one at a time once their parameters are known.
 
 local mark = 0
 RegisterKeyBind(Key.F7, function()
@@ -231,4 +190,4 @@ RegisterKeyBind(Key.F7, function()
 end)
 
 LoopAsync(100, function() ExecuteInGameThread(function() safe(sweep) end); return false end)
-LoopAsync(5000, function() ExecuteInGameThread(function() safe(dungeon); safe(counters_tick) end); return false end)
+LoopAsync(5000, function() ExecuteInGameThread(function() safe(dungeon) end); return false end)

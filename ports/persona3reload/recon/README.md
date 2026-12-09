@@ -13,9 +13,8 @@ Tartarus floor or rank up a Social Link, so the Archipelago mod can detect those
 ## Use
 Play normally. Right after something worth a check (a boss down, a new floor, a Social Link rank), press **F7**.
 Send back the `recon_*.txt` files in `Win64\Mods\P3RAPRecon\`.
-0.1.4 also writes `recon_counters.txt` (game counters that change), `recon_hooks.txt` (flags/counters set by game
-scripts) and `recon_flags_on_at_start.txt`, and in `recon_marks.txt` which way of reading flags works (0.1.3 read
-nothing and said nothing).
+0.1.4 (counters, hooks, other call forms) crashed the game; 0.1.5 only makes the 0.1.3 call and writes what it
+answers (or its error) in `recon_marks.txt`, plus `recon_flags_on_at_start.txt`.
 
 ## Versions
 The recipe names a versioned zip (`P3RAPRecon-<version>.zip`) so a new version re-downloads. Never delete an older
