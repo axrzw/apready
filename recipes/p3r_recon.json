@@ -51,7 +51,7 @@
       "type": "github_file",
       "repo": "axrzw/apready",
       "branch": "main",
-      "path": "ports/persona3reload/recon/P3RAPRecon-0.1.3.zip",
+      "path": "ports/persona3reload/recon/P3RAPRecon-0.1.4.zip",
       "extract": true,
       "to": "{game_dir}/P3R/Binaries/Win64/Mods",
       "check": "{game_dir}/P3R/Binaries/Win64/Mods/P3RAPRecon/Scripts/main.lua",
@@ -69,7 +69,7 @@
       "id": "recon_play",
       "every_time": true,
       "open_folder": "{game_dir}/P3R/Binaries/Win64/Mods/P3RAPRecon",
-      "text_ar": "العب عادي (حفظ قديم أو جديد). كل ما سويت شي مهم (ذبحت بوس أو Shadow قوي، وصلت طابق جديد في Tartarus، رفعت رانك Social Link) اضغط F7 على طول. لما تخلص سكّر اللعبة، واضغط «العب» مرة ثانية يفتح لك مجلد المسجّل: ارسل ملفات recon_ اللي فيه."
+      "text_ar": "العب عادي (حفظ قديم أو جديد). كل ما سويت شي مهم (ذبحت بوس أو Shadow قوي، وصلت طابق جديد في Tartarus، رفعت رانك Social Link) اضغط F7 على طول. أول ما تحمّل حفظك امش شوي، والمسجّل يحتاج دقيقة بعد التحميل عشان يقرا كل العلامات. لما تخلص سكّر اللعبة، واضغط «العب» مرة ثانية يفتح لك مجلد المسجّل: ارسل ملفات recon_ اللي فيه."
     }
   ],
   "options": [],
