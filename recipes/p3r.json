@@ -1,0 +1,179 @@
+{
+  "id": "p3r",
+  "name": "Persona 3 Reload",
+  "name_ar": "بيرسونا 3 ريلود",
+  "game": "Persona 3 Reload",
+  "steam_appid": 2161700,
+  "verified": false,
+  "art_appid": 2161700,
+  "notes_ar": "تجريبي، من صنعنا (ما فيه دعم Archipelago ثاني للعبة). النسخة الأولى: تشيكات طوابق Tartarus وحراس نهاية كل بلوك، والطوابق فوق بلوك مقفول ما تنحسب لين يوصلك Pass البلوك. الفلوس والعلاج والفخ تنعطى داخل اللعبة. الـ Full Moon والـ Social Links تجي في نسخة جاية.",
+  "sources": [
+    "https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v3.0.1",
+    "https://github.com/axrzw/apready/tree/main/ports/persona3reload"
+  ],
+  "apworld": [
+    {
+      "type": "github_file",
+      "repo": "axrzw/apready",
+      "branch": "main",
+      "path": "ports/persona3reload/release/p3r-0.1.0.apworld",
+      "to": "{custom_worlds}",
+      "check": "{custom_worlds}/p3r-0.1.0.apworld",
+      "label": "p3r.apworld (العالم + الكلاينت)"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "UE4SS-RE/RE-UE4SS",
+      "asset": "UE4SS_v3.0.1.zip",
+      "tag": "v3.0.1",
+      "extract": true,
+      "to": "{game_dir}/P3R/Binaries/Win64",
+      "check": "{game_dir}/P3R/Binaries/Win64/UE4SS.dll",
+      "label": "UE4SS 3.0.1"
+    },
+    {
+      "type": "ini_set",
+      "path": "{game_dir}/P3R/Binaries/Win64/UE4SS-settings.ini",
+      "section": "EngineVersionOverride",
+      "values": {
+        "MajorVersion": "4",
+        "MinorVersion": "27"
+      },
+      "quote": false,
+      "label": "UE4SS على محرك اللعبة (4.27)"
+    },
+    {
+      "type": "ini_set",
+      "path": "{game_dir}/P3R/Binaries/Win64/UE4SS-settings.ini",
+      "section": "Debug",
+      "values": {
+        "ConsoleEnabled": "0",
+        "GuiConsoleEnabled": "0",
+        "GuiConsoleVisible": "0"
+      },
+      "quote": false,
+      "label": "UE4SS بدون نافذة التصحيح (أخف على اللعبة)"
+    },
+    {
+      "type": "github_file",
+      "repo": "axrzw/apready",
+      "branch": "main",
+      "path": "ports/persona3reload/release/P3RAP-0.1.0.zip",
+      "extract": true,
+      "to": "{game_dir}/P3R/Binaries/Win64/Mods",
+      "check": "{game_dir}/P3R/Binaries/Win64/Mods/P3RAP/Scripts/main.lua",
+      "label": "مود P3RAP"
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "label": "Persona 3 Reload"
+    },
+    {
+      "type": "run",
+      "exe": "{ap_dir}/ArchipelagoLauncher.exe",
+      "label": "Persona 3 Reload Client",
+      "args": [
+        "Persona 3 Reload Client",
+        "--",
+        "--connect",
+        "{address}",
+        "--name",
+        "{slot}",
+        "--mod",
+        "{game_dir}/P3R/Binaries/Win64/Mods/P3RAP"
+      ],
+      "optional_args": {
+        "--password": "{password}"
+      }
+    }
+  ],
+  "fixed_options": {
+    "goal": "tartarus_floor",
+    "full_moon_checks": false,
+    "social_link_checks": "off",
+    "starting_fusion_arcana": 22,
+    "party_locks": false
+  },
+  "options": [
+    {
+      "key": "tartarus_top_floor",
+      "label_ar": "لين أي طابق في Tartarus",
+      "default": 60,
+      "min": 10,
+      "max": 264,
+      "help_ar": "توصل هالطابق = خلصت. 22 نهاية Thebel (أول بلوك)، 68 نهاية Arqa، 118 نهاية Yabbashah. كل بلوك بعد الأول يحتاج Pass يجيك من الشباب، وفتحه في القصة يعتمد على التاريخ."
+    },
+    {
+      "key": "tartarus_floor_step",
+      "label_ar": "تشيك كل كم طابق",
+      "default": 5,
+      "min": 1,
+      "max": 20,
+      "advanced": true,
+      "help_ar": "أقل = تشيكات أكثر."
+    },
+    {
+      "key": "death_link_amnesty",
+      "label_ar": "موتات مجانية قبل ما ترسل",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "deathlink": true,
+      "help_ar": "مثلاً 2: أول Game Over وثاني واحد ما ينرسلون، الثالث ينرسل للشباب."
+    }
+  ],
+  "free_deaths_native": true,
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_percentage": 0
+      },
+      "some": {
+        "trap_percentage": 10
+      },
+      "lots": {
+        "trap_percentage": 30
+      }
+    },
+    "types_key": "enabled_traps",
+    "types": [
+      {
+        "value": "Yen Loss Trap",
+        "label_ar": "تخسر 10% من فلوسك"
+      }
+    ]
+  },
+  "guide_ar": [
+    "خذ نسخة من حفظك: المود تجريبي.",
+    "اضغط «جهّز اللعبة»: يركّب UE4SS ومود P3RAP في مجلد اللعبة.",
+    "اضغط ▶ العب: تفتح اللعبة من ستيم ومعها نافذة Persona 3 Reload Client (لا تسكّرها، هي اللي تكلّم الروم).",
+    "حمّل حفظك أو ابدأ جديد واطلع Tartarus: كل طوابق ترسل تشيك لحالها.",
+    "لو وصلت بلوك جديد وما عندك الـ Pass حقه، الطوابق تنحفظ وتنرسل أول ما يوصلك."
+  ],
+  "checks_ar": "توصل طابق جديد في Tartarus (كل 5 طوابق افتراضياً)، وتوصل آخر طابق في كل بلوك. المود يقرا أعلى طابق وصلته، والكلاينت يرسلها لحاله.",
+  "checks_count_ar": "يعتمد على الطابق اللي تختاره: لين 60 تقريباً 13 تشيك.",
+  "avoid_ar": [
+    "لا تسكّر نافذة Persona 3 Reload Client وأنت تلعب: بدونها ما تنرسل التشيكات.",
+    "الأغراض (الفلوس والعلاج) تنعطى في الحفظ اللي شغّال: لو رجعت لحفظ أقدم بعدها، تروح عليك.",
+    "الـ Death Link: لما تموت ينرسل للشباب، بس موتاتهم للحين ما تأثر عليك داخل اللعبة.",
+    "لو اللعبة ما فتحت بعد التركيب، احذف dwmapi.dll من مجلد P3R\\P3R\\Binaries\\Win64 وقل لنا.",
+    "لو ركّبت «المسجّل» (P3RAPRecon) قبل: احذف مجلده من Win64\\Mods، ما عاد نحتاجه ويثقّل اللعبة."
+  ],
+  "tips_ar": [
+    "Thebel (لين طابق 22) مفتوح من البداية، فابدأ فيه وانت تستنى الـ Pass."
+  ],
+  "length": "long",
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "dl_fit": 2,
+  "dl_fit_ar": "الـ Game Over قليل وفيه موتات مجانية، بس اللي يجيك من الشباب ما يأثر للحين.",
+  "death_link_key": "death_link",
+  "exe": "P3R/Binaries/Win64/P3R.exe"
+}

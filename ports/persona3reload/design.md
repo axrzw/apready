@@ -152,3 +152,18 @@ Reloaded-II library mods. Their field offsets are from an older build (UGlobalWo
 - Tartarus floor: counter 213 (highest floor), seen in the owner's session.
 So the recon phase is done for the first playable version: floors (counter 213), Full Moons (date), Social Links
 (GetCmmEntry), social stats (counters, Academics seen moving 152/154). Next: the real Reloaded-II mod.
+
+## Mod 0.1 (Dec 2026): playable with what the recorder proved
+Reloaded-II C# was the plan, but every reader it needs (GlobalWork, flags, counters) is unproven from C#, while UE4SS
+Lua calls already work on the owner's PC. So 0.1 = `mod/P3RAP` (UE4SS Lua) + the "Persona 3 Reload Client" in the
+apworld, talking through text files in the mod folder (`bridge.py` has the format and rules, tested without a game):
+- mod -> `ap_state.txt` every second (loaded, floor = counter 213, story, money, moon age/time zone/season for later),
+  `ap_events.txt` (gameover from `UIGameOverPoem`, boss from `FldBossBattleScript`).
+- client -> `ap_inbox.txt` (`seed`, then `<n> <action> <value> <name>` per received item); the mod gives items n > the
+  number in `ap_applied.txt` (per seed): money (GWorkAddMoney), heal (GWorkFullRecoveryAllPartyMember), yenloss.
+- Checks: "Reach NF" every step floors up to the top floor + "<block> Final Guardian" when its last floor is reached;
+  floors of a block count only once its pass and every pass below are in (the game can't stop the climb, so they wait).
+- Defaults follow what 0.1 can do: goal tartarus_floor, no Full Moon/Social Link checks, all fusion, no party locks,
+  Yen Loss Trap only. Receiving Death Link has no in-game effect yet (no reflected HP setter).
+Next (0.2): Full Moons from the moon age/date the mod already writes (first real sessions show the values), Social Links
+via the native GetCmmEntry (C#, or a UE4SS C++ mod), Death Link damage.
