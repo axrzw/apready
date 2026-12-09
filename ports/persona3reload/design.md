@@ -128,3 +128,9 @@ locations are kept out of early spheres with progression balancing.
   rank); 0x4000014A, 0x4000018A/C/D/E, 0x000003E9, 0x20000146 turned on and stayed; counters 152 (0->1->2) and
   154 (1->2->3) rose a minute before each mark. Ranks are probably kept in their own structure: 0.1.9 copies the
   header dump's link/rank/calendar/boss classes into recon_classes.txt to find a reader.
+- Header dump classes (recon_classes, 0.1.9): `UGlobalWork::pCommunityWork` (0x300D8) -> `UCommunityWork` (only
+  `pCommunityHandle` is reflected; the ranks are native data, no reflected getter). Rank-up UI:
+  `AUIRankUpDraw` -> `AUICmmRankUpDraw` -> `AUICmmRankUPAnimManager` (StartRankUpInAnime, PlaySE). Boss battles:
+  `AFldBossBattleScript`; `ABtlActor::IsBoss()`. Tartarus: `AFldDungeonControlActor` (SetNextFieldFloor).
+  0.2.0 logs when a rank-up screen / link-points screen / boss battle script object is created (NotifyOnNewObject).
+  Fallback for the apworld if a link's arcana can't be read: count rank-up screens ("Social Link rank-up #N").
