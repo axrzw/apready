@@ -5,7 +5,7 @@
 --   dungeon.txt    what the Tartarus controller holds (floor numbers), each time it changes
 --   marks.txt      F7 = "I just did something" (beat a boss, reached a floor, ranked up a link): a numbered mark
 -- Send the recon_*.txt files back. UE4SS.log (in Win64) says where they are written.
-local VERSION = "0.1.9"
+local VERSION = "0.2.0"
 -- where this mod lives (..\Mods\P3RAPRecon\): the logs go right there, as recon_*.txt. 0.1.0 wrote to a path
 -- relative to the game's start folder and made a subfolder, which silently failed on some PCs.
 -- 0.1.3: where to write is picked once, from the first place that takes a file: next to this script, the UE4SS
@@ -321,6 +321,24 @@ local function story_tick()
         end
         last_story = line; out("story.txt", line)
     end
+end
+
+-- 7) (0.2.0) the ranks themselves live in native data of UCommunityWork (no reflected getter in the header dump), so
+-- watch the screens instead: a rank-up screen, the "+points" screen, a boss battle script. NotifyOnNewObject only
+-- writes one line when such an object is made; nothing is read from it.
+for _, w in ipairs({
+    {"/Script/xrd777.UICmmRankUPAnimManager", "rank-up screen"},
+    {"/Script/xrd777.UIRankUpDraw", "rank-up draw"},
+    {"/Script/xrd777.UIGetCommunityPointDraw", "link points screen"},
+    {"/Script/xrd777.FldBossBattleScript", "boss battle script"},
+}) do
+    local ok, err = pcall(function()
+        NotifyOnNewObject(w[1], function()
+            out("marks.txt", "SEEN " .. w[2] .. "  " .. last_story)
+            out("flags.txt", "---- SEEN " .. w[2])
+        end)
+    end)
+    if not ok then out("marks.txt", "watch " .. w[2] .. " failed: " .. type(err) .. " " .. tostring(err)) end
 end
 
 local mark = 0
