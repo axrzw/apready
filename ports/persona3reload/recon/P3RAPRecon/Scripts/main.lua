@@ -5,7 +5,7 @@
 --   dungeon.txt    what the Tartarus controller holds (floor numbers), each time it changes
 --   marks.txt      F7 = "I just did something" (beat a boss, reached a floor, ranked up a link): a numbered mark
 -- Send the recon_*.txt files back. UE4SS.log (in Win64) says where they are written.
-local VERSION = "0.1.6"
+local VERSION = "0.1.7"
 -- where this mod lives (..\Mods\P3RAPRecon\): the logs go right there, as recon_*.txt. 0.1.0 wrote to a path
 -- relative to the game's start folder and made a subfolder, which silently failed on some PCs.
 -- 0.1.3: where to write is picked once, from the first place that takes a file: next to this script, the UE4SS
@@ -85,8 +85,11 @@ local function get_ctx()
     if pc and safe(function() return pc:IsValid() end) then ctx = pc end
     return ctx
 end
+-- 0.1.7: the signatures (recon_signatures.txt, from UE4SS's header dump) say
+--   void GWorkFlagChkValue(int32 Index, EGWorkOnOffEnum& OnOff)   (GWorkFlagChk takes an FName, not a number)
+-- UE4SS 3.0.1 fills an out parameter into the Lua table passed in its place, under the parameter's name.
 local FORMS = {
-    {"GWorkFlagChk(ctx,id)", function(id) return lib:GWorkFlagChk(ctx, id) end},
+    {"GWorkFlagChkValue(id,out)", function(id) local t = {}; lib:GWorkFlagChkValue(id, t); return t.OnOff end},
 }
 local form, form_tried, errs = nil, false, {}
 local stats = {on = 0, off = 0, other = 0, none = 0}
@@ -235,13 +238,63 @@ end
 -- the game crashed (EXCEPTION_ACCESS_VIOLATION inside UE4SS). 0.1.5 only makes the call 0.1.3 made for 49 minutes
 -- without trouble, and writes what it answers. The others come back one at a time once their parameters are known.
 
+-- 5) counters (0.1.7): int32 GWorkGetCounterValue(int32 CntNo), 0..255 every 5 s, changes -> counters.txt
+local counters, c_ok, c_tried, c_listed = {}, false, false, false
+local function counters_tick()
+    if not lib or not form then return end
+    if not c_tried then
+        c_tried = true
+        local ok, r = pcall(function() return lib:GWorkGetCounterValue(1) end)
+        out("marks.txt", "counter reader: " .. (ok and ("works, counter 1 = " .. tostring(r)) or ("error " .. type(r) .. " " .. tostring(r))))
+        c_ok = ok and type(r) == "number"
+        if not c_ok then return end
+    end
+    if not c_ok then return end
+    for i = 0, 255 do
+        local ok, r = pcall(function() return lib:GWorkGetCounterValue(i) end)
+        if ok and type(r) == "number" then
+            if counters[i] ~= nil and counters[i] ~= r then
+                out("counters.txt", string.format("counter %d: %d -> %d", i, counters[i], r))
+            elseif counters[i] == nil and r ~= 0 and not c_listed then
+                out("counters_at_start.txt", string.format("counter %d = %d", i, r))
+            end
+            counters[i] = r
+        end
+    end
+    c_listed = true
+end
+
+-- 6) story position (0.1.7): UGlobalWork (the game instance) GetSequenceParam(Type&, major&, Minor&, mKfEvent&),
+-- every second, changes -> story.txt
+local gw, s_tried, s_ok, last_story = nil, false, false, ""
+local function story_tick()
+    if not form then return end
+    if not gw or not safe(function() return gw:IsValid() end) then
+        gw = safe(function() return FindFirstOf("GlobalWork") end)
+        if not gw or not safe(function() return gw:IsValid() end) then gw = nil; return end
+    end
+    local t = {}
+    local ok, err = pcall(function() gw:GetSequenceParam(t, t, t, t) end)
+    if not s_tried then
+        s_tried = true
+        s_ok = ok
+        out("marks.txt", "story reader: " .. (ok and "works" or ("error " .. type(err) .. " " .. tostring(err))))
+    end
+    if not ok then return end
+    local line = string.format("type=%s major=%s minor=%s kf=%s", tostring(t.Type), tostring(t.major), tostring(t.Minor), tostring(t.mKfEvent))
+    if line ~= last_story then last_story = line; out("story.txt", line) end
+end
+
 local mark = 0
 RegisterKeyBind(Key.F7, function()
     mark = mark + 1
     out("marks.txt", "MARK " .. mark .. "  " .. today())
     out("flags.txt", "---- MARK " .. mark)
+    out("counters.txt", "---- MARK " .. mark)
+    out("story.txt", "---- MARK " .. mark .. "  " .. last_story)
     print("[P3RAPRecon] mark " .. mark .. "\n")
 end)
 
 LoopAsync(100, function() ExecuteInGameThread(function() safe(sweep) end); return false end)
-LoopAsync(5000, function() ExecuteInGameThread(function() safe(dungeon) end); return false end)
+LoopAsync(5000, function() ExecuteInGameThread(function() safe(dungeon); safe(counters_tick) end); return false end)
+LoopAsync(1000, function() ExecuteInGameThread(function() if s_ok or not s_tried then safe(story_tick) end end); return false end)

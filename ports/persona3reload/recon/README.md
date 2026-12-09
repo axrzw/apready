@@ -18,6 +18,8 @@ answers (or its error) in `recon_marks.txt`, plus `recon_flags_on_at_start.txt`.
 0.1.6: `GWorkFlagChk(id)` always failed and `GWorkFlagChk(0, bit)` crashed reading 0xa, so the first parameter is a
 WorldContextObject: it now passes the PlayerController. Once, it runs UE4SS's GenerateLuaTypes (else GenerateSDK) and
 copies the GlobalWorkBpLib signatures into `recon_signatures.txt`.
+0.1.7: flags through `GWorkFlagChkValue(id, out)`, counters 0-255 (`recon_counters.txt`), the story position
+(`recon_story.txt`, UGlobalWork GetSequenceParam).
 
 ## Versions
 The recipe names a versioned zip (`P3RAPRecon-<version>.zip`) so a new version re-downloads. Never delete an older
