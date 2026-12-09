@@ -49,6 +49,17 @@ locations are kept out of early spheres with progression balancing.
 - `tartarus_floor`: reach floor N.
 - `nyx`: finish the game (very long).
 
+## Owner's additions (Dec 2026)
+- **Pick the floor where Tartarus stops** (`tartarus_top_floor`, 10-264): floor checks and passes only up to it; with
+  goal `tartarus_floor` it is the goal.
+- **In-game help like the RE4 Remake mod** (`check_markers`, on): the mod marks what still has checks: the floors left
+  in the current block, the Social Link partners with a pending rank check (an icon on the map / town), and what
+  item is there (from the room, LocationScouts without a hint). A small F9 list "what's left" per area.
+- **Mini-game traps like Sonic Adventure 2 AP**: a short game over the screen that you must clear before you move on:
+  Math Quiz (answer a sum), Arrow Sequence (press the arrows shown), Memory (repeat a short pattern), Reaction (press
+  when the bar is in the zone). 10-20 seconds; failing just costs a bit of HP or yen. Plus party traps: Fatigue,
+  Fear, Yen Loss. `trap_percentage` + `enabled_traps`.
+
 ## Death Link
 - Send: game over (party wiped or the protagonist falls).
 - Receive (option `death_link_mode`): `damage` (party loses 30% max HP, never lethal) / `kill` (game over).
@@ -62,7 +73,8 @@ locations are kept out of early spheres with progression balancing.
 5. Report the goal; Death Link both ways.
 
 ## Phases
-1. apworld (Python): items, locations, regions, options, tests, 1- and 3-player generation. Doable now.
+1. apworld (Python): items, locations, regions, options, tests, 1- and 3-player generation. **Done as a draft:**
+   `ports/persona3reload/apworld/p3r`, CI `p3r-apworld.yml` runs its tests and real generations on the latest Archipelago.
 2. Flag discovery: a Reloaded-II "flag logger" mod; the owner plays 20-30 minutes and sends the log.
 3. The real mod: checks + grants first (sphere 1 playable: Thebel floors + social links), then the blocks.
 4. My Ready AP recipe (Reloaded-II install, mod zip, connect file, launch) and a dry run.
