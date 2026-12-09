@@ -73,6 +73,7 @@ def game_list():
             # the page's art (official store images) and library filters
             "steam_appid": r.get("steam_appid"), "art_appid": r.get("art_appid"),
             "length": r.get("length", ""), "genres": r.get("genres", []), "beginner": bool(r.get("beginner")),
+            "hidden": bool(r.get("library_hidden")),  # owner: off the main list, still found by search
             "tips_ar": r.get("tips_ar", []), "dl_fit": r.get("dl_fit"), "dl_fit_ar": r.get("dl_fit_ar", ""),
             "verified": r.get("verified", False), "notes_ar": r.get("notes_ar", ""),
             "guide_ar": r.get("guide_ar", []), "checks_ar": r.get("checks_ar", ""), "checks_count_ar": r.get("checks_count_ar", ""), "avoid_ar": r.get("avoid_ar", []),

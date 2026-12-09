@@ -146,5 +146,6 @@
         "fool_traps": "double"
       }
     }
-  }
+  },
+  "library_hidden": true
 }

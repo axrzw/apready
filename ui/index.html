@@ -743,14 +743,14 @@ function artImg(urls, onfail, wide) {
 
 // ---------- packs: games that go well together ----------
 const PACKS = [
-  {id: "first", t: "أول مرة Archipelago", s: "قصيرة وسهلة: تفهمون الفكرة في سهرة وحدة", g: ["a_short_hike", "doom_1993", "muse_dash", "brotato", "a_hat_in_time"]},
+  {id: "first", t: "أول مرة Archipelago", s: "قصيرة وسهلة: تفهمون الفكرة في سهرة وحدة", g: ["doom_1993", "balatro", "buckshot", "pvz_replanted", "cuphead"]},
   {id: "horror", t: "سهرة رعب مع الشباب", s: "تلعبون مع بعض، وDeath Link يخليها فوضى", g: ["lethal_company", "repo", "content_warning", "buckshot"]},
-  {id: "night", t: "ليلة وحدة", s: "تخلص في جلسة: أكشن سريع", g: ["doom_1993", "heretic", "brotato", "buckshot", "muse_dash", "a_short_hike"]},
+  {id: "night", t: "ليلة وحدة", s: "تخلص في جلسة: أكشن سريع", g: ["doom_1993", "doom_ii", "buckshot", "balatro", "pvz_replanted", "repo"]},
   {id: "re", t: "ماراثون Resident Evil", s: "رعب وأغراض الكل تتحكم فيك", g: ["re2", "re3", "re7", "re8", "re4r"]},
-  {id: "adventure", t: "مغامرة ومنصّات", s: "استكشاف وقدرات تنفتح بأغراض الشباب", g: ["hollow_knight", "celeste", "tunic", "cuphead", "blasphemous", "timespinner", "a_hat_in_time"]},
-  {id: "chill", t: "رايقة على جنب", s: "طويلة وهادية، تمشي معكم أسابيع", g: ["stardew", "terraria", "subnautica", "minecraft", "the_witness"]},
-  {id: "souls", t: "للمحترفين", s: "صعبة: شغّلوا الموتات المجانية", g: ["elden_ring", "dark_souls_3", "sekiro", "hollow_knight"]},
-  {id: "together", t: "نفس العالم مع بعض", s: "تلعبون نفس اللعبة في عالم واحد، كل واحد باسمه", g: ["terraria", "valheim", "dst", "peak", "risk_of_rain_2", "lethal_company"]},
+  {id: "adventure", t: "مغامرة ومنصّات", s: "استكشاف وقدرات تنفتح بأغراض الشباب", g: ["hollow_knight", "celeste", "cuphead", "blasphemous", "portal2"]},
+  {id: "chill", t: "رايقة على جنب", s: "طويلة وهادية، تمشي معكم أسابيع", g: ["stardew", "terraria", "subnautica", "minecraft", "dst"]},
+  {id: "souls", t: "للمحترفين", s: "صعبة: شغّلوا الموتات المجانية", g: ["elden_ring", "nightreign", "dark_souls_3", "sekiro", "hollow_knight"]},
+  {id: "together", t: "نفس العالم مع بعض", s: "تلعبون نفس اللعبة في عالم واحد، كل واحد باسمه", g: ["terraria", "nightreign", "dst", "peak", "risk_of_rain_2", "lethal_company"]},
 ];
 let PACK = null;
 function drawPacks() {
@@ -793,7 +793,8 @@ function drawLibrary() {
   if (!S) return;
   const q = $("q").value.trim().toLowerCase();
   const pack = PACKS.find(x => x.id === PACK);
-  const list = S.games.filter(g => (!pack || pack.g.includes(g.id)) && inCat(g, CAT) && (!q || g.name.toLowerCase().includes(q) || (g.name_ar || "").includes(q) || (g.game || "").toLowerCase().includes(q)));
+  // games the owner took off the main list still show when someone searches for them
+  const list = S.games.filter(g => (!g.hidden || q) && (!pack || pack.g.includes(g.id)) && inCat(g, CAT) && (!q || g.name.toLowerCase().includes(q) || (g.name_ar || "").includes(q) || (g.game || "").toLowerCase().includes(q)));
   $("noGames").classList.toggle("hidden", list.length > 0);
   $("games").replaceChildren(...list.map(g => {
     const cover = h("div", {class: "cover"});
