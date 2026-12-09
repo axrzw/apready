@@ -1,22 +1,30 @@
 -- P3RAPRecon: finds what Persona 3 Reload changes when you play, for the Archipelago mod (My Ready AP).
--- It never changes the game. Everything goes to Mods\P3RAPRecon\recon\:
+-- It never changes the game. Everything goes next to this mod: Mods\P3RAPRecon\recon_*.txt
 --   functions.txt  every function of the game's GlobalWorkBpLib (the game-state library) with its parameters
 --   flags.txt      every story/progress flag that turns on or off, with the time and the in-game date
 --   dungeon.txt    what the Tartarus controller holds (floor numbers), each time it changes
 --   marks.txt      F7 = "I just did something" (beat a boss, reached a floor, ranked up a link): a numbered mark
--- Send the whole recon folder back.
-local VERSION = "0.1.0"
-local DIR = "Mods\\P3RAPRecon\\recon\\"
-os.execute('mkdir "' .. DIR .. '" 2>nul')
+-- Send the recon_*.txt files back. UE4SS.log (in Win64) says where they are written.
+local VERSION = "0.1.1"
+-- where this mod lives (..\Mods\P3RAPRecon\): the logs go right there, as recon_*.txt. 0.1.0 wrote to a path
+-- relative to the game's start folder and made a subfolder, which silently failed on some PCs.
+local here = (debug.getinfo(1, "S").source or ""):gsub("^@", "")
+local DIR = here:match("^(.*[\\/])Scripts[\\/][^\\/]*$") or ""
+local warned = false
 
 local function out(file, line)
-    local f = io.open(DIR .. file, "a")
-    if f then f:write(os.date("%Y-%m-%d %H:%M:%S") .. "  " .. line .. "\n"); f:close() end
+    local f = io.open(DIR .. "recon_" .. file, "a")
+    if f then
+        f:write(os.date("%Y-%m-%d %H:%M:%S") .. "  " .. line .. "\n"); f:close()
+    elseif not warned then
+        warned = true
+        print("[P3RAPRecon] can't write to " .. DIR .. " (" .. file .. ")\n")
+    end
 end
 local function safe(fn, ...) local ok, r = pcall(fn, ...); if ok then return r end; return nil end
 
 out("marks.txt", "P3RAPRecon " .. VERSION .. " loaded")
-print("[P3RAPRecon] " .. VERSION .. " loaded\n")
+print("[P3RAPRecon] " .. VERSION .. " loaded, writing to " .. DIR .. "\n")
 
 -- 1) the game-state library: names and parameters, once
 local LIB_PATH = "/Script/xrd777.Default__GlobalWorkBpLib"

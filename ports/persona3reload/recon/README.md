@@ -12,4 +12,4 @@ Tartarus floor or rank up a Social Link, so the Archipelago mod can detect those
 
 ## Use
 Play normally. Right after something worth a check (a boss down, a new floor, a Social Link rank), press **F7**.
-Send back `Win64\Mods\P3RAPRecon\recon\` (functions.txt, flags.txt, dungeon.txt, marks.txt).
+Send back the `recon_*.txt` files in `Win64\Mods\P3RAPRecon\`.
