@@ -1,0 +1,154 @@
+-- P3RAP: the game side of Persona 3 Reload for Archipelago (My Ready AP).
+-- It talks to the "Persona 3 Reload Client" (inside the p3r apworld) through small text files next to this mod:
+--   ap_state.txt    written every second: is a save loaded, highest Tartarus floor, money, story position, moon...
+--   ap_events.txt   appended: "gameover <time>" (for Death Link), "boss <time>"
+--   ap_inbox.txt    written by the client: "seed <seed>" then "<n> <action> <value> <item name>" for every item
+--   ap_applied.txt  written here: "<seed> <n>" = items 1..n of that seed were already given in this game
+--   ap_log.txt      what happened (connection-free: the client does the network)
+-- Only the calls the recorder (P3RAPRecon) proved on a real PC are used: GlobalWorkBpLib on its default object,
+-- GWorkGetCounterValue (counter 213 = highest floor), GetSequenceParam (story position), money functions.
+local VERSION = "0.1.0"
+local BRIDGE = 1  -- bump when the file format changes; the client checks it
+
+local function script_dir()
+    local ok, info = pcall(function() return debug.getinfo(1, "S") end)
+    local src = ok and info and info.source or ""
+    return (src:gsub("^@", "")):match("^(.*[\\/])Scripts[\\/][^\\/]*$")
+end
+local DIR = nil
+for _, c in ipairs({script_dir() or "", "Mods\\P3RAP\\"}) do
+    local f = c ~= "" and io.open(c .. "ap_log.txt", "a")
+    if f then f:close(); DIR = c; break end
+end
+DIR = DIR or ""
+
+local function stamp() return os.date("%Y-%m-%d %H:%M:%S") end
+local function log(line)
+    local f = io.open(DIR .. "ap_log.txt", "a")
+    if f then f:write(stamp() .. "  " .. line .. "\n"); f:close() end
+    print("[P3RAP] " .. line .. "\n")
+end
+local function append(file, line)
+    local f = io.open(DIR .. file, "a")
+    if f then f:write(line .. "\n"); f:close() end
+end
+local function write_all(file, text)
+    local f = io.open(DIR .. file, "w")
+    if f then f:write(text); f:close(); return true end
+    return false
+end
+local function safe(fn, ...) local ok, r = pcall(fn, ...); if ok then return r end; return nil end
+local function valid(o) return o ~= nil and safe(function() return o:IsValid() end) == true end
+
+log("P3RAP " .. VERSION .. " loaded, files in " .. DIR)
+
+-- the game-state library and the game instance
+local lib, cld, gw = nil, nil, nil
+local function find()
+    if not valid(lib) then lib = safe(function() return StaticFindObject("/Script/xrd777.Default__GlobalWorkBpLib") end) end
+    if not valid(cld) then cld = safe(function() return StaticFindObject("/Script/xrd777.Default__CldBpFuncLib") end) end
+    if not valid(gw) then gw = safe(function() return FindFirstOf("GlobalWork") end) end
+    return valid(lib) and valid(gw)
+end
+
+-- the story position: major 101 = title screen, 201 = town/school, 299 = Tartarus (minor = 224 + floor)
+local function story()
+    local t = {}
+    local ok = pcall(function() gw:GetSequenceParam(t, t, t, t) end)
+    if not ok then return nil end
+    return tonumber(t.major), tonumber(t.Minor)
+end
+
+local function num(fn) local v = safe(fn); if type(v) == "number" then return v end; return nil end
+
+-- items: what each action does in the game
+local ACTIONS = {
+    money = function(v) lib:GWorkAddMoney(v) end,
+    heal = function() lib:GWorkFullRecoveryAllPartyMember() end,
+    yenloss = function(v)
+        local m = num(function() return lib:GWorkGetMoney() end) or 0
+        lib:GWorkSetMoney(math.max(0, m - math.floor(m * v / 100)))
+    end,
+}
+
+local applied_seed, applied_n = nil, 0
+do
+    local f = io.open(DIR .. "ap_applied.txt", "r")
+    if f then
+        local s, n = (f:read("l") or ""):match("^(%S+)%s+(%d+)")
+        f:close()
+        if s then applied_seed, applied_n = s, tonumber(n) end
+    end
+end
+
+local function inbox()
+    local f = io.open(DIR .. "ap_inbox.txt", "r")
+    if not f then return end
+    local seed = (f:read("l") or ""):match("^seed%s+(%S+)")
+    if not seed then f:close(); return end
+    if seed ~= applied_seed then
+        log("new seed " .. seed .. ": items start from the first one")
+        applied_seed, applied_n = seed, 0
+    end
+    local done = applied_n
+    for line in f:lines() do
+        local n, action, value, name = line:match("^(%d+)%s+(%S+)%s+(%-?%d+)%s*(.*)$")
+        n = tonumber(n)
+        if n and n == done + 1 then
+            local fn = ACTIONS[action]
+            if fn then
+                local ok, err = pcall(fn, tonumber(value))
+                log("item " .. n .. " " .. name .. ": " .. (ok and action or ("FAILED " .. tostring(err))))
+            else
+                log("item " .. n .. " " .. name .. " (kept by the client)")
+            end
+            done = n
+        end
+    end
+    f:close()
+    if done ~= applied_n then
+        applied_n = done
+        write_all("ap_applied.txt", applied_seed .. " " .. applied_n .. "\n")
+    end
+end
+
+local last_major, best_floor = nil, 0
+local function tick()
+    if not find() then
+        write_all("ap_state.txt", "bridge=" .. BRIDGE .. "\nversion=" .. VERSION .. "\nloaded=0\ntime=" .. os.time() .. "\nend=1\n")
+        return
+    end
+    local major, minor = story()
+    local loaded = major ~= nil and major ~= 101 and major ~= 0
+    if last_major == 101 and loaded then best_floor = 0; log("save loaded") end
+    last_major = major
+    local lines = {"bridge=" .. BRIDGE, "version=" .. VERSION, "loaded=" .. (loaded and 1 or 0), "time=" .. os.time(),
+        "major=" .. tostring(major), "minor=" .. tostring(minor)}
+    if loaded then
+        local floor = num(function() return lib:GWorkGetCounterValue(213) end)
+        if floor and floor > best_floor then best_floor = floor end
+        lines[#lines + 1] = "floor=" .. tostring(floor or -1)
+        lines[#lines + 1] = "money=" .. tostring(num(function() return lib:GWorkGetMoney() end) or -1)
+        if valid(cld) then  -- for the Full Moon checks of a later version: written now, read by nobody yet
+            lines[#lines + 1] = "moon=" .. tostring(num(function() return cld:GetNowMoonAge() end) or -1)
+            lines[#lines + 1] = "timezone=" .. tostring(num(function() return cld:GetNowTimeZone() end) or -1)
+            lines[#lines + 1] = "season=" .. tostring(num(function() return cld:GetNowSeason() end) or -1)
+        end
+        safe(inbox)
+    end
+    lines[#lines + 1] = "end=1"
+    write_all("ap_state.txt", table.concat(lines, "\n") .. "\n")
+end
+
+-- Death Link: the game-over screen. Bosses: noted for later versions.
+for _, w in ipairs({{"/Script/xrd777.UIGameOverPoem", "gameover"}, {"/Script/xrd777.FldBossBattleScript", "boss"}}) do
+    local ok, err = pcall(function()
+        NotifyOnNewObject(w[1], function()
+            append("ap_events.txt", w[2] .. " " .. os.time())
+            log("seen " .. w[2])
+        end)
+    end)
+    if not ok then log("can't watch " .. w[2] .. ": " .. tostring(err)) end
+end
+
+LoopAsync(1000, function() ExecuteInGameThread(function() local ok, err = pcall(tick); if not ok then log("tick error " .. tostring(err)) end end); return false end)

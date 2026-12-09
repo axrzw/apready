@@ -27,7 +27,7 @@ class TestPassesGateTartarus(P3RTestBase):
 
 
 class TestTinySeedFits(P3RTestBase):
-    options = {"tartarus_top_floor": 10, "tartarus_floor_step": 0, "social_link_checks": "off",
+    options = {"tartarus_top_floor": 10, "tartarus_floor_step": 0, "social_link_checks": "off", "full_moon_checks": True,
                "starting_fusion_arcana": 0}
 
     def test_items_equal_locations(self):

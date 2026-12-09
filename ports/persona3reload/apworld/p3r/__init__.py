@@ -2,13 +2,30 @@
 
 Checks: Full Moon bosses, Tartarus floors reached and each block's final guardian, Social Link ranks.
 Shuffled: Tartarus passes (each block above Thebel), fusion per arcana, party members, helpers, filler, traps
-(mini-game traps included). The game side is a Reloaded-II mod reading the same ids (data/ids.json)."""
+(mini-game traps included). The game side is the P3RAP mod (UE4SS Lua, ports/persona3reload/mod) plus the "Persona 3 Reload Client" in
+client.py; they share text files (bridge.py)."""
 from BaseClasses import Item, ItemClassification as IC, Location, Region, Tutorial
 from worlds.AutoWorld import WebWorld, World
 
 from .data_tables import (ARCANA, BASE, BLOCKS, FILLER, FULL_MOONS, PARTY, SOCIAL_LINKS, TOP_FLOOR, USEFUL,
                           block_of, item_table, location_table)
 from .options import P3ROptions
+
+try:  # the game's client, started from the Archipelago Launcher
+    from worlds.LauncherComponents import Component, Type, components
+
+    def launch_client(*args):
+        from .client import launch
+        try:
+            from worlds.LauncherComponents import launch as launch_component
+        except ImportError:  # Archipelago before 0.6.2
+            from worlds.LauncherComponents import launch_subprocess as launch_component
+        launch_component(launch, name="Persona 3 Reload Client", args=args)
+
+    components.append(Component("Persona 3 Reload Client", func=launch_client, component_type=Type.CLIENT,
+                                game_name="Persona 3 Reload", supports_uri=True))
+except ImportError:
+    pass
 
 GAME = "Persona 3 Reload"
 ITEMS = item_table()
@@ -55,7 +72,9 @@ class P3RWorld(World):
 
     def chosen_locations(self) -> list:
         top, step = self.top_floor(), self.options.tartarus_floor_step.value
-        out = [f"Full Moon: {m}" for m in FULL_MOONS]
+        out = []
+        if self.options.full_moon_checks or self.options.goal == "full_moons":
+            out += [f"Full Moon: {m}" for m in FULL_MOONS]
         if step:
             out += [f"Tartarus: Reach {f}F" for f in range(step, top + 1, step) if f >= 2]
         out += [f"Tartarus: {b} Final Guardian" for b, _, last in BLOCKS if last <= top]
@@ -115,7 +134,7 @@ class P3RWorld(World):
         traps = sorted(self.options.enabled_traps.value)
         if traps and self.random.randint(1, 100) <= self.options.trap_percentage.value:
             return self.random.choice(traps)
-        return self.random.choice(USEFUL + FILLER + FILLER)
+        return self.random.choice(FILLER)  # USEFUL items come back when the mod can give them
 
     def set_rules(self):
         self.multiworld.completion_condition[self.player] = lambda state: state.has("Victory", self.player)
@@ -123,6 +142,7 @@ class P3RWorld(World):
     def fill_slot_data(self):
         o = self.options
         return {"version": 1, "goal": o.goal.current_key, "full_moon_count": o.full_moon_count.value,
+                "full_moon_checks": bool(o.full_moon_checks.value) or o.goal.current_key == "full_moons",
                 "tartarus_top_floor": self.top_floor(), "tartarus_floor_step": o.tartarus_floor_step.value,
                 "social_link_checks": o.social_link_checks.current_key, "party_locks": bool(o.party_locks.value),
                 "check_markers": bool(o.check_markers.value), "start_arcana": self.start_arcana,
