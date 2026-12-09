@@ -40,3 +40,4 @@ homothetyhk/HollowKnight.ItemChanger
 homothetyhk/HollowKnight.BenchwarpMod
 fifty-six/HollowKnight.QoL
 fifty-six/HollowKnight.Vasi
+MultiworldGG/MultiworldGG
