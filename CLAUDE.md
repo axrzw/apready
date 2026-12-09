@@ -395,8 +395,12 @@ Death Link percent 50.
   `ports/persona3reload/` (design.md; apworld draft `apworld/p3r`: Full Moons, Tartarus floors up to a chosen top
   floor + block guardians, Social Link ranks; passes per block, fusion per arcana, party, mini-game traps like SA2B,
   in-game check markers like the RE4R mod). CI `p3r-apworld.yml` runs its tests, Archipelago's general tests and real
-  1/4-player generations on the latest Archipelago release (all pass). Next: a Reloaded-II flag-logger mod the owner
-  runs to find the game's flags, then the real mod. Block floor ranges in data_tables.py are unverified.
+  1/4-player generations on the latest Archipelago release (all pass). Recon done (Dec 2026, owner's PC): recipe
+  `p3r_recon` (hidden, `no_room`) installs UE4SS 3.0.1 in `P3R/P3R/Binaries/Win64` + the Lua recorder
+  `ports/persona3reload/recon` (0.2.0; never delete old zip names). Found: flags via `GWorkFlagChkValue(id, out)` (0 = on),
+  counter 213 = highest Tartarus floor, story position `GetSequenceParam`; Social Links/calendar from rirurin's
+  documented structures (no LICENSE: facts only). design.md "Reading the game without more test sessions" has it all.
+  Next: the real Reloaded-II C# mod (like P5R's). Block floor ranges in data_tables.py are unverified.
 - osu!: see "Wanted next". MultiworldGG ships Windows only as Setup.MultiworldGG.<v>.exe (no apworld assets).
 
 ### Games from the Archipelago games sheet still to add
