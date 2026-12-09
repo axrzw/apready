@@ -74,6 +74,7 @@ def game_list():
             "steam_appid": r.get("steam_appid"), "art_appid": r.get("art_appid"),
             "length": r.get("length", ""), "genres": r.get("genres", []), "beginner": bool(r.get("beginner")),
             "hidden": bool(r.get("library_hidden")),  # owner: off the main list, still found by search
+            "no_room": bool(r.get("no_room")),  # a tool (P3R recorder): Play needs no room link
             "tips_ar": r.get("tips_ar", []), "dl_fit": r.get("dl_fit"), "dl_fit_ar": r.get("dl_fit_ar", ""),
             "verified": r.get("verified", False), "notes_ar": r.get("notes_ar", ""),
             "guide_ar": r.get("guide_ar", []), "checks_ar": r.get("checks_ar", ""), "checks_count_ar": r.get("checks_count_ar", ""), "avoid_ar": r.get("avoid_ar", []),
@@ -179,6 +180,11 @@ class Handler(BaseHTTPRequestHandler):
             if p == "/api/setup":
                 r = RECIPES[b["game"]]
                 t = runner.start(runner.run_phases, r, ["apworld", "install"], None, _options(r, b))
+                return self.send(200, {"task": self._keep(t)})
+            if p == "/api/play" and RECIPES[b["game"]].get("no_room"):  # a tool, not a game in a room (P3R recorder)
+                r = RECIPES[b["game"]]
+                session = {"slot": rec.safe_slot(load_settings().get("player_name") or "Player")}
+                t = runner.start(runner.run_phases, r, ["install", "connect", "launch"], session, _options(r, b, yaml_first=False))
                 return self.send(200, {"task": self._keep(t)})
             if p == "/api/play":
                 room = parse_room(b["room"])
@@ -415,7 +421,7 @@ def update_app_in_background():
 
 def update_recipes_in_background():
     """New games from the owner's repo, without a new exe. Offline? Keep what we have."""
-    def run():
+    def once():
         try:
             res = updates.update()
         except Exception:
@@ -431,7 +437,17 @@ def update_recipes_in_background():
                             if k in before and before[k] != json.dumps(r, sort_keys=True)],
                 "skipped": res.get("skipped", []),
             })
-    threading.Thread(target=run, daemon=True).start()
+    threading.Thread(target=once, daemon=True).start()
+    # then every 10 minutes while the app is open: a fix or a new game reaches a player who keeps the app open all
+    # evening (6 GitHub calls an hour, well under its limit)
+    def again():
+        once()
+        t = threading.Timer(600, again)
+        t.daemon = True
+        t.start()
+    first = threading.Timer(600, again)
+    first.daemon = True
+    first.start()
 
 
 SERVER = {"srv": None, "window": None}

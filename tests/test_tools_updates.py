@@ -144,10 +144,13 @@ def test_background_update_reports_only_real_changes(tmp_path, monkeypatch):
         return {"new": ["x"] * 28, "updated": [], "skipped": []}
     monkeypatch.setattr(server.updates, "update", fake_update)
     monkeypatch.setattr(server.threading, "Thread", lambda target, daemon: type("T", (), {"start": lambda self: target()})())
+    later = []  # the every-10-minutes check: scheduled, not run here
+    monkeypatch.setattr(server.threading, "Timer", lambda t, fn: later.append(t) or type("T", (), {"start": lambda self: None})())
     server.UPDATE.clear()
     server.update_recipes_in_background()
     assert server.UPDATE["new"] == [] and server.UPDATE["updated"] == ["Cuphead"]
     assert server.RECIPES_REV["n"] == rev0 + 1
+    assert later == [600]
 
 
 def test_app_update_downloads_only_a_newer_real_exe(tmp_path, monkeypatch):

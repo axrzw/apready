@@ -81,5 +81,6 @@
   ],
   "beginner": false,
   "death_link_key": null,
-  "checks_count_ar": "ولا تشيك: هذا للتجهيز بس."
+  "checks_count_ar": "ولا تشيك: هذا للتجهيز بس.",
+  "no_room": true
 }
