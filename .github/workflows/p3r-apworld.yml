@@ -3,7 +3,7 @@ name: p3r-apworld
 on:
   workflow_dispatch:
   push:
-    paths: ["ports/persona3reload/apworld/**", "ports/persona3reload/mod/**", ".github/workflows/p3r-apworld.yml"]
+    paths: ["ports/persona3reload/apworld/**", "ports/persona3reload/mod/**", "ports/persona3reload/release/**", ".github/workflows/p3r-apworld.yml"]
 jobs:
   test:
     runs-on: ubuntu-latest

@@ -85,10 +85,11 @@ class P3RContext(CommonContext):
         elif not self.warned_mod and time.time() - self.started > 30:
             self.warned_mod = True
             logger.warning(f"No ap_state.txt in {self.mod_dir}: is the game running with the P3RAP mod? (/mod <folder>)")
-        if not self.slot or not self.seed_name:
+        seed = getattr(self, "server_seed_name", None) or self.seed_name  # 0.6.x keeps it in server_seed_name
+        if not self.slot or not seed:
             return
         # items -> the mod's inbox (the mod gives each one once per seed, by number)
-        inbox = bridge.inbox_text(self.seed_name, [i.item for i in self.items_received])
+        inbox = bridge.inbox_text(seed, [i.item for i in self.items_received])
         if inbox != self.inbox_written:
             try:
                 with open(self.path("ap_inbox.txt"), "w", encoding="utf-8") as f:
