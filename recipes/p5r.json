@@ -1,0 +1,216 @@
+{
+  "id": "p5r",
+  "name": "Persona 5 Royal",
+  "name_ar": "بيرسونا 5 رويال",
+  "game": "Persona 5 Royal (luigiarc)",
+  "steam_appid": 1687950,
+  "verified": false,
+  "notes_ar": "تجريبية (alpha): المود جديد وصاحبه يقول ممكن كراشات وقلتشات. خذ نسخة احتياطية من حفظك. يشتغل عن طريق Reloaded-II، والبرنامج يركّبه لك.",
+  "sources": [
+    "https://github.com/LuigiARC/Persona5AP.Client",
+    "https://github.com/LuigiARC/Archipelago-P5R",
+    "https://github.com/LuigiARC/Archipelago-P5R/blob/main/worlds/p5r-luigiarc/docs/setup_en.md",
+    "https://github.com/Reloaded-Project/Reloaded-II/releases"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "LuigiARC/Archipelago-P5R",
+      "asset": "p5r-luigiarc.apworld",
+      "to": "{custom_worlds}",
+      "tag": "V0.3.0",
+      "label": "Persona 5 Royal apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "Reloaded-Project/Reloaded-II",
+      "asset": "Release.zip",
+      "extract": true,
+      "to": "{tools}/reloaded",
+      "check": "{tools}/reloaded/Reloaded-II.exe",
+      "label": "Reloaded-II"
+    },
+    {
+      "type": "write_file",
+      "path": "{tools}/reloaded/portable.txt",
+      "content": "",
+      "label": "Reloaded-II (portable)",
+      "skip_if_exists": "{tools}/reloaded/portable.txt"
+    },
+    {
+      "type": "github_release",
+      "repo": "LuigiARC/Persona5AP.Client",
+      "asset": "Persona.5.AP.zip",
+      "extract": true,
+      "to": "{tools}/reloaded/Mods/luigi.p5r.archipelago",
+      "check": "{tools}/reloaded/Mods/luigi.p5r.archipelago/ModConfig.json",
+      "tag": "V0.3.0",
+      "label": "Persona 5 AP (المود)"
+    },
+    {
+      "type": "manual",
+      "id": "reloaded_setup",
+      "open_exe": "{tools}/reloaded/Reloaded-II.exe",
+      "done_if_exists": "{tools}/reloaded/Apps/p5r.exe/AppConfig.json",
+      "text_ar": "مرة وحدة: انفتح لك Reloaded-II. اضغط + (Add an Application) واختر P5R.exe من مجلد اللعبة. بعدها افتح Persona 5 Royal في Reloaded-II، وعلّم «Persona 5 AP»، ولما يسألك عن المودات اللي يحتاجها (Persona Essentials وغيرها) وافق وخله ينزلها. خذ نسخة من حفظك قبل."
+    }
+  ],
+  "connect": [
+    {
+      "type": "write_file",
+      "path": "{tools}/reloaded/User/Mods/luigi.p5r.archipelago/Config.json",
+      "merge": true,
+      "bools": [
+        "ConnectOnStartup"
+      ],
+      "content": {
+        "ServerAddress": "{address}",
+        "ServerPassword": "{password}",
+        "SlotName": "{slot}",
+        "ConnectOnStartup": true
+      },
+      "label": "عنوان الروم في المود"
+    }
+  ],
+  "launch": [
+    {
+      "type": "run",
+      "exe": "{tools}/reloaded/Reloaded-II.exe",
+      "label": "Reloaded-II"
+    },
+    {
+      "type": "manual",
+      "id": "play_p5r",
+      "every_time": true,
+      "text_ar": "في Reloaded-II اختر Persona 5 Royal واضغط Launch Application. المود يتصل بالروم لحاله (العنوان واسمك مكتوبين). F9 يفتح قائمة المود (الاتصال والمحل والتنقل والأغراض اللي تنتظرك)."
+    }
+  ],
+  "options": [
+    {
+      "key": "goal_palaces",
+      "label_ar": "متى تخلص: أي قصور",
+      "multi": true,
+      "default": [
+        "kaneshiro"
+      ],
+      "help_ar": "علّم القصور اللي لازم تخلّصها. لو علّمت أكثر من واحد، لازم كلها. Kaneshiro (الثالث) تقريباً 25 ساعة، Yaldabaoth نهاية القصة وطويلة جداً.",
+      "choices": [
+        {
+          "value": "kamoshida",
+          "label_ar": "Kamoshida (القصر الأول)"
+        },
+        {
+          "value": "madarame",
+          "label_ar": "Madarame"
+        },
+        {
+          "value": "kaneshiro",
+          "label_ar": "Kaneshiro"
+        },
+        {
+          "value": "futaba",
+          "label_ar": "Futaba"
+        },
+        {
+          "value": "okumura",
+          "label_ar": "Okumura"
+        },
+        {
+          "value": "niijima",
+          "label_ar": "Niijima"
+        },
+        {
+          "value": "shido",
+          "label_ar": "Shido"
+        },
+        {
+          "value": "yaldabaoth",
+          "label_ar": "Yaldabaoth (نهاية القصة)"
+        },
+        {
+          "value": "maruki",
+          "label_ar": "Maruki (نهاية Royal، فيه مشكلة معروفة)"
+        }
+      ]
+    },
+    {
+      "key": "mementos_chests_per_path",
+      "label_ar": "صناديق Mementos",
+      "help_ar": "كم تشيك من الصناديق في كل طريق من طرق Mementos. أكثر = تشيكات أكثر وأطول.",
+      "default": 5,
+      "min": 1,
+      "max": 20,
+      "advanced": true
+    },
+    {
+      "key": "shop_item_count",
+      "label_ar": "تشيكات المحل",
+      "help_ar": "كم غرض في محل Archipelago (تشتريه بالين). كل شراء يرسل تشيك.",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "advanced": true
+    },
+    {
+      "key": "xp_multiplier",
+      "label_ar": "مضاعف الخبرة",
+      "help_ar": "تاخذ خبرة أكثر من القتال: 2 = ضعف. يقصّر التفريم.",
+      "default": 2,
+      "min": 1,
+      "max": 10
+    },
+    {
+      "key": "money_multiplier",
+      "label_ar": "مضاعف الفلوس",
+      "help_ar": "فلوس أكثر من القتال: تشتري من محل Archipelago أسرع.",
+      "default": 2,
+      "min": 1,
+      "max": 10
+    },
+    {
+      "key": "compendium_sanity",
+      "label_ar": "تسجيل الـ Personas تشيكات",
+      "help_ar": "كل Persona تسجّله في الـ Compendium يصير تشيك. يطوّل كثير.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "death_link_damage_percent",
+      "label_ar": "كم ينقص من دمكم (%)",
+      "deathlink": true,
+      "default": 30,
+      "min": 0,
+      "max": 100,
+      "help_ar": "لما أحد من الشباب يموت: كل الفريق يخسر هالنسبة من دمه، بس ما يموت (يبقى على 1)."
+    }
+  ],
+  "guide_ar": [
+    "خذ نسخة احتياطية من حفظك: المود تجريبي.",
+    "اضغط «جهّز اللعبة»: ينزّل Reloaded-II والمود ويركّبهم.",
+    "مرة وحدة: في Reloaded-II أضف P5R.exe، وعلّم Persona 5 AP، ووافق على المودات اللي يطلبها.",
+    "اضغط ▶ العب: ينفتح Reloaded-II، اختر اللعبة واضغط Launch Application.",
+    "ابدأ لعبة جديدة. بعد مشهد الكازينو في البداية المود يتصل لحاله، و F9 يفتح قائمته."
+  ],
+  "checks_ar": "الصناديق في القصور و Mementos، وتخليص القصور، ومحل Archipelago (تشتري بالين)، وتسجيل الـ Personas لو شغّلته. ينرسل لحاله.",
+  "checks_count_ar": "العدد يعتمد على الخيارات، ويطلع لكل لاعب في صفحة الروم.",
+  "avoid_ar": [
+    "لا تشغّل اللعبة من ستيم: شغّلها من Reloaded-II عشان يشتغل المود.",
+    "خذ نسخة احتياطية من حفظك قبل.",
+    "قصر Maruki فيه مشكلة معروفة: الدرج للبوس الأخير ممكن ما ينفتح. لو علقت سوّ Release.",
+    "لو اللعبة طاحت، شغّلها مرة ثانية من Reloaded-II: تقدّمك محفوظ في الروم."
+  ],
+  "tips_ar": [
+    "مضاعف الخبرة والفلوس على 2 يقصّر التفريم كثير.",
+    "الهدف Kaneshiro (القصر الثالث) جولة معقولة، Yaldabaoth طويلة جداً."
+  ],
+  "length": "long",
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "dl_fit": 3,
+  "dl_fit_ar": "الـ Death Link هنا ينقص دمكم بس وما يقتل: مريح.",
+  "art_appid": 1687950
+}
