@@ -5,7 +5,7 @@
 --   dungeon.txt    what the Tartarus controller holds (floor numbers), each time it changes
 --   marks.txt      F7 = "I just did something" (beat a boss, reached a floor, ranked up a link): a numbered mark
 -- Send the recon_*.txt files back. UE4SS.log (in Win64) says where they are written.
-local VERSION = "0.1.7"
+local VERSION = "0.1.8"
 -- where this mod lives (..\Mods\P3RAPRecon\): the logs go right there, as recon_*.txt. 0.1.0 wrote to a path
 -- relative to the game's start folder and made a subfolder, which silently failed on some PCs.
 -- 0.1.3: where to write is picked once, from the first place that takes a file: next to this script, the UE4SS
@@ -89,7 +89,9 @@ end
 --   void GWorkFlagChkValue(int32 Index, EGWorkOnOffEnum& OnOff)   (GWorkFlagChk takes an FName, not a number)
 -- UE4SS 3.0.1 fills an out parameter into the Lua table passed in its place, under the parameter's name.
 local FORMS = {
-    {"GWorkFlagChkValue(id,out)", function(id) local t = {}; lib:GWorkFlagChkValue(id, t); return t.OnOff end},
+    -- 0.1.8: EGWorkOnOffEnum is 0 = on, 1 = off: on the title screen (no save) 12788 of 12800 flags read 1,
+    -- and loading a save turned 1870 of them to 0.
+    {"GWorkFlagChkValue(id,out)", function(id) local t = {}; lib:GWorkFlagChkValue(id, t); return t.OnOff == 0 end},
 }
 local form, form_tried, errs = nil, false, {}
 local stats = {on = 0, off = 0, other = 0, none = 0}
@@ -282,7 +284,16 @@ local function story_tick()
     end
     if not ok then return end
     local line = string.format("type=%s major=%s minor=%s kf=%s", tostring(t.Type), tostring(t.major), tostring(t.Minor), tostring(t.mKfEvent))
-    if line ~= last_story then last_story = line; out("story.txt", line) end
+    if line ~= last_story then
+        -- 0.1.8: leaving the title screen (major 101) = a save was loaded: start over quietly, so the flags and
+        -- counters that a load sets don't bury the real changes (0.1.7 wrote 1870 lines at load)
+        if last_story:find("major=101 ", 1, true) and t.major ~= 101 then
+            state, counters, c_listed, first_pass, pos = {}, {}, false, true, 1
+            stats = {on = 0, off = 0, other = 0, none = 0}
+            out("marks.txt", "save loaded: reading everything again")
+        end
+        last_story = line; out("story.txt", line)
+    end
 end
 
 local mark = 0

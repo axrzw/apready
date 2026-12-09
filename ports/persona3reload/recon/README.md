@@ -20,6 +20,7 @@ WorldContextObject: it now passes the PlayerController. Once, it runs UE4SS's Ge
 copies the GlobalWorkBpLib signatures into `recon_signatures.txt`.
 0.1.7: flags through `GWorkFlagChkValue(id, out)`, counters 0-255 (`recon_counters.txt`), the story position
 (`recon_story.txt`, UGlobalWork GetSequenceParam).
+0.1.8: OnOff 0 = on; when a save loads (story major leaves 101) it re-reads everything quietly.
 
 ## Versions
 The recipe names a versioned zip (`P3RAPRecon-<version>.zip`) so a new version re-downloads. Never delete an older

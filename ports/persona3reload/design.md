@@ -107,3 +107,8 @@ locations are kept out of early spheres with progression balancing.
   the story position.
 - UE4SS 3.0.1 Lua: an out parameter takes a table and comes back as `t.<ParamName>`; a wrong argument count throws;
   a number passed as an FName crashed the game (0.1.4). The player controller class is `ItfController`.
+- Recorder 0.1.7 on the owner's PC: `GWorkFlagChkValue(id, out)` works. `EGWorkOnOffEnum`: 0 = on, 1 = off (title
+  screen: 12788 of 12800 read 1; loading a mid-game save set 1870 to 0). Ids section<<28|bit are accepted (sections 0-5).
+- Story position `GetSequenceParam`: title screen type=1 major=101 minor=101; in the field after loading major=201
+  minor=102 kf=-1. `GWorkGetCounterValue` 0..255 works; after load e.g. counter 94 = 54000, 155 = 113,
+  115-132 = 3, 133-138 = 5 (meanings still unknown).
