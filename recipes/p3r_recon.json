@@ -51,7 +51,7 @@
       "type": "github_file",
       "repo": "axrzw/apready",
       "branch": "main",
-      "path": "ports/persona3reload/recon/P3RAPRecon-0.1.2.zip",
+      "path": "ports/persona3reload/recon/P3RAPRecon-0.1.3.zip",
       "extract": true,
       "to": "{game_dir}/P3R/Binaries/Win64/Mods",
       "check": "{game_dir}/P3R/Binaries/Win64/Mods/P3RAPRecon/Scripts/main.lua",
