@@ -5,7 +5,7 @@
 --   dungeon.txt    what the Tartarus controller holds (floor numbers), each time it changes
 --   marks.txt      F7 = "I just did something" (beat a boss, reached a floor, ranked up a link): a numbered mark
 -- Send the recon_*.txt files back. UE4SS.log (in Win64) says where they are written.
-local VERSION = "0.1.8"
+local VERSION = "0.1.9"
 -- where this mod lives (..\Mods\P3RAPRecon\): the logs go right there, as recon_*.txt. 0.1.0 wrote to a path
 -- relative to the game's start folder and made a subfolder, which silently failed on some PCs.
 -- 0.1.3: where to write is picked once, from the first place that takes a file: next to this script, the UE4SS
@@ -174,12 +174,39 @@ local function signatures()
     out("marks.txt", "signatures: " .. found .. " lines")
 end
 
+-- 0.1.9: Social Links aren't plain flags or counters: copy every class/function line from the header dump that
+-- talks about links, ranks, the calendar, Tartarus floors or bosses into recon_classes.txt (once), to find their reader.
+local WORDS = {"Commu", "Social", "Rank", "Calendar", "Cld", "Floor", "Tartarus", "Boss", "FullMoon", "Moon",
+    "Persona", "Arcana", "Encount", "Dungeon"}
+local function classes()
+    local f = io.open(DIR .. "recon_classes.txt", "r")
+    if f then f:close(); return end
+    local h = io.open("CXXHeaderDump\\xrd777.hpp", "r")
+    if not h then out("marks.txt", "no CXXHeaderDump\\xrd777.hpp for classes"); return end
+    local cls, n = "", 0
+    for line in h:lines() do
+        local c = line:match("^class (%S+)")
+        if c then cls = c end
+        local hit = false
+        for _, w in ipairs(WORDS) do if line:find(w, 1, true) then hit = true; break end end
+        if hit and (c or line:find("%(")) then
+            out("classes.txt", (c and "" or (cls .. " :: ")) .. line:gsub("^%s+", ""))
+            n = n + 1
+            if n > 4000 then break end
+        end
+    end
+    h:close()
+    out("classes.txt", "-- " .. n .. " lines")
+    out("marks.txt", "classes: " .. n .. " lines")
+end
+
 local function sweep()
     if not lib then
         lib = StaticFindObject(LIB_PATH)
         if not lib or not lib:IsValid() then lib = nil; return end
         list_functions()
         safe(signatures)
+        safe(classes)
     end
     if not get_ctx() then return end
     if not form_tried then out("marks.txt", "player controller: " .. tostring(safe(function() return ctx:GetFullName() end))); pick_form() end
