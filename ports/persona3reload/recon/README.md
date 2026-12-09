@@ -15,6 +15,9 @@ Play normally. Right after something worth a check (a boss down, a new floor, a 
 Send back the `recon_*.txt` files in `Win64\Mods\P3RAPRecon\`.
 0.1.4 (counters, hooks, other call forms) crashed the game; 0.1.5 only makes the 0.1.3 call and writes what it
 answers (or its error) in `recon_marks.txt`, plus `recon_flags_on_at_start.txt`.
+0.1.6: `GWorkFlagChk(id)` always failed and `GWorkFlagChk(0, bit)` crashed reading 0xa, so the first parameter is a
+WorldContextObject: it now passes the PlayerController. Once, it runs UE4SS's GenerateLuaTypes (else GenerateSDK) and
+copies the GlobalWorkBpLib signatures into `recon_signatures.txt`.
 
 ## Versions
 The recipe names a versioned zip (`P3RAPRecon-<version>.zip`) so a new version re-downloads. Never delete an older

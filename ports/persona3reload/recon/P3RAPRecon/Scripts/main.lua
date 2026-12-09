@@ -5,7 +5,7 @@
 --   dungeon.txt    what the Tartarus controller holds (floor numbers), each time it changes
 --   marks.txt      F7 = "I just did something" (beat a boss, reached a floor, ranked up a link): a numbered mark
 -- Send the recon_*.txt files back. UE4SS.log (in Win64) says where they are written.
-local VERSION = "0.1.5"
+local VERSION = "0.1.6"
 -- where this mod lives (..\Mods\P3RAPRecon\): the logs go right there, as recon_*.txt. 0.1.0 wrote to a path
 -- relative to the game's start folder and made a subfolder, which silently failed on some PCs.
 -- 0.1.3: where to write is picked once, from the first place that takes a file: next to this script, the UE4SS
@@ -74,8 +74,19 @@ local function today() return "" end  -- GlobalWorkBpLib has no date function (0
 
 -- 0.1.3 recorded no flag change in 49 minutes: every read probably failed and was skipped in silence.
 -- 0.1.5 writes what the call answers (or its error) and how the first sweep went.
+-- 0.1.6: GWorkFlagChk(id) always failed, and GWorkFlagChk(0, bit) crashed reading address 0xa: the first parameter
+-- is an object pointer, the usual WorldContextObject of a Blueprint library. So it is called with the player
+-- controller first, once the game has one.
+local ctx = nil
+local function get_ctx()
+    if ctx and safe(function() return ctx:IsValid() end) then return ctx end
+    ctx = nil
+    local pc = safe(function() return FindFirstOf("PlayerController") end)
+    if pc and safe(function() return pc:IsValid() end) then ctx = pc end
+    return ctx
+end
 local FORMS = {
-    {"GWorkFlagChk(id)", function(id) return lib:GWorkFlagChk(id) end},
+    {"GWorkFlagChk(ctx,id)", function(id) return lib:GWorkFlagChk(ctx, id) end},
 }
 local form, form_tried, errs = nil, false, {}
 local stats = {on = 0, off = 0, other = 0, none = 0}
@@ -100,7 +111,7 @@ local function pick_form()
                 if as_bool(r) ~= nil then hits = hits + 1 end
             elseif not kinds.err then
                 kinds.err = true
-                errs[#errs + 1] = f[1] .. ": " .. tostring(r)
+                errs[#errs + 1] = f[1] .. ": " .. type(r) .. " " .. tostring(r)
             end
         end
         out("marks.txt", "try " .. f[1] .. " -> " .. hits .. "/7 " .. table.concat(kinds, " "))
@@ -111,10 +122,51 @@ local function pick_form()
 end
 
 local function check_flag(id)
-    if not form then return nil end
+    if not form or not get_ctx() then return nil end
     local ok, r = pcall(form[2], id)
     if not ok then return nil end
     return as_bool(r)
+end
+
+-- 0.1.6: the parameter list can't be read from Lua here (ForEachProperty on a function fails), so UE4SS's own type
+-- generator writes every class once (Mods\shared\types), and the GWork lines are copied into signatures.txt.
+local function signatures()
+    local marker = DIR .. "recon_signatures.txt"
+    local f = io.open(marker, "r")
+    if f then f:close(); return end
+    local function grab(paths)
+        local found = 0
+        for _, path in ipairs(paths) do
+            local h = io.open(path, "r")
+            if h then
+                local keep, n = false, 0
+                for line in h:lines() do
+                    if line:find("GlobalWorkBpLib", 1, true) then keep = true end
+                    if keep or line:find("GWork", 1, true) or line:find("GlobalWork", 1, true) then
+                        out("signatures.txt", path .. ": " .. line); n = n + 1
+                    end
+                    if keep and n > 300 then keep = false end
+                end
+                h:close()
+                found = found + n
+            end
+        end
+        return found
+    end
+    local found = 0
+    -- UE4SS's Lua type files first (Mods\shared\types), then its C++ header dump (CXXHeaderDump)
+    for _, gen in ipairs({
+        {"GenerateLuaTypes", {"Mods\\shared\\types\\xrd777.lua", "Mods\\shared\\types\\Types.lua"}},
+        {"GenerateSDK", {"CXXHeaderDump\\xrd777.hpp", "CXXHeaderDump\\xrd777_classes.hpp"}},
+    }) do
+        out("marks.txt", "running " .. gen[1] .. " (the game may freeze a few seconds)")
+        local ok, err = pcall(function() _G[gen[1]]() end)
+        if not ok then out("marks.txt", gen[1] .. " failed: " .. type(err) .. " " .. tostring(err)) end
+        found = grab(gen[2])
+        if found > 0 then break end
+    end
+    out("signatures.txt", "-- " .. found .. " lines")
+    out("marks.txt", "signatures: " .. found .. " lines")
 end
 
 local function sweep()
@@ -122,8 +174,10 @@ local function sweep()
         lib = StaticFindObject(LIB_PATH)
         if not lib or not lib:IsValid() then lib = nil; return end
         list_functions()
+        safe(signatures)
     end
-    if not form_tried then pick_form() end
+    if not get_ctx() then return end
+    if not form_tried then out("marks.txt", "player controller: " .. tostring(safe(function() return ctx:GetFullName() end))); pick_form() end
     if not form then return end
     local last = math.min(pos + CHUNK - 1, #ids)
     for i = pos, last do
