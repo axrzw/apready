@@ -16,6 +16,25 @@ Status: design only. Nothing exists yet (checked: the Archipelago games sheet, G
   calendar). The mod reads them every frame / on change to detect checks. Finding the flag ids needs the game on a
   Windows PC: phase 2 ships a small "flag logger" mod the owner runs while playing.
 
+## What we found in the P3R modding scene (Dec 2026)
+- Game state lives in **UGlobalWork** (the save data): bitflag sections 0-5, 384 int counters, the calendar
+  (days since April 1), money, the party, Social Link data (`pCommunityWork`). rirurin/p3rpc.nativetypes has the
+  struct and `GetUGlobalWork` (sig `48 89 5C 24 ?? 57 48 83 EC 20 48 8B 0D ?? ?? ?? ?? 33 DB`); flag id =
+  section << 28 | bit (e.g. 0x3000002e BTL_SHUFFLE_LOVERS_BONUS, 0x1000003f + arcana = Social Link reversed).
+- Its field offsets drift between game builds (the `arcana` screen-reader mod measured the item bag 0x568 further
+  on), so the mod should go through the game's own reflected functions: UE `GlobalWorkBpLib` (GWorkFlagChk,
+  GWorkFlagChkValue, GWorkGetMoney, GWorkGetPartyID ... called by name, as `arcana` does), and `FldDungeonControlActor`
+  for Tartarus. Those survive patches.
+- UE4SS 3.0.1 works on P3R with `[EngineVersionOverride] MajorVersion = 4, MinorVersion = 27` (P3R-Coop, p3r-fast-forward).
+- Phase 2 tool: `recon/P3RAPRecon` (UE4SS Lua, read-only): lists GlobalWorkBpLib's functions, sweeps all ~12.8k
+  flags every ~3 s and logs changes with the date, logs the Tartarus controller's numbers, F7 = a numbered mark.
+  Tested here in a fake UE4SS harness (flag change, floor change and mark all logged). My Ready AP installs it:
+  recipe `p3r_recon` (UE4SS + ini + the zip from this repo).
+
+## In-game look (mockups/: items in/out, mini-game traps, F9 "what's left", check markers)
+P3R's own style: deep blue, cyan, slanted panels. In-game text stays short English (UE fonts can't shape Arabic);
+the Arabic lives in My Ready AP's room page.
+
 ## Locations (things done once, the game can see them)
 | Group | Count | Detected by | Option |
 |---|---|---|---|
@@ -75,6 +94,6 @@ locations are kept out of early spheres with progression balancing.
 ## Phases
 1. apworld (Python): items, locations, regions, options, tests, 1- and 3-player generation. **Done as a draft:**
    `ports/persona3reload/apworld/p3r`, CI `p3r-apworld.yml` runs its tests and real generations on the latest Archipelago.
-2. Flag discovery: a Reloaded-II "flag logger" mod; the owner plays 20-30 minutes and sends the log.
+2. Flag discovery: `recon/P3RAPRecon` (UE4SS Lua, ready); the owner plays 20-30 minutes with F7 marks and sends the log.
 3. The real mod: checks + grants first (sphere 1 playable: Thebel floors + social links), then the blocks.
 4. My Ready AP recipe (Reloaded-II install, mod zip, connect file, launch) and a dry run.

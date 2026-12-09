@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--ink:#04112b;--deep:#062a6e;--blue:#0f5bd6;--cyan:#33e1ff;--white:#f4fbff;--red:#ff3d5a;--gold:#ffd24a}
+*{box-sizing:border-box}body{margin:0;background:#000;font-family:"Segoe UI",Arial,sans-serif;color:var(--white)}
+.scene{width:1280px;height:720px;position:relative;overflow:hidden;margin-bottom:8px;
+ background:radial-gradient(ellipse at 70% 30%,#1a4fae 0%,#0a2361 45%,#020a1f 100%)}
+.scene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px)}
+.title{position:absolute;left:28px;bottom:20px;font:800 15px/1 "Segoe UI";letter-spacing:3px;color:rgba(255,255,255,.35)}
+.slant{transform:skewX(-12deg)}
+/* toast */
+.toast{position:absolute;left:36px;top:40px;width:430px;display:flex;gap:0}
+.toast .tag{background:var(--cyan);color:var(--ink);font:900 22px/1 "Segoe UI";padding:14px 14px;transform:skewX(-12deg)}
+.toast .body{background:rgba(4,17,43,.88);border-left:4px solid var(--cyan);padding:9px 18px;transform:skewX(-12deg);flex:1}
+.toast .body>*{transform:skewX(12deg)} .toast b{display:block;font-size:20px} .toast small{color:#9fd7ff;font-size:14px}
+.toast.trap .tag{background:var(--red);color:#fff} .toast.trap .body{border-color:var(--red)}
+.toast.two{top:118px} .toast.three{top:196px;opacity:.6}
+/* minigame */
+.mg{position:absolute;left:50%;top:50%;width:620px;transform:translate(-50%,-50%);text-align:center}
+.mg .head{background:var(--red);color:#fff;font:900 34px/1 "Segoe UI";letter-spacing:2px;padding:14px 0;transform:skewX(-12deg)}
+.mg .panel{background:rgba(4,17,43,.92);border:3px solid var(--red);border-top:0;padding:26px 20px 22px}
+.arrows{display:flex;justify-content:center;gap:14px;margin:8px 0 18px}
+.arrows span{width:70px;height:70px;display:grid;place-items:center;font-size:40px;background:#0c2a66;border:3px solid #2a5bb8;transform:skewX(-12deg)}
+.arrows span.done{background:var(--cyan);color:var(--ink);border-color:var(--cyan)} .arrows span.now{border-color:var(--gold);box-shadow:0 0 18px var(--gold)}
+.timer{height:12px;background:#0c2a66;transform:skewX(-12deg)} .timer i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--gold),var(--red))}
+.mg p{margin:14px 0 0;color:#9fd7ff;font-size:15px}
+.math{font:900 64px/1 "Segoe UI";margin:6px 0 16px}.choices{display:flex;gap:12px;justify-content:center}
+.choices span{width:110px;padding:12px 0;font:800 26px/1 "Segoe UI";background:#0c2a66;border:3px solid #2a5bb8;transform:skewX(-12deg)}
+.choices span.sel{background:var(--cyan);color:var(--ink);border-color:var(--cyan)}
+/* list */
+.list{position:absolute;right:40px;top:40px;width:560px;background:rgba(4,17,43,.93);border-left:6px solid var(--cyan)}
+.list h2{margin:0;background:var(--cyan);color:var(--ink);font:900 26px/1 "Segoe UI";padding:14px 20px;letter-spacing:1px}
+.list .row{display:flex;justify-content:space-between;padding:11px 20px;border-bottom:1px solid #12306b;font-size:17px}
+.list .row b{color:var(--gold)} .list .row.sub{padding-left:40px;font-size:15px;color:#bfe6ff}
+.list .row .itm{color:#9fd7ff;font-size:14px} .list .row .prog{color:var(--cyan);font-weight:800}
+.list .foot{padding:10px 20px;color:#7fb2e6;font-size:13px}
+/* markers */
+.stairs{position:absolute;left:300px;top:250px;width:260px;height:200px;background:linear-gradient(160deg,#2d6be0,#0b2a70);clip-path:polygon(10% 100%,90% 100%,70% 0,30% 0)}
+.mk{position:absolute;display:flex;align-items:center;gap:8px}
+.mk .ap{width:46px;height:46px;border-radius:50%;background:var(--cyan);color:var(--ink);font:900 17px/46px "Segoe UI";text-align:center;box-shadow:0 0 0 4px rgba(51,225,255,.25),0 0 22px var(--cyan)}
+.mk .lbl{background:rgba(4,17,43,.9);border-left:3px solid var(--cyan);padding:6px 12px;font-size:15px}
+.mk .lbl small{display:block;color:#9fd7ff;font-size:12px}
+.person{position:absolute;width:70px;height:150px;border-radius:35px 35px 8px 8px;background:#123a86}
+.floor{position:absolute;right:40px;top:40px;text-align:right}
+.floor b{display:block;font:900 64px/1 "Segoe UI";color:var(--cyan)} .floor small{font-size:16px;color:#9fd7ff}
+.minimap{position:absolute;right:40px;bottom:40px;width:250px;height:190px;background:rgba(4,17,43,.85);border:2px solid #2a5bb8}
+.minimap i{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+</style></head><body>
+
+<div class="scene" id="s1">
+  <div class="toast"><div class="tag">AP</div><div class="body"><div><b>Tartarus Pass: Arqa</b><small>from Fahad (Elden Ring)</small></div></div></div>
+  <div class="toast two"><div class="tag">AP</div><div class="body"><div><b>Sent: Hookshot</b><small>to Mishal (TUNIC) · Tartarus 15F</small></div></div></div>
+  <div class="toast three trap"><div class="tag">!</div><div class="body"><div><b>Fatigue Trap</b><small>from Saud (Lethal Company)</small></div></div></div>
+  <div class="title">1 · ITEMS IN AND OUT (top left, fades after a few seconds)</div>
+</div>
+
+<div class="scene" id="s2">
+  <div class="mg"><div class="head">ARROW TRAP</div><div class="panel">
+    <div class="arrows"><span class="done">↑</span><span class="done">→</span><span class="now">↓</span><span>←</span><span>↑</span></div>
+    <div class="timer"><i></i></div><p>Press the arrows in order · fail = lose 10% HP · from Fahad</p></div></div>
+  <div class="title">2 · MINI-GAME TRAP (10-20 s, pauses the game, then you carry on)</div>
+</div>
+
+<div class="scene" id="s3">
+  <div class="mg"><div class="head">MATH TRAP</div><div class="panel">
+    <div class="math">7 × 8 + 3 = ?</div>
+    <div class="choices"><span>56</span><span class="sel">59</span><span>63</span><span>65</span></div>
+    <div class="timer" style="margin-top:18px"><i style="width:40%"></i></div><p>Pick with the arrows, confirm · from Mishal</p></div></div>
+  <div class="title">3 · ANOTHER MINI-GAME TRAP</div>
+</div>
+
+<div class="scene" id="s4">
+  <div class="list"><h2>WHAT'S LEFT &nbsp;·&nbsp; F9</h2>
+    <div class="row"><span>Tartarus · Thebel</span><b>2 / 6</b></div>
+    <div class="row sub"><span>Reach 20F</span><span class="itm">Fahad's Dash Boots</span></div>
+    <div class="row sub"><span>Thebel Final Guardian</span><span class="prog">YOUR Arqa Pass</span></div>
+    <div class="row"><span>Social Links</span><b>5 / 21</b></div>
+    <div class="row sub"><span>Chariot Rank 4 · Kazushi (Gym)</span><span class="itm">Saud's Shovel</span></div>
+    <div class="row sub"><span>Magician Rank 4 · Kenji (Classroom)</span><span class="itm">filler</span></div>
+    <div class="row"><span>Full Moons</span><b>1 / 9</b></div>
+    <div class="row sub"><span>Priestess · May 9</span><span class="prog">Mishal's Lantern</span></div>
+    <div class="foot">Gold = still to do · items shown once you've scouted them (free, no hint points)</div>
+  </div>
+  <div class="title">4 · WHAT'S LEFT (F9): what still has checks, and what's there</div>
+</div>
+
+<div class="scene" id="s5">
+  <div class="stairs"></div>
+  <div class="mk" style="left:380px;top:190px"><div class="ap">AP</div><div class="lbl">Next floor = check<small>20F · Fahad's Dash Boots</small></div></div>
+  <div class="person" style="left:880px;top:420px"></div>
+  <div class="mk" style="left:860px;top:360px"><div class="ap">AP</div><div class="lbl">Kazushi · Chariot Rank 4<small>check on your next hang-out</small></div></div>
+  <div class="floor"><b>19F</b><small>Thebel · 2 checks left in this block</small></div>
+  <div class="minimap"><i style="left:60px;top:40px"></i><i style="left:170px;top:120px"></i></div>
+  <div class="title">5 · CHECK MARKERS (like the RE4 Remake mod): stairs, Social Link partners, minimap</div>
+</div>
+</body></html>
