@@ -1,0 +1,5 @@
+root = true
+
+[*.cs]
+# tModLoader 2026 code assist: the upstream "Tile" namespace is fine at runtime
+dotnet_diagnostic.CommonCollisionName.severity = none

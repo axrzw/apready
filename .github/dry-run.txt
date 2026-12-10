@@ -1,2 +1,2 @@
 # recipe ids for the dry-run workflow (empty = every recipe)
-osu
+terraria

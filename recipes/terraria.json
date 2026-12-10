@@ -56,6 +56,19 @@
       "text_ar": "انفتحت صفحة Calamity Mod في الورشة. اضغط Subscribe واستنى ستيم ينزله، وبعدها ارجع واضغط سويتها."
     },
     {
+      "type": "github_file",
+      "id": "seldom_calamity",
+      "repo": "axrzw/apready",
+      "branch": "main",
+      "path": "ports/terraria-calamity/release/2.1.1/SeldomArchipelago.tmod",
+      "to": "{documents}/My Games/Terraria/tModLoader/Mods",
+      "check": "{documents}/My Games/Terraria/tModLoader/Mods/SeldomArchipelago.tmod",
+      "when": {
+        "calamity": true
+      },
+      "label": "مود Archipelago مصلّح لـ Calamity (نسختنا 2.1.1)"
+    },
+    {
       "type": "json_list_add",
       "label": "تفعيل Calamity",
       "path": "{documents}/My Games/Terraria/tModLoader/Mods/enabled.json",
@@ -107,7 +120,7 @@
     {
       "key": "goal",
       "label_ar": "الهدف",
-      "help_ar": "وش لازم تذبح عشان تخلص. أهداف Calamity تشغّل زر Calamity لحالها (وهو مكسور حالياً).",
+      "help_ar": "وش لازم تذبح عشان تخلص. أهداف Calamity تشغّل زر Calamity لحالها.",
       "default": "mechanical_bosses",
       "choices": [
         {
@@ -140,56 +153,56 @@
         },
         {
           "value": "calamitas_clone",
-          "label_ar": "Calamitas Clone (Calamity) (Calamity: مكسور حالياً)",
+          "label_ar": "Calamitas Clone (Calamity)",
           "sets": {
             "calamity": true
           }
         },
         {
           "value": "astrum_deus",
-          "label_ar": "Astrum Deus (Calamity) (Calamity: مكسور حالياً)",
+          "label_ar": "Astrum Deus (Calamity)",
           "sets": {
             "calamity": true
           }
         },
         {
           "value": "providence_the_profaned_goddess",
-          "label_ar": "Providence (Calamity) (Calamity: مكسور حالياً)",
+          "label_ar": "Providence (Calamity)",
           "sets": {
             "calamity": true
           }
         },
         {
           "value": "devourer_of_gods",
-          "label_ar": "The Devourer of Gods (Calamity) (Calamity: مكسور حالياً)",
+          "label_ar": "The Devourer of Gods (Calamity)",
           "sets": {
             "calamity": true
           }
         },
         {
           "value": "yharon_dragon_of_rebirth",
-          "label_ar": "Yharon (Calamity) (Calamity: مكسور حالياً)",
+          "label_ar": "Yharon (Calamity)",
           "sets": {
             "calamity": true
           }
         },
         {
           "value": "calamity_final_bosses",
-          "label_ar": "البوسات الأخيرة (Calamity) (Calamity: مكسور حالياً)",
+          "label_ar": "البوسات الأخيرة (Calamity)",
           "sets": {
             "calamity": true
           }
         },
         {
           "value": "primordial_wyrm",
-          "label_ar": "Primordial Wyrm (Calamity) (Calamity: مكسور حالياً)",
+          "label_ar": "Primordial Wyrm (Calamity)",
           "sets": {
             "calamity": true
           }
         },
         {
           "value": "boss_rush",
-          "label_ar": "Boss Rush (Calamity) (Calamity: مكسور حالياً)",
+          "label_ar": "Boss Rush (Calamity)",
           "sets": {
             "calamity": true
           }
@@ -198,8 +211,8 @@
     },
     {
       "key": "calamity",
-      "label_ar": "أبي Calamity (مكسور حالياً)",
-      "help_ar": "مود Archipelago ما يشتغل مع آخر نسخة من Calamity (من تحديث Calamity آخر 2025، وصاحب المود قال ما فيه تصليح سريع). خله مطفي إلا لو صاحب المود حدّثه.",
+      "label_ar": "أبي Calamity",
+      "help_ar": "يركّب Calamity من الورشة ونسخة مصلّحة من مود Archipelago (المود الأصلي ما يشتغل مع آخر Calamity، صلّحناه حنا). أطول وأصعب بوايد.",
       "default": false
     },
     {

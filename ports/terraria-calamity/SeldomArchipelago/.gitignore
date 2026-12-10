@@ -1,0 +1,10 @@
+/obj
+/bin
+/.vs
+/ref
+/Backup
+/UpgradeLog.html
+*.csproj
+/lib/CalamityMod.dll
+/.idea
+/Properties
