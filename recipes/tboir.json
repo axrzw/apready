@@ -1,0 +1,343 @@
+{
+  "id": "tboir",
+  "name": "The Binding of Isaac: Repentance",
+  "name_ar": "ذا بايندنق أوف آيزك",
+  "game": "The Binding of Isaac Repentance",
+  "steam_appid": 250900,
+  "verified": false,
+  "notes_ar": "مود The Archipelago of Isaac من الورشة وعالم NaveTK (نسخة 0.4.3، معدّلة عندنا بس عشان الكلاينت يتصل لحاله بدون كتابة). تحتاج Repentance أو Repentance+، وملف حفظ مفتوح فيه طريق البوسات الأخيرة.",
+  "sources": [
+    "https://github.com/NaveTK/Archipelago/releases/tag/v0.4.3",
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=3640861678",
+    "https://github.com/axrzw/apready/tree/main/ports/tboir"
+  ],
+  "guide_ar": [
+    "تحتاج Repentance (أو Repentance+) وملف حفظ مفتوح فيه طريق البوسات الأخيرة (Mega Satan, Delirium, Mother, Beast). ملف جديد ما يكفي.",
+    "اضغط «جهّز اللعبة»: تنفتح صفحة مود The Archipelago of Isaac في الورشة، اضغط Subscribe واستنى ستيم ينزله.",
+    "اختر «رقم ملف الحفظ» (1 أو 2 أو 3) اللي تلعب عليه.",
+    "اضغط ▶ العب، وشغّل Isaac من ستيم، وتنفتح نافذة Isaac Client وتتصل لحالها (لا تسكّرها).",
+    "في اللعبة: Mods وتأكد إن The Archipelago of Isaac شغّال، بعدها ادخل ملف الحفظ نفسه وابدأ Run بأي شخصية.",
+    "لما تصير حالة الاتصال فوق يسار اللعبة خضرا، ابدأ اللعب."
+  ],
+  "checks_ar": "أغراض Archipelago تطلع بدل بعض الأغراض العادية في كل طابق (تلقطها = تشيك)، وذبح البوسات يعطي تشيكات زيادة. الأغراض اللي توصلك تنفتح لك في الـ Runs الجاية. الكلاينت يرسلها لحاله.",
+  "checks_count_ar": "حوالي 370 تشيك بالإعدادات الافتراضية: أغراض Archipelago في كل طابق وجوائز البوسات.",
+  "avoid_ar": [
+    "لا تسكّر نافذة Isaac Client وأنت تلعب: هي اللي تكلّم الروم.",
+    "العب على نفس ملف الحفظ اللي اخترته في البرنامج.",
+    "لا تحط ملف tboir.apworld ثاني في custom_worlds (من موقع NaveTK): يتعارض مع نسختنا."
+  ],
+  "tips_ar": [
+    "الهدف الافتراضي: Blue Baby أو The Lamb. لو تبي جولة أقصر اختر Mom.",
+    "Death Link «عادي» يحاول يقتلك بس الحماية والأرواح الزيادة تنقذك. «خفيف» = ضربتين قلب بس."
+  ],
+  "length": "long",
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "dl_fit": 2,
+  "dl_fit_ar": "الموت في Isaac يخلص الـ Run كامل، فالـ Death Link مؤلم. «خفيف» يخليه ضربات بس.",
+  "death_link_key": "death_link",
+  "exe": "isaac-ng.exe",
+  "fixed_options": {},
+  "options": [
+    {
+      "key": "mrap_goal",
+      "app_only": true,
+      "label_ar": "الهدف",
+      "default": "lamb_bluebaby",
+      "help_ar": "وش لازم تذبح عشان تفوز.",
+      "choices": [
+        {
+          "value": "mom",
+          "label_ar": "Mom (قصيرة)",
+          "yaml": {
+            "goals": [
+              "Mom"
+            ],
+            "goal_amount": 0
+          }
+        },
+        {
+          "value": "isaac_satan",
+          "label_ar": "Isaac أو Satan",
+          "yaml": {
+            "goals": [
+              "Isaac",
+              "Satan"
+            ],
+            "goal_amount": 1
+          }
+        },
+        {
+          "value": "lamb_bluebaby",
+          "label_ar": "Blue Baby أو The Lamb",
+          "yaml": {
+            "goals": [
+              "Blue Baby",
+              "The Lamb"
+            ],
+            "goal_amount": 1
+          }
+        },
+        {
+          "value": "endgame",
+          "label_ar": "Mega Satan و Beast و Mother و Delirium (طويلة جداً)",
+          "yaml": {
+            "goals": [
+              "Mega Satan",
+              "Beast",
+              "Mother",
+              "Delirium"
+            ],
+            "goal_amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": "save_slot",
+      "app_only": true,
+      "label_ar": "رقم ملف الحفظ",
+      "default": "1",
+      "help_ar": "ملف الحفظ اللي تلعب عليه في Isaac (اللي مفتوح فيه طريق البوسات الأخيرة).",
+      "choices": [
+        {
+          "value": "1",
+          "label_ar": "1"
+        },
+        {
+          "value": "2",
+          "label_ar": "2"
+        },
+        {
+          "value": "3",
+          "label_ar": "3"
+        }
+      ]
+    },
+    {
+      "key": "death_link_severity",
+      "deathlink": true,
+      "label_ar": "قوة الـ Death Link",
+      "default": "normal",
+      "help_ar": "خفيف: 4 ضربات. عادي: يحاول يقتلك بس الحماية والأرواح تنقذك. قاسي: يخلص الـ Run مهما كان.",
+      "choices": [
+        {
+          "value": "mild",
+          "label_ar": "خفيف"
+        },
+        {
+          "value": "normal",
+          "label_ar": "عادي"
+        },
+        {
+          "value": "severe",
+          "label_ar": "قاسي"
+        }
+      ]
+    },
+    {
+      "key": "one_ups",
+      "label_ar": "أرواح زيادة (1-UP)",
+      "help_ar": "كم 1-UP في الأغراض.",
+      "default": 3,
+      "min": 0,
+      "max": 10,
+      "advanced": true
+    },
+    {
+      "key": "permanent_stat_upgrades",
+      "label_ar": "تقويات دائمة",
+      "help_ar": "كم تقوية لكل ستات تبقى معك في كل Run.",
+      "default": 3,
+      "min": 0,
+      "max": 5,
+      "advanced": true
+    },
+    {
+      "key": "bad_rng_protection",
+      "label_ar": "حماية من الحظ السيء",
+      "help_ar": "يضمن إن أغراض التقدم ما تعلق بسبب الحظ.",
+      "default": true,
+      "advanced": true
+    }
+  ],
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_percentage": 0
+      },
+      "some": {
+        "trap_percentage": 10
+      },
+      "lots": {
+        "trap_percentage": 30
+      }
+    },
+    "types": [
+      {
+        "value": "curse",
+        "label_ar": "لعنة (Curse)",
+        "set": {
+          "trap_weights.Curse Trap": 20
+        },
+        "off": {
+          "trap_weights.Curse Trap": 0
+        },
+        "default": true
+      },
+      {
+        "value": "paralysis",
+        "label_ar": "شلل",
+        "set": {
+          "trap_weights.Paralysis Trap": 20
+        },
+        "off": {
+          "trap_weights.Paralysis Trap": 0
+        },
+        "default": true
+      },
+      {
+        "value": "retro",
+        "label_ar": "رؤية قديمة (Retro Vision)",
+        "set": {
+          "trap_weights.Retro Vision Trap": 20
+        },
+        "off": {
+          "trap_weights.Retro Vision Trap": 0
+        },
+        "default": true
+      },
+      {
+        "value": "teleport",
+        "label_ar": "انتقال عشوائي",
+        "set": {
+          "trap_weights.Teleport Trap": 20
+        },
+        "off": {
+          "trap_weights.Teleport Trap": 0
+        },
+        "default": true
+      },
+      {
+        "value": "troll",
+        "label_ar": "قنابل Troll",
+        "set": {
+          "trap_weights.Troll Bomb Trap": 20
+        },
+        "off": {
+          "trap_weights.Troll Bomb Trap": 0
+        },
+        "default": true
+      },
+      {
+        "value": "wavy",
+        "label_ar": "Wavy Cap",
+        "set": {
+          "trap_weights.Wavy Cap Trap": 20
+        },
+        "off": {
+          "trap_weights.Wavy Cap Trap": 0
+        },
+        "default": true
+      }
+    ]
+  },
+  "apworld": [
+    {
+      "type": "github_file",
+      "repo": "axrzw/apready",
+      "branch": "main",
+      "path": "ports/tboir/release/tboir-0.4.3-mrap2.apworld",
+      "to": "{custom_worlds}",
+      "check": "{custom_worlds}/tboir-0.4.3-mrap2.apworld",
+      "label": "tboir.apworld (العالم + Isaac Client)"
+    }
+  ],
+  "install": [
+    {
+      "type": "workshop",
+      "id": "workshop_mod",
+      "workshop_id": "3640861678",
+      "label": "مود The Archipelago of Isaac",
+      "text_ar": "انفتحت صفحة The Archipelago of Isaac في الورشة. اضغط Subscribe واستنى ستيم ينزله، وبعدها ارجع واضغط سويتها."
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "label": "The Binding of Isaac"
+    },
+    {
+      "type": "run",
+      "exe": "{ap_dir}/ArchipelagoLauncher.exe",
+      "label": "Isaac Client",
+      "args": [
+        "Isaac Client",
+        "--",
+        "--connect",
+        "{address}",
+        "--name",
+        "{slot}",
+        "--game-dir",
+        "{game_dir}",
+        "--save-slot",
+        "1"
+      ],
+      "optional_args": {
+        "--password": "{password}"
+      },
+      "when": {
+        "save_slot": "1"
+      }
+    },
+    {
+      "type": "run",
+      "exe": "{ap_dir}/ArchipelagoLauncher.exe",
+      "label": "Isaac Client",
+      "args": [
+        "Isaac Client",
+        "--",
+        "--connect",
+        "{address}",
+        "--name",
+        "{slot}",
+        "--game-dir",
+        "{game_dir}",
+        "--save-slot",
+        "2"
+      ],
+      "optional_args": {
+        "--password": "{password}"
+      },
+      "when": {
+        "save_slot": "2"
+      }
+    },
+    {
+      "type": "run",
+      "exe": "{ap_dir}/ArchipelagoLauncher.exe",
+      "label": "Isaac Client",
+      "args": [
+        "Isaac Client",
+        "--",
+        "--connect",
+        "{address}",
+        "--name",
+        "{slot}",
+        "--game-dir",
+        "{game_dir}",
+        "--save-slot",
+        "3"
+      ],
+      "optional_args": {
+        "--password": "{password}"
+      },
+      "when": {
+        "save_slot": "3"
+      }
+    }
+  ]
+}

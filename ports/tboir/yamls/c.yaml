@@ -1,0 +1,16 @@
+# made by APReady for The Binding of Isaac: Repentance
+name: Fahad
+game: "The Binding of Isaac Repentance"
+
+"The Binding of Isaac Repentance":
+  death_link_severity: normal
+  one_ups: 0
+  permanent_stat_upgrades: 0
+  bad_rng_protection: true
+  progression_balancing: 50
+  accessibility: full
+  death_link: true
+  trap_percentage: 10
+  trap_weights: {"Curse Trap": 20, "Paralysis Trap": 20, "Retro Vision Trap": 20, "Teleport Trap": 20, "Troll Bomb Trap": 20, "Wavy Cap Trap": 20}
+  goals: ["Isaac", "Satan"]
+  goal_amount: 1
