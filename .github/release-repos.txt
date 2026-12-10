@@ -1,4 +1,10 @@
 # repos whose releases the release-info workflow lists
+matorblal-byte/ArchipelagoGD2
+matorblal-byte/APWorldForGDArch
+ThatOneGuy2369/GDArchipelago
+JellyMoose27/geometry-dash-apworld
+Tiago1257/ArchipelagoGD2-old
+matorblal-byte/APCpp-gd
 qixils/NeoForgeAP
 Berserker66/ArchipelagoSubnauticaModSrc
 NewSoupVi/The-Witness-Randomizer-for-Archipelago
