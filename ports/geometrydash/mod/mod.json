@@ -1,0 +1,12 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091"
+	},
+	"id": "myreadyap.archipelago",
+	"name": "My Ready AP: Archipelago",
+	"version": "v0.1.0",
+	"developer": "My Ready AP",
+	"description": "Plays the official levels in an Archipelago multiworld together with the Geometry Dash MRAP Client.",
+	"tags": ["gameplay", "utility"]
+}

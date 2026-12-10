@@ -1,4 +1,5 @@
 # repos whose releases the release-info workflow lists
+geode-sdk/geode
 matorblal-byte/ArchipelagoGD2
 matorblal-byte/APWorldForGDArch
 ThatOneGuy2369/GDArchipelago
