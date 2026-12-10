@@ -1,0 +1,8 @@
+name: Badr
+game: osu!
+osu!:
+  starting_songs: 5
+  additional_songs: 20
+  exclude_catch: true
+  exclude_taiko: true
+  minimum_grade: 3
