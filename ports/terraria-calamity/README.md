@@ -13,3 +13,7 @@ The folder name is the mod's internal name (tModLoader uses it), keep it.
 Built by CI `terraria-calamity.yml` (Workshop Calamity + latest tModLoader, headless `-build`), artifact
 `seldom-calamity` -> `release/<version>/SeldomArchipelago.tmod`. The file name must stay exactly that. Never delete
 an old version folder (old app versions point at it). The recipe installs it only with Calamity on.
+
+2.1.3: a failed login was silent; now the chat says "Archipelago: connected to host:port as name" or why not (also in
+the tModLoader log), and every world load re-reads `ModConfigs/SeldomArchipelago_Config.json`, because the app's Play
+writes it and tModLoader only reads configs at start-up.

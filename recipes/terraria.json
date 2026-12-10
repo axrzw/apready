@@ -60,13 +60,13 @@
       "id": "seldom_calamity",
       "repo": "axrzw/apready",
       "branch": "main",
-      "path": "ports/terraria-calamity/release/2.1.2/SeldomArchipelago.tmod",
+      "path": "ports/terraria-calamity/release/2.1.3/SeldomArchipelago.tmod",
       "to": "{documents}/My Games/Terraria/tModLoader/Mods",
       "check": "{documents}/My Games/Terraria/tModLoader/Mods/SeldomArchipelago.tmod",
       "when": {
         "calamity": true
       },
-      "label": "مود Archipelago مصلّح لـ Calamity (نسختنا 2.1.2)"
+      "label": "مود Archipelago مصلّح لـ Calamity (نسختنا 2.1.3)"
     },
     {
       "type": "json_list_add",
