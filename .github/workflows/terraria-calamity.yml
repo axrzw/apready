@@ -31,14 +31,15 @@ jobs:
           set -eo pipefail
           cal=$(find ~ -path "*2824688072*" -name "CalamityMod.tmod" | sort -V | tail -1)
           echo "Calamity file: $cal"
-          python3 ports/terraria-calamity/ci/tmod.py "$cal" | head -3
+          python3 ports/terraria-calamity/ci/tmod.py "$cal" > /tmp/cal_list.txt; head -3 /tmp/cal_list.txt
           mkdir -p ports/terraria-calamity/mod/ref ~/tmlsave/Mods
           python3 ports/terraria-calamity/ci/tmod.py "$cal" CalamityMod.dll ports/terraria-calamity/mod/ref/CalamityMod.dll
           cp "$cal" ~/tmlsave/Mods/
           echo "<Project><Import Project=\"$HOME/tml/tMLMod.targets\" /></Project>" > ports/terraria-calamity/tModLoader.targets
           cd ports/terraria-calamity/mod
-          dotnet build SeldomArchipelago.csproj -c Release -p:ExtraBuildModFlags="-tmlsavedirectory $HOME/tmlsave" 2>&1 | tail -40
+          dotnet build SeldomArchipelago.csproj -c Release -p:ExtraBuildModFlags="-tmlsavedirectory $HOME/tmlsave" > /tmp/build.log 2>&1 || { grep -E "error" /tmp/build.log | sort -u | head -80; tail -30 /tmp/build.log; exit 1; }
+          grep -E "warning CS|Build succeeded" /tmp/build.log | sort -u | head -30 || true
           ls -la ~/tmlsave/Mods
-          python3 ../ci/tmod.py ~/tmlsave/Mods/SeldomArchipelago.tmod | head -8
+          python3 ../ci/tmod.py ~/tmlsave/Mods/SeldomArchipelago.tmod
       - uses: actions/upload-artifact@v4
         with: {name: seldom-calamity, path: /home/runner/tmlsave/Mods/SeldomArchipelago.tmod}
