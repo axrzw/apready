@@ -125,6 +125,7 @@ namespace SeldomArchipelago.Systems
             LoginResult result;
             ArchipelagoSession newSession;
             string where = $"{config.address}:{config.port} as \"{config.name}\"";
+            lastConnect = $"Tried {where}: no answer";
             try
             {
                 newSession = ArchipelagoSessionFactory.CreateSession(config.address, config.port);
@@ -135,14 +136,14 @@ namespace SeldomArchipelago.Systems
                     // My Ready AP: say why, instead of nothing (was silent)
                     string why = string.Join("; ", failure.Errors);
                     Mod.Logger.Warn($"Archipelago login failed to {where}: {why}");
-                    Chat($"Archipelago: could not connect to {where}: {why}", color: Color.OrangeRed);
+                    lastConnect = $"Tried {where}: {why}";
                     return;
                 }
             }
             catch (Exception e)
             {
                 Mod.Logger.Warn($"Archipelago connection to {where} failed: {e}");
-                Chat($"Archipelago: could not connect to {where}: {e.Message}", color: Color.OrangeRed);
+                lastConnect = $"Tried {where}: {e.GetBaseException().Message}";
                 return;
             }
 
@@ -151,7 +152,7 @@ namespace SeldomArchipelago.Systems
 
             var success = (LoginSuccessful)result;
             Mod.Logger.Info($"Archipelago connected to {where}");
-            Chat($"Archipelago: connected to {where}", color: Color.LightGreen);
+            lastConnect = null;
             session.goals = new List<string>(((JArray)success.SlotData["goal"]).ToObject<string[]>());
 
             session.session.MessageLog.OnMessageReceived += (message) =>
@@ -630,11 +631,15 @@ namespace SeldomArchipelago.Systems
             Reset();
         }
 
+        // My Ready AP: why the last connection failed, shown in Status() (chat written during world load is cleared)
+        public string lastConnect;
+
         public string[] Status() => (session == null) switch
         {
             true => new[] {
                 @"The world is not connected to Archipelago! Reload the world to try again.",
                 "If you are the host, check your config in the main menu at Workshop > Manage Mods > Config",
+                lastConnect ?? "(My Ready AP: the mod did not try to connect)",
             },
             false => (ModContent.GetInstance<CalamitySystem>()) switch
             {
