@@ -4,7 +4,7 @@ name: terraria-calamity
 on:
   workflow_dispatch:
   push:
-    paths: ["ports/terraria-calamity/mod/**", "ports/terraria-calamity/ci/**", ".github/workflows/terraria-calamity.yml"]
+    paths: ["ports/terraria-calamity/SeldomArchipelago/**", "ports/terraria-calamity/ci/**", ".github/workflows/terraria-calamity.yml"]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -38,11 +38,11 @@ jobs:
           cal=$(find ~ -path "*2824688072*" -name "CalamityMod.tmod" | sort -V | tail -1)
           echo "Calamity file: $cal"
           python3 ports/terraria-calamity/ci/tmod.py "$cal" > /tmp/cal_list.txt; head -3 /tmp/cal_list.txt
-          mkdir -p ports/terraria-calamity/mod/ref ~/tmlsave/Mods
-          python3 ports/terraria-calamity/ci/tmod.py "$cal" CalamityMod.dll ports/terraria-calamity/mod/ref/CalamityMod.dll
+          mkdir -p ports/terraria-calamity/SeldomArchipelago/ref ~/tmlsave/Mods
+          python3 ports/terraria-calamity/ci/tmod.py "$cal" CalamityMod.dll ports/terraria-calamity/SeldomArchipelago/ref/CalamityMod.dll
           cp "$cal" ~/tmlsave/Mods/
           echo "<Project><Import Project=\"$HOME/tml/tMLMod.targets\" /></Project>" > ports/terraria-calamity/tModLoader.targets
-          cd ports/terraria-calamity/mod
+          cd ports/terraria-calamity/SeldomArchipelago
           dotnet build SeldomArchipelago.csproj -c Release -p:ExtraBuildModFlags="-tmlsavedirectory $HOME/tmlsave" > /tmp/build.log 2>&1 || { grep -E "error" /tmp/build.log | sort -u | head -80; tail -30 /tmp/build.log; exit 1; }
           grep -E "warning CS|Build succeeded" /tmp/build.log | sort -u | head -30 || true
           ls -la ~/tmlsave/Mods
