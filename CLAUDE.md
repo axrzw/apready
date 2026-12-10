@@ -213,7 +213,7 @@ Placeholders: `{steam} {sourcemods} {game_dir} {ap_dir} {custom_worlds} {tools} 
 `bools` (keys to write as JSON true/false).
 
 ## Status (Nov 2026)
-49 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
+50 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
 (Minecraft: Java edition, the card says «مو من ستيم»). The Nov 2026
 work (PR #1, branch `claude/claude-md-recipes-review-j78ner`) did:
 - Checked every recipe against its sources and the real release files: repo, asset globs,
@@ -408,7 +408,15 @@ Death Link percent 50.
   never delete old ones). CI p3r-apworld.yml also runs the client against a real MultiServer and the mod with UE4SS
   faked. Not yet: Full Moons, Social Links (need native GetCmmEntry: the later Reloaded-II C# mod), receiving Death
   Link, fusion/party locks. Block floor ranges in data_tables.py are unverified.
-- osu!: see "Wanted next". MultiworldGG ships Windows only as Setup.MultiworldGG.<v>.exe (no apworld assets).
+- osu! (recipe `osu`, Dec 2026, owner: "each player makes his own key"): the MultiworldGG world (GPL-3, LICENSE kept,
+  commit in `ports/osu/UPSTREAM_COMMIT`) in `ports/osu/apworld/osu`, made to run on plain Archipelago: aiohttp ->
+  `_http.py` (urllib), no ModuleUpdate/instance_name, archipelago.json without container keys, launcher args. First
+  start asks in the client window for the OAuth Client ID/Secret + osu! name (resolved with /users/@name), saves them in
+  `%LOCALAPPDATA%/APosu config/config` (the secret never goes to the app or the YAML), then watches every mode and
+  downloads the next song by itself (beatconnect mirror). Recipe: app_only «وش تلعب» / «الصعوبة» choices with `yaml`
+  (exclude_* and star ranges), no Death Link (the game has none: toggle locked). `python ports/osu/build_release.py`
+  -> release/osu-<v>-mrap<N>.apworld (bump MRAP on every change). CI osu-apworld.yml: general tests, every
+  mode x difficulty at 100 songs, the client against a real server with the osu! site faked.
 
 ### Games from the Archipelago games sheet still to add
 Hades (Polycosmos needs ModImporter + ModUtil + StyxScribe + Python and a file picker every
@@ -434,10 +442,7 @@ out of PACKS too), `length` short|medium|long, `genres` [action horror puzzle ch
 - More Resident Evil parts. RE9 (Requiem) is added from LechapelierHD/Re9-archipelago.
   No Archipelago support found for the RE1 / RE0 remasters (Nov 2026). Check again later.
 - Portal 1: no Archipelago support found yet (Nov 2026). Check again later.
-- osu! (owner asked, Dec 2026): the only world is inside MultiworldGG (MultiworldGG/MultiworldGG worlds/osu, v1.3.2), no
-  standalone .apworld release; its client needs aiohttp (not in Archipelago's frozen build) and every player must
-  make an osu! OAuth app (client id/secret + player id). Scores come from the official osu! API: no ban risk. Not
-  added yet; waiting on the owner.
+- osu!: added (see Persona section).
 - Black Ops 4 Zombies: no Archipelago support (only an empty MordeyMay repo, Dec 2026); Battle.net only, no mod
   tools, anti-tamper, so no mod. Owner REJECTED the honor-system "challenges" idea (Manual-style check buttons,
   for BO4 / Valorant / Deadlock): don't propose it again. Online games with anti-cheat stay out.
