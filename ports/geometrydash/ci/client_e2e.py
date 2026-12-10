@@ -14,7 +14,8 @@ seed_zip, d = sys.argv[1], Path(sys.argv[2])
 d.mkdir(parents=True, exist_ok=True)
 (d / "events.txt").write_text("beat 999 1 7\ndeath 999 1\n")   # another seed: ignored
 
-server = subprocess.Popen([sys.executable, "MultiServer.py", seed_zip, "--port", "38281", "--loglevel", "info"],
+server = subprocess.Popen([sys.executable, "MultiServer.py", seed_zip, "--port", "38281", "--loglevel", "info",
+                           "--release_mode", "disabled", "--collect_mode", "disabled"],
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 time.sleep(8)
 client = subprocess.Popen([sys.executable, "-c",
