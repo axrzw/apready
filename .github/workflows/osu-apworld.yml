@@ -1,0 +1,49 @@
+name: osu-apworld
+# osu! (ports/osu, from MultiworldGG worlds/osu, made to run on plain Archipelago): generations + the client
+# against a real server with the osu! website faked.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["ports/osu/**", ".github/workflows/osu-apworld.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Archipelago (latest release)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          tag=$(gh api repos/ArchipelagoMW/Archipelago/releases/latest --jq .tag_name)
+          echo "Archipelago $tag"
+          git clone -q --depth 1 --branch "$tag" https://github.com/ArchipelagoMW/Archipelago ap
+          cp -r ports/osu/apworld/osu ap/worlds/osu
+          cd ap
+          pip install -q pytest pytest-subtests
+          python ModuleUpdate.py --yes --force
+      - name: No aiohttp needed
+        run: cd ap && python -c "import importlib.util,sys; sys.exit(0)" && ! grep -rn "^import aiohttp\|^from aiohttp" worlds/osu
+      - name: Archipelago's general tests for this world
+        run: cd ap && python -m pytest -q test/general -k "not webhost" -p no:cacheprovider 2>&1 | tail -15
+      - name: Generate (1 player, then 2)
+        run: |
+          cd ap
+          mkdir -p solo multi out
+          cp ../ports/osu/yamls/a.yaml solo/
+          cp ../ports/osu/yamls/*.yaml multi/
+          python Generate.py --player_files_path solo --outputpath out 2>&1 | tail -3
+          python Generate.py --player_files_path multi --outputpath out --skip_output 2>&1 | tail -3
+      - name: Client against a real server (osu! website faked)
+        run: cd ap && python ../ports/osu/ci/client_e2e.py "$(ls out/AP_*.zip | head -1)"
+      - name: Every mode x difficulty the app offers, at 100 songs (enough songs?)
+        run: |
+          cd ap
+          fail=0
+          for y in ../ports/osu/yamls/modes/*.yaml; do
+            rm -rf one && mkdir one && cp "$y" one/
+            if python Generate.py --player_files_path one --outputpath out --skip_output > gen.log 2>&1; then
+              echo "OK   $(basename $y) $(grep -o 'Lowering Song count to.*' gen.log | head -1)"
+            else echo "FAIL $(basename $y)"; tail -5 gen.log; fail=1; fi
+          done
+          exit $fail

@@ -1,0 +1,28 @@
+# made by APReady for osu!
+name: P
+game: "osu!"
+
+"osu!":
+  additional_songs: 100
+  starting_songs: 5
+  maximum_length: 240
+  minimum_grade: Off
+  disable_difficulty_reduction: false
+  exclude_standard: false
+  exclude_catch: false
+  exclude_taiko: false
+  exclude_4k: false
+  exclude_7k: false
+  exclude_other_keys: false
+  minimum_difficulty_standard: 400
+  maximum_difficulty_standard: 650
+  minimum_difficulty_catch: 400
+  maximum_difficulty_catch: 650
+  minimum_difficulty_taiko: 400
+  maximum_difficulty_taiko: 650
+  minimum_difficulty_4k: 400
+  maximum_difficulty_4k: 650
+  minimum_difficulty_7k: 400
+  maximum_difficulty_7k: 650
+  minimum_difficulty_other: 400
+  maximum_difficulty_other: 650
