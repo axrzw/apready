@@ -1,0 +1,40 @@
+name: tboir-port
+# The Binding of Isaac (ports/tboir): the world's tests, generations and the client against a real server on the
+# latest Archipelago release.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["ports/tboir/**", ".github/workflows/tboir-port.yml"]
+jobs:
+  apworld:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Archipelago (latest release)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          tag=$(gh api repos/ArchipelagoMW/Archipelago/releases/latest --jq .tag_name)
+          echo "Archipelago $tag"
+          git clone -q --depth 1 --branch "$tag" https://github.com/ArchipelagoMW/Archipelago ap
+          cp -r ports/tboir/apworld/tboir ap/worlds/tboir
+          cd ap
+          pip install -q pytest pytest-subtests
+          python ModuleUpdate.py --yes --force
+      - name: World tests
+        run: cd ap && python -m pytest -q worlds/tboir
+      - name: Archipelago's general tests
+        run: cd ap && python -m pytest -q test/general -k "not webhost" -p no:cacheprovider 2>&1 | tail -30
+      - name: Generate (4 players, every goal)
+        run: |
+          cd ap && mkdir -p multi out
+          cp ../ports/tboir/yamls/*.yaml multi/
+          python Generate.py --player_files_path multi --outputpath out --spoiler 2 2>&1 | tail -5
+          cd out && unzip -o -q AP_*.zip && for n in Ali Saad Fahad; do echo "$n: $(grep -c "($n)" AP_*_Spoiler.txt) lines in the spoiler"; done
+      - name: Client against a real server (mod files faked)
+        run: |
+          cd ap && mkdir -p e2e_in e2e_out
+          cp ../ports/tboir/yamls/solo.yaml e2e_in/
+          python Generate.py --player_files_path e2e_in --outputpath e2e_out 2>&1 | tail -3
+          python ../ports/tboir/ci/client_e2e.py "$(ls e2e_out/AP_*.zip)" "$PWD/isaac_game"
