@@ -255,7 +255,9 @@ Notes kept from the review:
   "T.DLC" in the apworld); without it the app excludes them and the player presses "Patch Anyway".
 - Terraria + Calamity: the core apworld has `calamity` and Calamity goals (Rules.dsv flags them); the
   Seldom client supports CalamityMod (weakReferences). Workshop 2824688072 (CalamityMod) needs
-  2824688266 (CalamityModMusic). Stardew's `mods` (SVE and ~25 more) is not added yet: those mods are
+  2824688266 (CalamityModMusic). The Seldom mod (Workshop 2.1) broke on Calamity 2.2.x (renamed items/NPC/config);
+  fixed in `ports/terraria-calamity` (MIT fork 2.1.1, README there), built by CI `terraria-calamity.yml` and
+  installed into Mods/ only with Calamity on (tModLoader loads the newest version of a mod). Stardew's `mods` (SVE and ~25 more) is not added yet: those mods are
   on Nexus, so they'd need a manual download step.
 - Cuphead DLC: `use_dlc` (switch «عندي إضافة The Delicious Last Course», off by default) and `mode` (goal;
   the dlc_* goals `sets` use_dlc, else the apworld picks a random base mode). Advanced: `dlc_chalice`,

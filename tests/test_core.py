@@ -424,7 +424,7 @@ def test_calamity_mods_installed_only_when_on(monkeypatch, tmp_path):
     on = _steps_run(monkeypatch, r, {"calamity": True})
     off = _steps_run(monkeypatch, r, {})
     ids = lambda steps: [s.get("workshop_id") or s["type"] for s in steps]
-    assert ids(on) == ["2922217554", "json_list_add", "2824688266", "2824688072", "json_list_add"]
+    assert ids(on) == ["2922217554", "json_list_add", "2824688266", "2824688072", "github_file", "json_list_add"]
     assert ids(off) == ["2922217554", "json_list_add", "json_list_remove"]
 
 
@@ -743,3 +743,12 @@ def test_traps_level_and_types_per_game():
     assert "bad_effects: true" in rec.build_yaml(R["noita"], "A", {}, True)
     # the advanced box still wins
     assert "trap_percentage: 77" in rec.build_yaml(R["peak"], "A", {}, True, "trap_percentage: 77")
+
+
+def test_terraria_calamity_mod_file_is_in_repo():
+    r = rec.load_all()["terraria"]
+    steps = [s for s in r["install"] if s["type"] == "github_file"]
+    assert steps and all(s["when"] == {"calamity": True} for s in steps)
+    for s in steps:
+        f = Path(__file__).resolve().parent.parent / s["path"]
+        assert f.name == "SeldomArchipelago.tmod" and f.read_bytes()[:4] == b"TMOD"
