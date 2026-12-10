@@ -28,7 +28,7 @@ jobs:
           unzip -q tModLoader.zip && ls
       - name: Build
         run: |
-          set -e
+          set -eo pipefail
           cal=$(find ~ -path "*2824688072*" -name "CalamityMod.tmod" | sort -V | tail -1)
           echo "Calamity file: $cal"
           python3 ports/terraria-calamity/ci/tmod.py "$cal" | head -3
@@ -37,7 +37,7 @@ jobs:
           cp "$cal" ~/tmlsave/Mods/
           echo "<Project><Import Project=\"$HOME/tml/tMLMod.targets\" /></Project>" > ports/terraria-calamity/tModLoader.targets
           cd ports/terraria-calamity/mod
-          dotnet build -c Release -p:ExtraBuildModFlags="-tmlsavedirectory $HOME/tmlsave" 2>&1 | tail -40
+          dotnet build SeldomArchipelago.csproj -c Release -p:ExtraBuildModFlags="-tmlsavedirectory $HOME/tmlsave" 2>&1 | tail -40
           ls -la ~/tmlsave/Mods
           python3 ../ci/tmod.py ~/tmlsave/Mods/SeldomArchipelago.tmod | head -8
       - uses: actions/upload-artifact@v4
