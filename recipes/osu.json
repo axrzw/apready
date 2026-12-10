@@ -1,0 +1,295 @@
+{
+  "id": "osu",
+  "name": "osu!",
+  "name_ar": "أوسو",
+  "game": "osu!",
+  "steam_appid": null,
+  "verified": false,
+  "notes_ar": "لعبة إيقاع مجانية من osu.ppy.sh (stable أو lazer). كل أغنية تفتحها تجيك كغرض، ولما تخلصها تنرسل تشيكاتها لحالها: الكلاينت يقرا سكوراتك من موقع osu! الرسمي، فما فيه أي مود ولا خطر باند. أول مرة بس تسوي مفتاح من حسابك في osu! (دقيقتين).",
+  "sources": [
+    "https://github.com/MultiworldGG/MultiworldGG/tree/main/worlds/osu",
+    "https://github.com/axrzw/apready/tree/main/ports/osu"
+  ],
+  "apworld": [
+    {
+      "type": "github_file",
+      "repo": "axrzw/apready",
+      "branch": "main",
+      "path": "ports/osu/release/osu-1.3.2-mrap1.apworld",
+      "to": "{custom_worlds}",
+      "check": "{custom_worlds}/osu-1.3.2-mrap1.apworld",
+      "label": "osu.apworld (العالم + الكلاينت)"
+    }
+  ],
+  "install": [
+    {
+      "type": "manual",
+      "id": "osu_game",
+      "url": "https://osu.ppy.sh/home/download",
+      "done_if_exists": "{localappdata}/osu*",
+      "text_ar": "لو ما عندك osu!: نزّلها مجاناً من الرابط وسوّ حساب فيها. لو عندك، تجاهل هذي الخطوة."
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "run",
+      "exe": "{ap_dir}/ArchipelagoLauncher.exe",
+      "label": "osu! Client",
+      "args": [
+        "osu! Client",
+        "--",
+        "--connect",
+        "{address}",
+        "--name",
+        "{slot}"
+      ],
+      "optional_args": {
+        "--password": "{password}"
+      }
+    },
+    {
+      "type": "manual",
+      "id": "osu_keys",
+      "done_if_exists": "{localappdata}/APosu config/config",
+      "text_ar": "أول مرة بس: نافذة osu! Client فتحت لك صفحة إعدادات حسابك في osu!. انزل لـ OAuth واضغط New OAuth Application، حط أي اسم، وفي Callback URL اكتب http://localhost:3914 واضغط Register. انسخ Client ID والصقه في نافذة الكلاينت واضغط Enter، بعدها Client Secret، بعدها اسمك في osu!. ينحفظ وما يسألك مرة ثانية. لا ترسل الـ Secret لأحد."
+    }
+  ],
+  "options": [
+    {
+      "key": "mrap_mode",
+      "app_only": true,
+      "label_ar": "وش تلعب",
+      "default": "standard",
+      "help_ar": "الوضع اللي تختاره تجيك أغانيه بس.",
+      "choices": [
+        {
+          "value": "standard",
+          "label_ar": "osu! العادي (الدواير)",
+          "yaml": {
+            "exclude_standard": false,
+            "exclude_catch": true,
+            "exclude_taiko": true,
+            "exclude_4k": true,
+            "exclude_7k": true,
+            "exclude_other_keys": true
+          }
+        },
+        {
+          "value": "taiko",
+          "label_ar": "Taiko (الطبل)",
+          "yaml": {
+            "exclude_standard": true,
+            "exclude_catch": true,
+            "exclude_taiko": false,
+            "exclude_4k": true,
+            "exclude_7k": true,
+            "exclude_other_keys": true
+          }
+        },
+        {
+          "value": "catch",
+          "label_ar": "Catch (الفواكه)",
+          "yaml": {
+            "exclude_standard": true,
+            "exclude_catch": false,
+            "exclude_taiko": true,
+            "exclude_4k": true,
+            "exclude_7k": true,
+            "exclude_other_keys": true
+          }
+        },
+        {
+          "value": "mania",
+          "label_ar": "Mania (4 و 7 أزرار)",
+          "yaml": {
+            "exclude_standard": true,
+            "exclude_catch": true,
+            "exclude_taiko": true,
+            "exclude_4k": false,
+            "exclude_7k": false,
+            "exclude_other_keys": true
+          }
+        },
+        {
+          "value": "all",
+          "label_ar": "كلها",
+          "yaml": {
+            "exclude_standard": false,
+            "exclude_catch": false,
+            "exclude_taiko": false,
+            "exclude_4k": false,
+            "exclude_7k": false,
+            "exclude_other_keys": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "mrap_stars",
+      "app_only": true,
+      "label_ar": "الصعوبة",
+      "default": "medium",
+      "help_ar": "كل أغنية فيها مستوى واحد على الأقل بهالنجوم. تقدر تلعب أي مستوى منها.",
+      "choices": [
+        {
+          "value": "easy",
+          "label_ar": "سهل (لين 2.5 نجمة)",
+          "yaml": {
+            "minimum_difficulty_standard": 0,
+            "maximum_difficulty_standard": 250,
+            "minimum_difficulty_catch": 0,
+            "maximum_difficulty_catch": 250,
+            "minimum_difficulty_taiko": 0,
+            "maximum_difficulty_taiko": 250,
+            "minimum_difficulty_4k": 0,
+            "maximum_difficulty_4k": 250,
+            "minimum_difficulty_7k": 0,
+            "maximum_difficulty_7k": 250,
+            "minimum_difficulty_other": 0,
+            "maximum_difficulty_other": 250
+          }
+        },
+        {
+          "value": "medium",
+          "label_ar": "متوسط (2 لين 4.5)",
+          "yaml": {
+            "minimum_difficulty_standard": 200,
+            "maximum_difficulty_standard": 450,
+            "minimum_difficulty_catch": 200,
+            "maximum_difficulty_catch": 450,
+            "minimum_difficulty_taiko": 200,
+            "maximum_difficulty_taiko": 450,
+            "minimum_difficulty_4k": 200,
+            "maximum_difficulty_4k": 450,
+            "minimum_difficulty_7k": 200,
+            "maximum_difficulty_7k": 450,
+            "minimum_difficulty_other": 200,
+            "maximum_difficulty_other": 450
+          }
+        },
+        {
+          "value": "hard",
+          "label_ar": "صعب (4 لين 6.5)",
+          "yaml": {
+            "minimum_difficulty_standard": 400,
+            "maximum_difficulty_standard": 650,
+            "minimum_difficulty_catch": 400,
+            "maximum_difficulty_catch": 650,
+            "minimum_difficulty_taiko": 400,
+            "maximum_difficulty_taiko": 650,
+            "minimum_difficulty_4k": 400,
+            "maximum_difficulty_4k": 650,
+            "minimum_difficulty_7k": 400,
+            "maximum_difficulty_7k": 650,
+            "minimum_difficulty_other": 400,
+            "maximum_difficulty_other": 650
+          }
+        },
+        {
+          "value": "any",
+          "label_ar": "أي شي",
+          "yaml": {
+            "minimum_difficulty_standard": 0,
+            "maximum_difficulty_standard": 1000,
+            "minimum_difficulty_catch": 0,
+            "maximum_difficulty_catch": 1000,
+            "minimum_difficulty_taiko": 0,
+            "maximum_difficulty_taiko": 1000,
+            "minimum_difficulty_4k": 0,
+            "maximum_difficulty_4k": 1000,
+            "minimum_difficulty_7k": 0,
+            "maximum_difficulty_7k": 1000,
+            "minimum_difficulty_other": 0,
+            "maximum_difficulty_other": 1000
+          }
+        }
+      ]
+    },
+    {
+      "key": "additional_songs",
+      "label_ar": "كم أغنية",
+      "default": 25,
+      "min": 15,
+      "max": 100,
+      "help_ar": "عدد الأغاني اللي تنفتح لك من الشباب. 25 تقريباً ساعتين لعب."
+    },
+    {
+      "key": "starting_songs",
+      "label_ar": "أغاني من البداية",
+      "default": 5,
+      "min": 1,
+      "max": 10,
+      "advanced": true,
+      "help_ar": "كم أغنية مفتوحة لك من أول ما تبدأ."
+    },
+    {
+      "key": "maximum_length",
+      "label_ar": "أطول أغنية (ثواني)",
+      "default": 240,
+      "min": 30,
+      "max": 2200,
+      "advanced": true,
+      "help_ar": "240 = 4 دقايق."
+    },
+    {
+      "key": "minimum_grade",
+      "label_ar": "أقل تقييم ينحسب",
+      "default": "Off",
+      "advanced": true,
+      "help_ar": "مثلاً A: لو خلصت الأغنية بتقييم أقل من A ما تنرسل.",
+      "choices": [
+        {
+          "value": "Off",
+          "label_ar": "أي تقييم"
+        },
+        {
+          "value": "S",
+          "label_ar": "S"
+        },
+        {
+          "value": "A",
+          "label_ar": "A"
+        },
+        {
+          "value": "B",
+          "label_ar": "B"
+        },
+        {
+          "value": "C",
+          "label_ar": "C"
+        }
+      ]
+    },
+    {
+      "key": "disable_difficulty_reduction",
+      "label_ar": "ممنوع مودات التسهيل",
+      "default": false,
+      "advanced": true,
+      "help_ar": "NF و EZ و HT ما تنحسب."
+    }
+  ],
+  "guide_ar": [
+    "لازم يكون عندك osu! وحساب فيها (مجانية).",
+    "اضغط ▶ العب: تنفتح نافذة osu! Client.",
+    "أول مرة بس: الصق المفتاح من حسابك في osu! في النافذة (التطبيق يقولك كيف).",
+    "الكلاينت ينزّل أول أغنية مفتوحة لك ويفتحها في osu! لحاله. العبها لين تخلصها.",
+    "كل ما تخلص أغنية: تنرسل تشيكاتها وتتنزّل اللي بعدها. /songs في النافذة يعرض كل أغانيك المفتوحة."
+  ],
+  "checks_ar": "كل أغنية مفتوحة لك تخلصها (Pass، أي مستوى) = تشيكين. الكلاينت يشوف سكوراتك من موقع osu! كل كم ثانية ويرسلها لحاله. تجمع Performance Points من الشباب، ولما تكفي تنفتح أغنية الفوز: خلصها وتفوز.",
+  "checks_count_ar": "تشيكين لكل أغنية: 25 أغنية = حوالي 50 تشيك.",
+  "avoid_ar": [
+    "لا تسكّر نافذة osu! Client وأنت تلعب: هي اللي تشوف سكوراتك.",
+    "لازم تكون مسجّل دخول في osu! والسكورات تنرفع (Online)، وإلا ما تنحسب.",
+    "الأغنية اللي مو مفتوحة لك ما تنحسب حتى لو خلصتها."
+  ],
+  "tips_ar": [
+    "لو أغنية ما نزلت لحالها: اكتب /download next في نافذة الكلاينت."
+  ],
+  "length": "short",
+  "genres": [
+    "chill"
+  ],
+  "beginner": true,
+  "death_link_key": null
+}

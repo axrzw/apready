@@ -36,3 +36,14 @@ jobs:
           python Generate.py --player_files_path multi --outputpath out --skip_output 2>&1 | tail -3
       - name: Client against a real server (osu! website faked)
         run: cd ap && python ../ports/osu/ci/client_e2e.py "$(ls out/AP_*.zip | head -1)"
+      - name: Every mode x difficulty the app offers, at 100 songs (enough songs?)
+        run: |
+          cd ap
+          fail=0
+          for y in ../ports/osu/yamls/modes/*.yaml; do
+            rm -rf one && mkdir one && cp "$y" one/
+            if python Generate.py --player_files_path one --outputpath out --skip_output > gen.log 2>&1; then
+              echo "OK   $(basename $y) $(grep -o 'Lowering Song count to.*' gen.log | head -1)"
+            else echo "FAIL $(basename $y)"; tail -5 gen.log; fail=1; fi
+          done
+          exit $fail

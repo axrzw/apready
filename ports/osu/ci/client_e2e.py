@@ -16,8 +16,9 @@ sys.argv.append("--nogui")
 os.environ["LOCALAPPDATA"] = tempfile.mkdtemp()
 os.environ["localappdata"] = os.environ["LOCALAPPDATA"]
 from worlds.osu import Client as C
-os.makedirs(os.path.join(os.environ["LOCALAPPDATA"], "APosu config"))
-open(os.path.join(os.environ["LOCALAPPDATA"], "APosu config", "config"), "w").write("secret 123 456 ")
+keys = os.path.expandvars(r"%localappdata%/APosu") + " config"  # what the client computes (Windows expands it)
+os.makedirs(keys, exist_ok=True)
+open(os.path.join(keys, "config"), "w").write("secret 123 456 ")
 webbrowser.open = lambda *a, **k: print("OPEN", a[0])
 async def token(ctx, out=print):
     ctx.token = "t"; return "t"

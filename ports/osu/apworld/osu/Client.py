@@ -845,6 +845,7 @@ def main(*launch_args):
         await ctx.shutdown()
 
     import colorama
+    Utils.init_logging("osu!Client", exception_logger="Client")
 
     parser = get_base_parser(description="osu! Client, for text interfacing.")
 
