@@ -1,0 +1,7 @@
+name: Saad
+game: Geometry Dash MRAP
+Geometry Dash MRAP:
+  start_levels: 8
+  goal_levels: 3
+  death_link: true
+  enabled_traps: []

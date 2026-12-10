@@ -1,0 +1,6 @@
+name: Ali
+game: Geometry Dash MRAP
+Geometry Dash MRAP:
+  start_levels: 1
+  goal_levels: 22
+  trap_percentage: 100
