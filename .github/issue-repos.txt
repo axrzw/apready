@@ -1,4 +1,5 @@
 # repos whose issues the issues-scan workflow reads (recipe ids after the #)
+Seldom-SE/archipelago_terraria_client # terraria
 ArchipelagoMW-HollowKnight/Archipelago.HollowKnight # hollow_knight
 Automagic00/R.E.P.O.-Archipelago-Client-Mod # repo
 BenDipp/Archipelago # hitman

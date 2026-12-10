@@ -1,0 +1,44 @@
+name: terraria-calamity
+# Seldom's Archipelago mod (MIT) with the Calamity renames fixed (ports/terraria-calamity), built against the real
+# CalamityMod from the Steam Workshop and the latest stable tModLoader. Artifact: SeldomArchipelago.tmod.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["ports/terraria-calamity/mod/**", "ports/terraria-calamity/ci/**", ".github/workflows/terraria-calamity.yml"]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: {dotnet-version: "8.0.x\n10.0.x"}
+      - name: Calamity from the Workshop (SteamCMD, anonymous)
+        run: |
+          mkdir -p ~/steamcmd && cd ~/steamcmd
+          curl -sqL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz | tar zxf -
+          ./steamcmd.sh +login anonymous +workshop_download_item 1281930 2824688072 +quit | tail -3
+          find ~ -path "*2824688072*" -name "*.tmod" | sort
+      - name: tModLoader (latest stable)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          tag=$(gh api repos/tModLoader/tModLoader/releases/latest --jq .tag_name)
+          echo "tModLoader $tag"
+          mkdir -p ~/tml && cd ~/tml
+          gh release download "$tag" -R tModLoader/tModLoader -p tModLoader.zip
+          unzip -q tModLoader.zip && ls
+      - name: Build
+        run: |
+          set -e
+          cal=$(find ~ -path "*2824688072*" -name "CalamityMod.tmod" | sort -V | tail -1)
+          echo "Calamity file: $cal"
+          python3 ports/terraria-calamity/ci/tmod.py "$cal" | head -3
+          mkdir -p ports/terraria-calamity/mod/ref ~/tmlsave/Mods
+          python3 ports/terraria-calamity/ci/tmod.py "$cal" CalamityMod.dll ports/terraria-calamity/mod/ref/CalamityMod.dll
+          cp "$cal" ~/tmlsave/Mods/
+          echo "<Project><Import Project=\"$HOME/tml/tMLMod.targets\" /></Project>" > ports/terraria-calamity/tModLoader.targets
+          cd ports/terraria-calamity/mod
+          dotnet build -c Release -p:ExtraBuildModFlags="-tmlsavedirectory $HOME/tmlsave" 2>&1 | tail -40
+          ls -la ~/tmlsave/Mods
+          python3 ../ci/tmod.py ~/tmlsave/Mods/SeldomArchipelago.tmod | head -8
+      - uses: actions/upload-artifact@v4
+        with: {name: seldom-calamity, path: /home/runner/tmlsave/Mods/SeldomArchipelago.tmod}
