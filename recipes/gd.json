@@ -1,0 +1,145 @@
+{
+  "id": "gd",
+  "name": "Geometry Dash",
+  "name_ar": "جيومتري داش",
+  "game": "Geometry Dash MRAP",
+  "steam_appid": 322170,
+  "verified": false,
+  "notes_ar": "من صنعنا لنسخة ستيم الحالية (2.2091) مع Geode 6. المراحل الرسمية الـ 22: كل مرحلة تحتاج فتحها والأوضاع اللي فيها (السفينة معك من البداية)، وكل مرحلة وعملاتها الثلاث تشيكات.",
+  "sources": [
+    "https://github.com/geode-sdk/geode/releases/tag/v6.1.0",
+    "https://github.com/axrzw/apready/tree/main/ports/geometrydash"
+  ],
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يركّب Geode (محمّل المودات) ومودنا في مجلد اللعبة.",
+    "اضغط ▶ العب: تفتح اللعبة من ستيم ومعها نافذة Geometry Dash MRAP Client (لا تسكّرها، هي اللي تكلّم الروم).",
+    "أول مرة تفتح اللعبة بعد Geode ممكن تاخذ دقيقة زيادة. لما يطلع لك «Archipelago: connected to the client» تحت، أنت جاهز.",
+    "روح للمراحل الرسمية (Play): تحت كل مرحلة مكتوب open أو locked (ووش ناقصها) أو done.",
+    "خلّص مرحلة مفتوحة بدون Practice: ينرسل تشيكها وعملاتها لحالها."
+  ],
+  "checks_ar": "تخلص مرحلة رسمية مفتوحة لك (مو Practice) = تشيك، وكل عملة سرية معك في تلك المرحلة = تشيك (العملات اللي جمعتها قبل في حفظك تنحسب أول ما تخلص المرحلة). المود يكتبها والكلاينت يرسلها لحاله.",
+  "checks_count_ar": "88 تشيك: 22 مرحلة و66 عملة.",
+  "avoid_ar": [
+    "لا تسكّر نافذة Geometry Dash MRAP Client وأنت تلعب: بدونها ما يدري المود وش المفتوح عندك. (اللي تخلصه وهي مسكّرة ينرسل أول ما تفتحها.)",
+    "Practice ما ينحسب، لا المرحلة ولا الموت.",
+    "المراحل المقفولة: ما تقدر تشغّلها، ولو دخلتها بطريقة ثانية ما تنحسب."
+  ],
+  "tips_ar": [
+    "الموتات المجانية افتراضياً 20 لأن الموت في اللعبة كثير: كل 21 موتة وحدة تروح للشباب.",
+    "مرحلة ما تبي تنفتح؟ شوف وش مكتوب تحتها: يا فتح المرحلة، يا وضع (Ball, UFO...) ما وصلك للحين."
+  ],
+  "length": "short",
+  "genres": [
+    "action"
+  ],
+  "beginner": true,
+  "dl_fit": 1,
+  "dl_fit_ar": "تموت كل شوي، فالـ Death Link قاسي على الشباب. خلّ الموتات المجانية عالية، وموتة منهم تخلّص محاولتك الحالية بس.",
+  "death_link_key": "death_link",
+  "free_deaths_native": true,
+  "exe": "GeometryDash.exe",
+  "apworld": [
+    {
+      "type": "github_file",
+      "repo": "axrzw/apready",
+      "branch": "main",
+      "path": "ports/geometrydash/release/gd_mrap-0.1.0.apworld",
+      "to": "{custom_worlds}",
+      "check": "{custom_worlds}/gd_mrap-0.1.0.apworld",
+      "label": "gd_mrap.apworld (العالم + الكلاينت)"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "geode-sdk/geode",
+      "asset": "geode-v6.1.0-win.zip",
+      "tag": "v6.1.0",
+      "extract": true,
+      "to": "{game_dir}",
+      "check": "{game_dir}/Geode.dll",
+      "label": "Geode 6.1.0 (محمّل المودات)"
+    },
+    {
+      "type": "github_file",
+      "repo": "axrzw/apready",
+      "branch": "main",
+      "path": "ports/geometrydash/release/myreadyap.archipelago-0.1.0.geode",
+      "to": "{game_dir}/geode/mods",
+      "check": "{game_dir}/geode/mods/myreadyap.archipelago-0.1.0.geode",
+      "label": "مود Archipelago (من صنعنا)"
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "label": "Geometry Dash"
+    },
+    {
+      "type": "run",
+      "exe": "{ap_dir}/ArchipelagoLauncher.exe",
+      "label": "Geometry Dash MRAP Client",
+      "args": [
+        "Geometry Dash MRAP Client",
+        "--",
+        "--connect",
+        "{address}",
+        "--name",
+        "{slot}"
+      ],
+      "optional_args": {
+        "--password": "{password}"
+      }
+    }
+  ],
+  "fixed_options": {},
+  "options": [
+    {
+      "key": "goal_levels",
+      "label_ar": "كم مرحلة تخلص عشان تفوز",
+      "default": 15,
+      "min": 3,
+      "max": 22,
+      "help_ar": "أي مراحل من الـ 22 الرسمية."
+    },
+    {
+      "key": "start_levels",
+      "label_ar": "كم مرحلة مفتوحة من البداية",
+      "default": 3,
+      "min": 1,
+      "max": 8,
+      "advanced": true,
+      "help_ar": "من المراحل السهلة (1 إلى 8). أكثر = بداية أسرع."
+    },
+    {
+      "key": "death_link_amnesty",
+      "label_ar": "موتات مجانية قبل ما ترسل",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "deathlink": true,
+      "help_ar": "مثلاً 20: كل 21 موتة (مو Practice) وحدة بس تروح للشباب."
+    }
+  ],
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_percentage": 0
+      },
+      "some": {
+        "trap_percentage": 10
+      },
+      "lots": {
+        "trap_percentage": 30
+      }
+    },
+    "types_key": "enabled_traps",
+    "types": [
+      {
+        "value": "No Practice Trap",
+        "label_ar": "المرحلة الجاية بدون Practice"
+      }
+    ]
+  }
+}
