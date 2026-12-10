@@ -642,44 +642,44 @@ namespace SeldomArchipelago
             var calamityAssembly = calamity.GetType().Assembly;
             foreach (var type in calamityAssembly.GetTypes()) switch (type.Name)
                 {
-                    case "DesertScourgeHead": desertScourgeHeadOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "GiantClam": giantClamOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "CragmawMire": cragmawMireOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "AcidRainEvent": acidRainEventUpdateInvasion = type.GetMethod("UpdateInvasion", BindingFlags.Static | BindingFlags.Public); break;
-                    case "Crabulon": crabulonOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "HiveMind": hiveMindOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "PerforatorHive": perforatorHiveOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "SlimeGodCore": slimeGodCoreOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
+                    case "DesertScourgeHead": desertScourgeHeadOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? desertScourgeHeadOnKill; break;
+                    case "GiantClam": giantClamOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? giantClamOnKill; break;
+                    case "CragmawMire": cragmawMireOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? cragmawMireOnKill; break;
+                    case "AcidRainEvent": acidRainEventUpdateInvasion = type.GetMethod("UpdateInvasion", BindingFlags.Static | BindingFlags.Public) ?? acidRainEventUpdateInvasion; break;
+                    case "Crabulon": crabulonOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? crabulonOnKill; break;
+                    case "HiveMind": hiveMindOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? hiveMindOnKill; break;
+                    case "PerforatorHive": perforatorHiveOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? perforatorHiveOnKill; break;
+                    case "SlimeGodCore": slimeGodCoreOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? slimeGodCoreOnKill; break;
                     case "CalamityGlobalNPC":
-                        calamityGlobalNpcOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public);
-                        calamityGlobalNpcSetNewBossJustDowned = type.GetMethod("SetNewBossJustDowned", BindingFlags.Static | BindingFlags.Public);
+                        calamityGlobalNpcOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? calamityGlobalNpcOnKill;
+                        calamityGlobalNpcSetNewBossJustDowned = type.GetMethod("SetNewBossJustDowned", BindingFlags.Static | BindingFlags.Public) ?? calamityGlobalNpcSetNewBossJustDowned;
                         break;
-                    case "AquaticScourgeHead": aquaticScourgeHeadOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "Mauler": maulerOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "BrimstoneElemental": brimstoneElementalOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "Cryogen": cryogenOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "CalamitasClone": calamitasCloneOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "GreatSandShark": greatSandSharkOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "Leviathan": leviathanRealOnKill = type.GetMethod("RealOnKill", BindingFlags.Static | BindingFlags.Public); break;
-                    case "AstrumAureus": astrumAureusOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "PlaguebringerGoliath": plaguebringerGoliathOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "RavagerBody": ravagerBodyOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "AstrumDeusHead": astrumDeusHeadOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "ProfanedGuardianCommander": profanedGuardianCommanderOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "Dragonfolly": bumblefuckOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "Providence": providenceOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "StormWeaverHead": stormWeaverHeadOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "CeaselessVoid": ceaselessVoidOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "Signus": signusOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "Polterghast": polterghastOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "NuclearTerror": nuclearTerrorOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "OldDuke": oldDukeOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "DevourerofGodsHead": devourerofGodsHeadOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "Yharon": yharonOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "AresBody": aresBodyOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "Apollo": apolloOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "ThanatosHead": thanatosHeadOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
-                    case "SupremeCalamitas": supremeCalamitasOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public); break;
+                    case "AquaticScourgeHead": aquaticScourgeHeadOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? aquaticScourgeHeadOnKill; break;
+                    case "Mauler": maulerOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? maulerOnKill; break;
+                    case "BrimstoneElemental": brimstoneElementalOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? brimstoneElementalOnKill; break;
+                    case "Cryogen": cryogenOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? cryogenOnKill; break;
+                    case "CalamitasClone": calamitasCloneOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? calamitasCloneOnKill; break;
+                    case "GreatSandShark": greatSandSharkOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? greatSandSharkOnKill; break;
+                    case "Leviathan": leviathanRealOnKill = type.GetMethod("RealOnKill", BindingFlags.Static | BindingFlags.Public) ?? leviathanRealOnKill; break;
+                    case "AstrumAureus": astrumAureusOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? astrumAureusOnKill; break;
+                    case "PlaguebringerGoliath": plaguebringerGoliathOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? plaguebringerGoliathOnKill; break;
+                    case "RavagerBody": ravagerBodyOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? ravagerBodyOnKill; break;
+                    case "AstrumDeusHead": astrumDeusHeadOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? astrumDeusHeadOnKill; break;
+                    case "ProfanedGuardianCommander": profanedGuardianCommanderOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? profanedGuardianCommanderOnKill; break;
+                    case "Dragonfolly": bumblefuckOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? bumblefuckOnKill; break;
+                    case "Providence": providenceOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? providenceOnKill; break;
+                    case "StormWeaverHead": stormWeaverHeadOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? stormWeaverHeadOnKill; break;
+                    case "CeaselessVoid": ceaselessVoidOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? ceaselessVoidOnKill; break;
+                    case "Signus": signusOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? signusOnKill; break;
+                    case "Polterghast": polterghastOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? polterghastOnKill; break;
+                    case "NuclearTerror": nuclearTerrorOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? nuclearTerrorOnKill; break;
+                    case "OldDuke": oldDukeOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? oldDukeOnKill; break;
+                    case "DevourerofGodsHead": devourerofGodsHeadOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? devourerofGodsHeadOnKill; break;
+                    case "Yharon": yharonOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? yharonOnKill; break;
+                    case "AresBody": aresBodyOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? aresBodyOnKill; break;
+                    case "Apollo": apolloOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? apolloOnKill; break;
+                    case "ThanatosHead": thanatosHeadOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? thanatosHeadOnKill; break;
+                    case "SupremeCalamitas": supremeCalamitasOnKill = type.GetMethod("OnKill", BindingFlags.Instance | BindingFlags.Public) ?? supremeCalamitasOnKill; break;
                 }
 
             onDesertScourgeHeadOnKill += OnDesertScourgeHeadOnKill;
@@ -1162,228 +1162,241 @@ namespace SeldomArchipelago
 
         delegate void OnOnKill(OnKill orig, ModNPC self);
 
+        // My Ready AP: a Calamity method that moved or was renamed skips its own hook only (was: the whole mod failed to load)
+        static void HookOrSkip(MethodBase method, Delegate hook)
+        {
+            if (method == null) { ModLoader.GetMod("SeldomArchipelago").Logger.Warn($"Calamity method not found, skipped hook {hook.Method.Name}"); return; }
+            MonoModHooks.Add(method, hook);
+        }
+
+        static void EditOrSkip(MethodBase method, ILContext.Manipulator edit)
+        {
+            if (method == null) { ModLoader.GetMod("SeldomArchipelago").Logger.Warn($"Calamity method not found, skipped edit {edit.Method.Name}"); return; }
+            MonoModHooks.Modify(method, edit);
+        }
+
         static event OnOnKill onDesertScourgeHeadOnKill
         {
-            add => MonoModHooks.Add(desertScourgeHeadOnKill, value);
+            add => HookOrSkip(desertScourgeHeadOnKill, value);
             remove { }
         }
 
         static event OnOnKill onGiantClamOnKill
         {
-            add => MonoModHooks.Add(giantClamOnKill, value);
+            add => HookOrSkip(giantClamOnKill, value);
             remove { }
         }
 
         static event OnOnKill onCragmawMireOnKill
         {
-            add => MonoModHooks.Add(cragmawMireOnKill, value);
+            add => HookOrSkip(cragmawMireOnKill, value);
             remove { }
         }
 
         static event ILContext.Manipulator editAcidRainEventUpdateInvasion
         {
-            add => MonoModHooks.Modify(acidRainEventUpdateInvasion, value);
+            add => EditOrSkip(acidRainEventUpdateInvasion, value);
             remove { }
         }
 
         static event OnOnKill onCrabulonOnKill
         {
-            add => MonoModHooks.Add(crabulonOnKill, value);
+            add => HookOrSkip(crabulonOnKill, value);
             remove { }
         }
 
         static event OnOnKill onHiveMindOnKill
         {
-            add => MonoModHooks.Add(hiveMindOnKill, value);
+            add => HookOrSkip(hiveMindOnKill, value);
             remove { }
         }
 
         static event OnOnKill onPerforatorHiveOnKill
         {
-            add => MonoModHooks.Add(perforatorHiveOnKill, value);
+            add => HookOrSkip(perforatorHiveOnKill, value);
             remove { }
         }
 
         static event OnOnKill onSlimeGodCoreOnKill
         {
-            add => MonoModHooks.Add(slimeGodCoreOnKill, value);
+            add => HookOrSkip(slimeGodCoreOnKill, value);
             remove { }
         }
 
         delegate void OnCalamityGlobalNpcOnKillTy(CalamityGlobalNpcOnKill orig, object self, NPC npc);
         static event OnCalamityGlobalNpcOnKillTy onCalamityGlobalNpcOnKill
         {
-            add => MonoModHooks.Add(calamityGlobalNpcOnKill, value);
+            add => HookOrSkip(calamityGlobalNpcOnKill, value);
             remove { }
         }
 
         static event ILContext.Manipulator editCalamityGlobalNPCOnKill
         {
-            add => MonoModHooks.Modify(calamityGlobalNpcOnKill, value);
+            add => EditOrSkip(calamityGlobalNpcOnKill, value);
             remove { }
         }
 
         static event OnOnKill onAquaticScourgeHeadOnKill
         {
-            add => MonoModHooks.Add(aquaticScourgeHeadOnKill, value);
+            add => HookOrSkip(aquaticScourgeHeadOnKill, value);
             remove { }
         }
 
         static event OnOnKill onMaulerOnKill
         {
-            add => MonoModHooks.Add(maulerOnKill, value);
+            add => HookOrSkip(maulerOnKill, value);
             remove { }
         }
 
         static event OnOnKill onBrimstoneElementalOnKill
         {
-            add => MonoModHooks.Add(brimstoneElementalOnKill, value);
+            add => HookOrSkip(brimstoneElementalOnKill, value);
             remove { }
         }
 
         static event OnOnKill onCryogenOnKill
         {
-            add => MonoModHooks.Add(cryogenOnKill, value);
+            add => HookOrSkip(cryogenOnKill, value);
             remove { }
         }
 
         static event OnOnKill onCalamitasCloneOnKill
         {
-            add => MonoModHooks.Add(calamitasCloneOnKill, value);
+            add => HookOrSkip(calamitasCloneOnKill, value);
             remove { }
         }
 
         static event OnOnKill onGreatSandSharkOnKill
         {
-            add => MonoModHooks.Add(greatSandSharkOnKill, value);
+            add => HookOrSkip(greatSandSharkOnKill, value);
             remove { }
         }
 
         delegate void OnRealOnKill(RealOnKill orig, NPC npc);
         static event OnRealOnKill onLeviathanRealOnKill
         {
-            add => MonoModHooks.Add(leviathanRealOnKill, value);
+            add => HookOrSkip(leviathanRealOnKill, value);
             remove { }
         }
 
         static event OnOnKill onAstrumAureusOnKill
         {
-            add => MonoModHooks.Add(astrumAureusOnKill, value);
+            add => HookOrSkip(astrumAureusOnKill, value);
             remove { }
         }
 
         static event OnOnKill onPlaguebringerGoliathOnKill
         {
-            add => MonoModHooks.Add(plaguebringerGoliathOnKill, value);
+            add => HookOrSkip(plaguebringerGoliathOnKill, value);
             remove { }
         }
 
         static event OnOnKill onRavagerBodyOnKill
         {
-            add => MonoModHooks.Add(ravagerBodyOnKill, value);
+            add => HookOrSkip(ravagerBodyOnKill, value);
             remove { }
         }
 
         static event OnOnKill onAstrumDeusHeadOnKill
         {
-            add => MonoModHooks.Add(astrumDeusHeadOnKill, value);
+            add => HookOrSkip(astrumDeusHeadOnKill, value);
             remove { }
         }
 
         static event OnOnKill onProfanedGuardianCommanderOnKill
         {
-            add => MonoModHooks.Add(profanedGuardianCommanderOnKill, value);
+            add => HookOrSkip(profanedGuardianCommanderOnKill, value);
             remove { }
         }
 
         static event OnOnKill onBumblefuckOnKill
         {
-            add => MonoModHooks.Add(bumblefuckOnKill, value);
+            add => HookOrSkip(bumblefuckOnKill, value);
             remove { }
         }
 
         static event OnOnKill onProvidenceOnKill
         {
-            add => MonoModHooks.Add(providenceOnKill, value);
+            add => HookOrSkip(providenceOnKill, value);
             remove { }
         }
 
         static event OnOnKill onStormWeaverHeadOnKill
         {
-            add => MonoModHooks.Add(stormWeaverHeadOnKill, value);
+            add => HookOrSkip(stormWeaverHeadOnKill, value);
             remove { }
         }
 
         static event OnOnKill onCeaselessVoidOnKill
         {
-            add => MonoModHooks.Add(ceaselessVoidOnKill, value);
+            add => HookOrSkip(ceaselessVoidOnKill, value);
             remove { }
         }
 
         static event OnOnKill onSignusOnKill
         {
-            add => MonoModHooks.Add(signusOnKill, value);
+            add => HookOrSkip(signusOnKill, value);
             remove { }
         }
 
         static event OnOnKill onPolterghastOnKill
         {
-            add => MonoModHooks.Add(polterghastOnKill, value);
+            add => HookOrSkip(polterghastOnKill, value);
             remove { }
         }
 
         static event OnOnKill onNuclearTerrorOnKill
         {
-            add => MonoModHooks.Add(nuclearTerrorOnKill, value);
+            add => HookOrSkip(nuclearTerrorOnKill, value);
             remove { }
         }
 
         static event OnOnKill onOldDukeOnKill
         {
-            add => MonoModHooks.Add(oldDukeOnKill, value);
+            add => HookOrSkip(oldDukeOnKill, value);
             remove { }
         }
 
         static event OnOnKill onDevourerofGodsHeadOnKill
         {
-            add => MonoModHooks.Add(devourerofGodsHeadOnKill, value);
+            add => HookOrSkip(devourerofGodsHeadOnKill, value);
             remove { }
         }
 
         static event OnOnKill onYharonOnKill
         {
-            add => MonoModHooks.Add(yharonOnKill, value);
+            add => HookOrSkip(yharonOnKill, value);
             remove { }
         }
 
         static event OnOnKill onAresBodyOnKill
         {
-            add => MonoModHooks.Add(aresBodyOnKill, value);
+            add => HookOrSkip(aresBodyOnKill, value);
             remove { }
         }
 
         static event OnOnKill onApolloOnKill
         {
-            add => MonoModHooks.Add(apolloOnKill, value);
+            add => HookOrSkip(apolloOnKill, value);
             remove { }
         }
 
         static event OnOnKill onThanatosHeadOnKill
         {
-            add => MonoModHooks.Add(thanatosHeadOnKill, value);
+            add => HookOrSkip(thanatosHeadOnKill, value);
             remove { }
         }
 
         static event OnOnKill onSupremeCalamitasOnKill
         {
-            add => MonoModHooks.Add(supremeCalamitasOnKill, value);
+            add => HookOrSkip(supremeCalamitasOnKill, value);
             remove { }
         }
 
         delegate void OnCalamityGlobalNpcSetNewBossJustDownedTy(CalamityGlobalNpcSetNewBossJustDowned orig, NPC npc);
         static event OnCalamityGlobalNpcSetNewBossJustDownedTy onCalamityGlobalNpcSetNewBossJustDowned
         {
-            add => MonoModHooks.Add(calamityGlobalNpcSetNewBossJustDowned, value);
+            add => HookOrSkip(calamityGlobalNpcSetNewBossJustDowned, value);
             remove { }
         }
     }
