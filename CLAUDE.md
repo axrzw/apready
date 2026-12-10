@@ -213,7 +213,7 @@ Placeholders: `{steam} {sourcemods} {game_dir} {ap_dir} {custom_worlds} {tools} 
 `bools` (keys to write as JSON true/false).
 
 ## Status (Nov 2026)
-51 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
+53 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
 (Minecraft: Java edition, the card says «مو من ستيم»). The Nov 2026
 work (PR #1, branch `claude/claude-md-recipes-review-j78ner`) did:
 - Checked every recipe against its sources and the real release files: repo, asset globs,
@@ -435,6 +435,16 @@ Death Link percent 50.
   gd-mod -> copy to release/myreadyap.archipelago-<v>.geode). Recipe installs Geode like its installer does
   (win.zip into the game folder, resources.zip into geode/resources/geode.loader). Not yet: demons, gauntlets; a new
   mod version must remove the old .geode (same mod id twice).
+
+- The Binding of Isaac: Repentance (recipe `tboir`, Dec 2026): NaveTK/Archipelago world 0.4.3 (MIT fork, tag v0.4.3;
+  game "The Binding of Isaac Repentance", not in core AP) + Workshop mod 3640861678 (the game copies it into
+  {game_dir}/mods). Our copy in `ports/tboir` (UPSTREAM_COMMIT, LICENSE) only changes the Isaac Client: it takes
+  --connect/--name/--password/--game-dir/--save-slot (it asked for all of them before), skips the tracker tab when
+  headless, and logs to a file. The save file is the app_only choice `save_slot` ("1"/"2"/"3"): three launch steps
+  with `when`. Goals are app_only `mrap_goal` with `yaml` (goals + goal_amount). The player needs Repentance(+) and a
+  save with the endgame paths unlocked. `python ports/tboir/build_release.py` -> release/tboir-0.4.3-mrap<N>.apworld
+  (bump MRAP on every change). CI tboir-port.yml: world + general tests, 4-player generation (~370 locations each),
+  the client against a real server with the game folder faked (no prompts, save slot 2).
 
 ### Games from the Archipelago games sheet still to add
 Hades (Polycosmos needs ModImporter + ModUtil + StyxScribe + Python and a file picker every
