@@ -23,3 +23,15 @@ def test_recipe_downloads_it():
     recipe = json.loads((ROOT / "recipes/osu.json").read_text(encoding="utf-8"))
     paths = [s.get("path") for s in recipe["apworld"] if s.get("type") == "github_file"]
     assert paths == [f"ports/osu/release/{build.name().name}"]
+
+
+def test_favourite_song_links_become_known_ids_only():
+    from app import recipes as rec
+    r = rec.load_all()["osu"]
+    known = str(json.loads((ROOT / "recipes/osu.json").read_text(encoding="utf-8"))["options"][3]["ids"]["valid"][0])
+    text = f"https://osu.ppy.sh/beatmapsets/{known}#osu/1\nhttps://osu.ppy.sh/beatmapsets/999999999\n{known}"
+    y = rec.build_yaml(r, "Ali", {"mrap_fav_songs": text, "mrap_skip_songs": "https://osu.ppy.sh/beatmapsets/1"}, False)
+    assert f'include_songs: ["{known}"]' in y
+    assert "999999999" not in y and "mrap_fav_songs" not in y
+    assert "exclude_songs" not in y  # 1 isn't a song in the list
+    assert "include_songs" not in rec.build_yaml(r, "Ali", {}, False)

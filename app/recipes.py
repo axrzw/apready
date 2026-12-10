@@ -242,6 +242,8 @@ def clean_value(o: dict, v):
     choices from the list, on/off as a bool. Archipelago checks every option, even unused ones, so one bad
     number (an emptied field sent as 0) stops the whole generation."""
     d = o["default"]
+    if o.get("text"):  # a free text box (osu! favourite song links): plain text, kept short
+        return str(v if v is not None else d)[:20000]
     if o.get("multi") or o.get("as_toggles"):
         allowed = {c["value"] if isinstance(c, dict) else c for c in o.get("choices", [])}
         kept = [x for x in v if x in allowed] if isinstance(v, list) else []
@@ -266,6 +268,27 @@ def clean_value(o: dict, v):
     return v
 
 
+def ids_from_text(recipe: dict, o: dict, text: str) -> tuple:
+    """A text option with "ids" {re, to, valid | valid_from}: the ids in the pasted links (or bare numbers), in
+    order, without repeats -> (known, unknown). Only known ones may reach the apworld: osu!'s include_songs refuses
+    any beatmapset outside its own list, and one refused id stops the whole generation."""
+    spec = o["ids"]
+    valid = spec.get("valid")
+    if valid is None and spec.get("valid_from"):
+        src = next((x for x in recipe.get("options", []) if x["key"] == spec["valid_from"]), {})
+        valid = (src.get("ids") or {}).get("valid")
+    found = []
+    for token in re.split(r"[\s,]+", text or ""):
+        m = re.search(spec["re"], token)
+        n = m.group(1) if m else (token if token.isdigit() else None)
+        if n and n not in found:
+            found.append(n)
+    if valid is None:
+        return found, []
+    ok = {str(x) for x in valid}
+    return [n for n in found if n in ok], [n for n in found if n not in ok]
+
+
 def build_yaml(recipe: dict, player_name: str, chosen: dict, death_link: bool,
                extra_text: str = "") -> str:
     game = recipe["game"]
@@ -288,6 +311,10 @@ def build_yaml(recipe: dict, player_name: str, chosen: dict, death_link: bool,
         for c in o.get("choices") or []:
             if isinstance(c, dict) and c.get("yaml") and c["value"] == v:
                 added.update(c["yaml"])
+        if o.get("ids"):  # pasted links -> a list option (osu! include_songs / exclude_songs)
+            known, _ = ids_from_text(recipe, o, v)
+            if known:
+                added[o["ids"]["to"]] = added.get(o["ids"]["to"], []) + known
         if o.get("app_only"):  # a question for the player, not an apworld option
             continue
         if o.get("as_toggles"):  # one tick list in the UI, one on/off option per choice in the apworld (BO3 maps)
