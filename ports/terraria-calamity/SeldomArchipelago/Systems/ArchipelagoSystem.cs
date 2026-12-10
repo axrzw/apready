@@ -113,20 +113,36 @@ namespace SeldomArchipelago.Systems
 
             var config = ModContent.GetInstance<Config.Config>();
 
+            // My Ready AP: its Play button writes the room into the config file, maybe while the game is already open,
+            // so read the file again on every world load (tModLoader only reads it at start-up).
+            try
+            {
+                var configPath = System.IO.Path.Combine(Main.SavePath, "ModConfigs", "SeldomArchipelago_Config.json");
+                if (System.IO.File.Exists(configPath)) Newtonsoft.Json.JsonConvert.PopulateObject(System.IO.File.ReadAllText(configPath), config);
+            }
+            catch (Exception e) { Mod.Logger.Warn($"Could not re-read the config: {e.Message}"); }
+
             LoginResult result;
             ArchipelagoSession newSession;
+            string where = $"{config.address}:{config.port} as \"{config.name}\"";
             try
             {
                 newSession = ArchipelagoSessionFactory.CreateSession(config.address, config.port);
 
                 result = newSession.TryConnectAndLogin("Terraria", config.name, ItemsHandlingFlags.AllItems, null, null, null, config.password == "" ? null : config.password);
-                if (result is LoginFailure)
+                if (result is LoginFailure failure)
                 {
+                    // My Ready AP: say why, instead of nothing (was silent)
+                    string why = string.Join("; ", failure.Errors);
+                    Mod.Logger.Warn($"Archipelago login failed to {where}: {why}");
+                    Chat($"Archipelago: could not connect to {where}: {why}", color: Color.OrangeRed);
                     return;
                 }
             }
-            catch
+            catch (Exception e)
             {
+                Mod.Logger.Warn($"Archipelago connection to {where} failed: {e}");
+                Chat($"Archipelago: could not connect to {where}: {e.Message}", color: Color.OrangeRed);
                 return;
             }
 
@@ -134,6 +150,8 @@ namespace SeldomArchipelago.Systems
             session.session = newSession;
 
             var success = (LoginSuccessful)result;
+            Mod.Logger.Info($"Archipelago connected to {where}");
+            Chat($"Archipelago: connected to {where}", color: Color.LightGreen);
             session.goals = new List<string>(((JArray)success.SlotData["goal"]).ToObject<string[]>());
 
             session.session.MessageLog.OnMessageReceived += (message) =>
