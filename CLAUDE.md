@@ -417,6 +417,10 @@ Death Link percent 50.
   (exclude_* and star ranges), no Death Link (the game has none: toggle locked). `python ports/osu/build_release.py`
   -> release/osu-<v>-mrap<N>.apworld (bump MRAP on every change). CI osu-apworld.yml: general tests, every
   mode x difficulty at 100 songs, the client against a real server with the osu! site faked.
+  «أغانيك المفضلة» / «أغاني ما تبيها»: option type `text` (a textarea) with `ids` {re, to, valid | valid_from}:
+  `recipes.ids_from_text` pulls beatmapset ids from pasted links and writes only ids in the world's own list (osu!'s
+  include_songs/exclude_songs refuse anything else and one refused id stops the generation); the page says how many
+  were understood. They are app_only, so an older app writes nothing for them.
 
 ### Games from the Archipelago games sheet still to add
 Hades (Polycosmos needs ModImporter + ModUtil + StyxScribe + Python and a file picker every

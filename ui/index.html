@@ -838,6 +838,24 @@ function optRow(o, val) {
     }));
     return h("div", {class: "opt multi-opt"}, label, box);
   }
+  if (o.text) {  // pasted links (osu! favourite songs): a text box that says what it understood
+    const ta = h("textarea", {"data-key": o.key, rows: 3, placeholder: "https://osu.ppy.sh/beatmapsets/...", style: "min-height:70px"});
+    ta.value = val || "";
+    const note = h("small", {class: "muted"});
+    const say = () => {
+      if (!o.ids) return;
+      const src = o.ids.valid || ((cur.options.find(x => x.key === o.ids.valid_from) || {}).ids || {}).valid;
+      const ok = new Set((src || []).map(String)), seen = [];
+      for (const t of ta.value.split(/[\s,]+/)) {
+        const m = t.match(new RegExp(o.ids.re)), n = m ? m[1] : (/^\d+$/.test(t) ? t : null);
+        if (n && !seen.includes(n)) seen.push(n);
+      }
+      const good = seen.filter(n => !src || ok.has(n)).length, bad = seen.length - good;
+      note.textContent = !seen.length ? "" : good + " أغنية بتدخل" + (bad ? "، و" + bad + " مو في قائمة العالم (تنشال لحالها)" : "");
+    };
+    ta.addEventListener("input", say); say();
+    return h("div", {class: "opt multi-opt"}, label, h("div", {style: "flex:1;min-width:0"}, ta, note));
+  }
   let input;
   if (o.choices) {
     input = h("select", {"data-key": o.key}, ...o.choices.map(c => {
