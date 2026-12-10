@@ -31,7 +31,7 @@ jobs:
           cd ap && mkdir -p multi out
           cp ../ports/tboir/yamls/*.yaml multi/
           python Generate.py --player_files_path multi --outputpath out --spoiler 2 2>&1 | tail -5
-          cd out && unzip -o -q AP_*.zip && for n in Ali Saad Fahad; do echo "$n: $(grep -c "($n)" AP_*_Spoiler.txt) lines in the spoiler"; done
+          cd out && unzip -o -q AP_*.zip && for n in Ali Saad Fahad; do echo "$n: $(sed -n '/^Locations:/,/^Playthrough:/p' AP_*_Spoiler.txt | grep -c "^[^:]*($n):") locations"; done
       - name: Client against a real server (mod files faked)
         run: |
           cd ap && mkdir -p e2e_in e2e_out

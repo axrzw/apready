@@ -5,7 +5,7 @@ import json
 import zipfile
 from pathlib import Path
 
-MRAP = 1
+MRAP = 2
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "release"
 

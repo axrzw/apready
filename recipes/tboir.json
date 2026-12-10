@@ -249,9 +249,9 @@
       "type": "github_file",
       "repo": "axrzw/apready",
       "branch": "main",
-      "path": "ports/tboir/release/tboir-0.4.3-mrap1.apworld",
+      "path": "ports/tboir/release/tboir-0.4.3-mrap2.apworld",
       "to": "{custom_worlds}",
-      "check": "{custom_worlds}/tboir-0.4.3-mrap1.apworld",
+      "check": "{custom_worlds}/tboir-0.4.3-mrap2.apworld",
       "label": "tboir.apworld (العالم + Isaac Client)"
     }
   ],

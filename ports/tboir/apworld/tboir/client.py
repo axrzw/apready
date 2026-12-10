@@ -529,6 +529,7 @@ def launch(*args):
     parser.add_argument("--game-dir", dest="game_dir", default=None, help="Folder with isaac-ng.exe")
     parser.add_argument("--save-slot", dest="save_slot", type=int, default=None, help="Isaac save file (1-3)")
     a, _ = parser.parse_known_args(args)
+    Utils.init_logging("Isaac Client", exception_logger="Client")  # My Ready AP: a log file when started by the Launcher
     # use colorama to display colored text highlighting
     colorama.just_fix_windows_console()
     asyncio.run(main(a))
