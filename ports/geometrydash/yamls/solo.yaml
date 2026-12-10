@@ -3,5 +3,5 @@ game: Geometry Dash MRAP
 Geometry Dash MRAP:
   death_link: true
   death_link_amnesty: 1
-  start_levels: 2
-  goal_levels: 2
+  start_levels: 3
+  goal_levels: 3

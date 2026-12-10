@@ -1,7 +1,7 @@
 """CI: the Geometry Dash MRAP Client against a real Archipelago server, with the Geode mod's files faked.
 Run from the Archipelago folder (gd_mrap copied to worlds/): python client_e2e.py <seed.zip> <dir>
-Solo seed: 2 open levels, goal 2 levels, Death Link with amnesty 1. The fake mod beats both open levels (one with
-coins 1+3), which must send 2 + 2 checks and the goal; an old beat from another seed must be ignored; two deaths
+Solo seed: 3 open levels, goal 3 levels, Death Link with amnesty 1. The fake mod beats the open levels (one with
+coins 1+3), which must send 3 + 2 checks and the goal; an old beat from another seed must be ignored; two deaths
 must become exactly one Death Link; the inbox must say done / open / locked."""
 import subprocess
 import sys
@@ -21,7 +21,7 @@ client = subprocess.Popen([sys.executable, "-c",
                            f"launch('--connect', 'localhost:38281', '--name', 'Solo', '--dir', r'{d}', '--nogui')"],
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 inbox = ""
-for _ in range(40):
+for _ in range(60):
     time.sleep(0.5)
     inbox = (d / "inbox.txt").read_text() if (d / "inbox.txt").exists() else ""
     if inbox:
@@ -30,8 +30,8 @@ seed = inbox.split("\n")[1].split()[1] if inbox.startswith("v 1\nseed ") else "?
 opened = [int(line.split()[1]) for line in inbox.splitlines() if line.startswith("level ") and line.split()[2] == "0"]
 print("seed", seed, "open", opened)
 with open(d / "events.txt", "a") as f:
-    if len(opened) >= 2:
-        f.write(f"beat {seed} {opened[0]} 5\nbeat {seed} {opened[1]} 0\n")
+    if len(opened) >= 3:
+        f.write(f"beat {seed} {opened[0]} 5\nbeat {seed} {opened[1]} 0\nbeat {seed} {opened[2]} 0\n")
     f.write(f"death {seed} {opened[0] if opened else 1}\ndeath {seed} {opened[0] if opened else 1}\n")
 time.sleep(6)
 inbox2 = (d / "inbox.txt").read_text()
@@ -39,12 +39,12 @@ client.kill(); server.kill()
 c_out, s_out = client.communicate()[0], server.communicate()[0]
 print("---- client\n" + c_out[-4000:] + "\n---- server\n" + s_out[-4000:] + "\n---- inbox\n" + inbox2)
 problems = []
-if len(opened) != 2:
-    problems.append(f"expected 2 open levels in the first inbox, got {opened}")
+if len(opened) != 3:
+    problems.append(f"expected 3 open levels in the first inbox, got {opened}")
 else:
     from worlds.gd_mrap.data import LEVELS
-    a, b = LEVELS[opened[0]], LEVELS[opened[1]]
-    for loc in (a, f"{a} Coin 1", f"{a} Coin 3", b):
+    a, b, c = (LEVELS[i] for i in opened)
+    for loc in (a, f"{a} Coin 1", f"{a} Coin 3", b, c):
         if f"({loc})" not in s_out:
             problems.append(f"server never heard {loc}")
     if f"({a} Coin 2)" in s_out:
