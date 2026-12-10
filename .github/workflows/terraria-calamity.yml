@@ -26,6 +26,12 @@ jobs:
           mkdir -p ~/tml && cd ~/tml
           gh release download "$tag" -R tModLoader/tModLoader -p tModLoader.zip
           unzip -q tModLoader.zip && ls
+          # the headless -build still loads FNA3D; the zip has it only as .so.0 in Native/Linux
+          n=~/tml/Libraries/Native/Linux
+          for f in libFNA3D libFAudio libtheorafile; do ln -sf $n/$f.so.0 $n/$f.so; cp $n/$f.so.0 ~/tml/Libraries/FNA/1.0.0/$f.so; done
+          ln -sf $n/libSDL2-2.0.so.0 $n/libSDL2.so
+          echo "LD_LIBRARY_PATH=$n" >> "$GITHUB_ENV"
+          echo "SDL_VIDEODRIVER=dummy" >> "$GITHUB_ENV"
       - name: Build
         run: |
           set -eo pipefail
