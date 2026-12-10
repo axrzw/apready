@@ -213,7 +213,7 @@ Placeholders: `{steam} {sourcemods} {game_dir} {ap_dir} {custom_worlds} {tools} 
 `bools` (keys to write as JSON true/false).
 
 ## Status (Nov 2026)
-50 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
+51 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
 (Minecraft: Java edition, the card says «مو من ستيم»). The Nov 2026
 work (PR #1, branch `claude/claude-md-recipes-review-j78ner`) did:
 - Checked every recipe against its sources and the real release files: repo, asset globs,
@@ -421,6 +421,18 @@ Death Link percent 50.
   `recipes.ids_from_text` pulls beatmapset ids from pasted links and writes only ids in the world's own list (osu!'s
   include_songs/exclude_songs refuse anything else and one refused id stops the generation); the page says how many
   were understood. They are app_only, so an older app writes nothing for them.
+
+- Geometry Dash (recipe `gd`, Dec 2026, owner: "our own, same idea, for the new version"): no usable AP support for GD
+  2.2091 (matorblal's mod is for 2.2081; ThatOneGuy2369's new mod has no LICENSE and its apworld is private), so it is
+  ours in `ports/geometrydash`: world `gd_mrap` (game "Geometry Dash MRAP", unique so it never clashes with another GD
+  world): the 22 official levels + 3 coins each (88 checks), one Unlock per level, gamemodes cumulative by level
+  (Ship at start), goal = N levels, No Practice Trap, Death Link with amnesty (default 20). The Geode 6 mod
+  (`mod/src/main.cpp`, C++, no network) and the "Geometry Dash MRAP Client" share text files in
+  %LOCALAPPDATA%/MyReadyAP/gd (bridge.py: inbox.txt / events.txt). CI gd-port.yml: world tests, general tests,
+  generation, client e2e against a real server, and the mod built on Windows with geode-sdk/build-geode-mod (artifact
+  gd-mod -> copy to release/myreadyap.archipelago-<v>.geode). Recipe installs Geode like its installer does
+  (win.zip into the game folder, resources.zip into geode/resources/geode.loader). Not yet: demons, gauntlets; a new
+  mod version must remove the old .geode (same mod id twice).
 
 ### Games from the Archipelago games sheet still to add
 Hades (Polycosmos needs ModImporter + ModUtil + StyxScribe + Python and a file picker every

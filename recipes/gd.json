@@ -46,12 +46,14 @@
       "path": "ports/geometrydash/release/gd_mrap-0.1.0.apworld",
       "to": "{custom_worlds}",
       "check": "{custom_worlds}/gd_mrap-0.1.0.apworld",
-      "label": "gd_mrap.apworld (العالم + الكلاينت)"
+      "label": "gd_mrap.apworld (العالم + الكلاينت)",
+      "id": "gd_apworld"
     }
   ],
   "install": [
     {
       "type": "github_release",
+      "id": "geode",
       "repo": "geode-sdk/geode",
       "asset": "geode-v6.1.0-win.zip",
       "tag": "v6.1.0",
@@ -61,7 +63,19 @@
       "label": "Geode 6.1.0 (محمّل المودات)"
     },
     {
+      "type": "github_release",
+      "id": "geode_resources",
+      "repo": "geode-sdk/geode",
+      "asset": "resources.zip",
+      "tag": "v6.1.0",
+      "extract": true,
+      "to": "{game_dir}/geode/resources/geode.loader",
+      "check": "{game_dir}/geode/resources/geode.loader/about.md",
+      "label": "صور Geode"
+    },
+    {
       "type": "github_file",
+      "id": "gd_mod",
       "repo": "axrzw/apready",
       "branch": "main",
       "path": "ports/geometrydash/release/myreadyap.archipelago-0.1.0.geode",
