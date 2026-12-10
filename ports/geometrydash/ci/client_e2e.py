@@ -3,11 +3,13 @@ Run from the Archipelago folder (gd_mrap copied to worlds/): python client_e2e.p
 Solo seed: 3 open levels, goal 3 levels, Death Link with amnesty 1. The fake mod beats the open levels (one with
 coins 1+3), which must send 3 + 2 checks and the goal; an old beat from another seed must be ignored; two deaths
 must become exactly one Death Link; the inbox must say done / open / locked."""
+import os
 import subprocess
 import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, os.getcwd())  # the Archipelago folder, for worlds.gd_mrap
 seed_zip, d = sys.argv[1], Path(sys.argv[2])
 d.mkdir(parents=True, exist_ok=True)
 (d / "events.txt").write_text("beat 999 1 7\ndeath 999 1\n")   # another seed: ignored
@@ -45,13 +47,13 @@ else:
     from worlds.gd_mrap.data import LEVELS
     a, b, c = (LEVELS[i] for i in opened)
     for loc in (a, f"{a} Coin 1", f"{a} Coin 3", b, c):
-        if f"({loc})" not in s_out:
-            problems.append(f"server never heard {loc}")
-    if f"({a} Coin 2)" in s_out:
+        if f"Check: {loc}\n" not in c_out:   # the client's own log (the goal's auto-release floods the server's)
+            problems.append(f"client never sent {loc}")
+    if f"Check: {a} Coin 2\n" in c_out:
         problems.append("coin 2 sent without being collected")
     if f"level {opened[0]} 2 5" not in inbox2:
         problems.append("the inbox doesn't show the first level done with coins 1+3")
-if "Stereo Madness Coin 2" in s_out and 1 not in opened:
+if "Check: Stereo Madness Coin 2" in c_out and 1 not in opened:
     problems.append("the old seed's beat was counted")
 if "has completed their goal" not in s_out:
     problems.append("no goal")
