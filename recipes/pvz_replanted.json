@@ -4,6 +4,8 @@
   "name_ar": "النباتات ضد الزومبي (Replanted)",
   "game": "Plants vs. Zombies",
   "steam_appid": 3654560,
+  "art_tile": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3654560/4239904dc76eae613171cd3dec950b9e0abfbd5f/library_600x900.jpg",
+  "art_hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3654560/60e0ddcfd5db0a3481574ec3e1c2f140c05ebe09/library_hero.jpg",
   "verified": false,
   "notes_ar": "النسخة الجديدة Replanted على ستيم. البرنامج يركّب MelonLoader والمود ويكتب الاتصال لك.",
   "sources": [

@@ -726,18 +726,32 @@ function go(v) {
 
 // ---------- art (official store images, loaded from Steam; a drawn tile when there is none) ----------
 const STEAM_ART = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/";
+// A recipe can name the exact images (art_tile: tall, art_hero: wide): newer Steam games keep theirs under a hashed
+// path, and Minecraft / osu! are not on Steam. Only these official hosts are used.
+const ART_HOSTS = ["shared.akamai.steamstatic.com", "cdn.akamai.steamstatic.com", "www.minecraft.net", "assets.ppy.sh"];
+function okArt(u) { try { const x = new URL(u); return x.protocol === "https:" && ART_HOSTS.includes(x.host); } catch (e) { return false; } }
 function art(g, kind) {
   const id = g.art_appid || g.steam_appid;
-  if (!id) return [];
-  return kind === "hero" ? [STEAM_ART + id + "/library_hero.jpg", STEAM_ART + id + "/header.jpg"]
-                         : [STEAM_ART + id + "/library_600x900.jpg", STEAM_ART + id + "/header.jpg"];
+  const out = [];  // [url, wide?]
+  const tall = okArt(g.art_tile) ? g.art_tile : null, wide = okArt(g.art_hero) ? g.art_hero : null;
+  if (kind === "hero") {
+    if (wide) out.push([wide, true]);
+    if (id) out.push([STEAM_ART + id + "/library_hero.jpg", true], [STEAM_ART + id + "/header.jpg", true]);
+    if (tall) out.push([tall, false]);
+  } else {
+    if (tall) out.push([tall, false]);
+    if (id) out.push([STEAM_ART + id + "/library_600x900.jpg", false], [STEAM_ART + id + "/header.jpg", true]);
+    if (wide) out.push([wide, true]);
+  }
+  return out;
 }
 function artImg(urls, onfail, wide) {
   if (!urls.length) { onfail(); return null; }
   const im = h("img", {alt: "", loading: "lazy", decoding: "async"});
   let k = 0;
-  im.onerror = () => { k++; if (k < urls.length) { im.src = urls[k]; if (wide) wide(); } else { im.remove(); onfail(); } };
-  im.src = urls[0];
+  const show = () => { im.src = urls[k][0]; if (urls[k][1] && wide) wide(); };
+  im.onerror = () => { k++; if (k < urls.length) show(); else { im.remove(); onfail(); } };
+  show();
   return im;
 }
 

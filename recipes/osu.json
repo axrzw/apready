@@ -4,6 +4,7 @@
   "name_ar": "أوسو",
   "game": "osu!",
   "steam_appid": null,
+  "art_tile": "https://assets.ppy.sh/logo-with-background.png",
   "verified": false,
   "notes_ar": "لعبة إيقاع مجانية من osu.ppy.sh (stable أو lazer). كل أغنية تفتحها تجيك كغرض، ولما تخلصها تنرسل تشيكاتها لحالها: الكلاينت يقرا سكوراتك من موقع osu! الرسمي، فما فيه أي مود ولا خطر باند. أول مرة بس تسوي مفتاح من حسابك في osu! (دقيقتين).",
   "sources": [
