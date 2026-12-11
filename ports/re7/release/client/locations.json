@@ -1,0 +1,3019 @@
+[
+    {
+        "name": "Purse with License Inside",
+        "region": "Intro House",
+        "original_item": "Mia Driving License",
+        "condition": {},
+        "item_object": "sm7011_Lisence_InteractDetailSearch",
+        "parent_object": "sm7011_Lisence_Props",
+        "folder_path": "Chapter/Chapter1/Outside/c01_Outside11/c01_Outside11_sm"
+    },
+    {
+        "name": "Old Videotape Upstairs",
+        "region": "Intro House",
+        "original_item": "Gunpowder",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm0584_Videotape01C_DetailSearchItem",
+        "folder_path": "Chapter/Chapter1/2F/c01_2F/c01_2F_sm"
+    },
+    {
+        "name": "Next to mia cage",
+        "original_item": "Bolt Cutters",
+        "region": "Intro House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "ChainCutter",
+        "folder_path": "Chapter/Chapter1/B1/c01_B1f/c01_B1f_sm",
+	    "randomized": 0
+    },
+    {
+        "name": "In the drawer, left of the sink",
+        "original_item": "First Aid Med",
+        "region": "Intro House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter1/1F/c01_Bathroom01/c01_Bathroom01_sm",
+	    "item_position": [-2.18,0.72,-2.84]
+    },
+    {
+        "name": "On the shelf, right of the sink",
+        "original_item": "First Aid Med",
+        "region": "Intro House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter1/1F/c01_Bathroom01/c01_Bathroom01_sm",
+	    "item_position": [-2.51,0.82,-4.48]
+    },
+    {
+        "name": "On The Floor",
+        "original_item": "Axe",
+        "region": "Intro House",
+        "condition": {},
+        "item_object": "InteractWeapon",
+        "parent_object": "wp0040_Axe_Get",
+        "folder_path": "Chapter/Chapter1/1F/c01_Storeroom01/c01_Storeroom01_sm",
+	"randomized": 0
+    },
+    {
+        "name": "In the armory, using the Bolt Cutters",
+        "original_item": "Fuse",
+        "region": "Intro House",
+        "condition": {
+            "items": ["Bolt Cutters"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm0246_Fuse01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter1/1F/c01_Corridor01/c01_Corridor01_sm",
+	"randomized": 0
+    },
+    {
+        "name": "On the ground, in the corridor",
+        "original_item": "Ethan's Hand",
+        "region": "Intro House",
+        "condition": {
+            "items": ["Fuse"]
+        },
+        "item_object": "sm1649_EthanLHand_InteractDetailSearch",
+        "parent_object": "sm1649_EthanLHand_DetailSearchItem",
+        "folder_path": "Chapter/Chapter1/1F/c01_Corridor02/c01_Corridor02_sm"
+    },
+    {
+        "name": "On the table, in the attic",
+        "original_item": "M19 Handgun",
+        "region": "Intro House",
+        "condition": {
+            "items": ["Fuse"]
+        },
+        "item_object": "InteractWeapon",
+        "parent_object": "wp1010_Handgun_GetEvent",
+        "folder_path": "Chapter/Chapter1/3F/c01_3F/c01_3F_sm",
+	    "randomized": 0
+    },
+    {
+        "name": "On the table, right of the gun, in the attic",
+        "original_item": "Handgun Ammo",
+        "region": "Intro House",
+        "condition": {
+            "items": ["Fuse"]
+        },
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter1/3F/c01_3F/c01_3F_sm",
+	"item_position": [12.28,7.31,11.19],
+	"randomized": 0
+    },
+    {
+        "name": "On the table, next to the bed",
+        "original_item": "Handgun Ammo",
+        "region": "Intro House",
+        "condition": {
+            "items": ["Fuse"]
+        },
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter1/3F/c01_3F/c01_3F_sm",
+	"item_position": [18.33,7.31,17.13]
+    },
+    {
+        "name": "On the table, in the battle zone against Mia",
+        "original_item": "Handgun Ammo",
+        "region": "Intro House",
+        "condition": {
+            "items": ["Fuse"]
+        },
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter1/3F/c01_3F/c01_3F_sm",
+	"item_position": [7.88,7.31,7.63]
+    },
+    {
+        "name": "In the drawer, next to the right speaker",
+        "original_item": "Handgun Ammo",
+        "region": "Dining Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1011_HandgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse1F/c03_MainHouse1FLiving/c03_MainHouse1FLiving_sm"
+    },
+    {
+        "name": "On the table at the end of the corridor",
+        "original_item": "Hatch Key",
+        "region": "Dining Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2287_UndeFloorDoorKey01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Common/KeyItem",
+	"randomized": 0
+    },
+    {
+        "name": "behind a wooden planks, next to the ox door",
+        "original_item": "Gunpowder",
+        "region": "Dining Area",
+        "condition": {},
+        "item_object": "GameObject",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Item/West_1F",
+	"item_position": [8.77,0.0,-2.99]
+    },
+    {
+        "name": "In dad Cinematic - Leg",
+        "original_item": "Ethan's Leg",
+        "region": "Dining Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2241_EthanLeg_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse1F/c03_MainHouse1FPantry/c03_MainHouse1FPantry_sm",
+	"randomized": 0
+    },
+    {
+        "name": "Inside the crawlspace",
+        "original_item": "Antique Coin",
+        "region": "Dining Area",
+        "condition": {
+            "items": ["Hatch Key"]
+        },
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Coins",
+	"item_position": [16.87,-1.63,13.43]
+    },
+    {
+        "name": "Inside the left filing cabinet on the south side of the room",
+        "original_item": "Chem Fluid",
+        "region": "Laundry Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse1F/c03_MainHouse1FWash/c03_MainHouse1FWash_sm"
+    },
+    {
+        "name": "Inside the right filing cabinet on the south side of the room",
+        "original_item": "Herb",
+        "region": "Laundry Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse1F/c03_MainHouse1FWash/c03_MainHouse1FWash_sm"
+    },
+    {
+        "name": "In the yellow box next to the door",
+        "original_item": "Lockpick",
+        "region": "Laundry Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/KeyPick",
+        "item_position": [27.93,1.16,11.59]
+    },
+    {
+        "name": "Cops cinematic",
+        "original_item": "Knife",
+        "region": "Laundry Room",
+        "condition": {},
+        "item_object": "InteractWeapon",
+        "parent_object": "wp1190_Knife_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Common/KeyItem",
+        "randomized":0
+    },
+    {
+        "name": "in the wooden box, at the entrance",
+        "original_item": "Handgun Ammo",
+        "region": "Garage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse1F/c03_MainHouse1FGarageHallway/c03_MainHouse1FGarageHallway_sm",
+	    "item_position": [28.07,0.9,3.61]
+    },
+    {
+        "name": "On the floor, next to the dad",
+        "original_item": "G17 Handgun",
+        "region": "Garage",
+        "condition": {},
+        "item_object": "InteractWeapon",
+        "parent_object": "wp1210_Handgun_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Common/KeyItem"
+    },
+    {
+        "name": "In the garage, next to the car",
+        "original_item": "Car Key",
+        "region": "Garage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2242_EthanCarKey_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/KeyItem",
+	    "randomized": 0
+    },
+    {
+        "name": "At the left, on top, after the ladder",
+        "original_item": "Shotgun Ammo",
+        "region": "Garage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Item/West_1F",
+	    "item_position": [29.57,2.74,4.83]
+    },
+    {
+        "name": "Inside the Ox Display",
+        "original_item": "Ox Statuette",
+        "region": "Garage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1640_EntranceKey01B_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse1F/c03_MainHouse1FGarage/c03_MainHouse1FGarage_sm",
+        "randomized":0
+    },
+    {
+        "name": "Right Locker",
+        "original_item": "Chem Fluid",
+        "region": "Garage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse1F/c03_MainHouse1FGarage/c03_MainHouse1FGarage_sm"
+    },
+    {
+        "name": "Left Locker",
+        "original_item": "First Aid Med",
+        "region": "Garage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1852_AntisepticSolutionMedium_Get",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse1F/c03_MainHouse1FGarage/c03_MainHouse1FGarage_sm"
+    },
+    {
+        "name":"Locked Locker",
+        "original_item": "First Aid Med",
+        "region": "Dining Area",
+        "condition": {
+            "items": ["Lockpick"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1852_AntisepticSolutionMedium_Get",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse1F/c03_MainHouse1FHallway/c03_MainHouse1FHallway_sm"
+    },
+    {
+        "name": "Under Stairs",
+        "original_item": "Chem Fluid",
+        "region": "Main Hall",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "_sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_Hall/Normal/Item"
+    },
+    {
+        "name":"Left Big storage",
+        "original_item": "Gunpowder",
+        "region": "Main Hall",
+        "condition": {},
+        "item_object": "sm2183_Gunpowder01A_InteractDetailSearch",
+        "parent_object": "sm2183_Gunpowder01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouseHall/c03_MainHouseHall_sm"
+    },
+    {
+        "name":"Right Storage",
+        "original_item": "Antique Coin",
+        "region": "Main Hall",
+        "condition": {},
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouseHall/c03_MainHouseHall_sm",
+	    "item_position": [4.58,0.65,10.3]
+    },
+    {
+        "name":"Left Table",
+        "original_item": "Herb",
+        "region": "Main Hall",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_Hall/Normal/Item"
+    },
+    {
+        "name":"Inside the bin opposite the fridge",
+        "original_item": "Herb",
+        "region": "Kitchen",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "_sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Item/West_1F"
+    },
+    {
+        "name":"Inside the grandfather clock in the north east corner of the room",
+        "original_item": "Clock Pendulum",
+        "region": "Main Hall",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2245_Pendulum01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouseHall/c03_MainHouseHall_sm"
+    },
+    {
+        "name":"Inside the grandfather clock",
+        "original_item": "White Dogs Head",
+        "region": "Living Room",
+        "condition": {
+            "items": ["Clock Pendulum"]
+        },
+        "item_object": "sm2010_TripleCrest01B_InteractDetailSearch",
+        "parent_object": "sm2010_TripleCrest01B_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse1F/c03_MainHouse1FLiving/c03_MainHouse1FLiving_sm"
+    },
+    {
+        "name":"Behind the Right Speaker",
+        "original_item": "Herb",
+        "region": "Living Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Item/West_1F"
+    },
+
+    {
+        "name":"Next to Statue",
+        "original_item": "Antique Coin",
+        "region": "Recreation Room",
+        "condition": {},
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Coins",
+        "item_position":[15.21,5.27,12.38]
+    },
+    {
+        "name":"On the bench next to the VHS machine in the middle of the room",
+        "original_item": "Gunpowder",
+        "region": "Recreation Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1714_Videotape01E_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Common/KeyItem"
+    },
+    {
+        "name":"Inside the waste bin in the south west area of the room",
+        "original_item": "Gunpowder",
+        "region": "Recreation Room",
+        "condition": {},
+        "item_object": "sm2183_Gunpowder01A_InteractDetailSearch",
+        "parent_object": "sm2183_Gunpowder01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse2F/c03_MainHouse2FPlay/c03_MainHouse2FPlay_sm"
+    },
+    {
+        "name":"Inside the Big Book",
+        "original_item": "Blue Dogs Head",
+        "region": "Recreation Room",
+        "condition": {},
+        "item_object": "sm2009_TripleCrest01A_InteractDetailSearch",
+        "parent_object": "sm2009_TripleCrest01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Common/KeyItem"
+    },
+    {
+        "name":"In the corridor, in the shelve",
+        "original_item": "Herb",
+        "region": "Recreation Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse2F/c03_MainHouse2FHallway/c03_MainHouse2FHallway_sm"
+    },
+        {
+        "name":"In the bin",
+        "original_item": "Handgun Ammo",
+        "region": "Recreation Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1011_HandgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Item/WEST_2F"
+    },
+    {
+        "name":"In the corridor, next to the broken stairs",
+        "original_item": "Chem Fluid",
+        "region": "Bathroom",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse2F/c03_MainHouse2FHallway2/c03_MainHouse2FHallway2_sm",
+        "item_position": [24.36,4.67,6.88]
+    },
+    {
+        "name":"Outside (2F), behind the mess",
+        "original_item": "Herb",
+        "region": "Main Hall",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Item/WEST_2F"
+    },
+    {
+        "name":"In the front shelf",
+        "original_item": "Handgun Ammo",
+        "region": "Bathroom",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1011_HandgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse2F/c03_MainHouse2FBath/c03_MainHouse2FBath_sm"
+    },
+    {
+        "name":"In the Toilet",
+        "original_item": "Antique Coin",
+        "region": "Bathroom",
+        "condition": {},
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Coins",
+        "item_position": [31.02,4.26,5.13]
+    },
+    {
+        "name":"In the orange box",
+        "original_item": "Shotgun Ammo",
+        "region": "Bathroom",
+        "condition": {
+            "items":["Lockpick"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1031_ShotgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/KeyPick"
+    },
+    {
+        "name":"In the Bath",
+        "original_item": "Wooden Statuette",
+        "region": "Bathroom",
+        "condition": {
+	        "items":["Knife"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm9092_ShadowPiece02_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse2F/c03_MainHouse2FBath/c03_MainHouse2FBath_sm",
+		"randomized":0
+    },
+    {
+        "name":"Under the planks",
+        "original_item": "Shotgun Ammo",
+        "region": "Drawing Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "_wp1031_ShotgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_1F"
+    },
+    {
+        "name":"At the feet of the Deer",
+        "original_item": "Handgun Ammo",
+        "region": "Drawing Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1011_HandgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_1F"
+    },
+    {
+        "name":"In the White Shelve",
+        "original_item": "Chem Fluid",
+        "region": "Drawing Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_TaxidermyRoom/c03_TaxidermyRoom1F/c03_RightArea1FParlor/c03_RightArea1FParlor_sm",
+	"item_position": [-23.24,0.72,-3.36]
+    },
+    {
+        "name":"On the Table",
+        "original_item": "Psychostimulants",
+        "region": "Drawing Room",
+        "condition": {},
+        "item_object": "sm2179_Psychostimulant01A_InteractDetailSearch",
+        "parent_object": "sm2179_Psychostimulant01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_1F"
+    },
+    {
+        "name":"In the Fridge",
+        "original_item": "Chem Fluid",
+        "region": "Drawing Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_TaxidermyRoom/c03_TaxidermyRoom1F/c03_RightArea1FParlor/c03_RightArea1FParlor_sm"
+    },
+    {
+        "name":"In the Plant",
+        "original_item": "Herb",
+        "region": "Drawing Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "_sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_1F"
+    },
+    {
+        "name":"In the Ashtray",
+        "original_item": "Antique Coin",
+        "region": "Drawing Room",
+        "condition": {},
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Coins",
+        "item_position":[-11.47,1.0,-1.99]
+    },
+    {
+        "name":"In the bottom Rack",
+        "original_item": "Gunpowder",
+        "region": "Drawing Room",
+        "condition": {},
+        "item_object": "GameObject",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_1F",
+        "item_position":[-10.33,0.54,-3.59]
+    },
+    {
+        "name":"In the Shelve",
+        "original_item": "First Aid Med",
+        "region": "Monitoring Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_TaxidermyRoom/c03_TaxidermyRoom1F/c03_RightArea1FStudy/c03_RightArea1FStudy_sm",
+	"item_position": [-17.01,1.07,22.5]
+    },
+    {
+        "name":"Under the Table",
+        "original_item": "Strong Chem Fluid",
+        "region": "Incinerator Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2037_ChemicalM01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F"
+    },
+    {
+        "name":"Under the Corpse Table",
+        "original_item": "Gunpowder",
+        "region": "Incinerator Room",
+        "condition": {},
+        "item_object": "GameObject",
+        "parent_object": "Gunpowder",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F"
+    },
+    {
+        "name":"Inside the Incenerating zone",
+        "original_item": "Dissection Room Key",
+        "region": "Incinerator Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2050_workroomkey01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_TaxidermyRoom/c03_TaxidermyRoomB1F/c03_RightAreaB1FMorgue/c03_RightAreaB1FMorgue_sm"
+    },
+    {
+        "name":"In the box in the shelf",
+        "original_item": "First Aid Med",
+        "region": "Meat Storage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F/Box",
+        "item_position":[-19.66,-4.05,9.16]
+    },
+    {
+        "name":"In the Box on the Ground",
+        "original_item": "Handgun Ammo",
+        "region": "Meat Storage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F/Box",
+        "item_position":[-19.38,-5.23,10.8]
+    },
+    {
+        "name":"Stuck in the meat",
+        "original_item": "Scorpion Key",
+        "region": "Meat Storage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1732_FatherKey01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/KeyItem"
+    },
+    {
+        "name":"In the Fridge (2)",
+        "original_item": "Herb",
+        "region": "Meat Storage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1796_KeyPick01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/KeyPick"
+    },
+    {
+        "name":"On the Iron Shelve",
+        "original_item": "Treasure Photo - Morgue",
+        "region": "Meat Storage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2153_TreasureMap01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Common/KeyItem",
+	"randomized": 0
+    },
+    {
+        "name":"Inside the cage",
+        "original_item": "Herb",
+        "region": "Meat Storage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F",
+        "item_position":[-14.17,-4.99,14.98]
+    },
+    {
+        "name":"Behind the wooden pallet",
+        "original_item": "Herb",
+        "region": "Meat Storage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F",
+        "item_position":[-19.81,-5.03,9.15]
+    },
+    {
+        "name":"In the Green Armor",
+        "original_item": "Chem Fluid",
+        "region": "Meat Storage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal"
+    },
+    {
+        "name":"In the stairs next to the Snake Door",
+        "original_item": "Psychostimulants",
+        "region": "Meat Storage",
+        "condition": {},
+        "item_object": "sm2179_Psychostimulant01A_InteractDetailSearch",
+        "parent_object": "sm2179_Psychostimulant01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F"
+    },
+    {
+        "name":"In the stairs, in front of the Snake door",
+        "original_item": "Shotgun Ammo",
+        "region": "Meat Storage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F",
+	"item_position": [-6.77,-7.29,22.7]
+    },
+        {
+        "name":"In the secret stash (inside the chimney)",
+        "original_item": "Steroids",
+        "region": "Drawing Room",
+        "condition": {
+            "items": ["Treasure Photo - Morgue"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1927_Stimulant_Get",
+        "folder_path": "Chapter/Chapter3/c03_TaxidermyRoom/c03_TaxidermyRoom1F/c03_RightArea1FParlor/c03_RightArea1FParlor_sm"
+    },
+    {
+        "name":"In the left bath next to the entrance",
+        "original_item": "Handgun Ammo",
+        "region": "Washroom",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F",
+	    "item_position": [-30.51,-5.24,7.12]
+    },
+    {
+        "name":"In the front bath, next to the exit door",
+        "original_item": "Chem Fluid",
+        "region": "Washroom",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F",
+	    "item_position": [-33.32,-5.75,-3.62]
+    },
+    {
+        "name":"In the wall",
+        "original_item": "Herb",
+        "region": "Washroom",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F",
+	"item_position": [-24.82,-4.16,-3.42]
+    },
+    {
+        "name":"On the Left table",
+        "original_item": "Shotgun Ammo",
+        "region": "Boiler Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "_wp1031_ShotgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F"
+    },
+    {
+        "name":"In the red Shelf",
+        "original_item": "Strong Chem Fluid",
+        "region": "Boiler Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2037_ChemicalM01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal"
+    },
+    {
+        "name":"In the right locker",
+        "original_item": "Shotgun Ammo",
+        "region": "Dissection Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1031_ShotgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/c03_TaxidermyRoom/c03_TaxidermyRoomB1F/c03_RightAreaB1FStoreroom/c03_RightAreaB1FStoreroom_sm"
+    },
+    {
+        "name":"In the open Locker at the end of the hallway (on top)",
+        "original_item": "Shotgun Ammo",
+        "region": "Dissection Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F/BOSSROOM",
+	"item_position":[-2.08,-6.06,-1.07]
+    },
+    {
+        "name":"In the open Locker at the end of the hallway (on the bottom)",
+        "original_item": "Herb",
+        "region": "Dissection Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F/BOSSROOM",
+	"item_position":[-2.08,-7.01,-0.77]
+    },
+    {
+        "name":"In the Lower tray",
+        "original_item": "Chem Fluid",
+        "region": "Morgue",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "_sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F/BOSSROOM"
+    },
+    {
+        "name":"Under the Stairs, on the table",
+        "original_item": "Gunpowder",
+        "region": "Morgue",
+        "condition": {},
+        "item_object": "GameObject",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F",
+        "item_position": [-1,-6,16]
+    },
+    {
+        "name":"In the hole in the wall, next to the pallet",
+        "original_item": "Antique Coin",
+        "region": "Meat Storage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Coins",
+        "item_position":[-22.76,-4.9,7.98]
+    },
+    {
+        "name":"In the bottom shelve, behind the pallet",
+        "original_item": "Herb",
+        "region": "Meat Storage",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F",
+        "item_position":[-19,-4,9]
+    },
+    {
+        "name":"On the hanging hook",
+        "original_item": "Red Dogs Head",
+        "region": "Morgue",
+        "condition": {},
+        "item_object": "sm2011_TripleCrest01C_InteractSendFsm",
+        "parent_object": "sm2011_TripleCrest01C_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/c03_TaxidermyRoom/c03_TaxidermyRoomB1F/c03_RightAreaB1FFreezer/c03_RightAreaB1FFreezer_sm",
+		"randomized":0
+    },
+    {
+        "name":"In the corpse",
+        "original_item": "Chain Saw",
+        "region": "Morgue",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp0060_ChainSaw_Get",
+        "folder_path": "Chapter/Chapter3/c03_TaxidermyRoom/c03_TaxidermyRoomB1F/c03_RightAreaB1FFreezer/c03_RightAreaB1FFreezer_sm",
+        "randomized":0
+    },
+    {
+        "name":"In the corner, on top of a painting box",
+        "original_item": "First Aid Med",
+        "region": "Morgue",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1852_AntisepticSolutionMedium_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_B1F/BOSSROOM"
+    },
+    {
+        "name":"In the locked drawer, next to save spot",
+        "original_item": "Handgun Ammo",
+        "region": "Monitoring Room",
+        "condition": {
+            "items": ["Lockpick"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1011_HandgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/c03_TaxidermyRoom/c03_TaxidermyRoom1F/c03_RightArea1FStudy/c03_RightArea1FStudy_sm"
+    },
+    {
+        "name":"Next to the door",
+        "original_item": "Broken Shotgun",
+        "region": "Grandma's Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1039_BrokenShotgun_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Common/KeyItem"
+    },
+    {
+        "name":"In the Armoir",
+        "original_item": "Handgun Ammo",
+        "region": "Grandma's Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse2F/c03_MainHouse2FGrandma/c03_MainHouse2FGrandma_sm",
+	    "item_position": [12.32,5.35,13.12]
+    },
+    {
+        "name":"On top of the shelf, next to the windows",
+        "original_item": "Chem Fluid",
+        "region": "Grandma's Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Item/WEST_2F/Sasori",
+	    "item_position":[10.89,4.88,13.37]
+    },
+    {
+        "name":"On top of the bed",
+        "original_item": "Shotgun Ammo",
+        "region": "Grandma's Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Item/WEST_2F/Sasori",
+	    "item_position":[9.9,4.72,7.68]
+    },
+    {
+        "name":"On the ground, right of the table",
+        "original_item": "Burner Fuel",
+        "region": "Grandma's Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Item/WEST_2F/Sasori",
+	    "item_position":[12.4,4.0,12.62]
+    },
+    {
+        "name":"Under the terrasse, in the box",
+        "original_item": "Repair Kit",
+        "region": "Courtyard",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2290_RepairKit01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GardenArea/Normal/Box"
+    },
+    {
+        "name":"Next to the stair (on the left), stuck on the windows",
+        "original_item": "Separating Agent",
+        "region": "Courtyard",
+        "condition": {},
+        "item_object": "sm2038_ChemicalL01A_InteractDetailSearch",
+        "parent_object": "sm2038_ChemicalL01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_Hall/Normal/Item"
+    },
+    {
+        "name":"On the left of the TERASSE",
+        "original_item": "Herb",
+        "region": "Courtyard",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GardenArea/Normal/Item",
+        "item_position":[22,0,14]
+    },
+    {
+        "name":"On the yellow Shelf",
+        "original_item": "Gunpowder",
+        "region": "Courtyard",
+        "condition": {},
+        "item_object": "GameObject",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GardenArea/Normal/Item",
+        "item_position": [25,1,15]
+    },
+    {
+        "name":"In the pot, on the right stairs",
+        "original_item": "Herb",
+        "region": "Courtyard",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1796_KeyPick01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_Hall/Normal/Item"
+    },
+    {
+        "name":"On the hidden pot, on the right of the right stairs",
+        "original_item": "Antique Coin",
+        "region": "Courtyard",
+        "condition": {},
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_Hall/Normal/Item",
+	"item_position": [-4,-1,15]
+    },
+    {
+        "name":"in the pot on the left of the right stairs",
+        "original_item": "Herb",
+        "region": "Courtyard",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GardenArea/Normal/Item",
+        "item_position": [2,0,18]
+    },
+    {
+        "name":"On the right of the Caravane Door",
+        "original_item": "Chem Fluid",
+        "region": "Courtyard",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GardenArea/Normal/Item"
+    },
+    {
+        "name":"In the caravan, on the table",
+        "original_item": "Antique Coin",
+        "region": "Courtyard",
+        "condition": {},
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "parent_object": "_sm2164_Coin01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GardenArea/Normal/Coins"
+    },
+    {
+        "name":"In front of the Old House, in the box",
+        "original_item": "Shotgun Ammo",
+        "region": "Courtyard",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Box",
+	"item_position": [-23,-2,73]
+    },
+    {
+        "name":"In the Big Bowl on the right of the trailer",
+        "original_item": "Gunpowder",
+        "region": "Courtyard",
+        "condition": {},
+        "item_object": "GameObject",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GardenArea/Normal/Item",
+        "item_position": [4.11,-0.79,37.04]
+    },
+    {
+        "name":"Under the trailer, behind it",
+        "original_item": "Shotgun Ammo",
+        "region": "Courtyard",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GardenArea/Normal/Item",
+        "item_position": [17.69,-2.11,39.55]
+    },
+    {
+        "name":"In the bed inside the trailer",
+        "original_item": "Broken Handgun",
+        "region": "Courtyard",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1019_BrokenHandgun_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GardenArea/Normal"
+    },
+    {
+        "name":"In the trailer, in the Cage with 9 Coins Necessary",
+        "original_item": "44 MAG",
+        "region": "Courtyard",
+        "condition": {
+            "items": ["Antique Coin","Antique Coin","Antique Coin","Antique Coin","Antique Coin","Antique Coin","Antique Coin","Antique Coin","Antique Coin"]
+        },
+        "item_object": "InteractWeapon",
+        "parent_object": "wp1140_Magnum_Get",
+        "folder_path": "Chapter/Chapter3/c03_Garden/c03_TrailerHouse/c03_TrailerHouse_sm",
+	"randomized":0
+    },
+    {
+        "name":"In the trailer, Steroid in the Cage with 3 Coins Necessary",
+        "original_item": "Steroids",
+        "region": "Courtyard",
+        "condition": {
+            "items": ["Antique Coin","Antique Coin","Antique Coin"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1927_Stimulant_Get",
+        "folder_path": "Chapter/Chapter3/c03_Garden/c03_TrailerHouse/c03_TrailerHouse_sm"
+    },
+    {
+        "name":"In the trailer, Stabilizer in the Cage with 5 Coins Necessary",
+        "original_item": "Stabilizer",
+        "region": "Courtyard",
+        "condition": {
+            "items": ["Antique Coin","Antique Coin","Antique Coin","Antique Coin","Antique Coin","Antique Coin"]
+        },
+        "item_object": "sm1928_Depressant_InteractDetailSearch",
+        "parent_object": "sm1928_Depressant_Get",
+        "folder_path": "Chapter/Chapter3/c03_Garden/c03_TrailerHouse/c03_TrailerHouse_sm"
+    },
+    {
+        "name":"In the trailer, in the toilet",
+        "original_item": "44 Mag Ammo",
+        "region": "Courtyard",
+        "condition": {
+            "items": ["Treasure Photo - Green House"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1141_MagnumBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GardenArea/Common/Item"
+    },
+        {
+        "name":"In the chest after the shadow puzzle",
+        "original_item": "Stabilizer",
+        "region": "Courtyard",
+        "condition": {
+            "items":["Toy Axe"]
+        },
+        "item_object": "sm1928_Depressant_InteractDetailSearch",
+        "parent_object": "sm1928_Depressant_Get",
+        "folder_path": "Chapter/Chapter3/c03_Garden/c03_GardenArea1/c03_GardenArea1_sm"
+    },
+    {
+        "name":"Next to Lucas Door",
+        "original_item": "Supplement",
+        "region": "Courtyard",
+        "condition": {},
+        "item_object": "sm2025_Flower01A_InteractDetailSearch",
+        "parent_object": "sm2025_Flower01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GardenArea/Normal/Item"
+    },
+    {
+        "name":"In the drawer, at the left of the entrance, under a cat cage",
+        "original_item": "Solid Fuel",
+        "region": "Living Room - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2026_Alcohol01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_OldHouse/c03_OldHouse1F/c03_OldHouse1FRoom01/c03_OldHouse1FRoom01_sm"
+    },
+    {
+        "name":"In the shelf, next to the hive nest",
+        "original_item": "Solid Fuel",
+        "region": "Living Room - Old House",
+        "condition": {
+		"items": ["Burner Nozzle","Burner Grip"]
+	},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Item/Chemical",
+	    "item_position": [-34.11,-2.37,76.65]
+    },
+    {
+        "name":"In the Wooden Pallet right of the windows",
+        "original_item": "Burner Fuel",
+        "region": "Living Room - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Item",
+        "item_position": [-29.11,-2.7,75.14]
+    },
+        {
+        "name":"on the corner of the shelve (in the stairs behind the chimney)",
+        "original_item": "Antique Coin",
+        "region": "Living Room - Old House",
+        "condition": {},
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Coins",
+        "item_position": [-47.33,-4.15,78.06]
+    },
+    {
+        "name":"Behind the chimney, on the table",
+        "original_item": "Stone Statuette",
+        "region": "Living Room - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm9069_ShadowPiece01_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Common/KeyItem",
+		"randomized":0
+    },
+    {
+        "name":"In the locked drawer, next to the sink",
+        "original_item": "First Aid Med",
+        "region": "Dining Room - Old House",
+        "condition": {
+            "items": ["Lockpick"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1852_AntisepticSolutionMedium_Get",
+        "folder_path": "Chapter/Chapter3/c03_OldHouse/c03_OldHouse1F/c03_OldHouse1FKitchen01/c03_OldHouse1FKitchen01_sm"
+    },
+    {
+        "name":"In the shelf (4)",
+        "original_item": "Chem Fluid",
+        "region": "Dining Room - Old House",
+        "condition": {
+            "items": ["Burner Nozzle","Burner Grip"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_OldHouse/c03_OldHouse1F/c03_OldHouse1FKitchen01/c03_OldHouse1FKitchen01_sm"
+    },
+    {
+        "name":"In the shelf (3)",
+        "original_item": "Strong Chem Fluid",
+        "region": "Dining Room - Old House",
+        "condition": {
+            "items": ["Burner Nozzle","Burner Grip"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2037_ChemicalM01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_OldHouse/c03_OldHouse1F/c03_OldHouse1FKitchen01/c03_OldHouse1FKitchen01_sm"
+    },
+    {
+        "name":"In the Wooden Pallet",
+        "original_item": "Shotgun Ammo",
+        "region": "Dining Room - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "_wp1031_ShotgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Item"
+    },
+    {
+        "name":"In the wardrobe",
+        "original_item": "Solid Fuel",
+        "region": "Dining Room - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2026_Alcohol01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_OldHouse/c03_OldHouse1F/c03_OldHouse1FKitchen01/c03_OldHouse1FKitchen01_sm"
+    },
+    {
+        "name":"Outside, on the right end",
+        "original_item": "Psychostimulants",
+        "region": "Dining Room - Old House",
+        "condition": {},
+        "item_object": "sm2179_Psychostimulant01A_InteractDetailSearch",
+        "parent_object": "sm2179_Psychostimulant01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Item"
+    },
+    {
+        "name":"Outside, on the right end, In the box",
+        "original_item": "Herb",
+        "region": "Dining Room - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1796_KeyPick01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/KeyPick"
+    },
+    {
+        "name":"Outside, on the left of the door",
+        "original_item": "Gunpowder",
+        "region": "Dining Room - Old House",
+        "condition": {},
+        "item_object": "sm2183_Gunpowder01A_InteractDetailSearch",
+        "parent_object": "_sm2183_Gunpowder01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Item"
+    },
+    {
+        "name":"On the Table (3)",
+        "original_item": "Burner Nozzle",
+        "region": "Water Station - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Common/KeyItem",
+        "item_position":[-61.28,-2.02,91.24]
+    },
+    {
+        "name":"on the left Shelf",
+        "original_item": "Herb",
+        "region": "Water Station - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Item",
+        "item_position":[-60.95,-1.87,92.74]
+    },
+    {
+        "name":"On the far left, behind the door, next to the big hole",
+        "original_item": "44 Mag Ammo",
+        "region": "Entrance - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1141_MagnumBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Item"
+    },
+    {
+        "name":"In the yellow box",
+        "original_item": "Herb",
+        "region": "Guest Room - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Item",
+	"item_position": [-25.58,-2.22,85.04]
+    },
+    {
+        "name":"In the iron Shelf",
+        "original_item": "Burner Fuel",
+        "region": "Guest Room - Old House",
+        "condition": {
+            "items": ["Burner Nozzle","Burner Grip"]
+        },
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_OldHouse/c03_OldHouse1F/c03_OldHouse1FRoom02/c03_OldHouse1FRoom02_sm",
+        "item_position": [-27.22,-1.93,87.19]
+    },
+    {
+        "name":"In the iron Shelf (2)",
+        "original_item": "Burner Fuel",
+        "region": "Guest Room - Old House",
+        "condition": {
+            "items": ["Burner Nozzle","Burner Grip"]
+        },
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_OldHouse/c03_OldHouse1F/c03_OldHouse1FRoom02/c03_OldHouse1FRoom02_sm",
+        "item_position": [-27.41,-1.99,86.5]
+    },
+    {
+        "name":"In the Hallway, under the furniture",
+        "original_item": "Burner Fuel",
+        "region": "Guest Room - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Item",
+        "item_position": [-23.37,-2.89,88.31]
+    },
+    {
+        "name":"Outside, in the trash on the right",
+        "original_item": "Chem Fluid",
+        "region": "Back Porch - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_OldHouse/c03_OldHouseOutside/c03_OldHouseOutside/c03_OldHouseOutside_sm"
+    },
+    {
+        "name":"Outside, in the cardboard box",
+        "original_item": "Chem Fluid",
+        "region": "Back Porch - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Item/Chemical",
+        "item_position": [-23,-2,96]
+    },
+    {
+        "name":"Outside, in the trash on the left",
+        "original_item": "Burner Grip",
+        "region": "Back Porch - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1690_GasBurnerPartsA_Gimmick",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Common/KeyItem"
+    },
+    {
+        "name":"Past the big hole, in the trash",
+        "original_item": "Herb",
+        "region": "Entrance - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "_sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Item"
+    },
+    {
+        "name":"Past the big hole, in the tire",
+        "original_item": "Solid Fuel",
+        "region": "Entrance - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "_sm2026_Alcohol01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Item"
+    },
+    {
+        "name":"Next to the Crow Door, in the drawer",
+        "original_item": "Chem Fluid",
+        "region": "Entrance - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_OldHouse/c03_OldHouse1F/c03_OldHouse1FHole01/c03_OldHouse1FHole01_sm"
+    },
+    {
+        "name":"In the mini-hole, in the box",
+        "original_item": "Psychostimulants",
+        "region": "Entrance - Old House",
+        "condition": {},
+        "item_object": "sm2179_Psychostimulant01A_InteractDetailSearch",
+        "parent_object": "sm2179_Psychostimulant01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Box"
+    },
+    {
+        "name":"In the mini-hole, at the end of the hallway",
+        "original_item": "Crank",
+        "region": "Entrance - Old House",
+        "condition": {},
+        "item_object": "sm2058_Crank01A_InteractDetailSearch",
+        "parent_object": "sm2058_Crank01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_OldHouse/c03_OldHouse1F/c03_OldHouse1FUnderFloor01/c03_OldHouse1FUnderFloor01_sm"
+    },
+    {
+        "name":"In the mini-hole, Behind a palett",
+        "original_item": "Chem Fluid",
+        "region": "Entrance - Old House",
+        "condition": {
+            "items":["Stone Statuette"]
+        },
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Item/Chemical",
+        "item_position": [1.0,-4.0,87.0]
+    },
+    {
+        "name":"Outside, in front of the cabanon, in the faucet",
+        "original_item": "First Aid Med",
+        "region": "Dining Room - Old House",
+        "condition": {
+            "items":["Crank"]
+        },
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Item",
+	"item_position": [-42.61,-2.43,105.07]
+    },
+    {
+        "name":"Outside, in the cabanon",
+        "original_item": "Crow Key",
+        "region": "Dining Room - Old House",
+        "condition": {
+            "items":["Crank"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm0389_TalismanDoorKey01A_KeyGet",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Common/KeyItem",
+		"randomized":0
+    },
+    {
+        "name":"Outside, in the cabanon, on the toilet",
+        "original_item": "Antique Coin",
+        "region": "Dining Room - Old House",
+        "condition": {
+            "items":["Crank"]
+        },
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Coins",
+        "item_position": [-42.44,-2.06,108.41]
+    },
+    {
+        "name":"Outside, in the cabanon, in the toilet",
+        "original_item": "Burner Fuel",
+        "region": "Dining Room - Old House",
+        "condition": {
+            "items":["Crank"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1001_GasCan_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/OldHouse/Normal/Item"
+    },
+    {
+        "name":"In the piano room, in the shelf on the right",
+        "original_item": "Burner Fuel",
+        "region": "Altar",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_OldHouse/c03_OldHouse2F/c03_OldHouse2FHallway02/c03_OldHouse2FHallway02_sm",
+        "item_position":[1.75,0.73,92.36]
+    },
+    {
+        "name":"In the shelf in the corner, near the lantern door",
+        "original_item": "Antique Coin",
+        "region": "Altar",
+        "condition": {},
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "parent_object": "sm2164_Coin01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/c03_OldHouse/c03_OldHouse2F/c03_OldHouse2FHallway03/c03_OldHouse2FHallway03_sm"
+    },
+    {
+        "name":"In front of the Door",
+        "original_item": "Grenade Launcher",
+        "region": "Supplies",
+        "condition": {},
+        "item_object": "InteractWeapon",
+        "parent_object": "wp1110_PortableCannon_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/KeyItem"
+    },
+    {
+        "name":"In the shelf on the left",
+        "original_item": "Flame Rounds",
+        "region": "Supplies",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1111_FlameBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_1F/3-4"
+    },
+    {
+        "name":"In the shelf on the right",
+        "original_item": "Shotgun Ammo",
+        "region": "Supplies",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1031_ShotgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_1F/3-4"
+    },
+    {
+        "name":"Behind the wooden box",
+        "original_item": "Strong Chem Fluid",
+        "region": "Supplies",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2037_ChemicalM01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_1F/3-4"
+    },
+    {
+        "name":"Next to the Shelf on the right of the door",
+        "original_item": "Solid Fuel",
+        "region": "Supplies",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2026_Alcohol01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_1F/3-4"
+    },
+    {
+        "name":"In the shelf on the left of the door",
+        "original_item": "Gunpowder",
+        "region": "Supplies",
+        "condition": {},
+        "item_object": "GameObject",
+        "parent_object": "Gunpowder",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_1F/3-4"
+    },
+    {
+        "name":"Entrance of the GreenHouse, on the pole",
+        "original_item": "Strong Chem Fluid",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2037_ChemicalM01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GardenArea/Normal/Item"
+    },
+    {
+        "name":"On the wall of the stairs",
+        "original_item": "Treasure Photo - Green House",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "sm2154_TreasureMap01B_InteractDetailSearch",
+        "parent_object": "sm2154_TreasureMap01B_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GardenArea/Common/KeyItem",
+	    "randomized": 0
+    },
+    {
+        "name":"On the Right in the entrance",
+        "original_item": "Herb",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GreenHouse/Normal/Item/2FRoom",
+        "item_position": [14.94,1.85,79.25]
+    },
+    {
+        "name":"On the Right in the entrance (2)",
+        "original_item": "Herb",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GreenHouse/Normal/Item/2FRoom",
+        "item_position": [14.67,1.84,79.59]
+    },
+    {
+        "name":"In the shelf on the right in the entrance",
+        "original_item": "Solid Fuel",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2026_Alcohol01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GreenHouse/Normal/Item/2FRoom"
+    },
+    {
+        "name":"On the table in the entrance",
+        "original_item": "Separating Agent",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "sm2038_ChemicalL01A_InteractDetailSearch",
+        "parent_object": "_sm2038_ChemicalL01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GreenHouse/Normal/Item/2FRoom"
+    },
+    {
+        "name":"On the table in the couch",
+        "original_item": "Psychostimulants",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "sm2179_Psychostimulant01A_InteractDetailSearch",
+        "parent_object": "_sm2179_Psychostimulant01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GreenHouse/Normal/Item/Boss"
+    },
+    {
+        "name":"On Marguerite Dead Body",
+        "original_item": "Lantern",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "wp2080_Lantern_InteractDetailSearch",
+        "parent_object": "wp2080_Lantern_Get",
+        "folder_path": "Chapter/Chapter3/Enemy_c03/Enemy_c03_3/Lantern",
+        "randomized":0
+    },
+    {
+        "name":"In the green drawer, in front of the normal entrance",
+        "original_item": "Handgun Ammo",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_GH/c03_GH1F/c03_GH1FEntrance01/c03_GH1FEntrance01_sm",
+        "item_position": [28.34,-2.13,66.32]
+    },
+    {
+        "name":"In an iron shelf (1F)",
+        "original_item": "Shotgun Ammo",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1031_ShotgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/c03_GH/c03_GH1F/c03_GH1FRoom02/c03_GH1FRoom02_sm"
+    },
+    {
+        "name":"In an iron shelf (1F) (2)",
+        "original_item": "Strong Chem Fluid",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2037_ChemicalM01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_GH/c03_GH1F/c03_GH1FRoom02/c03_GH1FRoom02_sm"
+    },
+    {
+        "name":"In a Green drawer",
+        "original_item": "First Aid Med",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_GH/c03_GH1F/c03_GH1FRoom03/c03_GH1FRoom03_sm",
+        "item_position":[28.32,-2.13,84.51]
+    },
+    {
+        "name":"In an iron shelf in the open area (1F)",
+        "original_item": "Solid Fuel",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2026_Alcohol01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_GH/c03_GH1F/c03_GH1FlowerRoom01/c03_GH1FlowerRoom01_sm"
+    },
+    {
+        "name":"In an iron shelf in the open area (1F) (2)",
+        "original_item": "Chem Fluid",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_GH/c03_GH1F/c03_GH1FlowerRoom01/c03_GH1FlowerRoom01_sm",
+        "item_position":[44.63,-1.95,85.0]
+    },
+    {
+        "name":"On an iron shelf (1F)",
+        "original_item": "Chem Fluid",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GreenHouse/Normal/Item/Chemical",
+        "item_position":[38.54,-1.87,83.12]
+    },
+    {
+        "name":"Next to the plant in the open area (2F)",
+        "original_item": "Burner Fuel",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "_wp1001_GasCan_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GreenHouse/Normal/Item/Boss"
+    },
+    {
+        "name":"On the table with the plant (at the right) in the open area (2F)",
+        "original_item": "Handgun Ammo",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GreenHouse/Normal/Item/Boss",
+        "item_position":[38.34,1.76,77.78]
+    },
+    {
+        "name":"In the shelf next to the stairs (2F)",
+        "original_item": "Herb",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/c03_GH/c03_GH2F/c03_GH2FHallway01/c03_GH2FHallway01_sm"
+    },
+    {
+        "name":"In the shelf next to the stairs (2F) (2)",
+        "original_item": "Solid Fuel",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2026_Alcohol01A_Get",
+        "folder_path": "Chapter/Chapter3/c03_GH/c03_GH2F/c03_GH2FHallway01/c03_GH2FHallway01_sm"
+    },
+    {
+        "name":"In the drawer next to the bath",
+        "original_item": "Burner Fuel",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_GH/c03_GH2F/c03_GH2FRoom01/c03_GH2FRoom01_sm",
+        "item_position":[27.27,1.4,71.08]
+    },
+    {
+        "name":"Outside, on the grass mower",
+        "original_item": "Burner Fuel",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"_sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GreenHouse/Normal/Item/Boss"
+    },
+    {
+        "name":"Outside, in the plant garden, on the right",
+        "original_item": "First Aid Med",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"_sm1852_AntisepticSolutionMedium_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GreenHouse/Normal/Item/Boss"
+    },
+    {
+        "name":"Outside, in the plant garden, on the left",
+        "original_item": "Herb",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"_sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GreenHouse/Normal/Item/Boss"
+    },
+    {
+        "name":"Outside, right of the ladder",
+        "original_item": "Burner Fuel",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/GreenHouse/Normal/Item/Boss",
+        "item_position":[33.55,-2.13,71.89]
+    },
+    {
+        "name":"Outside, in the drawer",
+        "original_item": "Handgun Ammo",
+        "region": "Greenhouse",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_GH/c03_GH1F/c03_GH1FlowerRoom01/c03_GH1FlowerRoom01_sm",
+        "item_position":[38.39,-2.29,78.31]
+    },
+    {
+        "name":"On the dead corps",
+        "original_item": "D-Series Arm",
+        "region": "Detention Room - Old House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm0379_MedicineMaterialA_DetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_OldHouse/c03_OldHouse1F/c03_OldHouse1FStairs01/c03_OldHouse1FStairs01_sm"
+    },
+    {
+        "name":"In the body of the cops",
+        "original_item": "Snake Key",
+        "region": "Dissection Room",
+        "condition": {},
+        "item_object": "sm1787_DiamondDoorKey01A_InteractDetailSearch",
+        "parent_object": "sm1787_DiamondDoorKey01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/c03_TaxidermyRoom/c03_TaxidermyRoomB1F/c03_RightAreaB1FStoreroom/c03_RightAreaB1FStoreroom_sm",
+		"randomized":0
+    },
+    {
+        "name":"In the Armoir on the left",
+        "original_item": "First Aid Med",
+        "region": "Master Bedroom",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1852_AntisepticSolutionMedium_Get",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse2F/c03_MainHouse2FBedRoom/c03_MainHouse2FBedRoom_sm"
+    },
+    {
+        "name":"In the orange box, next to the mirror",
+        "original_item": "Herb",
+        "region": "Master Bedroom",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1796_KeyPick01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_2F_3-4"
+    },
+    {
+        "name":"In the drawer, under the photo",
+        "original_item": "Herb",
+        "region": "Master Bedroom",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse2F/c03_MainHouse2FBedRoom/c03_MainHouse2FBedRoom_sm"
+    },
+    {
+        "name":"Under the pouch",
+        "original_item": "Shotgun Ammo",
+        "region": "Master Bedroom",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1031_ShotgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_2F_3-4"
+    },
+    {
+        "name":"On the Shelf on the right of the door",
+        "original_item": "Herb",
+        "region": "Storage",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "_sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_2F_3-4"
+    },
+    {
+        "name":"Behind the painting on the ground",
+        "original_item": "Neuro Rounds",
+        "region": "Storage",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1112_AcidBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Normal/Item/EAST_2F_3-4"
+    },
+    {
+        "name":"On the red seat on the left",
+        "original_item": "Treasure Photo - Master Bedroom",
+        "region": "Storage",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "sm2155_TreasureMap01C_InteractDetailSearch",
+        "parent_object": "sm2155_TreasureMap01C_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Common/KeyItem",
+	    "randomized": 0
+    },
+    {
+        "name":"On the Table (2)",
+        "original_item": "Keycard (Red)",
+        "region": "Workshop",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "sm2080_CardKey01A_InteractDetailSearch",
+        "parent_object": "sm2439_CardKey01B_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_East/Common/KeyItem",
+		"randomized":0
+    },
+    {
+        "name":"In the green storage",
+        "original_item": "Enhanced Handgun Ammo",
+        "region": "Workshop",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1013_HandgunBulletStrong_Get",
+        "folder_path": "Chapter/Chapter3/c03_TaxidermyRoom/c03_TaxidermyRoomB1F/c03_RightAreaB1FPowerroom/c03_RightAreaB1FPowerroom_sm"
+    },
+    {
+        "name":"Under the wardrobe",
+        "original_item": "Shotgun Ammo",
+        "region": "Kid's Room",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1031_ShotgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Item/WEST_2F/Kidsroom"
+    },
+    {
+        "name":"In the little wardrobe next to the bed",
+        "original_item": "Handgun Ammo",
+        "region": "Kid's Room",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse2F/c03_MainHouse2FKids/c03_MainHouse2FKids_sm",
+        "item_position": [8.39,4.83,-4.67]
+    },
+    {
+        "name":"On the A/C",
+        "original_item": "Supplement",
+        "region": "Kid's Room",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "sm2025_Flower01A_InteractDetailSearch",
+        "parent_object": "sm2025_Flower01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Item/WEST_2F/Kidsroom"
+    },
+    {
+        "name":"In the flowerpot next to the windows",
+        "original_item": "Herb",
+        "region": "Kid's Room",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/KeyPick",
+        "item_position": [14,5,-3]
+    },
+    {
+        "name":"In the flowerpot, on the wardrobe",
+        "original_item": "Herb",
+        "region": "Kid's Room",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "_sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Item/WEST_2F/Kidsroom"
+    },
+    {
+        "name":"In the wardrobe in front of the ladder",
+        "original_item": "Gunpowder",
+        "region": "Main House Attic",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "sm1785_Videotape01F_InteractDetailSearch",
+        "parent_object": "sm1785_Videotape01F_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/c03_MainHouse/c03_MainHouse2F/c03_MainHouse2FKids02/c03_MainHouse2FKids02_sm"
+    },
+    {
+        "name":"In the shelf next to the stairs",
+        "original_item": "Model Shotgun",
+        "region": "Main House Attic",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm1695_DummyShotgun_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/KeyItem"
+    },
+    {
+        "name":"In the shelf next to the stairs (2)",
+        "original_item": "Toy Axe",
+        "region": "Main House Attic",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "sm2487_DummyAxe01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Common/KeyItem"
+    },
+    {
+        "name":"on the Shelf behind the wardrobe",
+        "original_item": "Strong Chem Fluid",
+        "region": "Main House Attic",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "InteractDetailSearch",
+        "parent_object": "_sm2037_ChemicalM01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Normal/Item/WEST_2F/Kidsroom"
+    },
+    {
+        "name":"After the Shadow puzzle",
+        "original_item": "Keycard (Blue)",
+        "region": "Main House Attic",
+        "condition": {
+            "items":["Snake Key"]
+        },
+        "item_object": "sm2080_CardKey01A_InteractDetailSearch",
+        "parent_object": "sm2080_CardKey01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/MainHouse_West/Common/KeyItem",
+		"randomized":0
+    },
+    {
+        "name":"On the end of the corridor",
+        "original_item": "Herb",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "_sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/LucasArea/Normal/matterial"
+    },
+    {
+        "name":"on the shelf on the left",
+        "original_item": "Handgun Ammo",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "_wp1011_HandgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/LucasArea/Normal/HandgunBullet"
+    },
+    {
+        "name":"Hidden under the left cage",
+        "original_item": "44 Mag Ammo",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1141_MagnumBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/LucasArea/Normal/HandgunBullet"
+    },
+    {
+        "name":"In the front box",
+        "original_item": "Burner Fuel",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/LucasArea/Common/Other", 
+        "item_position":[55.03,4.07,36.58]
+    },
+    {
+        "name":"In the barrow on the right room after the code trap",
+        "original_item": "Shotgun Ammo",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/CowShed/Normal/ShotgunBullet",
+        "item_position":[62.17,-1.26,11.79]
+    },
+    {
+        "name":"In the bottom shelf, in the room full of explosives",
+        "original_item": "Steroids",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"XXX_sm1927_Stimulant_Get",
+        "folder_path": "Chapter/Chapter3/c03_Cowshed/c03_CowRoom02/c03_CowRoom02_sm"
+    },
+    {
+        "name":"In the green drawer, in the room full of explosives",
+        "original_item": "Antique Coin",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "parent_object":"sm2164_Coin01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/c03_Cowshed/c03_CowRoom02/c03_CowRoom02_sm"
+    },
+    {
+        "name":"In the first right case, in the cow room",
+        "original_item": "Herb",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"_sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/CowShed/Normal/matterial"
+    },
+    {
+        "name":"On the ground next to the hayblay",
+        "original_item": "Shotgun Ammo",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"_wp1031_ShotgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/CowShed/Normal/ShotgunBullet"
+    },
+    {
+        "name":"On the right shelf",
+        "original_item": "Gunpowder",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "sm2183_Gunpowder01A_InteractDetailSearch",
+        "parent_object":"_sm2183_Gunpowder01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/CowShed/Normal/Other"
+    },
+    {
+        "name":"Behind the second hayblay, next to the pit",
+        "original_item": "44 Mag Ammo",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1141_MagnumBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/CowShed/Normal/ShotgunBullet"
+    },
+    {
+        "name":"In the shelf, in the save spot",
+        "original_item": "Solid Fuel",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm2026_Alcohol01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/CowShed/Normal/matterial"
+    },
+    {
+        "name":"In the bucket, in the save spot",
+        "original_item": "Shotgun Ammo",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"_wp1031_ShotgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/CowShed/Normal/ShotgunBullet"
+    },
+    {
+        "name":"On the shelf, in the battle zone",
+        "original_item": "Herb",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/CowShed/Normal/matterial",
+        "item_position":[70.65,2.56,3.67]
+    },
+    {
+        "name":"On the barrel, in the battle zone",
+        "original_item": "Battery",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "sm9095_DummyBattery01A_InteractDetailSearch",
+        "parent_object":"sm9095_DummyBattery01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/c03_Cowshed/c03_Cowshed01/c03_Cowshed01_sm",
+        "randomized":0
+    },
+    {
+        "name":"on the table next to the sink, in the room with the burned man",
+        "original_item": "Supplement",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "sm2025_Flower01A_InteractDetailSearch",
+        "parent_object": "_sm2025_Flower01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/CowShed/Normal/matterial"
+    },
+    {
+        "name":"In the little library, in the room with the burned man",
+        "original_item": "Chem Fluid",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"_sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/CowShed/Normal/matterial"
+    },
+    {
+        "name":"In the corner of the storage, just after the burned man",
+        "original_item": "Antique Coin",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/CowShed/Normal/Coin",
+        "item_position":[58.58,3.57,16.43]
+    },
+    {
+        "name":"In the Suitcase",
+        "original_item": "D-Series Head",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm0380_MedicineMaterialB_DetailSearchItem",
+        "folder_path": "Chapter/Chapter3/c03_Lucasarea/c03_LeftArea1F/c03_LeftArea1FMonitorroom/c03_LeftArea1FMonitorroom_sm"
+    },
+    {
+        "name":"After the monitoring room, on the right",
+        "original_item": "Shotgun Ammo",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object": "wp1031_ShotgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/BoatShed/Normal/Item"
+    },
+    {
+        "name":"After the monitoring room, on the right, on the white thing",
+        "original_item": "Handgun Ammo",
+        "region": "Testing Area",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1011_HandgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/BoatShed/Normal/Item"
+    },
+    {
+        "name":"In the little left cabanon, on the shelf",
+        "original_item": "Chem Fluid",
+        "region": "Boat House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/BoatShed/Normal/Item"
+    },
+    {
+        "name":"On the left of the crank lever hole",
+        "original_item": "44 Mag Ammo",
+        "region": "Boat House",
+        "condition": {},
+        "parent_object":"wp1141_MagnumBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/BoatShed/Normal/Item",
+        "item_position":[79.31,-2.86,83.83]
+    },
+    {
+        "name":"On the box on the right",
+        "original_item": "Handgun Ammo",
+        "region": "Boat House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/BoatShed/Normal/Box",
+        "item_position":[82.41,-2.89,87.23]
+    },
+    {
+        "name":"In the save spot, on the white chair",
+        "original_item": "Herb",
+        "region": "Boat House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/BoatShed/Normal/Item"
+    },
+    {
+        "name":"On the left of the stairs, in the save spot",
+        "original_item": "Herb",
+        "region": "Boat House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1031_ShotgunBullet_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/BoatShed/Normal/Item"
+    },
+    {
+        "name":"On the table on the left of the ItemBox (1)",
+        "original_item": "Flame Rounds",
+        "region": "Boat House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/BoatShed/Normal/Item",
+        "item_position":[110.75,-2.56,76.21]
+    },
+    {
+        "name":"On the table on the left of the ItemBox (2)",
+        "original_item": "Flame Rounds",
+        "region": "Boat House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/BoatShed/Normal/Item",
+        "item_position":[110.84,-2.56,76.16]
+    },
+    {
+        "name":"On the table on the left of the ItemBox (3)",
+        "original_item": "Flame Rounds",
+        "region": "Boat House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/BoatShed/Normal/Item",
+        "item_position":[110.84,-2.58,76.28]
+    },
+    {
+        "name":"Left of the Savespot",
+        "original_item": "Psychostimulants",
+        "region": "Boat House",
+        "condition": {},
+        "item_object": "sm2179_Psychostimulant01A_InteractDetailSearch",
+        "parent_object":"sm2179_Psychostimulant01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/BoatShed/Normal/Item",
+        "item_position":[112.59,-2.61,79.03]
+    },
+    {
+        "name":"On the shelf, on the left",
+        "original_item": "Strong Chem Fluid",
+        "region": "Boat House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm2037_ChemicalM01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/BoatShed/Normal/Item"
+    },
+    {
+        "name":"On the shelf, on the middle",
+        "original_item": "Separating Agent",
+        "region": "Boat House",
+        "condition": {},
+        "item_object": "sm2038_ChemicalL01A_InteractDetailSearch",
+        "parent_object":"sm2038_ChemicalL01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/BoatShed/Normal/Item"
+    },
+    {
+        "name":"On the shelf, on the right",
+        "original_item": "Strong Chem Fluid",
+        "region": "Boat House",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/BoatShed/Normal/Item"
+    },
+    {
+        "name":"On the right wooden box",
+        "original_item": "Gunpowder",
+        "region": "Boat House",
+        "condition": {},
+        "item_object": "sm2183_Gunpowder01A_InteractDetailSearch",
+        "parent_object":"sm2183_Gunpowder01A_Get",
+        "folder_path": "Chapter/Chapter3/ItemSet_c03/BoatShed/Normal/Item"
+    },
+    {
+        "name":"In the crawl section, on the ground in a dead-end",
+        "original_item": "Antique Coin",
+        "region": "Office (1S)",
+        "condition": {},
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipBF/Normal/Coin",
+        "item_position": [70.29,13.25,19.18]
+    },
+     {
+        "name":"In the water in the middle of the room, near the ladder",
+        "original_item": "Antique Coin",
+        "region": "Flooded Room",
+        "condition": {},
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship1F/Normal/Coin",
+        "item_position": [80.0,16.16,23.76]
+    },
+    {
+        "name":"Inside the desk drawer that the dead body has its hand on",
+        "original_item": "MPM Handgun",
+        "region": "Maintenance Room",
+        "condition": {},
+        "item_object": "InteractWeapon",
+        "parent_object":"wp1240_MiaHandgun_Get",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship1F/c04_Ship1FOffice/c04_Ship1FOffice_sm",
+        "randomized":0
+    },
+    {
+        "name":"On the table near the south west door",
+        "original_item": "Psychostimulants",
+        "region": "Storage (1F)",
+        "condition": {},
+        "item_object": "sm2179_Psychostimulant01A_InteractDetailSearch",
+        "parent_object":"sm2179_Psychostimulant01A_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship1F/Normal/Item"
+    },
+
+    {
+        "name":"In the fuse box on the southern wall",
+        "original_item": "General Purpose Fuse",
+        "region": "Laundry Room (1F)",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm0246_Fuse01A_DetailSearchItem2",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship1F/c04_Ship1FLaundry/c04_Ship1FLaundry_sm",
+        "randomized":0
+    },
+    {
+        "name":"Inside the top washing machine in the south west corner",
+        "original_item": "Machine Gun Ammo",
+        "region": "Laundry Room (1F)",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1161_MachineGunBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship1F/Normal/Item"
+    },
+    {
+        "name":"Inside the upright trash container in the north west corner of the room",
+        "original_item": "Chem Fluid",
+        "region": "Laundry Room (1F)",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship1F/c04_Ship1FLaundry/c04_Ship1FLaundry_sm"
+    },
+    {
+        "name":"Inside the green cabinet",
+        "original_item": "Herb",
+        "region": "Stockroom",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship1F/c04_Ship1FWarehouseB/c04_Ship1FWarehouseB_sm"
+    },
+    {
+        "name":"On the desk next to the TV",
+        "original_item": "Herb",
+        "region": "Security",
+        "condition": {},
+        "item_object": "sm1889_MiaVideotape01A_InteractDetailSearch",
+        "parent_object":"sm1889_MiaVideotape01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship3F/Common/KeyItem"
+    },
+    {
+        "name":"Inside the metal cabinet in the north west corner",
+        "original_item": "Chem Fluid",
+        "region": "Elevator Corridor (3F)",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship3F/c04_Ship3FCorridor03/c04_Ship3FCorridor03_sm"
+    },
+    {
+        "name":"Inside the locked orange toolbox on the bench",
+        "original_item": "Antique Coin",
+        "region": "Control Room",
+        "condition": {"items":["Lockpick (Mia)"]},
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "parent_object":"sm2164_Coin01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship3F/Normal/Box"
+    },
+    {
+        "name":"On the desks on the north side of the room",
+        "original_item": "Herb",
+        "region": "Control Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship3F/Normal/Item"
+    },
+    {
+        "name":"Inside the locker in the north west corner of the room",
+        "original_item": "Chem Fluid",
+        "region": "Control Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship3F/c04_Ship3FElectricDistributionRoom/c04_Ship3FElectricDistributionRoom_sm"
+    },
+    {
+        "name":"On the bench",
+        "original_item": "Machine Gun Ammo",
+        "region": "Control Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1161_MachineGunBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship3F/Normal/Item"
+    },
+    {
+        "name":"Inside the desk draw on the west side of the room",
+        "original_item": "Gunpowder",
+        "region": "Control Room",
+        "condition": {},
+        "item_object": "sm2183_Gunpowder01A_InteractDetailSearch",
+        "parent_object":"sm2183_Gunpowder01A_Get",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship3F/c04_Ship3FElectricDistributionRoom/c04_Ship3FElectricDistributionRoom_sm"
+    },
+    {
+        "name":"On the console on the east side of the room",
+        "original_item": "Remote Bomb",
+        "region": "Bridge",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1270_Liquidbomb_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship4F/Normal/Weapon"
+    },
+    {
+        "name":"Inside the left-hand filing cabinet on the west side of the room",
+        "original_item": "Gunpowder",
+        "region": "Bridge",
+        "condition": {},
+        "item_object": "sm2183_Gunpowder01A_InteractDetailSearch",
+        "parent_object":"sm2183_Gunpowder01A_Get",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship4F/c04_Ship4FBridge/c04_Ship4FBridge_sm"
+    },
+    {
+        "name":"Inside the locker opposite the elevator",
+        "original_item": "Herb",
+        "region": "Elevator Corridor (3F)",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship4F/c04_Ship4FCorridorC/c04_Ship4FCorridorC_sm"
+    },
+     {
+        "name":"On the desk",
+        "original_item": "Lug Wrench",
+        "region": "Captain's Cabin",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm2377_WheelWrench01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship4F/Common/KeyItem",
+		 "randomized":0
+    },
+    {
+        "name":"In the upper side of the locker in the south east corner of the room",
+        "original_item": "P19 Machine Gun",
+        "region": "Captain's Cabin",
+        "condition": {"items":["Captain's Cabin Locker Key"]},
+        "item_object": "InteractWeapon",
+        "parent_object":"wp1160_MachineGun_Get",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship4F/c04_Ship4FCabinA/c04_Ship4FCabinA_smx"
+    },
+     {
+        "name":"In the lower side of the locker in the south east corner of the room",
+        "original_item": "Remote Bomb",
+        "region": "Captain's Cabin",
+        "condition": {"items":["Captain's Cabin Locker Key"]},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1270_Liquidbomb_Get",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship4F/c04_Ship4FCabinA/c04_Ship4FCabinA_sm"
+    },
+     {
+        "name":"Embedded into the upside-down table opposite the elevator",
+        "original_item": "Survival Knife",
+        "region": "Main Corridor",
+        "condition": {},
+        "item_object": "InteractWeapon",
+        "parent_object":"wp1360_MiaKnife_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship2F/Normal/Weapon"
+    },
+     {
+        "name":"In the small bedside cabinet next to the bed",
+        "original_item": "Handgun Ammo",
+        "region": "Guest Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1011_HandgunBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship2F/Normal/Item"
+    },
+     {
+        "name":"On the floor at the foot of the bed",
+        "original_item": "Corrosive",
+        "region": "Guest Room",
+        "condition": {},
+        "item_object": "sm2186_Solution01A_InteractDetailSearch",
+        "parent_object":"sm2186_Solution01A_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship2F/Common/KeyItem"
+    },
+     {
+        "name":"Inside the wardrobe on the northern wall",
+        "original_item": "Gunpowder",
+        "region": "Break Room",
+        "condition": {},
+        "item_object": "sm2183_Gunpowder01A_InteractDetailSearch",
+        "parent_object":"sm2183_Gunpowder01A_Get",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship2F/c04_Ship2FTeaRoom/c04_Ship2FTeaRoom_sm"
+    },
+     {
+        "name":"On one of the sofas",
+        "original_item": "Herb",
+        "region": "Lounge",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship2F/Normal/Item"
+    },
+     {
+        "name":"Inside the safe Left Corrosive",
+        "original_item": "Machine Gun Ammo",
+        "region": "Lounge",
+        "condition": {},
+        "item_object": "sm2186_Solution01A_InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship2F/c04_Ship2FReceptionRoom/c04_Ship2FReceptionRoom_sm",
+        "item_position":[79.75,26.08,19.82]
+    },
+    {
+        "name":"Inside the safe Middle Corrosive",
+        "original_item": "Machine Gun Ammo",
+        "region": "Lounge",
+        "condition": {},
+        "item_object": "sm2186_Solution01A_InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship2F/c04_Ship2FReceptionRoom/c04_Ship2FReceptionRoom_sm",
+        "item_position":[79.91,26.08,19.82]
+    },
+    {
+        "name":"Inside the safe Right Corrosive",
+        "original_item": "Machine Gun Ammo",
+        "region": "Lounge",
+        "condition": {},
+        "item_object": "sm2186_Solution01A_InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship2F/c04_Ship2FReceptionRoom/c04_Ship2FReceptionRoom_sm",
+        "item_position":[80.08,26.08,19.82]
+
+    },
+     {
+        "name":"On the cooking hobs on the east side of the room",
+        "original_item": "Machine Gun Ammo",
+        "region": "Kitchen (2F)",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1161_MachineGunBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship2F/Normal/Item"
+    },
+    {
+        "name":"Underneath one of the bunks on the west side of the room",
+        "original_item": "Handgun Ammo",
+        "region": "Bunk Room (1F)",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1011_HandgunBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship1F/Normal/Item"
+    },
+     {
+        "name":"In the north half of the room Inside the microwave in the north west corner of the room",
+        "original_item": "Chem Fluid",
+        "region": "Bunk Room (2F)",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship2F/c04_Ship2FCabinA/c04_Ship2FCabinA_sm"
+    },
+     {
+        "name":"In the north half of the room Inside the desk drawer.",
+        "original_item": "Gunpowder",
+        "region": "Bunk Room (2F)",
+        "condition": {},
+        "item_object": "sm2183_Gunpowder01A_InteractDetailSearch",
+        "parent_object":"sm2183_Gunpowder01A_Get",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship2F/c04_Ship2FCabinA/c04_Ship2FCabinA_sm"
+    },
+     {
+        "name":"In the south half of the room Inside the small white cabinet between the two southern bunks",
+        "original_item": "Strong Chem Fluid",
+        "region": "Bunk Room (2F)",
+        "condition": {"items":["Corrosive"]},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm2037_ChemicalM01A_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship2F/Normal/Item"
+    },
+     {
+        "name":"In the south half of the room On the desk next to the collapsed bunk",
+        "original_item": "Captain's Cabin Locker Key",
+        "region": "Bunk Room (2F)",
+        "condition": {"items":["Corrosive"]},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm9252_CabinKey01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship2F/Common/KeyItem"
+    },
+     {
+        "name":"In the south half of the room On the desk next to the collapsed bunk (Remote Bomb)",
+        "original_item": "Remote Bomb",
+        "region": "Bunk Room (2F)",
+         "condition": {"items":["Corrosive"]},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship2F/Normal/Weapon",
+        "item_position":[55.08,26.35,20.52]
+    },
+     {
+        "name":"In the south half of the room On the collapsed bunk",
+        "original_item": "Remote Bomb",
+        "region": "Bunk Room (2F)",
+         "condition": {"items":["Corrosive"]},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship2F/Normal/Weapon",
+        "item_position":[57.83,26.42,21.38]
+    },
+     {
+        "name":"Inside the medicine cabinet on the right on the southern wall",
+        "original_item": "Chem Fluid",
+        "region": "Sick Bay",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship3F/Normal/Item"
+    },
+     {
+        "name":"Inside the medicine cabinet on the left on the southern wall",
+        "original_item": "Strong Chem Fluid",
+        "region": "Sick Bay",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm2037_ChemicalM01A_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship3F/Normal/Item"
+    },
+     {
+        "name":"Inside the medicine cabinet in the north east corner",
+        "original_item": "Machine Gun Ammo",
+        "region": "Sick Bay",
+        "condition": {},
+        "item_object": "sm2186_Solution01A_InteractDetailSearch",
+        "parent_object":"sm2186_Solution01A_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship3F/Common/KeyItem"
+    },
+     {
+        "name":"Attached to the medical apparatus in the north west corner of the room",
+        "original_item": "Power Cable",
+        "region": "Sick Bay",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm2383_ElevatorCode01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_Ship3F/c04_Ship3FInfirmary/c04_Ship3FInfirmary_sm"
+    },
+     {
+        "name":"On the floor at the east end of the corridor",
+        "original_item": "Remote Bomb",
+        "region": "Small Corridor",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1270_Liquidbomb_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship3F/Normal/Weapon"
+    },
+     {
+        "name":"On the stairs",
+        "original_item": "Remote Bomb",
+        "region": "Side Stairs",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship4F/Normal/Weapon",
+        "item_position":[85.73,32.4,24.15]
+    },
+     {
+        "name":"On the floor in the south west corner of the platformIn the center of the room",
+        "original_item": "Remote Bomb",
+        "region": "Shaft",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship3F/Normal/Weapon",
+        "item_position":[61.04,29.5,28.26]
+    },
+     {
+        "name":"On the floor in the south west corner of the platform In the corner of the room",
+        "original_item": "Remote Bomb",
+        "region": "Shaft",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship3F/Normal/Weapon",
+        "item_position":[62.05,29.44,27.68]
+    },
+     {
+        "name":"Inside the metal box on the floor next to the railing",
+        "original_item": "Lockpick (Mia)",
+        "region": "Shaft",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm1796_KeyPick01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/Ship3F/Normal/Box"
+    },
+    
+     {
+        "name":"On the gauge control on the eastern wall near the entrance",
+        "original_item": "Machine Gun Ammo",
+        "region": "Workers Access Passage 1",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1161_MachineGunBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipBF/Normal/Item"
+    },
+     {
+        "name":"Inside the stack of trays in the western section of the passage",
+        "original_item": "Remote Bomb",
+        "region": "Workers Access Passage 1",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1270_Liquidbomb_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipBF/Normal/Weapon"
+    },
+     {
+        "name":"Inside the green cabinet in the western section of the passage",
+        "original_item": "Chem Fluid",
+        "region": "Workers Access Passage 1",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1011_HandgunBullet_Get",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_ShipB2/c04_ShipB2Corridor01/c04_ShipB2Corridor01_sm"
+    },
+     {
+        "name":"On the lower section of the shelves in the south east corner of the room",
+        "original_item": "Remote Bomb",
+        "region": "Store Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipBF/Normal/Weapon",
+        "item_position":[105.37,8.66,1.42]
+
+    },
+     {
+        "name":"Inside the green cabinet on the north side of the room",
+        "original_item": "First Aid Med",
+        "region": "Store Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1011_HandgunBullet_Get",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_ShipB2/c04_ShipB2Storage01/c04_ShipB2Storage01_sm"
+
+    },
+    
+     {
+        "name":"On the shelves on the west side of the room",
+        "original_item": "Machine Gun Ammo",
+        "region": "Store Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1161_MachineGunBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipBF/Normal/Item"
+    },
+     {
+        "name":"On the ventilation pipe in the north west corner of the room",
+        "original_item": "Remote Bomb",
+        "region": "No. 1 Engine Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1270_Liquidbomb_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipBF/Normal/Weapon"
+    },
+    {
+        "name":"On top of the large pipe in the west section of the room",
+        "original_item": "Machine Gun Ammo",
+        "region": "No. 1 Engine Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1161_MachineGunBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipBF/Normal/Item"
+    },
+    {
+        "name":"Inside the wall panel in the north west corner of the passage ",
+        "original_item": "Antique Coin",
+        "region": "Workers Access Passage 2",
+        "condition": {"items":["Corrosive"]},
+        "item_object": "sm2164_Coin01A_InteractDetailSearch",
+        "parent_object":"sm2164_Coin01A_DetailSearchItem",
+        "folder_path": "Chapter/Chapter4/c04_Ship/c04_ShipB2/c04_ShipB2Corridor03/c04_ShipB2Corridor03_sm"
+    },
+    {
+        "name":"Inside the wall panel On the left",
+        "original_item": "Remote Bomb",
+        "region": "Cargo Bay",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipBF/Common/Weapon",
+        "item_position":[67.77,9.03,12.63]
+    },
+    {
+        "name":"Inside the wall panel On the right",
+        "original_item": "Remote Bomb",
+        "region": "Cargo Bay",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipBF/Common/Weapon",
+        "item_position":[67.48,9.11,12.79]
+    },
+    {
+        "name":"On the south west bank of the swamp, near the fence",
+        "original_item": "Flame Rounds",
+        "region": "Swamp",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1111_FlameBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipOutside/Normal/Item"
+    },
+    {
+        "name":"On the shelves near the ladder",
+        "original_item": "Enhanced Handgun Ammo",
+        "region": "Mine Office",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1013_HandgunBulletStrong_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipOutside/Normal/Item"
+    },
+    {
+        "name":"On the small shelving unit with the fan in the middle corridor section of the cabin",
+        "original_item": "Psychostimulants",
+        "region": "Mine Office",
+        "condition": {},
+        "item_object": "sm2179_Psychostimulant01A_InteractDetailSearch",
+        "parent_object":"sm2179_Psychostimulant01A_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipOutside/Normal/Item"
+    },
+    {
+        "name":"Underneath the bench in the south west section of the cabin",
+        "original_item": "Machine Gun Ammo",
+        "region": "Mine Office",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1161_MachineGunBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipOutside/Normal/Item"
+    },
+    {
+        "name":"On the ledge of the wall of the Mine Office, next to the door",
+        "original_item": "Burner Fuel",
+        "region": "Mine Entrance Path",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1001_GasCan_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipOutside/Normal/Item"
+    },
+    {
+        "name":"On a ledge of the wall of the Mine Office in the north east corner",
+        "original_item": "44 Mag Ammo",
+        "region": "Mine Entrance Path",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1141_MagnumBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipOutside/Normal/Item"
+    },
+    {
+        "name":"On the mine cart near the Mine Office",
+        "original_item": "Chem Fluid",
+        "region": "Mine Entrance Path",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipOutside/Normal/Item"
+    },
+    {
+        "name":"On the mining machinery next to the mine cart near the Mine Office",
+        "original_item": "Strong Chem Fluid",
+        "region": "Mine Entrance Path",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipOutside/Normal/Item",
+        "item_position":[35.19,0.85,-50.68]
+    },
+    {
+        "name":"On the barrels next to the Elevator",
+        "original_item": "Strong Chem Fluid",
+        "region": "Mine Entrance Path",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipOutside/Normal/Item",
+        "item_position":[47.57,2.26,-79.42]
+    },
+    {
+        "name":"Inside the metal box on the digger on the west side of the clearing",
+        "original_item": "Herb",
+        "region": "Mine Entrance Path",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipOutside/Normal/Item"
+    },
+    {
+        "name":"On the upside-down digger bucket near the Elevator",
+        "original_item": "Chem Fluid",
+        "region": "Mine Entrance Path",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/ShipOutside/Normal/Item",
+        "item_position":[47.77,1.42,-71.02]
+    },
+    
+    {
+        "name":"Inside the partially-buried barrel in the eastern section of the tunnel",
+        "original_item": "44 Mag Ammo",
+        "region": "Crossroads",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1141_MagnumBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB1F/Normal/Item"
+    },
+    {
+        "name":"On the ground of the southern section of the tunnel On the left",
+        "original_item": "Remote Bomb",
+        "region": "Crossroads",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "x",
+        "item_position":[-8.73,-41.6,-141.88]
+    },
+    {
+        "name":"On the ground of the southern section of the tunnel On the right",
+        "original_item": "Remote Bomb",
+        "region": "Crossroads",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB1F/Normal/Item",
+        "item_position":[-8.6,-41.66,-142.41]
+
+    },
+    {
+        "name":"Behind the eastern support structure on the lower level",
+        "original_item": "Neuro Rounds",
+        "region": "North Cavern",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1112_AcidBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB1F/Normal/Item"
+    },
+    
+    {
+        "name":"On the workbench on the north side of the room On the left",
+        "original_item": "Herb",
+        "region": "Cultivation Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB1F/Normal/Item",
+        "item_position": [-19.63,-40.46,-164.97]
+    },
+    {
+        "name":"On the workbench on the north side of the room On the right",
+        "original_item": "Herb",
+        "region": "Cultivation Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB1F/Normal/Item",
+        "item_position": [-19.94,-40.41,-164.82]
+    },
+    {
+        "name":"On the floor next to the bathtubs",
+        "original_item": "Steroids",
+        "region": "Cultivation Room",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm1927_Stimulant_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB1F/Common/KeyItem"
+    },
+    {
+        "name":"On the shelves on the east side of the room On the left",
+        "original_item": "Flame Rounds",
+        "region": "Office (B3)",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB1F/Normal/Item",
+        "item_position": [-25.13,-40.23,-183.9]
+    },
+    {
+        "name":"On the shelves on the east side of the room On the right",
+        "original_item": "Flame Rounds",
+        "region": "Office (B3)",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB1F/Normal/Item",
+        "item_position": [-25.15,-40.19,-183.96]
+    },
+    {
+        "name":"On the barrels next to the door from the Office",
+        "original_item": "Enhanced Handgun Ammo",
+        "region": "South Cavern",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1013_HandgunBulletStrong_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB1F/Normal/Item"
+    },
+    {
+        "name":"Behind the curtain at the end of the upper walkway on the north side of the cavern",
+        "original_item": "44 Mag Ammo",
+        "region": "South Cavern",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1141_MagnumBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB1F/Normal/Item"
+    },
+    {
+        "name":"On the ground in the south west corner of the cavern",
+        "original_item": "Remote Bomb",
+        "region": "South Cavern",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1270_Liquidbomb_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB1F/Normal/Item"
+    },
+    {
+        "name":"On the large container in the south west corner of the cavern",
+        "original_item": "Chem Fluid",
+        "region": "South Cavern",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm2036_ChemicalS01A_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB1F/Normal/Item"
+    },
+    {
+        "name":"On a rock in the north west area of the cavern",
+        "original_item": "44 Mag Ammo",
+        "region": "Flooded Cavern",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1141_MagnumBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB2F/Normal/Item"
+    },
+    {
+        "name":"In the upturned mine cart on the east side of the cavern",
+        "original_item": "Neuro Rounds",
+        "region": "Flooded Cavern",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1112_AcidBullet_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB2F/Normal/Item"
+    },
+    {
+        "name":"Inside the north west offshoot of the lower level",
+        "original_item": "Herb",
+        "region": "Spiralling Cavern",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"sm1800_Herb00A_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB2F/Normal/Item"
+    },
+   
+    {
+        "name":"On the floor of the small north east offshoot of the B1 level",
+        "original_item": "Remote Bomb",
+        "region": "Spiralling Cavern",
+        "condition": {},
+        "item_object": "InteractDetailSearch",
+        "parent_object":"wp1270_Liquidbomb_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB2F/Normal/Item"
+    },
+    
+    {
+        "name":"On a rock in the south east corner of the cavern",
+        "original_item": "First Aid Med",
+        "region": "Abandoned Mine",
+        "condition": {},
+        "item_object": "sm1852_AntisepticSolutionMedium_InteractDetailSearch",
+        "parent_object":"sm1852_AntisepticSolutionMedium_Get",
+        "folder_path": "Chapter/Chapter4/ItemSet_c04/SaltDomeB2F/Normal/Item"
+    },
+      {
+        "name":"Victory",
+        "original_item": "Victory",
+        "region": "Exit Passage",
+        "condition": {},
+        "item_object": "InteractWeapon",
+        "parent_object":"wp1340_ChrisHandgun_Get_Event",
+        "folder_path": "Chapter/Chapter4/Event_c04/Event_c04_3/evProps",
+        "victory":1
+    }
+]

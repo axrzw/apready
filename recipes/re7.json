@@ -13,11 +13,14 @@
   ],
   "apworld": [
     {
-      "type": "github_release",
-      "repo": "ElGrenier/RE7_AP_World",
-      "asset": "residentevil7biohazard.apworld",
+      "type": "github_file",
+      "repo": "axrzw/apready",
+      "branch": "main",
+      "path": "ports/re7/release/residentevil7biohazard-0.5.0-mrap1.apworld",
       "to": "{custom_worlds}",
-      "label": "RE7 apworld"
+      "rename": "residentevil7biohazard.apworld",
+      "check": "{custom_worlds}/residentevil7biohazard.apworld",
+      "label": "RE7 apworld (0.5.0 + إصلاح المفتاح والمواقع)"
     }
   ],
   "install": [
@@ -42,7 +45,26 @@
       "extract": true,
       "strip_top_folder": true,
       "to": "{game_dir}",
-      "label": "RE7 AP client"
+      "label": "RE7 AP client",
+      "tag": "0.5.0"
+    },
+    {
+      "type": "github_file",
+      "repo": "axrzw/apready",
+      "branch": "main",
+      "path": "ports/re7/release/client/items.json",
+      "to": "{game_dir}/reframework/data/ArchipelagoRE7",
+      "always": true,
+      "label": "RE7 client items.json (إصلاح)"
+    },
+    {
+      "type": "github_file",
+      "repo": "axrzw/apready",
+      "branch": "main",
+      "path": "ports/re7/release/client/locations.json",
+      "to": "{game_dir}/reframework/data/ArchipelagoRE7",
+      "always": true,
+      "label": "RE7 client locations.json (إصلاح)"
     }
   ],
   "connect": [

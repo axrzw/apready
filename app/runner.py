@@ -543,7 +543,7 @@ def run_step(step: dict, ctx: dict, settings: dict, recipe: dict, task: Task):
         branch = s.get("branch", "main")
         url = f"https://raw.githubusercontent.com/{s['repo']}/{branch}/{s['path']}"
         check = Path(s["check"]) if s.get("check") else None
-        if settings["installed"].get(key) == url and (check is None or check.exists()):
+        if settings["installed"].get(key) == url and (check is None or check.exists()) and not s.get("always"):
             task.say(f"✔ {s.get('label', s['path'])}")
             return
         dest = tools_dir() / "_downloads" / (s["repo"].replace("/", "_") + "_" + Path(s["path"]).name)
