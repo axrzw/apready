@@ -18,7 +18,7 @@
       "asset": "eldenring.apworld",
       "to": "{custom_worlds}",
       "label": "Elden Ring apworld",
-      "tag": "eldenring-ap-0.1.4"
+      "tag": "eldenring-ap-0.2.0"
     }
   ],
   "install": [
@@ -30,7 +30,7 @@
       "to": "{tools}/er",
       "check": "{tools}/er/randomizer/EldenRingArchipelagoRandomizer.exe",
       "label": "Elden Ring Archipelago Randomizer",
-      "tag": "eldenring-ap-0.1.4"
+      "tag": "eldenring-ap-0.2.0"
     }
   ],
   "connect": [],

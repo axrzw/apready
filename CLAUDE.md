@@ -243,7 +243,7 @@ Notes kept from the review:
 - Sekiro: apworld from yenix4/ArchipelagoSekiro, client `randomizerAP_windows_*.zip`
   extracted into the game folder. Game 1.06 + offline. Its `death_link` is a Choice with
   `alias_true` = full_death, so `true` works.
-- Elden Ring: thefifthmatt/SoulsRandomizers, pinned tag eldenring-ap-0.1.4 (the repo also releases other
+- Elden Ring: thefifthmatt/SoulsRandomizers, pinned tag eldenring-ap-0.2.0 (Dec 2026: was 0.1.4; every recipe option/choice generates on 0.2.0, same `randomizer/EldenRingArchipelagoRandomizer.exe` path, now self-contained with me3; hand-made YAMLs: `dlc_start` became true/false) (the repo also releases other
   randomizers; a pin keeps host and players on one version and works on old exes), game "EldenRing"
   (the Nexus 10334 mod by 4laric is a different implementation and its GitHub repo is private).
   `death_link_amnesty` and `boss_scaling_percent` exist but are marked "unsupported, till after first
