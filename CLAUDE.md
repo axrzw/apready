@@ -457,7 +457,9 @@ See ADDING_GAMES.md. For a game with NO Archipelago support yet, the project ski
 Recipe page fields: `library_hidden` (off the main list, still found by search; owner, Dec 2026: A Short Hike, A Hat in
 Time, Brotato, Bomb Rush Cyberfunk, Heretic, Muck, Noita, Muse Dash, Valheim, TUNIC, Timespinner, The Witness; keep them
 out of PACKS too), `length` short|medium|long, `genres` [action horror puzzle chill coop], `beginner`, `dl_fit` 1-3
-+ `dl_fit_ar`, `tips_ar`, `art_appid`, `stores` + `exe`. Copy the closest recipe, fill in the fields, run `pytest`, and test it.
++ `dl_fit_ar`, `tips_ar`, `art_appid`, `art_tile` / `art_hero` (exact image URLs, tall / wide: newer Steam games keep
+their art under hashed paths, find them with IStoreBrowseService/GetItems include_assets; Minecraft and osu! use their
+official sites; the page only loads hosts in ART_HOSTS), `stores` + `exe`. Copy the closest recipe, fill in the fields, run `pytest`, and test it.
 
 ## Commands
 - Run: `python -m app`

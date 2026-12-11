@@ -4,6 +4,7 @@
   "name_ar": "ماين كرافت",
   "game": "Minecraft",
   "steam_appid": null,
+  "art_hero": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/Hero-Image_Vanilla_Standard_1200x675.jpg",
   "verified": false,
   "notes_ar": "ماين كرافت جافا (مو بيدروك). المود يشتغل على سيرفر صغير في جهازك (Minecraft Client يجهزه لحاله: Java و NeoForge)، وأنت تدخله من ماين كرافت العادي. واحد بس يختار ماين كرافت في الروم لكل عالم، والباقين يدخلون نفس السيرفر.",
   "sources": [

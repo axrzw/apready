@@ -4,6 +4,8 @@
   "name_ar": "Heretic",
   "game": "Heretic",
   "steam_appid": 3286930,
+  "art_tile": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3286930/dbdad6a66e6a076d138b9ce8bd81dbdf159bccb2/library_capsule.jpg",
+  "art_hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3286930/762080956d5a141052c62596749da3f0991180b5/library_hero.jpg",
   "verified": false,
   "notes_ar": "رسمية في Archipelago. تنلعب بنسخة APDOOM (Crispy Doom معدّلة) وملف اللعبة الأصلي HERETIC.WAD من ستيم. البرنامج ينزّلها وينسخ الملف ويشغّلها متصلة بالروم لحالها. تجي مع Heretic + Hexen في ستيم.",
   "sources": [

@@ -4,6 +4,8 @@
   "name_ar": "ريزدنت إيفل 9 (ريكوييم)",
   "game": "Resident Evil Requiem",
   "steam_appid": 3764200,
+  "art_tile": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ed3b2cae7d15f598f41006f5f1e605ec5517b5e4/library_capsule.jpg",
+  "art_hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/90d7401b621e98bd61b2f66616ffafcb58d75fd7/library_hero.jpg",
   "verified": false,
   "notes_ar": "ألفا. يجي مع لانشر يركّب REFramework والكلاينت مرة وحدة (لو طلب الويندوز تنزيل .NET وافق). البرنامج يكتب الاتصال داخل اللعبة. لازم تلعب بنفس الصعوبة اللي اخترتها هنا.",
   "sources": [
