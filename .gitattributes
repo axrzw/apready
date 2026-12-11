@@ -1,0 +1,13 @@
+# Own ports: release tests compare the shipped files byte for byte with the source, so the source must be LF on
+# Windows checkouts too (build-exe runs pytest on windows-latest; autocrlf made those tests fail since Dec 10).
+ports/**/*.py text eol=lf
+ports/**/*.lua text eol=lf
+ports/**/*.json text eol=lf
+ports/**/*.txt text eol=lf
+ports/**/*.toml text eol=lf
+ports/**/*.cpp text eol=lf
+ports/**/*.hpp text eol=lf
+ports/**/*.h text eol=lf
+ports/**/*.md text eol=lf
+ports/**/*.yaml text eol=lf
+ports/**/LICENSE text eol=lf
