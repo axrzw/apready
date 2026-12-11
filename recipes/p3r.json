@@ -6,7 +6,7 @@
   "steam_appid": 2161700,
   "verified": false,
   "art_appid": 2161700,
-  "notes_ar": "تجريبي، من صنعنا (ما فيه دعم Archipelago ثاني للعبة). النسخة الأولى: تشيكات طوابق Tartarus وحراس نهاية كل بلوك، والطوابق فوق بلوك مقفول ما تنحسب لين يوصلك Pass البلوك. الفلوس والعلاج والفخ تنعطى داخل اللعبة. الـ Full Moon والـ Social Links تجي في نسخة جاية.",
+  "notes_ar": "تجريبي، من صنعنا (ما فيه دعم Archipelago ثاني للعبة). النسخة الأولى: تشيكات طوابق Tartarus وحراس نهاية كل بلوك، والطوابق فوق بلوك مقفول ما تنحسب لين يوصلك Pass البلوك. الفلوس والعلاج تنعطى داخل اللعبة، ومعها 9 أفخاخ (فلوس، حالات Fear/Poison/Panic/Charm، سحب HP وSP، وعضو يطلع من الفريق). الـ Full Moon والـ Social Links تجي في نسخة جاية.",
   "sources": [
     "https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v3.0.1",
     "https://github.com/axrzw/apready/tree/main/ports/persona3reload"
@@ -16,9 +16,10 @@
       "type": "github_file",
       "repo": "axrzw/apready",
       "branch": "main",
-      "path": "ports/persona3reload/release/p3r-0.1.0.apworld",
+      "path": "ports/persona3reload/release/p3r-0.2.0.apworld",
       "to": "{custom_worlds}",
-      "check": "{custom_worlds}/p3r.apworld", "rename": "p3r.apworld",
+      "check": "{custom_worlds}/p3r.apworld",
+      "rename": "p3r.apworld",
       "label": "p3r.apworld (العالم + الكلاينت)"
     }
   ],
@@ -60,7 +61,7 @@
       "type": "github_file",
       "repo": "axrzw/apready",
       "branch": "main",
-      "path": "ports/persona3reload/release/P3RAP-0.1.0.zip",
+      "path": "ports/persona3reload/release/P3RAP-0.2.0.zip",
       "extract": true,
       "to": "{game_dir}/P3R/Binaries/Win64/Mods",
       "check": "{game_dir}/P3R/Binaries/Win64/Mods/P3RAP/Scripts/main.lua",
@@ -145,6 +146,38 @@
       {
         "value": "Yen Loss Trap",
         "label_ar": "تخسر 10% من فلوسك"
+      },
+      {
+        "value": "Heavy Yen Loss Trap",
+        "label_ar": "تخسر 25% من فلوسك"
+      },
+      {
+        "value": "Fear Trap",
+        "label_ar": "الفريق كله خايف (Fear) في القتال الجاي"
+      },
+      {
+        "value": "Poison Trap",
+        "label_ar": "الفريق كله مسموم (Poison) في القتال الجاي"
+      },
+      {
+        "value": "Panic Trap",
+        "label_ar": "الفريق كله مرتبك (Panic) في القتال الجاي"
+      },
+      {
+        "value": "Charm Trap",
+        "label_ar": "الفريق كله مسحور (Charm) في القتال الجاي: يضربون بعض"
+      },
+      {
+        "value": "HP Drain Trap",
+        "label_ar": "الفريق يخسر 40% من الـ HP في القتال الجاي (ما يموتون منه)"
+      },
+      {
+        "value": "SP Drain Trap",
+        "label_ar": "الفريق يخسر نص الـ SP في القتال الجاي"
+      },
+      {
+        "value": "Missing Member Trap",
+        "label_ar": "واحد من الفريق يطلع 5 دقايق (داخل Tartarus)"
       }
     ]
   },
@@ -159,13 +192,14 @@
   "checks_count_ar": "يعتمد على الطابق اللي تختاره: لين 60 تقريباً 13 تشيك.",
   "avoid_ar": [
     "لا تسكّر نافذة Persona 3 Reload Client وأنت تلعب: بدونها ما تنرسل التشيكات.",
-    "الأغراض (الفلوس والعلاج) تنعطى في الحفظ اللي شغّال: لو رجعت لحفظ أقدم بعدها، تروح عليك.",
+    "الأغراض (الفلوس والعلاج والأفخاخ) تنعطى في الحفظ اللي شغّال: لو رجعت لحفظ أقدم بعدها، تروح عليك.",
     "الـ Death Link: لما تموت ينرسل للشباب، بس موتاتهم للحين ما تأثر عليك داخل اللعبة.",
     "لو اللعبة ما فتحت بعد التركيب، احذف dwmapi.dll من مجلد P3R\\P3R\\Binaries\\Win64 وقل لنا.",
     "لو ركّبت «المسجّل» (P3RAPRecon) قبل: احذف مجلده من Win64\\Mods، ما عاد نحتاجه ويثقّل اللعبة."
   ],
   "tips_ar": [
-    "Thebel (لين طابق 22) مفتوح من البداية، فابدأ فيه وانت تستنى الـ Pass."
+    "Thebel (لين طابق 22) مفتوح من البداية، فابدأ فيه وانت تستنى الـ Pass.",
+    "أفخاخ القتال تستنى لين يبدأ قتال، وفخ «العضو يطلع» يستنى لين تدخل Tartarus ويرجع العضو بعد 5 دقايق أو لما تطلع."
   ],
   "length": "long",
   "genres": [

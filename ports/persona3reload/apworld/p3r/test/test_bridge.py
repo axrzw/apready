@@ -51,6 +51,18 @@ class TestBridge(unittest.TestCase):
         for name in ACTIONS:
             self.assertIn(name, ITEM_NAMES.values())
 
+    def test_traps(self):
+        from ..data_tables import TRAPS, WORKING_TRAPS
+        old = {"Math Quiz Trap": 45, "Arrow Sequence Trap": 46, "Memory Trap": 47, "Reaction Trap": 48,
+               "Fatigue Trap": 49, "Fear Trap": 50, "Yen Loss Trap": 51}
+        table = item_table()
+        for name, offset in old.items():  # the 0.1.0 ids stay
+            self.assertEqual(table[name][0], offset, name)
+        mod_actions = {"money", "heal", "yenloss", "status", "hpdrain", "spdrain", "partyout"}  # main.lua ACTIONS
+        for name in WORKING_TRAPS:
+            self.assertIn(name, TRAPS)
+            self.assertIn(ACTIONS[name][0], mod_actions, name)
+
     def test_events(self):
         ev, n = new_events("gameover 1\nboss 2\n", 0)
         self.assertEqual((ev, n), ([["gameover", "1"], ["boss", "2"]], 2))

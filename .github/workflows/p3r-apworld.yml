@@ -51,3 +51,5 @@ jobs:
           sudo apt-get install -y -qq lua5.4 >/dev/null
           cp -r ports/persona3reload/mod/P3RAP /tmp/p3rap
           lua5.4 ports/persona3reload/mod/test_mod.lua /tmp/p3rap
+          rm -f /tmp/p3rap/ap_*.txt
+          lua5.4 ports/persona3reload/mod/test_traps.lua /tmp/p3rap
