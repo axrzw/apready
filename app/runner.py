@@ -543,7 +543,7 @@ def run_step(step: dict, ctx: dict, settings: dict, recipe: dict, task: Task):
         branch = s.get("branch", "main")
         url = f"https://raw.githubusercontent.com/{s['repo']}/{branch}/{s['path']}"
         check = Path(s["check"]) if s.get("check") else None
-        if settings["installed"].get(key) == url and (check is None or check.exists()):
+        if settings["installed"].get(key) == url and (check is None or check.exists()) and not s.get("always"):
             task.say(f"✔ {s.get('label', s['path'])}")
             return
         dest = tools_dir() / "_downloads" / (s["repo"].replace("/", "_") + "_" + Path(s["path"]).name)
@@ -552,7 +552,9 @@ def run_step(step: dict, ctx: dict, settings: dict, recipe: dict, task: Task):
             extract_zip(dest, Path(s["to"]), strip=s.get("strip_top_folder", False))
         else:
             Path(s["to"]).mkdir(parents=True, exist_ok=True)
-            shutil.copy2(dest, Path(s["to"]) / Path(s["path"]).name)  # the file's own name, not the download's
+            # rename: an apworld's file name is its module name in Archipelago, so "osu-1.3.2-mrap1.apworld" fails to
+            # import ("No module named worlds.osu-1") and the game is missing from the seed; install it as osu.apworld
+            shutil.copy2(dest, Path(s["to"]) / (s.get("rename") or Path(s["path"]).name))
         settings["installed"][key] = url
         save_settings(settings)
         task.say(f"✔ {s.get('label', s['path'])}")

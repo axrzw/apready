@@ -191,7 +191,7 @@ open_folder = folder to show instead of printing its path), `copy`, `write_file`
 Archipelago per save slot; a new YAML marks a new game, so Play enables a slot that has no game
 save and is not enabled yet, and later Plays only update address/port of that slot; never
 touches a played slot; sets {save_slot} for the launch hint), `thunderstore` (packages: ["Namespace-Name"]; installs them and every dependency
-from each package's manifest.json into the game the way r2modman does), `json_list_add` (path, items), `json_list_remove` (path, items), `github_file` (repo, path, branch, to, extract,
+from each package's manifest.json into the game the way r2modman does), `json_list_add` (path, items), `json_list_remove` (path, items), `github_file` (repo, path, branch, to, rename (installed file name; an apworld's name is its module name, so own ports with versioned release names install as `<module>.apworld`: before Dec 2026 p3r/gd/tboir/osu never loaded on a host, "No module named worlds.p3r-0"; test_apworld_names), extract,
 check: a raw file the author ships in the repo), `ini_set` (path, section, values, quote: true for
 MelonPreferences TOML, false for BepInEx .cfg), `open_url`, `steam_launch`, `run` (exe may be a glob,
 optional_args only added when the value isn't empty; an .msi runs through `msiexec /i`; `after_process` = exe name: start it in the background once
@@ -243,20 +243,23 @@ Notes kept from the review:
 - Sekiro: apworld from yenix4/ArchipelagoSekiro, client `randomizerAP_windows_*.zip`
   extracted into the game folder. Game 1.06 + offline. Its `death_link` is a Choice with
   `alias_true` = full_death, so `true` works.
-- Elden Ring: thefifthmatt/SoulsRandomizers, pinned tag eldenring-ap-0.1.4 (the repo also releases other
+- Elden Ring: thefifthmatt/SoulsRandomizers, pinned tag eldenring-ap-0.2.0 (Dec 2026: was 0.1.4; every recipe option/choice generates on 0.2.0, same `randomizer/EldenRingArchipelagoRandomizer.exe` path, now self-contained with me3; hand-made YAMLs: `dlc_start` became true/false) (the repo also releases other
   randomizers; a pin keeps host and players on one version and works on old exes), game "EldenRing"
   (the Nexus 10334 mod by 4laric is a different implementation and its GitHub repo is private).
   `death_link_amnesty` and `boss_scaling_percent` exist but are marked "unsupported, till after first
   release" in options.py (v0.1.4), so the recipe leaves them out. Per-seed steps happen in its own app.
   Add-ons are plain basic switches «عندي إضافة ...», off by default (owner's choice): enable_dlc
   (Shadow of the Erdtree) and enable_tp_dlc (Tarnished Edition / Tarnished Pack, 28 locations).
+- RE7 (Dec 2026): 0.5.0 world + client data have 15 locations in nonexistent regions and lose the Captain's Cabin
+  Locker Key (ElGrenier/RE7_AP_World#7). Until upstream releases #8/#5, the recipe installs `ports/re7` (fixed world as
+  residentevil7biohazard.apworld + the client's items.json/locations.json over the official 0.5.0 client, `always`). README there.
 - RE4R: the Wizard wants Separate Ways and Treasure Map: Expansion. Separate Ways stays required
   (other players' items use its model). Treasure Map only adds 36 treasure checks (location group
   "T.DLC" in the apworld); without it the app excludes them and the player presses "Patch Anyway".
 - Terraria + Calamity: the core apworld has `calamity` and Calamity goals (Rules.dsv flags them); the
   Seldom client supports CalamityMod (weakReferences). Workshop 2824688072 (CalamityMod) needs
   2824688266 (CalamityModMusic). The Seldom mod (Workshop 2.1) broke on Calamity 2.2.x (renamed items/NPC/config);
-  fixed in `ports/terraria-calamity` (MIT fork, 2.1.4 now; README there; its "not connected" message says why), built by CI `terraria-calamity.yml` and
+  fixed in `ports/terraria-calamity` (MIT fork, 2.2.2 now = Seldom `stable` 2.2 + upstream PR #25; 2.1.x was on `main` and needed slot_data `randomize_npcs` the core world never sends; README there; its "not connected" message says why), built by CI `terraria-calamity.yml` and
   installed into Mods/ only with Calamity on (tModLoader loads the newest version of a mod). Stardew's `mods` (SVE and ~25 more) is not added yet: those mods are
   on Nexus, so they'd need a manual download step.
 - Cuphead DLC: `use_dlc` (switch «عندي إضافة The Delicious Last Course», off by default) and `mode` (goal;

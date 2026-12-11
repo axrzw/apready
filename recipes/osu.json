@@ -18,7 +18,7 @@
       "branch": "main",
       "path": "ports/osu/release/osu-1.3.2-mrap1.apworld",
       "to": "{custom_worlds}",
-      "check": "{custom_worlds}/osu-1.3.2-mrap1.apworld",
+      "check": "{custom_worlds}/osu.apworld", "rename": "osu.apworld",
       "label": "osu.apworld (العالم + الكلاينت)"
     }
   ],

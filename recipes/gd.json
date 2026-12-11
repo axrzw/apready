@@ -45,7 +45,7 @@
       "branch": "main",
       "path": "ports/geometrydash/release/gd_mrap-0.1.0.apworld",
       "to": "{custom_worlds}",
-      "check": "{custom_worlds}/gd_mrap-0.1.0.apworld",
+      "check": "{custom_worlds}/gd_mrap.apworld", "rename": "gd_mrap.apworld",
       "label": "gd_mrap.apworld (العالم + الكلاينت)",
       "id": "gd_apworld"
     }

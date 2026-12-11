@@ -1,12 +1,6 @@
-using System.Collections.Generic;
-using System.Collections.Immutable;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using System.Runtime.Serialization;
-using SeldomArchipelago.Systems;
 using Terraria.ModLoader.Config;
-using static SeldomArchipelago.Systems.ArchipelagoSystem;
 
 namespace SeldomArchipelago.Config
 {
@@ -34,46 +28,33 @@ namespace SeldomArchipelago.Config
         [Label("Password")]
         [DefaultValue("")]
         public string password;
+        [Header("Chat")]
+
+        [Label("Color AP Text")]
+        [DefaultValue(true)]
+        public bool colorText;
+
+        [Label("Adjust Filter")]
+        [Dropdown]
+        public ChatSetting chatSettings;
 
         [Header("Miscellaneous")]
 
-        [Label("Receive Flag As Item")]
-        [DefaultListValue("Hardmode")]
-        public List<string> manualFlags = [];
-
+        [DefaultValue(false)]
+        public bool hardmodeAsItem;
         [OnDeserialized]
         internal void CheckItems(StreamingContext _)
         {
-            string[] flags = ArchipelagoSystem.flags;
-            if (manualFlags is null) return;
-            int counter = 0;
-            HashSet<string> registeredFlags = new();
-            string[] lowercaseFlags = (from x in flags select x.ToLower()).ToArray();
-
-            while (counter < manualFlags.Count)
-            {
-                string item = manualFlags[counter];
-
-                bool itemFound = FindFlag(item, out string fuzzy);
-
-                if (!itemFound)
-                {
-                    manualFlags[counter] = "???";
-                    counter++;
-                    continue;
-                }
-
-                if (registeredFlags.Contains(item))
-                {
-                    manualFlags.RemoveAt(counter);
-                    continue;
-                }
-
-                item = fuzzy ?? item;
-                manualFlags[counter] = item;
-                registeredFlags.Add(item);
-                counter++;
-            }
+            name = name.Trim(' ', '\n', '\t');
+            address = address.Trim(' ', '\n', '\t');
+            password = password.Trim(' ', '\n', '\t');
         }
+    }
+    public enum ChatSetting
+    {
+        All,
+        Grey,
+        Filter,
+        Disable
     }
 }
