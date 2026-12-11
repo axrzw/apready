@@ -16,9 +16,8 @@
       "type": "github_file",
       "repo": "axrzw/apready",
       "branch": "main",
-      "path": "ports/re7/release/residentevil7biohazard-0.5.0-mrap1.apworld",
+      "path": "ports/re7/release/residentevil7biohazard.apworld",
       "to": "{custom_worlds}",
-      "rename": "residentevil7biohazard.apworld",
       "check": "{custom_worlds}/residentevil7biohazard.apworld",
       "label": "RE7 apworld (0.5.0 + إصلاح المفتاح والمواقع)"
     }

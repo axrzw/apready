@@ -6,8 +6,8 @@ a name, so the Captain's Cabin Locker Key is dropped and the locker is unreachab
 have the key at all. Reported upstream: ElGrenier/RE7_AP_World#7, fixed by ElGrenier/RE7_AP_World#8 and
 ElGrenier/RE7_AP_Client#5 (data only, no code).
 
-- `release/residentevil7biohazard-0.5.0-mrap1.apworld`: the 0.5.0 world with the fixed `data/locations.json`, installed
-  as `residentevil7biohazard.apworld` (the file name is the module name).
+- `release/residentevil7biohazard.apworld`: the 0.5.0 world with the fixed `data/locations.json` (sha256 e58e5859...).
+  Kept under its module name, not a versioned one, so app versions without `github_file` `rename` install it right too.
 - `release/client/items.json` + `locations.json`: copied over the official 0.5.0 client's
   `reframework/data/ArchipelagoRE7/` on every prepare (`always`), because the client step can rewrite them.
 
