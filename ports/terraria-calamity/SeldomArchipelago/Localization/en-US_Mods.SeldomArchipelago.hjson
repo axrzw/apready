@@ -6,6 +6,7 @@ Configs: {
 			Common: Common Header
 			Advanced: Advanced Header
 			Miscellaneous: Miscellaneous Header
+			Chat: Chat Header
 		}
 
 		name: {
@@ -29,61 +30,51 @@ Configs: {
 		}
 
 		hardmodeAsItem: {
-			Label: Receive Hardmode As Item
+			Label: Receive Manual Hardmode Trigger
+			Tooltip: When your game receives Hardmode, you will receive a manual trigger item that can be used to start Hardmode whenever you want.
+		}
+
+		chatSettings: {
+			Label: Chat Settings
 			Tooltip: ""
 		}
 
-		manualFlags: {
-			Label: Receive Flag As Item
+		colorText: {
+			Label: Color AP Text
 			Tooltip: ""
 		}
 	}
-}
 
-NPCs: {
-	CollectionNPC.DisplayName: Collection N P C
-
-	CheckNPC: {
-		DisplayName: Check N P C
-
-		TownNPCMood: {
-			Content: I am content.
-			NoHome: I hate not having a home.
-			FarFromHome: I am too far from home.
-			LoveSpace: I love having so much space.
-			DislikeCrowded: I dislike how crowded I am.
-			HateCrowded: I hate how crowded I am.
-			LikeNPC_Princess: I like {NPCName}.
-			Princess_LovesNPC: I like {NPCName}.
-		}
-	}
-
-	GhostNPC: {
-		DisplayName: Ghost N P C
-
-		TownNPCMood: {
-			Content: I am content.
-			NoHome: I hate not having a home.
-			FarFromHome: I am too far from home.
-			LoveSpace: I love having so much space.
-			DislikeCrowded: I dislike how crowded I am.
-			HateCrowded: I hate how crowded I am.
-			LikeNPC_Princess: I like {NPCName}.
-			Princess_LovesNPC: I like {NPCName}.
+	ChatSetting: {
+		All: {
+			Label: All
+			Tooltip: See all item/location messages in the multiworld normally
 		}
 
-		Census.SpawnCondition: Conditions unknown
+		Grey: {
+			Label: Grey
+			Tooltip: Grey out item/location messages unrelated to you
+		}
+
+		Filter: {
+			Label: Filter
+			Tooltip: Filter out item/location messages unrelated to you
+		}
+
+		Disable: {
+			Label: Disable
+			Tooltip: Hide all AP messages
+		}
+
+		Tooltip: ""
 	}
 }
+
+NPCs.CollectionNPC.DisplayName: Collection N P C
 
 Items: {
 	HardmodeStarter: {
 		DisplayName: Hardmode Starter
-		Tooltip: ""
-	}
-
-	FlagStarter: {
-		DisplayName: Flag Starter
 		Tooltip: ""
 	}
 }

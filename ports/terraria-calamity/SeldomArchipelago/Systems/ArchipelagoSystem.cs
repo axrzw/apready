@@ -9,7 +9,6 @@ using Newtonsoft.Json.Linq;
 using SeldomArchipelago.Players;
 using System;
 using System.Collections.Generic;
-using System.Collections.Immutable;
 using System.Reflection;
 using System.Threading.Tasks;
 using Terraria;
@@ -23,18 +22,22 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.Social;
 using Terraria.WorldBuilding;
-using SeldomArchipelago.FlagItem;
-using System.Linq;
-using SeldomArchipelago.NPCs;
+using SeldomArchipelago.HardmodeItem;
+using Archipelago.MultiClient.Net.MessageLog.Messages;
 using System.Diagnostics.Metrics;
 using Terraria.GameContent.UI.States;
+using Archipelago.MultiClient.Net.MessageLog.Parts;
+using Terraria.ModLoader.Config;
+using System.Text;
+using System.Linq;
 
 namespace SeldomArchipelago.Systems
 {
-    class ArchipelagoSystem : ModSystem
+    public class ArchipelagoSystem : ModSystem
     {
+        public const string APWorldName = "Terraria";
         // Data that's reset between worlds
-        public class WorldState
+        class WorldState
         {
             // Achievements can be completed while loading into the world, but those complete before
             // `ArchipelagoPlayer::OnEnterWorld`, where achievements are reset, is run. So, this
@@ -51,25 +54,10 @@ namespace SeldomArchipelago.Systems
             // playing Hardcore and wants to receive all the rewards again when making a new player/
             // world.
             public List<int> receivedRewards = new List<int>();
-            // List of flags that have been received but not triggered
-            public List<string> suspendedFlags = new List<string>();
-            // All NPCs that have been randomized.
-            public ImmutableHashSet<int> randomizedNPCs = null;
-            // Set of town NPC items received in this world. Since this is saved to the world and
-            // modded NPC IDs are not stable, the type will need to change if Calamity NPC support
-            // is added.
-            public HashSet<int> receivedNPCs = new();
-            // Contains all ghosts that are available to spawn.
-            public Queue<int> ghostNPCqueue = new();
-            // Dict of loc npc ids to item npc ids, if a player's npc item happens to be placed in one of their npc locations.
-            // If this is the case, we can transform the ghost/bound npc into the item npc as soon as it is activated, for both expediency and cuteness.
-            public Dictionary<int, int> npcLocTypeToNpcItemType = null;
-
-            public bool NPCRandoActive() => randomizedNPCs is not null;
         }
 
         // Data that's reset between Archipelago sessions
-        public class SessionState
+        class SessionState
         {
             // List of locations that are currently being sent
             public List<Task<Dictionary<long, ScoutedItemInfo>>> locationQueue = new List<Task<Dictionary<long, ScoutedItemInfo>>>();
@@ -86,22 +74,24 @@ namespace SeldomArchipelago.Systems
             public int slot;
         }
 
-        public WorldState world = new();
-        public SessionState session;
-
-        // Contains ghosts that require special housing conditions to spawn.
-        public readonly static ImmutableHashSet<int> specialSpawnGhosts =
-        [
-            NPCID.Truffle
-        ];
+        WorldState world = new();
+        SessionState session;
+        public ConnectStatus status = ConnectStatus.Unset;
+        public enum ConnectStatus
+        {
+            Unset,
+            Valid,
+            CalamityNeeded,
+            NoCalamityNeeded,
+            WrongSlot,
+            WrongPass,
+            WrongGame,
+        }
 
         public override void LoadWorldData(TagCompound tag)
         {
             world.collectedItems = tag.ContainsKey("ApCollectedItems") ? tag.Get<int>("ApCollectedItems") : 0;
             world.receivedRewards = tag.ContainsKey("ApReceivedRewards") ? tag.Get<List<int>>("ApReceivedRewards") : new();
-            world.suspendedFlags = tag.ContainsKey("ApSuspendedFlags") ? tag.Get<List<string>>("ApSuspendedFlags") : new();
-            world.receivedNPCs = tag.ContainsKey("ApReceivedNPCs") ? tag.Get<List<int>>("ApReceivedNPCs").ToHashSet() : new();
-            world.randomizedNPCs = tag.ContainsKey("ApRandomizedNPCs") ? tag.Get<List<int>>("ApRandomizedNPCs").ToImmutableHashSet() : null;
         }
 
         public override void OnWorldLoad()
@@ -122,48 +112,59 @@ namespace SeldomArchipelago.Systems
             }
             catch (Exception e) { Mod.Logger.Warn($"Could not re-read the config: {e.Message}"); }
 
-            LoginResult result;
-            ArchipelagoSession newSession;
             string where = $"{config.address}:{config.port} as \"{config.name}\"";
             lastConnect = $"Tried {where}: no answer";
+
+            LoginResult result;
+            ArchipelagoSession newSession;
             try
             {
                 newSession = ArchipelagoSessionFactory.CreateSession(config.address, config.port);
 
-                result = newSession.TryConnectAndLogin("Terraria", config.name, ItemsHandlingFlags.AllItems, null, null, null, config.password == "" ? null : config.password);
+                result = newSession.TryConnectAndLogin(APWorldName, config.name, ItemsHandlingFlags.AllItems, null, null, null, config.password == "" ? null : config.password);
                 if (result is LoginFailure failure)
                 {
-                    // My Ready AP: say why, instead of nothing (was silent)
-                    string why = string.Join("; ", failure.Errors);
-                    Mod.Logger.Warn($"Archipelago login failed to {where}: {why}");
-                    lastConnect = $"Tried {where}: {why}";
+                    lastConnect = $"Tried {where}: {string.Join("; ", failure.Errors)}";
+                    Mod.Logger.Warn($"Archipelago login failed: {lastConnect}");
+                    var error = failure.ErrorCodes[0];  // don't think it's important to get multiple
+                    status = error switch
+                    {
+                        ConnectionRefusedError.InvalidSlot => ConnectStatus.WrongSlot,
+                        ConnectionRefusedError.InvalidGame => ConnectStatus.WrongGame,
+                        ConnectionRefusedError.InvalidPassword => ConnectStatus.WrongPass,
+                        _ => ConnectStatus.Unset,
+                    };
                     return;
                 }
             }
             catch (Exception e)
             {
-                Mod.Logger.Warn($"Archipelago connection to {where} failed: {e}");
                 lastConnect = $"Tried {where}: {e.GetBaseException().Message}";
+                Mod.Logger.Warn($"Archipelago connection failed: {e}");
                 return;
             }
+            lastConnect = null;
+            Mod.Logger.Info($"Archipelago connected to {where}");
 
             session = new();
             session.session = newSession;
 
+            long clamLoc = session.session.Locations.GetLocationIdFromName(APWorldName, "Giant Clam");
+            bool calamitySlot = session.session.Locations.AllLocations.Contains(clamLoc);  // SlotData AP-side should have a calamity field so we don't have to do this
+            bool calamityActive = ModLoader.HasMod("CalamityMod");
+            if (calamityActive != calamitySlot)
+            {
+                if (calamityActive) status = ConnectStatus.NoCalamityNeeded;
+                else status = ConnectStatus.CalamityNeeded;
+                Reset();
+                return;
+            }
+            status = ConnectStatus.Valid;
+
             var success = (LoginSuccessful)result;
-            Mod.Logger.Info($"Archipelago connected to {where}");
-            lastConnect = null;
             session.goals = new List<string>(((JArray)success.SlotData["goal"]).ToObject<string[]>());
 
-            session.session.MessageLog.OnMessageReceived += (message) =>
-            {
-                var text = "";
-                foreach (var part in message.Parts)
-                {
-                    text += part.Text;
-                }
-                Chat(text);
-            };
+            session.session.MessageLog.OnMessageReceived += ApMessageToChat;
 
             if ((bool)success.SlotData["deathlink"])
             {
@@ -173,68 +174,56 @@ namespace SeldomArchipelago.Systems
                 session.deathlink.OnDeathLinkReceived += ReceiveDeathlink;
             }
 
-            string[] randomizedNPCnames = ((JArray)success.SlotData["randomize_npcs"]).ToObject<string[]>();
-            if (randomizedNPCnames.Length > 0)
-            {
-                world.randomizedNPCs = (from name in randomizedNPCnames select npcNameToID[name]).ToImmutableHashSet();
-                string[] allNPCnames = npcNameToID.Keys.ToArray();
-                var locIDtoNPCname = new Dictionary<long, string>();
-                foreach (string loc in allNPCnames)
-                {
-                    locIDtoNPCname[session.session.Locations.GetLocationIdFromName("Terraria", loc)] = loc;
-                }
-                if (locIDtoNPCname.ContainsKey(-1))
-                {
-                    throw new Exception($"Some retrieved NPC locations turned up -1 ids.");
-                }
-                var task = session.session.Locations.ScoutLocationsAsync(locIDtoNPCname.Keys.ToArray());
-                if (task.Wait(1000))
-                {
-                    world.npcLocTypeToNpcItemType = new();
-                    int playerID = success.Slot;
-                    var npcLocDict = task.Result;
-                    foreach (long key in npcLocDict.Keys)
-                    {
-                        ItemInfo itemInfo = npcLocDict[key];
-                        if (itemInfo.Player.Slot == playerID && allNPCnames.Contains(itemInfo.ItemName))
-                        {
-                            int npcType = npcNameToID[locIDtoNPCname[key]];
-                            world.npcLocTypeToNpcItemType[npcType] = npcNameToID[itemInfo.ItemName];
-                        }
-                    }
-                }
-
-            }
-
             session.slot = success.Slot;
 
             foreach (var location in world.locationBacklog) QueueLocation(location);
             world.locationBacklog.Clear();
         }
-        public bool LocationCollected(string loc) => session.session.Locations.AllLocationsChecked.Contains(session.session.Locations.GetLocationIdFromName("Terraria", loc)) || world.locationBacklog.Contains(loc);
-
-        public static string[] flags = { "Post-King Slime", "Post-Desert Scourge", "Post-Giant Clam", "Post-Eye of Cthulhu", "Post-Acid Rain Tier 1", "Post-Crabulon", "Post-Evil Boss", "Post-Old One's Army Tier 1", "Post-Goblin Army", "Post-Queen Bee", "Post-The Hive Mind", "Post-The Perforators", "Post-Skeletron", "Post-Deerclops", "Post-The Slime God", "Hardmode", "Post-Dreadnautilus", "Post-Hardmode Giant Clam", "Post-Pirate Invasion", "Post-Queen Slime", "Post-Aquatic Scourge", "Post-Cragmaw Mire", "Post-Acid Rain Tier 2", "Post-The Twins", "Post-Old One's Army Tier 2", "Post-Brimstone Elemental", "Post-The Destroyer", "Post-Cryogen", "Post-Skeletron Prime", "Post-Calamitas Clone", "Post-Plantera", "Post-Great Sand Shark", "Post-Leviathan and Anahita", "Post-Astrum Aureus", "Post-Golem", "Post-Old One's Army Tier 3", "Post-Martian Madness", "Post-The Plaguebringer Goliath", "Post-Duke Fishron", "Post-Mourning Wood", "Post-Pumpking", "Post-Everscream", "Post-Santa-NK1", "Post-Ice Queen", "Post-Frost Legion", "Post-Ravager", "Post-Empress of Light", "Post-Lunatic Cultist", "Post-Astrum Deus", "Post-Lunar Events", "Post-Moon Lord", "Post-Profaned Guardians", "Post-The Dragonfolly", "Post-Providence, the Profaned Goddess", "Post-Storm Weaver", "Post-Ceaseless Void", "Post-Signus, Envoy of the Devourer", "Post-Polterghast", "Post-Mauler", "Post-Nuclear Terror", "Post-The Old Duke", "Post-The Devourer of Gods", "Post-Yharon, Dragon of Rebirth", "Post-Exo Mechs", "Post-Supreme Witch, Calamitas", "Post-Primordial Wyrm", "Post-Boss Rush" };
-
-        public static bool FindFlag(string flag, out string fuzzy)
+        public void ApMessageToChat(LogMessage message)
         {
-            fuzzy = null;
-            if (flags.Contains(flag))
-            {
-                return true;
-            }
-            else
-            {
-                string lowerItem = flag.ToLower();
-                int assumedItemIndex = Array.FindIndex(flags, x => x.ToLower().Contains(lowerItem));
-                if (assumedItemIndex > -1)
-                {
-                    fuzzy = flags[assumedItemIndex];
-                    return true;
-                }
-                return false;
+            var config = ModContent.GetInstance<Config.Config>();
 
+            string normalMsg() => string.Concat(from part in message.Parts select part.Text);
+            string colorMsg()
+            {
+                if (!config.colorText) return normalMsg();
+                StringBuilder builder = new StringBuilder();
+                foreach (var part in message.Parts)
+                {
+                    string msg = part.Text;
+                    var color = part.Color;
+                    string colorHex = color.R.ToString("X2") + color.G.ToString("X2") + color.B.ToString("X2");
+                    builder.Append($"[c/{colorHex}:{msg}]");
+                }
+                return builder.ToString();
             }
+
+            if (config.chatSettings == Config.ChatSetting.Disable) return;
+
+            bool thisSlotMentioned = false;
+            bool playerPart = false;
+            foreach (var part in message.Parts)
+            {
+                if (part.Type == MessagePartType.Player)
+                {
+                    playerPart = true;
+                    if (part.Text == config.name) thisSlotMentioned = true;
+                }
+            }
+            if (playerPart && !thisSlotMentioned)
+            {
+                switch (config.chatSettings)
+                {
+                    case Config.ChatSetting.All: Chat(colorMsg()); break;
+                    case Config.ChatSetting.Grey: Chat(normalMsg(), -1, Color.Gray); break;
+                    case Config.ChatSetting.Filter: break;
+                    default: throw new Exception("Unhandled chat configuration");
+                }
+            }
+            else Chat(colorMsg());
         }
+
+        public string[] flags = { "Post-King Slime", "Post-Desert Scourge", "Post-Giant Clam", "Post-Eye of Cthulhu", "Post-Acid Rain Tier 1", "Post-Crabulon", "Post-Evil Boss", "Post-Old One's Army Tier 1", "Post-Goblin Army", "Post-Queen Bee", "Post-The Hive Mind", "Post-The Perforators", "Post-Skeletron", "Post-Deerclops", "Post-The Slime God", "Hardmode", "Post-Dreadnautilus", "Post-Hardmode Giant Clam", "Post-Pirate Invasion", "Post-Queen Slime", "Post-Aquatic Scourge", "Post-Cragmaw Mire", "Post-Acid Rain Tier 2", "Post-The Twins", "Post-Old One's Army Tier 2", "Post-Brimstone Elemental", "Post-The Destroyer", "Post-Cryogen", "Post-Skeletron Prime", "Post-Calamitas Clone", "Post-Plantera", "Post-Great Sand Shark", "Post-Leviathan and Anahita", "Post-Astrum Aureus", "Post-Golem", "Post-Old One's Army Tier 3", "Post-Martian Madness", "Post-The Plaguebringer Goliath", "Post-Duke Fishron", "Post-Mourning Wood", "Post-Pumpking", "Post-Everscream", "Post-Santa-NK1", "Post-Ice Queen", "Post-Frost Legion", "Post-Ravager", "Post-Empress of Light", "Post-Lunatic Cultist", "Post-Astrum Deus", "Post-Lunar Events", "Post-Moon Lord", "Post-Profaned Guardians", "Post-The Dragonfolly", "Post-Providence, the Profaned Goddess", "Post-Storm Weaver", "Post-Ceaseless Void", "Post-Signus, Envoy of the Devourer", "Post-Polterghast", "Post-Mauler", "Post-Nuclear Terror", "Post-The Old Duke", "Post-The Devourer of Gods", "Post-Yharon, Dragon of Rebirth", "Post-Exo Mechs", "Post-Supreme Witch, Calamitas", "Post-Primordial Wyrm", "Post-Boss Rush" };
 
         public bool CheckFlag(string flag) => flag switch
         {
@@ -270,59 +259,9 @@ namespace SeldomArchipelago.Systems
             "Post-Moon Lord" => NPC.downedMoonlord,
             _ => ModContent.GetInstance<CalamitySystem>()?.CheckCalamityFlag(flag) ?? false,
         };
-        public static Dictionary<string, int> npcNameToID = new()
-            {
-                {"Guide", NPCID.Guide },
-                {"Merchant", NPCID.Merchant },
-                {"Nurse", NPCID.Nurse },
-                {"Demolitionist", NPCID.Demolitionist },
-                {"Dye Trader", NPCID.DyeTrader },
-                {"Angler", NPCID.Angler },
-                {"Zoologist", NPCID.BestiaryGirl },
-                {"Dryad", NPCID.Dryad },
-                {"Painter", NPCID.Painter },
-                {"Golfer", NPCID.Golfer },
-                {"Arms Dealer", NPCID.ArmsDealer },
-                {"Tavernkeep", NPCID.DD2Bartender },
-                {"Stylist", NPCID.Stylist },
-                {"Goblin Tinkerer", NPCID.GoblinTinkerer },
-                {"Witch Doctor", NPCID.WitchDoctor },
-                {"Clothier", NPCID.Clothier },
-                {"Mechanic", NPCID.Mechanic },
-                {"Party Girl", NPCID.PartyGirl },
-                {"Wizard", NPCID.Wizard },
-                {"Tax Collector", NPCID.TaxCollector },
-                {"Truffle", NPCID.Truffle },
-                {"Pirate", NPCID.Pirate },
-                {"Steampunker", NPCID.Steampunker },
-                {"Cyborg", NPCID.Cyborg },
-                {"Santa Claus", NPCID.SantaClaus },
-                {"Princess", NPCID.Princess },
-            };
-        public static Dictionary<int, string> npcIDtoName = npcNameToID.ToDictionary(x => x.Value, x => x.Key);
-        public void Collect(string item, bool bypassStarterConfigCheck = false)
+
+        public void Collect(string item)
         {
-            if (npcNameToID.ContainsKey(item))
-            {
-                world.receivedNPCs.Add(npcNameToID[item]);
-                return;
-            }
-            if (!bypassStarterConfigCheck && ModContent.GetInstance<Config.Config>().manualFlags.Contains(item))
-            {
-                GiveItem(null, (Player player) =>
-                {
-                    Item flagStarter = new Item(ModContent.ItemType<FlagStarter>());
-                    FlagStarter flagStarterMod = flagStarter.ModItem as FlagStarter;
-                    flagStarterMod.FlagName = item;
-                    player.QuickSpawnItem(player.GetSource_GiftOrReward(), flagStarter, 1);
-                    Main.NewText($"Flag Starter for {item} received! If you ever lose a flagstarter item, use '/apflagstart' and '/apflagstart list'.");
-                });
-                world.suspendedFlags.Add(item);
-                return;
-            } else
-            {
-                world.suspendedFlags.Remove(item);
-            }
             switch (item)
             {
                 case "Reward: Torch God's Favor": GiveItem(ItemID.TorchGodsFavor); break;
@@ -334,7 +273,16 @@ namespace SeldomArchipelago.Systems
                 case "Post-Queen Bee": BossFlag(ref NPC.downedQueenBee, NPCID.QueenBee); break;
                 case "Post-Skeletron": BossFlag(ref NPC.downedBoss3, NPCID.SkeletronHead); break;
                 case "Post-Deerclops": BossFlag(ref NPC.downedDeerclops, NPCID.Deerclops); break;
-                case "Hardmode": ActivateHardmode(); break;
+                case "Hardmode":
+                    if (ModContent.GetInstance<Config.Config>().hardmodeAsItem)
+                    {
+                        GiveItem(ModContent.ItemType<HardmodeStarter>());
+                    }
+                    else
+                    {
+                        ActivateHardmode();
+                    }
+                    break;
                 case "Post-Pirate Invasion": NPC.downedPirates = true; break;
                 case "Post-Queen Slime": BossFlag(ref NPC.downedQueenSlime, NPCID.QueenSlimeBoss); break;
                 case "Post-The Twins":
@@ -527,9 +475,9 @@ namespace SeldomArchipelago.Systems
                 case "Reward: Defender Medal": GiveItem(ItemID.DefenderMedal); break;
                 case null: break;
                 default: Chat($"Received unknown item: {item}"); break;
-
             }
         }
+
         public override void PostUpdateWorld()
         {
             if (session == null) return;
@@ -539,17 +487,6 @@ namespace SeldomArchipelago.Systems
                 Chat("Disconnected from Archipelago. Reload the world to reconnect.");
                 session = null;
                 return;
-            }
-
-            if (world.NPCRandoActive() && !world.receivedNPCs.Contains(NPCID.Guide))
-            {
-                int guideIndex = NPC.FindFirstNPC(NPCID.Guide);
-                if (guideIndex != -1)
-                {
-                    Main.npc[guideIndex].Transform(ModContent.GetInstance<GhostNPC>().Type);
-                    GhostNPC ghost = Main.npc[guideIndex].ModNPC as GhostNPC;
-                    ghost.GhostType = NPCID.Guide;
-                }
             }
 
             var unqueue = new List<int>();
@@ -588,7 +525,7 @@ namespace SeldomArchipelago.Systems
 
             if (session.victory) return;
 
-            foreach (var goal in session.goals) if (!session.session.Locations.AllLocationsChecked.Contains(session.session.Locations.GetLocationIdFromName("Terraria", goal))) return;
+            foreach (var goal in session.goals) if (!session.session.Locations.AllLocationsChecked.Contains(session.session.Locations.GetLocationIdFromName(APWorldName, goal))) return;
 
             var victoryPacket = new StatusUpdatePacket()
             {
@@ -601,7 +538,7 @@ namespace SeldomArchipelago.Systems
             Chat([
                 "Goal! I hope you enjoyed! Archipelago Randomizer credits:",
                 "Seldom: created and maintains the mod",
-                "desperandos: NPC randomization, \"Receive Flag as Item\"",
+                "desperandos: added the Hardmode starter item",
             ], color: Color.Orange);
         }
 
@@ -609,45 +546,73 @@ namespace SeldomArchipelago.Systems
         {
             tag["ApCollectedItems"] = world.collectedItems;
             tag["ApReceivedRewards"] = world.receivedRewards;
-            tag["ApSuspendedFlags"] = world.suspendedFlags;
-            tag["ApReceivedNPCs"] = world.receivedNPCs.ToList();
-            if (world.NPCRandoActive())
-            {
-                tag["ApRandomizedNPCs"] = world.randomizedNPCs.ToList();
-            }
         }
 
         public void Reset()
         {
             typeof(SocialAPI).GetField("_mode", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, SocialMode.Steam);
 
-            if (session != null) session.session.Socket.DisconnectAsync();
+            if (session != null)
+            {
+                session.session.MessageLog.OnMessageReceived -= ApMessageToChat;
+                session.session.Socket.DisconnectAsync();
+            }
             session = null;
         }
 
         public override void OnWorldUnload()
         {
             world = new();
+            status = ConnectStatus.Unset;
             Reset();
         }
 
         // My Ready AP: why the last connection failed, shown in Status() (chat written during world load is cleared)
         public string lastConnect;
 
-        public string[] Status() => (session == null) switch
+        public string[] Status() => status switch
         {
-            true => new[] {
+            ConnectStatus.Unset => new[] {
                 @"The world is not connected to Archipelago! Reload the world to try again.",
+                lastConnect ?? "(the mod did not try to connect)",
                 "If you are the host, check your config in the main menu at Workshop > Manage Mods > Config",
-                lastConnect ?? "(My Ready AP: the mod did not try to connect)",
             },
-            false => (ModContent.GetInstance<CalamitySystem>()) switch
+            ConnectStatus.WrongSlot => new[]
+            {
+                $"Could not find a slot named \"{ModContent.GetInstance<Config.Config>().name}\" registered in the multiworld.",
+                "If you are the host, check your config in the main menu at Workshop > Manage Mods > Config, then reload the world."
+            },
+            ConnectStatus.WrongPass => new[]
+            {
+                $"The password for the Archipelago server is incorrect.",
+                "If you are the host, check your config in the main menu at Workshop > Manage Mods > Config, then reload the world."
+            },
+            ConnectStatus.WrongGame => new[]
+            {
+                $"The slot \"{ModContent.GetInstance<Config.Config>().name}\" is set to a different game on the server, not \"{APWorldName}\".",
+                "You have been disconnected from the server.",
+            },
+            ConnectStatus.CalamityNeeded => new[]
+            {
+                "The multiworld slot you connected to has Calamity integration enabled, but you do not have the mod enabled in your modlist.",
+                "You have been disconnected from the server. Please enable Calamity, then reload this world."
+            },
+            ConnectStatus.NoCalamityNeeded => new[]
+            {
+                "The multiworld slot you connected to has Calamity integration disabled, but you have the mod enabled in your modlist.",
+                "You have been disconnected from the server. Please disable Calamity, then reload this world."
+            },
+            ConnectStatus.Valid => ModContent.GetInstance<CalamitySystem>() switch
             {
                 null => new[] { "Archipelago is active!" },
                 _ => new[] {
                     "Archipelago is active!",
                     "Calamity Archipelago detected. If you beat a Calamity boss and it doesn't give you a check, restart your game and beat it again. It is a rare, unsolved bug."
                 }
+            },
+            _ => new[]
+            {
+                "Indeterminate connection status received. How are you seeing this right now?"
             },
         };
 
@@ -686,8 +651,6 @@ namespace SeldomArchipelago.Systems
                 }
 
                 info.Add($"You've collected {world.collectedItems} items");
-                info.Add($"NPC randomization is {(world.NPCRandoActive() ? "en" : "dis")}abled");
-                info.Add($"Received NPC IDs: [{string.Join(", ", world.receivedNPCs)}]");
             }
 
             if (session == null)
@@ -769,7 +732,7 @@ namespace SeldomArchipelago.Systems
                 return;
             }
 
-            var location = session.session.Locations.GetLocationIdFromName("Terraria", locationName);
+            var location = session.session.Locations.GetLocationIdFromName(APWorldName, locationName);
             if (location == -1 || !session.session.Locations.AllMissingLocations.Contains(location)) return;
 
             session.locationQueue.Add(session.session.Locations.ScoutLocationsAsync(new[] { location }));
@@ -826,7 +789,6 @@ namespace SeldomArchipelago.Systems
         }
         public static void ActivateHardmode()
         {
-            if (Main.hardMode) return;
             ArchipelagoSystem.BossFlag(NPCID.WallofFlesh);
             WorldGen.StartHardmode();
         }

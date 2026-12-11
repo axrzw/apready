@@ -60,7 +60,7 @@
       "id": "seldom_calamity",
       "repo": "axrzw/apready",
       "branch": "main",
-      "path": "ports/terraria-calamity/release/2.1.4/SeldomArchipelago.tmod",
+      "path": "ports/terraria-calamity/release/2.2.2/SeldomArchipelago.tmod",
       "to": "{documents}/My Games/Terraria/tModLoader/Mods",
       "check": "{documents}/My Games/Terraria/tModLoader/Mods/SeldomArchipelago.tmod",
       "when": {
