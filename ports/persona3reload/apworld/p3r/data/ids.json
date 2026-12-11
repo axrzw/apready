@@ -237,6 +237,34 @@
   "Yen Loss Trap": {
    "id": 3303000051,
    "kind": "trap"
+  },
+  "Heavy Yen Loss Trap": {
+   "id": 3303000052,
+   "kind": "trap"
+  },
+  "Poison Trap": {
+   "id": 3303000053,
+   "kind": "trap"
+  },
+  "Panic Trap": {
+   "id": 3303000054,
+   "kind": "trap"
+  },
+  "Charm Trap": {
+   "id": 3303000055,
+   "kind": "trap"
+  },
+  "HP Drain Trap": {
+   "id": 3303000056,
+   "kind": "trap"
+  },
+  "SP Drain Trap": {
+   "id": 3303000057,
+   "kind": "trap"
+  },
+  "Missing Member Trap": {
+   "id": 3303000058,
+   "kind": "trap"
   }
  },
  "locations": {
