@@ -251,7 +251,7 @@
       "branch": "main",
       "path": "ports/tboir/release/tboir-0.4.3-mrap2.apworld",
       "to": "{custom_worlds}",
-      "check": "{custom_worlds}/tboir-0.4.3-mrap2.apworld",
+      "check": "{custom_worlds}/tboir.apworld", "rename": "tboir.apworld",
       "label": "tboir.apworld (العالم + Isaac Client)"
     }
   ],

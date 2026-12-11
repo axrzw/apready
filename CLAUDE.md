@@ -191,7 +191,7 @@ open_folder = folder to show instead of printing its path), `copy`, `write_file`
 Archipelago per save slot; a new YAML marks a new game, so Play enables a slot that has no game
 save and is not enabled yet, and later Plays only update address/port of that slot; never
 touches a played slot; sets {save_slot} for the launch hint), `thunderstore` (packages: ["Namespace-Name"]; installs them and every dependency
-from each package's manifest.json into the game the way r2modman does), `json_list_add` (path, items), `json_list_remove` (path, items), `github_file` (repo, path, branch, to, extract,
+from each package's manifest.json into the game the way r2modman does), `json_list_add` (path, items), `json_list_remove` (path, items), `github_file` (repo, path, branch, to, rename (installed file name; an apworld's name is its module name, so own ports with versioned release names install as `<module>.apworld`: before Dec 2026 p3r/gd/tboir/osu never loaded on a host, "No module named worlds.p3r-0"; test_apworld_names), extract,
 check: a raw file the author ships in the repo), `ini_set` (path, section, values, quote: true for
 MelonPreferences TOML, false for BepInEx .cfg), `open_url`, `steam_launch`, `run` (exe may be a glob,
 optional_args only added when the value isn't empty; an .msi runs through `msiexec /i`; `after_process` = exe name: start it in the background once

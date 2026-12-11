@@ -18,7 +18,7 @@
       "branch": "main",
       "path": "ports/persona3reload/release/p3r-0.1.0.apworld",
       "to": "{custom_worlds}",
-      "check": "{custom_worlds}/p3r-0.1.0.apworld",
+      "check": "{custom_worlds}/p3r.apworld", "rename": "p3r.apworld",
       "label": "p3r.apworld (العالم + الكلاينت)"
     }
   ],
