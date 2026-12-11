@@ -10,3 +10,4 @@ ports/**/*.hpp text eol=lf
 ports/**/*.h text eol=lf
 ports/**/*.md text eol=lf
 ports/**/*.yaml text eol=lf
+ports/**/LICENSE text eol=lf
