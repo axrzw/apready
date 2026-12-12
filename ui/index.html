@@ -471,7 +471,10 @@
       <div class="page">
         <div class="page-head">
           <div><h1>الروم</h1><p>كل اللي يخصك وأنت تلعب: تلميحاتك، مين مات، وش وصلك، وإذا لعبتك انفصلت.</p></div>
-          <span class="pill" id="roomPill">ما تتابع روم</span>
+          <div class="row" style="gap:8px;flex-wrap:nowrap">
+            <span class="pill" id="roomPill">ما تتابع روم</span>
+            <button class="btn danger hidden" id="endBtn" onclick="endSession()">إنهاء الجلسة</button>
+          </div>
         </div>
         <div id="alerts"></div>
         <div class="card" id="connectCard" style="margin-bottom:16px">
@@ -1404,6 +1407,19 @@ function askText(title, text) {
     $("dialog").classList.remove("hidden"); inp.focus();
   });
 }
+async function endSession() {  // stop watching the room, stop the free-deaths relay, forget the link
+  let relay = false; try { const pg = await api("/api/ping"); relay = !!(pg.free && pg.free.connected); } catch (e) {}
+  if (!await confirmBox("إنهاء الجلسة", "يوقف متابعة الروم وينسى رابطه، عشان تبدأ روم جديد من الصفر.\nلعبتك ما تتسكر" +
+      (relay ? "، بس اتصالها بالروم بينقطع لأنها متصلة عن طريق الموتات المجانية." : "."), "أنهِها", true)) return;
+  try {
+    await api("/api/session/end", {});
+    for (const id of ["room", "pass", "wroom", "wpass"]) $(id).value = "";
+    FEEDEV = []; FEEDNEXT = 0; FIRSTPOLL = true; HINTITEMS_LOADED = false; HINTS = {mine: [], theirs: []}; LASTF = {};
+    $("feed").replaceChildren(); drawFeed(true);
+    if (lostTitle) { clearInterval(lostTitle); lostTitle = null; document.title = "My Ready AP"; }
+    toast("انتهت الجلسة", "الصق رابط الروم الجديد لما تبغى تلعب");
+  } catch (e) { toast("ما قدرت أنهي الجلسة", e.message, "bad"); }
+}
 async function watch() {
   if (needName()) return;
   const room = $("wroom").value.trim();
@@ -1489,6 +1505,7 @@ function drawStatus(f) {
   $("stWatch").className = "pill " + wk; $("stWatch").textContent = wt;
   $("roomPill").className = "pill " + wk; $("roomPill").textContent = f.status === "off" ? "ما تتابع روم" : (f.room ? f.room + " · " : "") + wt;
   $("roomPill").classList.add("ltr");
+  $("endBtn").classList.toggle("hidden", f.status === "off");
   const gl = f.game_link || {state: "unknown"};
   const quiet = gl.state === "playing" && gl.checks === 0 && Date.now() / 1000 - gl.since > 480;  // 8 min, no check
   const gs = gl.state === "playing" ? (gl.checks > 0 ? ["متصلة ومخلوطة", "ok"] : quiet ? ["ما أرسلت تشيك للحين", "warn"] : ["متصلة", "ok"])

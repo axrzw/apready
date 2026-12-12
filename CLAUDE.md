@@ -113,6 +113,8 @@ app reads room_status players, finds their slot by name or asks once, opens thei
 - «متصلة ومخلوطة»: roomfeed counts my checks after my game joins (`game_link.checks`; checks also reveal a game
   that connected before the watcher). 8 min connected with 0 checks -> warning (the "connected but not
   randomized" Cuphead case). «وش خرب؟» (`/api/report`): one text for Discord, password masked.
+- «إنهاء الجلسة» (room page head, shown while watching; `/api/session/end`): stops the watcher and the free-deaths relay
+  (a game connected through it drops; the dialog says so), clears the room/password boxes and the log. The game stays open.
 - App updates (`updates.check_app_update`, exe only): the latest release of DEFAULT_REPO (never a setting),
   newer semver, real MZ exe, downloaded to %APPDATA%/APReady/update; the sidebar offers «حدّث الحين», which
   starts that exe (install.relocate closes this copy and installs it). Recipes keep updating without that.
