@@ -186,6 +186,13 @@
       "help_ar": "لما أحد من الشباب يموت: كل الفريق يخسر هالنسبة من دمه، بس ما يموت (يبقى على 1)."
     }
   ],
+  "fixed_options": {
+    "randomize_melee_weapons": true,
+    "randomize_guns": true,
+    "randomize_armor": true,
+    "randomize_accessories": true,
+    "randomize_skill_cards": true
+  },
   "guide_ar": [
     "خذ نسخة احتياطية من حفظك: المود تجريبي.",
     "اضغط «جهّز اللعبة»: ينزّل Reloaded-II والمود ويركّبهم.",

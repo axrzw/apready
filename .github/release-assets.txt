@@ -1,2 +1,4 @@
-# owner/repo tag asset [grep regex inside text files | FILE:<path in zip>]: the release-info workflow lists what is inside
-qixils/NeoForgeAP v2.2.1 minecraft.apworld FILE:minecraft/Options.py
+# owner/repo tag asset [grep regex | FILE:<path>]
+LechapelierHD/Re9-archipelago v2.1.55 patches.json
+LechapelierHD/Re9-archipelago v2.1.55 re9ap_patch_2.1.55.zip
+LechapelierHD/Re9-archipelago v2.1.50 RE9_AP_Launcher_2.1.50.zip patches|update|Patch

@@ -2,7 +2,7 @@
   "id": "re3",
   "name": "Resident Evil 3 Remake",
   "name_ar": "ريزدنت إيفل 3",
-  "game": "Resident Evil 3 Remake",
+  "game": "RE3Remake",
   "steam_appid": 952060,
   "verified": false,
   "notes_ar": "نستخدم النسخة اللي بدون RTX (من خصائص اللعبة في ستيم > Betas) لأن REFramework الرسمي لها. البرنامج يكتب العنوان والاسم داخل اللعبة. الصعوبة Standard بس: المود حالياً ما يقبل غيرها.",
