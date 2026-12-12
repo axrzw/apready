@@ -157,5 +157,12 @@
     "طويلة: خطط لكذا جلسة."
   ],
   "dl_fit": 2,
-  "dl_fit_ar": "الموت متوقع بس مو كثير."
+  "dl_fit_ar": "الموت متوقع بس مو كثير.",
+  "pool": {
+    "locations": 788,
+    "progression": [["Camp Key", 1], ["Castle Gate Key", 1], ["Dynamite", 1], ["Emblem (Left half)", 1], ["Emblem (Right half)", 1], ["Emergency Lock Card Key", 1], ["False Eye", 1], ["Freezer Card Key", 1], ["Gallery Key", 1], ["Goat Ornament", 1], ["Golden Sword", 1], ["Infrared Scope", 1], ["Insignia Key", 1], ["Key to the Mine", 1], ["King's Grail", 1], ["Lion Ornament", 1], ["Moonstone (Left half)", 1], ["Moonstone (Right half)", 1], ["Old Key", 1], ["Piece of the Holy Beast, Eagle", 1], ["Piece of the Holy Beast, Panther", 1], ["Piece of the Holy Beast, Serpent", 1], ["Platinum Sword", 1], ["Prison Key", 1], ["Queen's Grail", 1], ["Round Insignia", 1], ["Stone of Sacrifice", 1], ["Storage Room Card Key", 1], ["Waste Disposal Card Key", 1]],
+    "useful": [["Yellow Herb", 29], ["Progressive Attache Case", 3], ["Broken Butterfly", 2], ["Rocket Launcher", 2], ["Shotgun", 2], ["Blacktail", 1], ["Handgun", 1], ["Killer7", 1], ["Mine Thrower", 1], ["Punisher", 1], ["Red9", 1], ["Rifle", 1], ["Rifle (semi-auto)", 1], ["Riot Gun", 1], ["Scope (Rifle)", 1], ["Scope (semi-auto rifle)", 1], ["Striker", 1], ["TMP", 1], ["Treasure Map (Castle)", 1], ["Treasure Map (Island)", 1], ["Treasure Map (Village)", 1]],
+    "filler": [["Handgun Ammo", 107], ["Green Herb", 92], ["Shotgun Shells", 74], ["Spinel", 67]],
+    "filler_total": 705
+  }
 }

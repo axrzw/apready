@@ -149,5 +149,12 @@
     "العبها بالليل مع سماعة."
   ],
   "dl_fit": 2,
-  "dl_fit_ar": "رعب من منظور الشخص الأول: Death Link يخلي الكل يرتعب."
+  "dl_fit_ar": "رعب من منظور الشخص الأول: Death Link يخلي الكل يرتعب.",
+  "pool": {
+    "locations": 320,
+    "progression": [["Antique Coin", 17], ["Battery", 1], ["Blue Dogs Head", 1], ["Bolt Cutters", 1], ["Burner Grip", 1], ["Burner Nozzle", 1], ["Captain's Cabin Locker Key", 1], ["Car Key", 1], ["Clock Pendulum", 1], ["Corrosive", 1], ["Crank", 1], ["Crow Key", 1], ["D-Series Arm", 1], ["D-Series Head", 1], ["Dissection Room Key", 1], ["Fuse", 1], ["General Purpose Fuse", 1], ["Hatch Key", 1], ["Keycard (Blue)", 1], ["Keycard (Red)", 1], ["Knife", 1], ["Lantern", 1], ["Lockpick", 1], ["Lockpick (Mia)", 1], ["Lug Wrench", 1], ["Model Shotgun", 1], ["Ox Statuette", 1], ["Power Cable", 1], ["Red Dogs Head", 1], ["Scorpion Key", 1], ["Snake Key", 1], ["Stone Statuette", 1], ["Toy Axe", 1], ["Treasure Photo - Green House", 1], ["Treasure Photo - Master Bedroom", 1], ["Treasure Photo - Morgue", 1], ["Victory", 1], ["White Dogs Head", 1], ["Wooden Statuette", 1]],
+    "useful": [["Herb", 43], ["Chem Fluid", 29], ["Handgun Ammo", 21], ["Gunpowder", 19], ["Shotgun Ammo", 19], ["Remote Bomb", 17], ["First Aid Med", 14], ["Burner Fuel", 13], ["Strong Chem Fluid", 13], ["Machine Gun Ammo", 11], ["44 Mag Ammo", 9], ["Solid Fuel", 9], ["Psychostimulants", 8], ["Flame Rounds", 7], ["Steroids", 4], ["Enhanced Handgun Ammo", 3], ["Neuro Rounds", 3], ["Separating Agent", 3], ["Supplement", 3], ["Stabilizer", 2], ["44 MAG", 1], ["Axe", 1], ["Broken Handgun", 1], ["Broken Shotgun", 1], ["Chain Saw", 1], ["G17 Handgun", 1], ["Grenade Launcher", 1], ["M19 Handgun", 1], ["MPM Handgun", 1], ["P19 Machine Gun", 1], ["Repair Kit", 1], ["Survival Knife", 1]],
+    "filler": [["Ethan's Hand", 1], ["Ethan's Leg", 1], ["Mia Driving License", 1]],
+    "filler_total": 3
+  }
 }

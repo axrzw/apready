@@ -45,7 +45,8 @@
       "branch": "main",
       "path": "ports/geometrydash/release/gd_mrap-0.1.0.apworld",
       "to": "{custom_worlds}",
-      "check": "{custom_worlds}/gd_mrap.apworld", "rename": "gd_mrap.apworld",
+      "check": "{custom_worlds}/gd_mrap.apworld",
+      "rename": "gd_mrap.apworld",
       "label": "gd_mrap.apworld (العالم + الكلاينت)",
       "id": "gd_apworld"
     }
@@ -155,5 +156,13 @@
         "label_ar": "المرحلة الجاية بدون Practice"
       }
     ]
+  },
+  "pool": {
+    "locations": 88,
+    "start": [["Ship Gamemode", 1]],
+    "progression": [["Back On Track Unlock", 1], ["Ball Gamemode", 1], ["Blast Processing Unlock", 1], ["Can't Let Go Unlock", 1], ["Clubstep Unlock", 1], ["Clutterfunk Unlock", 1], ["Cycles Unlock", 1], ["Dash Unlock", 1], ["Deadlocked Unlock", 1], ["Dry Out Unlock", 1], ["Electrodynamix Unlock", 1], ["Electroman Adventures Unlock", 1], ["Fingerdash Unlock", 1], ["Geometrical Dominator Unlock", 1], ["Hexagon Force Unlock", 1], ["Jumper Unlock", 1], ["Polargeist Unlock", 1], ["Robot Gamemode", 1], ["Spider Gamemode", 1], ["Swing Gamemode", 1], ["Theory of Everything 2 Unlock", 1], ["Theory of Everything Unlock", 1], ["UFO Gamemode", 1], ["Wave Gamemode", 1], ["xStep Unlock", 1]],
+    "trap": [["No Practice Trap", 11]],
+    "filler": [["Mana Orbs", 52]],
+    "filler_total": 52
   }
 }

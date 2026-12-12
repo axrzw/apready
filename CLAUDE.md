@@ -467,7 +467,9 @@ GitHub releases), Silksong (.rar release), WEBFISHING (GDWeave, not BepInEx), TF
 ## Adding a game
 See ADDING_GAMES.md. For a game with NO Archipelago support yet, the project skill
 `.claude/skills/archipelago-port` (engine detection, apworld + mod templates for any engine, wiring the recipe).
-Recipe page fields: `library_hidden` (off the main list, still found by search; owner, Dec 2026: A Short Hike, A Hat in
+Recipe page fields: `pool` («وش يروح منك» card: what the apworld takes out of your game, by kind, at default
+options; filled from CI `item-pools.yml` artifact (`tools/item_pools.py`, ids input), filler trimmed to 4 names +
+`filler_total`; re-run it when a recipe's apworld or defaults change), `library_hidden` (off the main list, still found by search; owner, Dec 2026: A Short Hike, A Hat in
 Time, Brotato, Bomb Rush Cyberfunk, Heretic, Muck, Noita, Muse Dash, Valheim, TUNIC, Timespinner, The Witness; keep them
 out of PACKS too), `length` short|medium|long, `genres` [action horror puzzle chill coop], `beginner`, `dl_fit` 1-3
 + `dl_fit_ar`, `tips_ar`, `art_appid`, `art_tile` / `art_hero` (exact image URLs, tall / wide: newer Steam games keep

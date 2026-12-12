@@ -155,5 +155,13 @@
       }
     },
     "help_ar": "فخ النحل: نحل معصب يطلع حولك."
+  },
+  "pool": {
+    "locations": 138,
+    "progression": [["3 Ender Pearls", 4], ["Progressive Tools", 3], ["Progressive Weapons", 3], ["8 Netherite Scrap", 2], ["Progressive Armor", 2], ["Progressive Resource Crafting", 2], ["Archery", 1], ["Bed", 1], ["Bottles", 1], ["Brewing", 1], ["Brush", 1], ["Bucket", 1], ["Campfire", 1], ["Channeling Book", 1], ["Enchanting", 1], ["Fishing Rod", 1], ["Flint and Steel", 1], ["Lead", 1], ["Piercing IV Book", 1], ["Saddle", 1], ["Shield", 1], ["Silk Touch Book", 1], ["Spyglass", 1], ["Structure Compass (Ancient City)", 1], ["Structure Compass (Bastion Remnant)", 1], ["Structure Compass (End City)", 1], ["Structure Compass (Nether Fortress)", 1], ["Structure Compass (Ocean Monument)", 1], ["Structure Compass (Pillager Outpost)", 1], ["Structure Compass (Sulfur Caves)", 1], ["Structure Compass (Trail Ruins)", 1], ["Structure Compass (Trial Chambers)", 1], ["Structure Compass (Unvisited Biomes)", 1], ["Structure Compass (Village)", 1], ["Structure Compass (Woodland Mansion)", 1]],
+    "useful": [["Shulker Box", 4], ["Infinity Book", 1], ["Looting III Book", 1], ["Sharpness III Book", 1]],
+    "trap": [["Bee Trap", 9]],
+    "filler": [["50 XP", 32], ["4 Emeralds", 17], ["16 Iron Ore", 6], ["16 Porkchops", 5]],
+    "filler_total": 77
   }
 }

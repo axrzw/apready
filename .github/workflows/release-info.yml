@@ -13,11 +13,12 @@ jobs:
       - name: Releases
         env:
           GH_TOKEN: ${{ github.token }}
+          PER_PAGE: "15"
         run: |
           grep -v '^\s*#' .github/release-repos.txt | while read -r r; do
             [ -z "$r" ] && continue
             echo "=== $r"
-            gh api "repos/$r/releases?per_page=4" --jq '.[] | "\(.tag_name)\t\(if .prerelease then "pre" else "" end)\t\(.published_at[:10])\t\([.assets[].name] | join(" | "))"' || echo "  (no access)"
+            gh api "repos/$r/releases?per_page=${PER_PAGE:-4}" --jq '.[] | "\(.tag_name)\t\(if .prerelease then "pre" else "" end)\t\(.published_at[:10])\t\([.assets[].name] | join(" | "))"' || echo "  (no access)"
           done
       - name: Asset contents
         env:

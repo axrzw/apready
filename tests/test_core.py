@@ -779,3 +779,18 @@ def test_end_session_stops_watcher_and_relay(tmp_path, monkeypatch):
     feed = json.loads(urllib.request.urlopen(base + "/api/feed?since=0").read())
     assert feed["status"] == "off"
     srv.shutdown()
+
+
+def test_recipe_pools_are_well_formed():
+    """«وش يروح منك»: pool comes from CI item-pools; every list is [name, count] pairs."""
+    from app import recipes as rec
+    for rid, r in rec.load_all().items():
+        p = r.get("pool")
+        if p is None:
+            continue
+        assert isinstance(p.get("locations"), int), rid
+        for k in ("start", "progression", "useful", "trap", "filler"):
+            for pair in p.get(k, []):
+                assert isinstance(pair[0], str) and isinstance(pair[1], int) and pair[1] > 0, (rid, k, pair)
+        if p.get("filler"):
+            assert p["filler_total"] >= sum(c for _, c in p["filler"]), rid

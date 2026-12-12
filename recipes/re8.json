@@ -207,5 +207,14 @@
         "default": true
       }
     ]
+  },
+  "pool": {
+    "locations": 506,
+    "start": [["Unlimited Lockpick", 1]],
+    "progression": [["Fish", 15], ["Meat", 15], ["Poultry", 13], ["Extra Baggage", 3], ["M1897", 2], ["F2 Rifle", 1], ["Finest Fish", 1], ["GM 79", 1], ["Juicy Game", 1], ["M1851 Wolfsbane", 1], ["M1911", 1], ["Quality Meat", 1], ["SYG-12", 1], ["V61 Custom", 1], ["W870 TAC", 1]],
+    "useful": [["Angie", 1], ["Antique Coin", 1], ["Azure Eye", 1], ["Berengario's Chalice", 1], ["Bister Skull", 1], ["Cesare's Goblet", 1], ["Chartreuse Skull", 1], ["Cigar", 1], ["Complex Mechanical Heart", 1], ["Crimson Glass", 1], ["Crimson Skull", 1], ["Crystal Ancient Beast", 1], ["Crystal Dimitrescu", 1], ["Crystal Hammer", 1], ["Crystal Heisenberg", 1], ["Crystal Moreau", 1], ["F2 Rifle - Cheek Rest", 1], ["F2 Rifle - High Magnification Scope", 1], ["F2 Rifle - High-Capacity Mag. (1)", 1], ["F2 Rifle - High-Capacity Mag. (2)", 1], ["Father Nichola's Angel", 1], ["Giant Crystal Axe", 1], ["Golden Lady Statue", 1], ["Guglielmo's Plate", 1], ["LEMI - High-Capacity Mag.", 1], ["LEMI - Recoil Compensator (1)", 1], ["LEMI - Recoil Compensator (2)", 1], ["Lady's Lipstick", 1], ["Large Pigeon Blood Ruby", 1], ["M1851 Wolfsbane - Increased Capacity Cylinder", 1], ["M1851 Wolfsbane - Long Barrel", 1], ["M1897 - Hair Trigger", 1], ["M1911 - High-Capacity Mag. (1)", 1], ["M1911 - High-Capacity Mag. (2)", 1], ["M1911 - Improved Grip", 1], ["Madalina (Body)", 1], ["Madalina (Head)", 1], ["Mechanical Part (Cylinder)", 1], ["Mechanical Part (Shaft)", 1], ["Necklace with Two Holes", 1], ["Onyx Skull", 1], ["Pigeon Blood Ruby", 1], ["Recipe: Explosive Rounds", 1], ["Recipe: Flashbangs", 1], ["Recipe: Mines", 1], ["Recipe: Pipe Bombs", 1], ["Recipe: Rifle Ammo", 1], ["Recipe: Shotgun Ammo", 1], ["Recipe: Sniper Rifle Ammo", 1], ["SYG-12 - Red Dot Sight", 1], ["Silver Ring", 1], ["Steel Hræsvelgr", 1], ["Teddy Bear", 1], ["V61 Custom - Gunstock", 1], ["V61 Custom - Long Barrel", 1], ["W870 TAC - Foregrip", 1], ["W870 TAC - Improved Gunstock", 1], ["Wooden Angel Statue", 1], ["Wooden Animal (Body)", 1], ["Wooden Animal (Head)", 1]],
+    "trap": [["Trap: Jammed Weapons", 3], ["Trap: Bankruptcy", 1], ["Trap: Damage", 1], ["Trap: Empty Magazine", 1]],
+    "filler": [["Rusted Scrap", 45], ["Handgun Ammo", 43], ["Gunpowder", 39], ["Lei Bag", 38]],
+    "filler_total": 382
   }
 }

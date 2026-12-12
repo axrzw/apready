@@ -319,5 +319,10 @@
     "chill"
   ],
   "beginner": true,
-  "death_link_key": null
+  "death_link_key": null,
+  "pool": {
+    "locations": 54,
+    "start": [["Song 1", 1], ["Song 2", 1], ["Song 3", 1], ["Song 4", 1], ["Song 5", 1]],
+    "progression": [["Performance Points", 7], ["Song 11", 2], ["Song 12", 2], ["Song 13", 2], ["Song 14", 2], ["Song 15", 2], ["Song 16", 2], ["Song 17", 2], ["Song 18", 2], ["Song 19", 2], ["Song 20", 2], ["Song 21", 2], ["Song 22", 2], ["Song 23", 2], ["Song 24", 2], ["Song 25", 2], ["Song 26", 2], ["Song 27", 2], ["Song 28", 2], ["Song 6", 2], ["Song 7", 2], ["Song 8", 2], ["Song 9", 2], ["Song 10", 1], ["Song 29", 1], ["Song 30", 1]]
+  }
 }

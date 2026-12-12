@@ -16,7 +16,9 @@
     {
       "type": "github_release",
       "repo": "LechapelierHD/Re9-archipelago",
-      "asset": "resident_evil_requiem.apworld",
+      "asset": "re9ap_patch_*.zip",
+      "extract": true,
+      "pick": "Data/resident_evil_requiem.apworld",
       "to": "{custom_worlds}",
       "label": "RE Requiem apworld"
     }
@@ -26,6 +28,7 @@
       "type": "github_release",
       "repo": "LechapelierHD/Re9-archipelago",
       "asset": "RE9_AP_Launcher_*.zip",
+      "tag": "v2.1.50",
       "extract": true,
       "to": "{tools}/launcher",
       "check": "{tools}/launcher/RE9.AP.Launcher.exe",
@@ -161,5 +164,12 @@
     "تحتاج تركب من البرنامج حقها أول مرة."
   ],
   "dl_fit": 2,
-  "dl_fit_ar": "الموت متوقع بس مو كثير."
+  "dl_fit_ar": "الموت متوقع بس مو كثير.",
+  "pool": {
+    "locations": 530,
+    "progression": [["Requiem", 1], ["Tactical Tracker", 1]],
+    "useful": [["Antique Coin", 25], ["Tracking Module (Common)", 24], ["Hand Grenade", 18], ["Empty Bottle", 15], ["Makeshift Knife", 8], ["Transfusion Bag", 7], ["Bottle of Acid", 4], ["Disposal Tank", 4], ["Molotov Cocktail", 4], ["Unknown Item (it10_10_003)", 4], ["Stacked Hand Grenade", 3], ["Blood Collector (it99_06_000)", 2], ["Classic 70", 2], ["MSBG 500", 2], ["Unknown Item (it10_10_006)", 2], ["Unknown Item (it10_10_011)", 2], ["B934", 1], ["BSAA Emblem Charm", 1], ["Compensator", 1], ["Connoisseur Charm", 1], ["Cute Bear Charm", 1], ["Eye Spy Charm", 1], ["Gal", 1], ["Marksman 1A", 1], ["Mortal Edge", 1], ["Power Shades Charm", 1], ["R.I.P. Knife", 1], ["S&S M232", 1], ["S.T.A.R.S. Emblem Charm", 1], ["Silver Finish Scope", 1], ["Stakeout Takeout Charm", 1], ["Unknown Item (it30_00_707)", 1], ["W870 Police", 1]],
+    "filler": [["Green Herb", 55], ["Handgun Ammo", 49], ["Med Injector", 41], ["Scrap", 38]],
+    "filler_total": 385
+  }
 }

@@ -131,5 +131,12 @@
     "الفصل الأول بس لو تبي جولة أقصر."
   ],
   "dl_fit": 2,
-  "dl_fit_ar": "الموت = تخسر جولة. ممتع بس لا تحطه مع ألعاب طويلة الموت."
+  "dl_fit_ar": "الموت = تخسر جولة. ممتع بس لا تحطه مع ألعاب طويلة الموت.",
+  "pool": {
+    "locations": 100,
+    "progression": [["Epitaph Piece", 9], ["Holo Pelt", 5], ["Ancient Obol", 1], ["Bone Lord Holo Key", 1], ["Caged Wolf Card", 1], ["Camera Replica", 1], ["Dagger", 1], ["Film Roll", 1], ["Gems Module", 1], ["Inspectometer Battery", 1], ["Magnificus Eye", 1], ["Monocle", 1], ["Mycologists Holo Key", 1], ["Oil Painting's Clover Plant", 1], ["Pile Of Meat", 1], ["Quill", 1], ["Squirrel Totem Head", 1], ["Wardrobe Key", 1]],
+    "useful": [["Angler Hook", 1], ["Ant Cards", 1], ["Bee Figurine", 1], ["Bone Lord Femur", 1], ["Bone Lord Horn", 1], ["Dock's Clover Plant", 1], ["Drowned Soul Card", 1], ["Extra Battery", 1], ["Extra Candle", 1], ["Fishbot Card", 1], ["Great Kraken Card", 1], ["Greater Smoke", 1], ["Lonely Wizbot Card", 1], ["Mrs. Bomb's Remote", 1], ["Nano Armor Generator", 1], ["Ourobot Card", 1], ["Ring", 1], ["Salmon Card", 1], ["Skink Card", 1], ["Stinkbug Card", 1], ["Stunted Wolf Card", 1]],
+    "filler": [["Currency", 25], ["Card Pack", 24]],
+    "filler_total": 49
+  }
 }

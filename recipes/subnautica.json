@@ -146,5 +146,12 @@
     "steam",
     "epic"
   ],
-  "exe": "Subnautica.exe"
+  "exe": "Subnautica.exe",
+  "pool": {
+    "locations": 131,
+    "progression": [["Prawn Suit Fragment", 7], ["Mobile Vehicle Bay Fragment", 6], ["Seamoth Fragment", 6], ["Cyclops Bridge Fragment", 5], ["Cyclops Engine Fragment", 5], ["Cyclops Hull Fragment", 5], ["Laser Cutter Fragment", 4], ["Modification Station Fragment", 4], ["Seaglide Fragment", 4], ["Moonpool Fragment", 3], ["Propulsion Cannon Fragment", 2], ["Stasis Rifle Fragment", 2], ["Alien Containment", 1], ["Cyclops Depth Module MK1", 1], ["Cyclops Shield Generator", 1], ["Ion Battery", 1], ["Ion Power Cell", 1], ["Large Room", 1], ["Lightweight High Capacity Tank", 1], ["Multipurpose Room", 1], ["Neptune Boosters", 1], ["Neptune Cockpit", 1], ["Neptune Fuel Reserve", 1], ["Neptune Gantry", 1], ["Neptune Launch Platform", 1], ["Radiation Suit", 1], ["Ultra Glide Fins", 1], ["Ultra High Capacity Tank", 1], ["Vehicle Upgrade Console", 1]],
+    "useful": [["Nuclear Reactor Fragment", 3], ["Scanner Room Fragment", 3], ["Battery Charger fragment", 2], ["Bioreactor Fragment", 2], ["Power Cell Charger Fragment", 2], ["Prawn Suit Drill Arm Fragment", 2], ["Prawn Suit Grappling Arm Fragment", 2], ["Prawn Suit Propulsion Cannon Fragment", 2], ["Prawn Suit Torpedo Arm Fragment", 2], ["Thermal Plant Fragment", 2], ["Bulkhead", 1], ["Compass", 1], ["Creature Decoy", 1], ["Cyclops Decoy Tube Upgrade", 1], ["Cyclops Docking Bay Repair Module", 1], ["Cyclops Fire Suppression System", 1], ["Cyclops Sonar Upgrade", 1], ["Cyclops Thermal Reactor Module", 1], ["Reinforced Dive Suit", 1], ["Repulsion Cannon", 1], ["Swim Charge Fins", 1]],
+    "filler": [["Lead", 3], ["Beacon Fragment", 2], ["Exterior Growbed", 2], ["Farming", 2]],
+    "filler_total": 28
+  }
 }

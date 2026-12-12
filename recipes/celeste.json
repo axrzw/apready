@@ -335,5 +335,13 @@
         "default": true
       }
     ]
+  },
+  "pool": {
+    "locations": 233,
+    "progression": [["Strawberry", 40], ["Badeline Boosters", 1], ["Blue Boosters", 1], ["Blue Cassette Blocks", 1], ["Blue Clouds", 1], ["Bumpers", 1], ["Celestial Resort A - Elevator Shaft", 1], ["Celestial Resort A - Front Door Key", 1], ["Celestial Resort A - Hallway Key 1", 1], ["Celestial Resort A - Hallway Key 2", 1], ["Celestial Resort A - Huge Mess", 1], ["Celestial Resort A - Huge Mess Key", 1], ["Celestial Resort A - Presidential Suite", 1], ["Celestial Resort A - Presidential Suite Key", 1], ["Coins", 1], ["Dash Refills", 1], ["Dash Switches", 1], ["Dream Blocks", 1], ["Feathers", 1], ["Forsaken City A - Chasm", 1], ["Forsaken City A - Crossing", 1], ["Golden Ridge A - Cliff Face", 1], ["Golden Ridge A - Old Trail", 1], ["Golden Ridge A - Shrine", 1], ["Granny's House Keys", 1], ["Kevins", 1], ["Mirror Temple A - Depths", 1], ["Mirror Temple A - Depths Key", 1], ["Mirror Temple A - Entrance Key", 1], ["Mirror Temple A - Rescue", 1], ["Mirror Temple A - Search", 1], ["Mirror Temple A - Search Key 1", 1], ["Mirror Temple A - Search Key 2", 1], ["Mirror Temple A - Search Key 3", 1], ["Mirror Temple A - Unravelling", 1], ["Move Blocks", 1], ["Moving Platforms", 1], ["Old Site A - Awake", 1], ["Old Site A - Intervention", 1], ["Pink Cassette Blocks", 1], ["Pink Clouds", 1], ["Red Boosters", 1], ["Reflection A - Hollows", 1], ["Reflection A - Reflection", 1], ["Reflection A - Resolution", 1], ["Reflection A - Rock Bottom", 1], ["Seekers", 1], ["Sinking Platforms", 1], ["Springs", 1], ["Strawberry Seeds", 1], ["Swap Blocks", 1], ["The Summit A - 1000 M", 1], ["The Summit A - 1500 M", 1], ["The Summit A - 2000 M", 1], ["The Summit A - 2500 M", 1], ["The Summit A - 2500 M Key", 1], ["The Summit A - 3000 M", 1], ["The Summit A - 500 M", 1], ["The Summit A - Gem 1", 1], ["The Summit A - Gem 2", 1], ["The Summit A - Gem 3", 1], ["The Summit A - Gem 4", 1], ["The Summit A - Gem 5", 1], ["The Summit A - Gem 6", 1], ["Theo Crystal", 1], ["Traffic Blocks", 1], ["White Block", 1]],
+    "useful": [["Strawberry", 5], ["Torches", 1]],
+    "trap": [["Slow Trap", 4], ["Zoom Trap", 3], ["Hiccup Trap", 2], ["Literature Trap", 2], ["Ice Trap", 1], ["Laughter Trap", 1], ["Reverse Trap", 1], ["Screen Flip Trap", 1], ["Stun Trap", 1]],
+    "filler": [["Raspberry", 89], ["Crystal Heart 1", 1], ["Crystal Heart 10", 1], ["Crystal Heart 11", 1]],
+    "filler_total": 105
   }
 }

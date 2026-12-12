@@ -274,5 +274,13 @@
       }
     },
     "help_ar": "منظور ثالث، Nuke، قنابل عند رجولك، وغيرها: تجيك مكان الهدايا."
+  },
+  "pool": {
+    "locations": 66,
+    "start": [["Map Unlock - Shadows of Evil", 1], ["Weapon - Gorgon", 1], ["Weapon - KRM-262", 1], ["Weapon - Kuda", 1]],
+    "progression": [["Progressive - 500 Starting Points", 6], ["Progressive - Perk Limit Increase", 4], ["Progressive - Pack-A-Punch Machine", 2], ["(Shadows of Evil) Apothicon Servant Part - Margwa Heart", 1], ["(Shadows of Evil) Apothicon Servant Part - Margwa Tentacle", 1], ["(Shadows of Evil) Apothicon Servant Part - Xenomatter", 1], ["(Shadows of Evil) Civil Protector Part - Canals Fuse", 1], ["(Shadows of Evil) Civil Protector Part - Footlight Fuse", 1], ["(Shadows of Evil) Civil Protector Part - Waterfront Fuse", 1], ["(Shadows of Evil) Double Tap", 1], ["(Shadows of Evil) Easter Egg Victory", 1], ["(Shadows of Evil) Juggernog", 1], ["(Shadows of Evil) Mule Kick", 1], ["(Shadows of Evil) Quick Revive", 1], ["(Shadows of Evil) Shield Part - Clamp", 1], ["(Shadows of Evil) Shield Part - Dolly", 1], ["(Shadows of Evil) Shield Part - Door", 1], ["(Shadows of Evil) Speed Cola", 1], ["(Shadows of Evil) Stamin-up", 1], ["(Shadows of Evil) Weapon - Li'l Arnies", 1], ["(Shadows of Evil) Weapon - Raygun", 1], ["(Shadows of Evil) Widow's Wine", 1], ["Weapon - 205 Brecci", 1], ["Weapon - 48 Dredge", 1], ["Weapon - Argus", 1], ["Weapon - BRM", 1], ["Weapon - Bloodhound", 1], ["Weapon - Bootlegger", 1], ["Weapon - Bowie Knife", 1], ["Weapon - Dingo", 1], ["Weapon - Drakon", 1], ["Weapon - HVK-30", 1], ["Weapon - Haymaker 12", 1], ["Weapon - ICR-1", 1], ["Weapon - KN-44", 1], ["Weapon - L-CAR", 1], ["Weapon - Locus", 1], ["Weapon - M8A7", 1], ["Weapon - Man-o-War", 1], ["Weapon - Pharo", 1], ["Weapon - RK5", 1], ["Weapon - SVG-100", 1], ["Weapon - Sheiva", 1], ["Weapon - Trip Mines", 1], ["Weapon - VMP", 1], ["Weapon - Vesper", 1], ["Weapon - Weevil", 1], ["Weapon - XM-53", 1]],
+    "useful": [["Shop - Mega Gobblegum Token", 3], ["Shop - Rare Mega Gobblegum Token", 2], ["Shop - Checkpoint Token", 1], ["Shop - Legendary Mega Gobblegum Token", 1]],
+    "filler": [["1500 Points", 2]],
+    "filler_total": 2
   }
 }

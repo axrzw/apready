@@ -258,5 +258,14 @@
       }
     ]
   },
-  "library_hidden": true
+  "library_hidden": true,
+  "pool": {
+    "locations": 223,
+    "start": [["Compass Badge", 1]],
+    "progression": [["Yarn", 50], ["Time Piece", 40], ["Hookshot Badge", 1], ["Relic (Blue Crayon)", 1], ["Relic (Burger Cushion)", 1], ["Relic (Burger Patty)", 1], ["Relic (Cool Cow)", 1], ["Relic (Cow)", 1], ["Relic (Crayon Box)", 1], ["Relic (Green Crayon)", 1], ["Relic (Mountain Set)", 1], ["Relic (Red Crayon)", 1], ["Relic (Tin-foil Hat Cow)", 1], ["Relic (Train)", 1], ["Relic (UFO)", 1], ["Snatcher's Contract - Mail Delivery Service", 1], ["Snatcher's Contract - Queen Vanessa's Manor", 1], ["Snatcher's Contract - The Subcon Well", 1], ["Snatcher's Contract - Toilet of Doom", 1], ["Umbrella", 1]],
+    "useful": [["Badge Pin", 2], ["Fast Hatter Badge", 1], ["Hover Badge", 1], ["Item Magnet Badge", 1], ["No Bonk Badge", 1], ["Projectile Badge", 1], ["Scooter Badge", 1]],
+    "trap": [["Baby Trap", 7], ["Laser Trap", 6], ["Parade Trap", 5]],
+    "filler": [["25 Pons", 34], ["Random Cosmetic", 23], ["Health Pon", 18], ["50 Pons", 11]],
+    "filler_total": 89
+  }
 }

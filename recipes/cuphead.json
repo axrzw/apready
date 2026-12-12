@@ -243,5 +243,12 @@
     "لو تلعبون اثنين على نفس الجهاز، اختار كيف ينحسب الموت."
   ],
   "dl_fit": 1,
-  "dl_fit_ar": "صعبة جداً وتموت كثير: شغّل الموتات المجانية في إعدادات الموت."
+  "dl_fit_ar": "صعبة جداً وتموت كثير: شغّل الموتات المجانية في إعدادات الموت.",
+  "pool": {
+    "locations": 103,
+    "progression": [["Coin", 37], ["Soul Contract", 17], ["3 Coins", 1], ["Crouch", 1], ["Dash", 1], ["P. Sugar", 1], ["Parry", 1], ["Plane Bombs", 1], ["Plane Parry", 1], ["Plane Peashooter", 1]],
+    "useful": [["Charge", 1], ["Chaser", 1], ["Coffee", 1], ["Heart", 1], ["Lobber", 1], ["Peashooter", 1], ["Plane Shrink", 1], ["Plane Super", 1], ["Smoke Bomb", 1], ["Spread", 1], ["Super Art I", 1], ["Super Art II", 1], ["Super Art III", 1], ["Twin Heart", 1], ["Whetstone", 1]],
+    "filler": [["+1 Health", 13], ["Super Charge", 13]],
+    "filler_total": 26
+  }
 }

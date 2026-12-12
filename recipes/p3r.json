@@ -18,7 +18,8 @@
       "branch": "main",
       "path": "ports/persona3reload/release/p3r-0.1.0.apworld",
       "to": "{custom_worlds}",
-      "check": "{custom_worlds}/p3r.apworld", "rename": "p3r.apworld",
+      "check": "{custom_worlds}/p3r.apworld",
+      "rename": "p3r.apworld",
       "label": "p3r.apworld (العالم + الكلاينت)"
     }
   ],
@@ -175,5 +176,13 @@
   "dl_fit": 2,
   "dl_fit_ar": "الـ Game Over قليل وفيه موتات مجانية، بس اللي يجيك من الشباب ما يأثر للحين.",
   "death_link_key": "death_link",
-  "exe": "P3R/Binaries/Win64/P3R.exe"
+  "exe": "P3R/Binaries/Win64/P3R.exe",
+  "pool": {
+    "locations": 13,
+    "start": [["Fusion: Aeon", 1], ["Fusion: Chariot", 1], ["Fusion: Death", 1], ["Fusion: Devil", 1], ["Fusion: Emperor", 1], ["Fusion: Empress", 1], ["Fusion: Fool", 1], ["Fusion: Fortune", 1], ["Fusion: Hanged Man", 1], ["Fusion: Hermit", 1], ["Fusion: Hierophant", 1], ["Fusion: Judgement", 1], ["Fusion: Justice", 1], ["Fusion: Lovers", 1], ["Fusion: Magician", 1], ["Fusion: Moon", 1], ["Fusion: Priestess", 1], ["Fusion: Star", 1], ["Fusion: Strength", 1], ["Fusion: Sun", 1], ["Fusion: Temperance", 1], ["Fusion: Tower", 1]],
+    "progression": [["Tartarus Pass: Arqa", 1]],
+    "trap": [["Yen Loss Trap", 2]],
+    "filler": [["Yen x5000", 6], ["Medicine Bundle", 3], ["SP Bundle", 1]],
+    "filler_total": 10
+  }
 }

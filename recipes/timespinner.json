@@ -183,5 +183,13 @@
       }
     ]
   },
-  "library_hidden": true
+  "library_hidden": true,
+  "pool": {
+    "locations": 180,
+    "progression": [["Celestial Sash", 1], ["Djinn Inferno", 1], ["Elevator Keycard", 1], ["Fire Orb", 1], ["Gas Mask", 1], ["Infernal Flames", 1], ["Library Keycard V", 1], ["Lightwall", 1], ["Plasma Geyser", 1], ["Plasma Orb", 1], ["Pyro Ring", 1], ["Royal Ring", 1], ["Security Keycard A", 1], ["Security Keycard B", 1], ["Security Keycard C", 1], ["Security Keycard D", 1], ["Succubus Hairpin", 1], ["Tablet", 1], ["Talaria Attachment", 1], ["Timespinner Gear 1", 1], ["Timespinner Gear 2", 1], ["Timespinner Gear 3", 1], ["Timespinner Spindle", 1], ["Timespinner Wheel", 1], ["Twin Pyramid Key", 1], ["Water Mask", 1]],
+    "useful": [["Bird Statue", 1], ["Bleak Ring", 1], ["Eternal Coat", 1], ["Eternal Crown", 1], ["Galaxy Earrings", 1], ["Gilded Egg", 1], ["Glass Pumpkin", 1], ["Jewelry Box", 1], ["Pendulum", 1], ["Scythe Ring", 1], ["Selen's Bangle", 1], ["Shadow Seal", 1], ["Star of Lachiem", 1]],
+    "trap": [["Chaos Trap", 1]],
+    "filler": [["Max Sand", 14], ["Max Aura", 13], ["Max HP", 12], ["Sand Bottle", 5]],
+    "filler_total": 140
+  }
 }
