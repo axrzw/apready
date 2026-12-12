@@ -181,5 +181,11 @@
         "default": true
       }
     ]
+  },
+  "pool": {
+    "locations": 280,
+    "progression": [["Battery", 1], ["Battery Pack", 1], ["Blue Jewel", 1], ["Bolt Cutters", 1], ["Cassette Tape", 1], ["Culture Sample", 1], ["Detonator", 1], ["Electronic Gadget", 1], ["Fire Hose", 1], ["Fuse 1", 1], ["Fuse 2", 1], ["Fuse 3", 1], ["Green Jewel", 1], ["Hospital ID Card", 1], ["ID Card", 1], ["Kendo Gate Key", 1], ["Liquid-Filled Test Tube", 1], ["Lock Pick", 1], ["Locker Room Key", 1], ["Override Key", 1], ["Red Jewel", 1], ["Safety Deposit Key", 1], ["Tape Player", 1], ["Vaccine", 1], ["Vaccine Sample", 1], ["Victory", 1]],
+    "useful": [["Handgun Ammo", 46], ["Green Herb", 26], ["Assault Rifle Ammo", 23], ["Gunpowder", 21], ["First Aid Spray", 17], ["Shotgun Shells", 13], ["Red Herb", 12], ["High-Grade Gunpowder", 11], ["Explosive A", 9], ["Hand Grenade", 9], ["Explosive B", 7], ["Flash Grenade", 7], ["Hip Pouch", 5], ["Explosive Rounds", 4], ["Mine Rounds", 4], ["Flame Rounds", 3], ["M3 Shotgun", 3], ["MGL Grenade Launcher", 3], ["MAG Ammo", 2], ["Dot Sight - G19", 1], ["Dual Magazine - Assault Rifle", 1], ["Extended Barrel - MAG", 1], ["Extended Mag - G19", 1], ["G18", 1], ["MAG", 1], ["Moderator - G19", 1], ["Scope - Assault Rifle", 1], ["Semi-Auto Barrel - M3", 1], ["Shell Holder - M3", 1], ["Supply Case - Flame Rounds", 1], ["Supply Case - Shotgun Shells", 1], ["Tactical Grip - Assault Rifle", 1], ["Tactical Stock - M3", 1]],
+    "trap": [["Damage Trap", 5], ["Parasite Trap", 5], ["Puke Trap", 5]]
   }
 }

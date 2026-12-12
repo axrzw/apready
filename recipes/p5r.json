@@ -219,5 +219,13 @@
   "beginner": false,
   "dl_fit": 3,
   "dl_fit_ar": "الـ Death Link هنا ينقص دمكم بس وما يقتل: مريح.",
-  "art_appid": 1687950
+  "art_appid": 1687950,
+  "pool": {
+    "locations": 106,
+    "start": [["Perma-Pick", 1], ["Progressive Mementos Access", 1], ["Progressive Palace Access", 1]],
+    "progression": [["Progressive Calling Card", 3], ["Progressive Mementos Access", 2], ["Progressive Palace Access", 2], ["Recruit Akechi", 1], ["Recruit Futaba", 1], ["Recruit Haru", 1], ["Recruit Makoto", 1], ["Recruit Sumire", 1], ["Recruit Yusuke", 1], ["Victory", 1]],
+    "useful": [["Party Level Up +1", 20], ["Party Level Up +3", 12], ["Party Level Up +5", 5], ["Sledgehammer Belt", 2], ["Agitation Crown", 1], ["Amulet Shirt", 1], ["Arms Master", 1], ["Atom Match", 1], ["Balalaika", 1], ["Baselard", 1], ["Battle Hammer (Melee Weapon 0x002A)", 1], ["Blitz MG", 1], ["Broken Rock Salt", 1], ["Chihaya's Giri-Choco", 1], ["Cleaning Spray", 1], ["Confuse Vial L", 1], ["Corrupting Mask", 1], ["Darkness Ring R", 1], ["Dazzling Netsuke", 1], ["Deathbound Belt", 1], ["Dishonored Haori", 1], ["Dodge Fire", 1], ["Expedite Ring", 1], ["Falchion", 1], ["Fearless Cape", 1], ["Feather Cape", 1], ["Fleurs du Mal R", 1], ["Forget Vial S", 1], ["Frei", 1], ["Godly Magatama", 1], ["Grudge Magatama", 1], ["High Counter", 1], ["Hinokagutsuchi II", 1], ["Hizutsu", 1], ["Lucky Punch", 1], ["Machete", 1], ["Marin Karin", 1], ["Morose Collar", 1], ["Naraka Whip", 1], ["Null Rage", 1], ["Omega Knuckle", 1], ["Queen's Necklace R", 1], ["Sikkenine", 1], ["Sooty Divine Armor", 1], ["Sooty Horn", 1], ["Stone of Scone", 1], ["Strength Belt", 1], ["Sturdy Ointment Set", 1], ["Tkachev", 1], ["Triple Down", 1], ["Venture Saber", 1], ["Vertical Edge", 1], ["Wicked Iron Pipe", 1], ["Wild Hunt", 1], ["Yakisoba Pan", 1]],
+    "filler": [["5,000 Yen", 2]],
+    "filler_total": 2
+  }
 }
