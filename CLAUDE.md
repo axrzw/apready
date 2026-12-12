@@ -322,7 +322,9 @@ pack's uid/variant against its manifest.json. Options were checked against the c
   Timespinner: TsRandomizer into the game folder, started instead of the game.
 - Minecraft: qixils/NeoForgeAP minecraft.apworld into custom_worlds (host and players); Play downloads the player's
   .apmc (`room_file`) and opens "Minecraft Client" with it (`-- <file>`: the client's positional apmc_file starts the
-  server by itself, same world folder per seed+slot; it still asks the Mojang EULA once, the player says yes). Join
+  server by itself, same world folder per seed+slot; it still asks the Mojang EULA once, the player says yes).
+  Started through `{tools}/start_minecraft_client.cmd` (write_file): the client imports kivy before kvui.py sets
+  KIVY_DATA_DIR, so from the command line it crashed with no window (`library.zip\kivy\data\style.kv`, owner Dec 2026). Join
   localhost from Minecraft Java (Add Server once), /start. One slot per Minecraft world.
 - Map trackers added: DOOM 1993 (Ozone31), The Witness (NewSoupVi), Noita (ScipioWright), A Hat in Time
   (Mysteryem), DS3 (TVV1GK).

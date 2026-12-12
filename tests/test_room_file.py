@@ -65,8 +65,16 @@ def test_room_file_without_room_link_says_what_to_do(tmp_path):
 
 
 def test_minecraft_play_gives_the_file_to_the_client():
+    """Minecraft Client crashes when started from the command line unless KIVY_DATA_DIR points at Archipelago's data
+    folder (kvui.py sets it, but the client imports kivy first), so Play starts it through a small .cmd."""
     r = recipes.load_all()["minecraft"]
     kinds = [s["type"] for s in r["launch"]]
-    assert kinds.index("room_file") < kinds.index("run")
+    assert kinds.index("room_file") < kinds.index("write_file") < kinds.index("run")
+    w = next(s for s in r["launch"] if s["type"] == "write_file")
     run = next(s for s in r["launch"] if s["type"] == "run")
-    assert run["args"] == ["Minecraft Client"] and run["optional_args"] == {"--": "{room_file}"}
+    assert run["exe"] == w["path"] and run["exe"].endswith(".cmd")
+    ctx = {"ap_dir": "C:" + chr(92) + "ProgramData" + chr(92) + "Archipelago", "room_file": "C:/x/AbC_Ali.apmc"}
+    bat = runner.fill(w["content"], ctx)
+    assert "KIVY_DATA_DIR=C:" + chr(92) + "ProgramData" + chr(92) + "Archipelago" + chr(92) + "data" in bat
+    assert '"Minecraft Client" -- "C:/x/AbC_Ali.apmc"' in bat
+    assert "{" not in bat
