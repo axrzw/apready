@@ -200,7 +200,7 @@ optional_args only added when the value isn't empty; an .msi runs through `msiex
 that game process runs, for tools that attach to the game (The Witness randomizer); `wait`: block until it exits),
 `apworld_builtin`, `room_file` (to, ext: my own file from the archipelago.gg room page, the row's /dl_patch link found by
 my name, downloaded on every Play with archipelago.json `server` set to {address}, so the relay and a new port work;
-later steps use `{room_file}`; needs the room link, offline = the last copy). `copy` takes `missing_ar` (the message when the game's own file, e.g. DOOM.WAD, isn't there).
+later steps use `{room_file}`; needs the room link, offline = the last copy)), `minecraft_server` (path, name, ip: adds a server to Minecraft's servers.dat once). `copy` takes `missing_ar` (the message when the game's own file, e.g. DOOM.WAD, isn't there).
 Any step can have `skip_if_exists` (path/glob): if it exists the step is skipped (one-time installers).
 Any step can have `when` {option: value}: it runs only if the player's choice matches (Terraria installs
 and enables Calamity only with calamity on; `json_list_remove` turns it off otherwise). Setup uses the
@@ -324,7 +324,10 @@ pack's uid/variant against its manifest.json. Options were checked against the c
   .apmc (`room_file`) and opens "Minecraft Client" with it (`-- <file>`: the client's positional apmc_file starts the
   server by itself, same world folder per seed+slot; it still asks the Mojang EULA once, the player says yes).
   Started through `{tools}/start_minecraft_client.cmd` (write_file): the client imports kivy before kvui.py sets
-  KIVY_DATA_DIR, so from the command line it crashed with no window (`library.zip\kivy\data\style.kv`, owner Dec 2026). Join
+  KIVY_DATA_DIR, so from the command line it crashed with no window (`library.zip\kivy\data\style.kv`, owner Dec 2026).
+  The same .cmd opens Minecraft Launcher (Store/Xbox package Microsoft.4297127D64EC6_8wekyb3d8bbwe via shell:AppsFolder,
+  else the old MinecraftLauncher.exe); step `minecraft_server` (app/nbt.py) puts «My Ready AP» 127.0.0.1 first in
+  %APPDATA%/.minecraft/servers.dat (other servers kept, once). The launcher takes no orders: the player presses Play + joins. Join
   localhost from Minecraft Java (Add Server once), /start. One slot per Minecraft world.
 - Map trackers added: DOOM 1993 (Ozone31), The Witness (NewSoupVi), Noita (ScipioWright), A Hat in Time
   (Mysteryem), DS3 (TVV1GK).

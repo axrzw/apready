@@ -6,6 +6,7 @@ import json
 import re
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import threading
@@ -14,7 +15,7 @@ import webbrowser
 import zipfile
 from pathlib import Path
 
-from . import recipes, steam, stores
+from . import nbt, recipes, steam, stores
 from .paths import ap_dir, documents_dir, load_settings, save_settings, tools_dir
 
 GITHUB_API = "https://api.github.com/repos/{repo}/releases"
@@ -594,6 +595,19 @@ def run_step(step: dict, ctx: dict, settings: dict, recipe: dict, task: Task):
         url = f"steam://run/{s.get('appid', recipe['steam_appid'])}" + (f"//{args}" if args else "")
         webbrowser.open(url)
         task.say("✔ شغّلت اللعبة من ستيم")
+
+    elif t == "minecraft_server":  # put the local server first in Minecraft's Multiplayer list (servers.dat)
+        p = Path(s["path"])
+        try:
+            data, changed = nbt.add_server(p.read_bytes() if p.exists() else b"", s.get("name", "My Ready AP"), s["ip"])
+            if changed:
+                p.parent.mkdir(parents=True, exist_ok=True)
+                if p.exists():
+                    shutil.copy2(p, p.with_suffix(".dat_old_myreadyap"))
+                p.write_bytes(data)
+            task.say(f"✔ {s.get('label', 'السيرفر في قائمة Multiplayer')}")
+        except (OSError, ValueError, IndexError, struct.error) as e:
+            task.say(f"👉 ما قدرت أضيف السيرفر لقائمة ماين كرافت ({e}). أضفه بنفسك: Add Server > {s['ip']}")
 
     elif t == "room_file":  # my own file from the room page (Minecraft's .apmc): later steps use {room_file}
         path = room_file(s, ctx, task)
