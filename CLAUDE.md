@@ -196,7 +196,9 @@ check: a raw file the author ships in the repo), `ini_set` (path, section, value
 MelonPreferences TOML, false for BepInEx .cfg), `open_url`, `steam_launch`, `run` (exe may be a glob,
 optional_args only added when the value isn't empty; an .msi runs through `msiexec /i`; `after_process` = exe name: start it in the background once
 that game process runs, for tools that attach to the game (The Witness randomizer); `wait`: block until it exits),
-`apworld_builtin`. `copy` takes `missing_ar` (the message when the game's own file, e.g. DOOM.WAD, isn't there).
+`apworld_builtin`, `room_file` (to, ext: my own file from the archipelago.gg room page, the row's /dl_patch link found by
+my name, downloaded on every Play with archipelago.json `server` set to {address}, so the relay and a new port work;
+later steps use `{room_file}`; needs the room link, offline = the last copy). `copy` takes `missing_ar` (the message when the game's own file, e.g. DOOM.WAD, isn't there).
 Any step can have `skip_if_exists` (path/glob): if it exists the step is skipped (one-time installers).
 Any step can have `when` {option: value}: it runs only if the player's choice matches (Terraria installs
 and enables Calamity only with calamity on; `json_list_remove` turns it off otherwise). Setup uses the
@@ -316,9 +318,10 @@ pack's uid/variant against its manifest.json. Options were checked against the c
   player allows unsafe mods and types the room in Mod Settings. Blasphemous: BrandenEK modding tools (raw
   win64.zip) + 9 mods from BlasphemousMods.json deps; Boots of Pleading / Double Jump only `when` their option.
   Timespinner: TsRandomizer into the game folder, started instead of the game.
-- Minecraft: qixils/NeoForgeAP minecraft.apworld into custom_worlds (host and players); Play opens
-  "Minecraft Client", the player opens their .apmc once per room (it sets up Java + NeoForge server); join
-  localhost from Minecraft Java, /start. One slot per Minecraft world.
+- Minecraft: qixils/NeoForgeAP minecraft.apworld into custom_worlds (host and players); Play downloads the player's
+  .apmc (`room_file`) and opens "Minecraft Client" with it (`-- <file>`: the client's positional apmc_file starts the
+  server by itself, same world folder per seed+slot; it still asks the Mojang EULA once, the player says yes). Join
+  localhost from Minecraft Java (Add Server once), /start. One slot per Minecraft world.
 - Map trackers added: DOOM 1993 (Ozone31), The Witness (NewSoupVi), Noita (ScipioWright), A Hat in Time
   (Mysteryem), DS3 (TVV1GK).
 - Not added: Mafia: The Old Country (no Archipelago support anywhere, Nov 2026); Overcooked! 2 (`deathlink` is a
