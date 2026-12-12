@@ -231,5 +231,13 @@
       }
     ]
   },
-  "library_hidden": true
+  "library_hidden": true,
+  "pool": {
+    "locations": 132,
+    "progression": [["Progressive Dots", 2], ["Progressive Stars", 2], ["Progressive Symmetry", 2], ["Black/White Squares", 1], ["Boat", 1], ["Colored Squares", 1], ["Eraser", 1], ["Negative Shapers", 1], ["Rotated Shapers", 1], ["Shapers", 1], ["Sound Dots", 1], ["Triangles", 1]],
+    "useful": [["Puzzle Skip", 11]],
+    "trap": [["Slowness", 14], ["Power Surge", 5], ["Bonk", 2]],
+    "filler": [["Speed Boost", 84], ["Functioning Brain", 1]],
+    "filler_total": 85
+  }
 }

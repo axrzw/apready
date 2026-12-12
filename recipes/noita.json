@@ -186,5 +186,13 @@
     },
     "help_ar": "أشياء سيئة تصير في عالم Noita (نفس الشي في «شوي» و«كثير»)."
   },
-  "library_hidden": true
+  "library_hidden": true,
+  "pool": {
+    "locations": 127,
+    "progression": [["All-Seeing Eye Perk", 1], ["Electricity Immunity Perk", 1], ["Explosion Immunity Perk", 1], ["Fire Immunity Perk", 1], ["Melee Immunity Perk", 1], ["Tinker with Wands Everywhere Perk", 1], ["Toxic Immunity Perk", 1]],
+    "useful": [["Extra Max HP", 15], ["Extra Life Perk", 8], ["Wand (Tier 3)", 6], ["Wand (Tier 2)", 5], ["Wand (Tier 4)", 5], ["Wand (Tier 1)", 3], ["Wand (Tier 5)", 3], ["Wand (Tier 6)", 3]],
+    "trap": [["Trap", 11], ["Greed Die", 1]],
+    "filler": [["Gold (200)", 12], ["Potion", 12], ["Spell Refresher", 10], ["Powder Pouch", 6]],
+    "filler_total": 60
+  }
 }

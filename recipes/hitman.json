@@ -480,5 +480,13 @@
   "tips_ar": [
     "كل تحدي في المهمة تشيك: العب بهدوء ودوّر.",
     "يشتغل على سيرفر محلي (Peacock)، يعني ما تلعب أونلاين."
-  ]
+  ],
+  "pool": {
+    "locations": 68,
+    "start": [["Level - ICA Facility", 1]],
+    "progression": [["Level - Ambrose Island", 1], ["Level - Bangkok", 1], ["Level - Berlin", 1], ["Level - Carpathian Mountains", 1], ["Level - Chongqing", 1], ["Level - Colorado", 1], ["Level - Dartmoor", 1], ["Level - Dubai", 1], ["Level - Hawkes Bay", 1], ["Level - Hokkaido", 1], ["Level - Isle of Sgail", 1], ["Level - Marrakesh", 1], ["Level - Mendoza", 1], ["Level - Miami", 1], ["Level - Mumbai", 1], ["Level - Paris", 1], ["Level - Santa Fortuna", 1], ["Level - Sapienza", 1], ["Level - Whittleton Creek", 1]],
+    "useful": [["Distraction - Coin", 1], ["Explosive - ICA Remote Explosive", 1], ["Pistol - ICA19", 1], ["Pistol - Kalmer 1 - Tranquilizer", 1], ["Poison - Emetic Poison Vial", 1], ["Poison - Lethal Poison Vial", 1], ["Poison - Modern Emetic Syringe", 1], ["Poison - Modern Lethal Syringe", 1], ["Poison - Modern Sedative Syringe", 1], ["Poison - Sedative Poison Vial", 1], ["SMG - TAC-SMG", 1], ["Sniper - Sieger 300 Ghost", 1], ["Starting Location - Berlin - Club Entrance", 1], ["Starting Location - Carpathian Mountains - Laboratory", 1], ["Starting Location - Chongqing - River-side Walkway", 1], ["Starting Location - Dubai - Atrium Lobby", 1], ["Suitcase - ICA Briefcase", 1], ["Tool - Electronic Key Hacker", 1], ["Tool - Emetic Gas Grenade", 1], ["Tool - Lockpick", 1]],
+    "filler": [["Agency Pickup - Isle of Sgail - Kitchen", 1], ["Agency Pickup - Mumbai - Train yard", 1], ["Agency Pickup - Santa Fortuna - Construction Site", 1], ["Agency Pickup - Whittleton Creek - Cassidys Attic", 1]],
+    "filler_total": 29
+  }
 }

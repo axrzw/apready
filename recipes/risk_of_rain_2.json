@@ -245,5 +245,14 @@
         "default": true
       }
     ]
+  },
+  "pool": {
+    "locations": 187,
+    "start": [["Dio's Best Friend", 1], ["Distant Roost", 1]],
+    "progression": [["Dio's Best Friend", 6], ["Progressive Stage", 4], ["Abandoned Aqueduct", 1], ["Abyssal Depths", 1], ["Beads of Fealty", 1], ["Commencement", 1], ["Hidden Realm: A Moment, Fractured", 1], ["Hidden Realm: A Moment, Whole", 1], ["Hidden Realm: Bazaar Between Time", 1], ["Rallypoint Delta", 1], ["Scorched Acres", 1], ["Siren's Call", 1], ["Sky Meadow", 1], ["Sundered Grove", 1], ["Titanic Plains", 1], ["Verdant Falls", 1], ["Void Fields", 1], ["Wetland Aspect", 1]],
+    "useful": [["Legendary Item", 3], ["Hidden Realm: Bulwark's Ambry", 1], ["Hidden Realm: Gilded Coast", 1], ["Radar Scanner", 1]],
+    "trap": [["Lunar Item", 10], ["Teleport Trap", 9], ["Time Warp Trap", 7], ["Combat Trap", 4], ["Mountain Trap", 4]],
+    "filler": [["Money", 29], ["Common Item", 23], ["1000 Exp", 18], ["Uncommon Item", 16]],
+    "filler_total": 121
   }
 }

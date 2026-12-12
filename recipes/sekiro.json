@@ -206,5 +206,13 @@
         "trap_difficulty": "hard"
       }
     }
+  },
+  "pool": {
+    "locations": 748,
+    "progression": [["Treasure Carp Scale", 30], ["Precious Bait", 2], ["Abandoned Dungeon Key", 1], ["Aromatic Branch", 1], ["Ashina Depths Key", 1], ["Ashina Esoteric Text", 1], ["Ashina Requisitions Whistle", 1], ["Bell of Dispelling", 1], ["Divine Dragon's Tears", 1], ["Dragon's Tally Board", 1], ["Dried Serpent Viscera", 1], ["Father's Bell Charm", 1], ["Flame Barrel", 1], ["Fresh Serpent Viscera", 1], ["Gatehouse Key", 1], ["Great White Whisker", 1], ["Gun Fort Shrine Key", 1], ["Gyoubu's Broken Horn", 1], ["Hidden Temple Key", 1], ["Holy Chapter: Dragon's Return", 1], ["Holy Chapter: Infested", 1], ["Iron Fortress", 1], ["Large Fan", 1], ["Lotus of the Palace", 1], ["Mibu Breathing Technique", 1], ["Mist Raven's Feathers", 1], ["Mortal Blade", 1], ["Persimmon", 1], ["Puppeteer Ninjutsu", 1], ["Red Carp Eyes", 1], ["Red and White Pinwheel", 1], ["Rice for Kuro", 1], ["Robert's Firecrackers", 1], ["Sabimaru", 1], ["Secret Passage Key", 1], ["Senpou Temple Key", 1], ["Shelter Stone", 1], ["Shinobi Axe of the Monkey", 1], ["Shinobi Prosthetic", 1], ["Shuriken Wheel", 1], ["Slender Finger", 1], ["Treasure Carp Scale x2", 1], ["Treasure Carp Scale x3", 1], ["Treasure Carp Scale x5", 1], ["Truly Precious Bait (Harunaga)", 1], ["Truly Precious Bait (Koremori)", 1], ["Water of the Palace", 1], ["White Pinwheel", 1], ["Young Lord's Bell Charm", 1]],
+    "useful": [["Prayer Bead", 40], ["Gourd Seed", 9], ["Divine Confetti x5", 1], ["Mask Fragment: Dragon", 1], ["Mask Fragment: Left", 1], ["Mask Fragment: Right", 1], ["Mechanical Barrel", 1], ["Memory: Corrupted Monk", 1], ["Memory: Divine Dragon", 1], ["Memory: Foster Father", 1], ["Memory: Genichiro", 1], ["Memory: Great Shinobi", 1], ["Memory: Guardian Ape", 1], ["Memory: Gyoubu Oniwa", 1], ["Memory: Hatred Demon", 1], ["Memory: Headless Ape", 1], ["Memory: Lady Butterfly", 1], ["Memory: Saint Isshin", 1], ["Memory: Screen Monkeys", 1], ["Memory: True Monk", 1], ["Prosthetic Esoteric Text", 1], ["Sakura Droplet", 1], ["Senpou Esoteric Text", 1], ["Shinobi Esoteric Text", 1], ["Shinobi Medicine Rank 1", 1], ["Shinobi Medicine Rank 2", 1], ["Shinobi Medicine Rank 3", 1]],
+    "trap": [["Poison Trap", 39], ["Burn Trap", 26], ["Woooooooooooo Trap", 8], ["Lightning Trap", 7], ["Anti-heal Trap", 5], ["Frailty Trap", 4]],
+    "filler": [["Light Coin Purse", 34], ["Heavy Coin Purse", 24], ["Pellet x2", 23], ["Pellet", 19]],
+    "filler_total": 506
   }
 }

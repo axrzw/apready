@@ -133,5 +133,13 @@
         "label_ar": "الطلقة تتغير عشوائي"
       }
     ]
+  },
+  "pool": {
+    "locations": 80,
+    "progression": [["Adrenaline", 1], ["Beer", 1], ["Burner Phone", 1], ["Cigarette Pack", 1], ["Expired Medicine", 1], ["Hand Saw", 1], ["Handcuffs", 1], ["Inverter", 1], ["Magnifying Glass", 1], ["WINNER", 1]],
+    "useful": [["Life Bank Charge", 3], ["Progressive Item Luck", 3], ["Item Buff - Adrenaline", 1], ["Item Buff - Beer", 1], ["Item Buff - Burner Phone", 1], ["Item Buff - Cigarette Pack", 1], ["Item Buff - Expired Medicine", 1], ["Item Buff - Hand Saw", 1], ["Item Buff - Handcuffs", 1], ["Item Buff - Inverter", 1], ["Item Buff - Magnifying Glass", 1]],
+    "trap": [["Stolen Package Trap", 4], ["Schrodinger's Bullet Trap", 1]],
+    "filler": [["Empty Cigarette Box", 9], ["Broken Handcuffs", 8], ["Empty Adrenaline Vial", 7], ["Crushed Beer Can", 5]],
+    "filler_total": 50
   }
 }

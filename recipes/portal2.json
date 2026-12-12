@@ -159,5 +159,12 @@
         "default": true
       }
     ]
+  },
+  "pool": {
+    "locations": 63,
+    "progression": [["Adventure Core", 1], ["Aerial Faith Plates", 1], ["Antique Buttons", 1], ["Antique Cubes", 1], ["Antique Floor Buttons", 1], ["Blue Gel", 1], ["Buttons", 1], ["Excursion Funnels", 1], ["Fact Core", 1], ["Floor Buttons", 1], ["Frankenturrets", 1], ["Hard Light Bridges", 1], ["Laser Catchers", 1], ["Laser Relays", 1], ["Lasers", 1], ["Orange Gel", 1], ["PotatOS", 1], ["Redirection Cubes", 1], ["Space Core", 1], ["Turrets", 1], ["Upgraded Portal Gun", 1], ["Weighted Cubes", 1], ["White Gel", 1]],
+    "trap": [["Cube Confetti Trap", 2], ["Motion Blur Trap", 1], ["Slippery Floor Trap", 1]],
+    "filler": [["Lemon", 15], ["Moon Dust", 11], ["Slice of Cake", 9], ["Spherical Cubes", 1]],
+    "filler_total": 36
   }
 }

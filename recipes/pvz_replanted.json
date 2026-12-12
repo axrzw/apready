@@ -359,5 +359,14 @@
         "default": true
       }
     ]
+  },
+  "pool": {
+    "locations": 243,
+    "start": [["Cactus", 1], ["Day Access", 1], ["Extra Seed Slot", 5], ["Lawn Mowers", 1]],
+    "progression": [["Extra Seed Slot", 5], ["Backwards Repeater (Vasebreaker)", 1], ["Blover", 1], ["Cabbage-pult", 1], ["Cattail", 1], ["Cherry Bomb", 1], ["Chomper", 1], ["Coffee Bean", 1], ["Crazy Dave's Car Keys", 1], ["Flower Pot", 1], ["Fog Access", 1], ["Fume-shroom", 1], ["Grave Buster", 1], ["Hypno-shroom", 1], ["Jalapeno", 1], ["Kernel-pult", 1], ["Lily Pad", 1], ["Magnet-shroom", 1], ["Melon-pult", 1], ["Mini-games", 1], ["Music Video", 1], ["Night Access", 1], ["Peashooter", 1], ["Pool Access", 1], ["Potato Mine", 1], ["Puff-shroom", 1], ["Pumpkin", 1], ["Puzzle Mode", 1], ["Repeater", 1], ["Roof Access", 1], ["Roof Cleaners", 1], ["Scaredy-shroom", 1], ["Shovel", 1], ["Snow Pea", 1], ["Spikeweed", 1], ["Split Pea", 1], ["Squash", 1], ["Starfruit", 1], ["Sun-shroom", 1], ["Sunflower", 1], ["Survival Mode", 1], ["Tall-nut", 1], ["Threepeater", 1], ["Torchwood", 1], ["Twiddydinkies Restock", 1], ["Wall-nut", 1]],
+    "useful": [["Cob Cannon", 1], ["Doom-shroom", 1], ["Gardening Glove", 1], ["Garlic", 1], ["Gatling Pea", 1], ["Gloom-shroom", 1], ["Gold Magnet", 1], ["Gold Watering Can", 1], ["Ice-shroom", 1], ["Imitater", 1], ["Marigold", 1], ["Phonograph", 1], ["Plantern", 1], ["Pool Cleaners", 1], ["Sea-shroom", 1], ["Spikerock", 1], ["Stinky", 1], ["Suburban Almanac", 1], ["Tangle Kelp", 1], ["Twin Sunflower", 1], ["Umbrella Leaf", 1], ["Wall-nut First Aid", 1], ["Wheelbarrow", 1], ["Winter Melon", 1], ["Zen Garden", 1]],
+    "trap": [["Seed Bank Randomiser Trap", 3], ["Lawn Flip Trap", 2], ["Mower Deploy Trap", 2], ["Paranoia Trap", 2], ["RV Trap", 2], ["Zombie Growth Serum Trap", 2], ["Crater Trap", 1], ["Invisighoul Trap", 1], ["Ladder Trap", 1]],
+    "filler": [["Silver Coin", 56], ["Gold Coin", 38], ["Diamond", 14], ["Fertilizer", 13]],
+    "filler_total": 152
   }
 }

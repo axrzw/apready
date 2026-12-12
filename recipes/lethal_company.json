@@ -188,5 +188,14 @@
         "default": true
       }
     ]
+  },
+  "pool": {
+    "locations": 91,
+    "start": [["Inventory Slot", 4], ["Offense", 1], ["Stamina Bar", 4]],
+    "progression": [["Adamance", 1], ["Artifice", 1], ["Assurance", 1], ["Dine", 1], ["Embrion", 1], ["Experimentation", 1], ["Extension ladder", 1], ["Jetpack", 1], ["March", 1], ["Rend", 1], ["Shovel", 1], ["Titan", 1], ["Vow", 1]],
+    "useful": [["Belt bag", 1], ["Boombox", 1], ["Cruiser", 1], ["Flashlight", 1], ["InverseTeleporter", 1], ["Lockpicker", 1], ["LoudHorn", 1], ["Pro-flashlight", 1], ["Radar-booster", 1], ["SignalTranslator", 1], ["Spray paint", 1], ["Stun grenade", 1], ["TZP-Inhalant", 1], ["Teleporter", 1], ["Walkie-talkie", 1], ["Weed killer", 1], ["Zap gun", 1]],
+    "trap": [["Less Time", 7], ["BrackenTrap", 2], ["HauntTrap", 2]],
+    "filler": [["Money", 26], ["More Time", 11], ["Birthday Gift", 9], ["Clone Scrap", 3]],
+    "filler_total": 50
   }
 }

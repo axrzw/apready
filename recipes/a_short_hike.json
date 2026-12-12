@@ -153,5 +153,12 @@
     "اطلع على الجبل بدري: من فوق تشوف أماكن كثيرة.",
     "حلوة تحطها مع لعبة طويلة عشان يكون عندك شي تسويه."
   ],
-  "library_hidden": true
+  "library_hidden": true,
+  "pool": {
+    "locations": 131,
+    "progression": [["Seashell", 23], ["Golden Feather", 20], ["Stick", 8], ["Toy Shovel", 5], ["Bucket", 2], ["Progressive Fishing Rod", 2], ["Camping Permit", 1], ["Headband", 1], ["Motorboat Key", 1], ["Shell Necklace", 1], ["Shovel", 1], ["Wristwatch", 1]],
+    "useful": [["33 Coins", 6], ["Pickaxe", 3], ["Silver Feather", 2], ["32 Coins", 1], ["50 Coins", 1], ["Compass", 1], ["Fishing Journal", 1], ["Running Shoes", 1], ["Walkie Talkie", 1]],
+    "filler": [["13 Coins", 21], ["25 Coins", 7], ["7 Coins", 3], ["Medal", 3]],
+    "filler_total": 48
+  }
 }

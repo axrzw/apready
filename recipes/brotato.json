@@ -72,5 +72,13 @@
   ],
   "dl_fit": 2,
   "dl_fit_ar": "الجولة قصيرة، فالموتة ما تضيّع وقت كثير.",
-  "library_hidden": true
+  "library_hidden": true,
+  "pool": {
+    "locations": 75,
+    "start": [["Brawler", 1], ["Crazy", 1], ["Mage", 1], ["Ranger", 1], ["Well Rounded", 1]],
+    "progression": [["Run Won", 15], ["Apprentice", 1], ["Artificer", 1], ["Cryptid", 1], ["Entrepreneur", 1], ["Generalist", 1], ["Gladiator", 1], ["Knight", 1], ["Progressive Wave Cap (Apprentice)", 1], ["Progressive Wave Cap (Artificer)", 1], ["Progressive Wave Cap (Brawler)", 1], ["Progressive Wave Cap (Crazy)", 1], ["Progressive Wave Cap (Cryptid)", 1], ["Progressive Wave Cap (Entrepreneur)", 1], ["Progressive Wave Cap (Generalist)", 1], ["Progressive Wave Cap (Gladiator)", 1], ["Progressive Wave Cap (Knight)", 1], ["Progressive Wave Cap (Mage)", 1], ["Progressive Wave Cap (Ranger)", 1], ["Progressive Wave Cap (Renegade)", 1], ["Progressive Wave Cap (Soldier)", 1], ["Progressive Wave Cap (Speedy)", 1], ["Progressive Wave Cap (Well Rounded)", 1], ["Renegade", 1], ["Soldier", 1], ["Speedy", 1]],
+    "useful": [["Common Upgrade", 7], ["Uncommon Item", 7], ["Common Item", 6], ["Uncommon Upgrade", 4], ["Legendary Upgrade", 3], ["Rare Upgrade", 2], ["Legendary Item", 1]],
+    "filler": [["Gold (10)", 1], ["Gold (200)", 1], ["XP (10)", 1], ["XP (100)", 1]],
+    "filler_total": 5
+  }
 }

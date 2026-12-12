@@ -83,5 +83,10 @@
   ],
   "dl_fit": 2,
   "dl_fit_ar": "الموت في Muck ينهي الجولة: Death Link قاسي شوي.",
-  "library_hidden": true
+  "library_hidden": true,
+  "pool": {
+    "locations": 107,
+    "start": [["Progressive Weapon", 1]],
+    "progression": [["Progressive Weapon", 9], ["Piggybank", 6], ["Janniks Frog", 5], ["Peanut Butter", 5], ["Progressive Boots", 5], ["Progressive Bow", 5], ["Progressive Chestplate", 5], ["Progressive Helmet", 5], ["Progressive Leggings", 5], ["Robin Hood Hat", 5], ["Sneaker", 5], ["Spooo Bean", 5], ["Jetpack", 4], ["Progressive Axe", 4], ["Progressive Pickaxe", 4], ["Danis Milk", 3], ["Dumbbell", 3], ["Juice", 3], ["Knuts Hammer", 3], ["Orange Juice", 3], ["Blue Pill", 2], ["Broccoli", 2], ["Checkered Shirt", 2], ["Horseshoe", 2], ["Red Pill", 2], ["Adrenaline", 1], ["Berserk", 1], ["Enforcer", 1], ["Sniper Scope", 1], ["Wings of Glory", 1]]
+  }
 }

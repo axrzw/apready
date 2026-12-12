@@ -324,5 +324,12 @@
         "default": false
       }
     ]
+  },
+  "pool": {
+    "locations": 246,
+    "progression": [["Progressive Endurance", 8], ["Progressive Ascent", 4], ["Progressive Mountain", 4], ["Scoutmaster's Soul", 1]],
+    "trap": [["Beetle Horde Trap", 2], ["Cactus Ball Trap", 2], ["Cold Trap", 2], ["Explosion Trap", 2], ["Stamina Drain Trap", 2], ["Tornado Trap", 2], ["Balloon Trap", 1], ["Chaos Control Trap", 1], ["Eruption Trap", 1], ["Items to Bombs", 1], ["Poison Cloud Trap", 1], ["Rain Trap", 1], ["Screen Flip Trap", 1], ["Slip Trap", 1], ["Storm Trap", 1], ["Tumbleweed Trap", 1], ["Zoom Trap", 1]],
+    "filler": [["Trail Mix", 25], ["Strange Gem", 19], ["Bing Bong", 17], ["Brown Berrynana", 17]],
+    "filler_total": 206
   }
 }

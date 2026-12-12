@@ -92,5 +92,13 @@
     "اكتب عنوان الروم في اللعبة نفسها."
   ],
   "dl_fit": 3,
-  "dl_fit_ar": "مع الشباب في نفس الغرفة: الموت جزء من المتعة."
+  "dl_fit_ar": "مع الشباب في نفس الغرفة: الموت جزء من المتعة.",
+  "pool": {
+    "locations": 152,
+    "progression": [["Progressive Views", 12], ["Progressive Oxygen", 4], ["Progressive Camera", 3]],
+    "useful": [["Progressive Stamina", 4], ["Progressive Stamina Regen", 2], ["Diving Bell Charger", 1], ["Diving Bell O2 Refill", 1]],
+    "trap": [["Monster Spawn Trap", 3], ["Ragdoll Trap", 2]],
+    "filler": [["$50", 31], ["$200", 28], ["$100", 27], ["1,500 Meta Coins", 10]],
+    "filler_total": 120
+  }
 }

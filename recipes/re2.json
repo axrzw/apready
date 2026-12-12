@@ -240,5 +240,13 @@
         "default": true
       }
     ]
+  },
+  "pool": {
+    "locations": 253,
+    "progression": [["Large Gear", 2], ["Lion Medallion", 2], ["Mechanic Jack Handle", 2], ["Small Gear", 2], ["Spare Key", 2], ["Unicorn Medallion", 2], ["Battery", 1], ["Bejeweled Box", 1], ["Bishop Plug", 1], ["Bolt Cutters", 1], ["Boxed Electronic Part 1", 1], ["Boxed Electronic Part 2", 1], ["Car Key", 1], ["Club Key", 1], ["Diamond Key", 1], ["Dispersal Cartridge - Empty", 1], ["Electronic Gadget", 1], ["Film - Hiding Place", 1], ["Fuse - Break Room Hallway", 1], ["ID Wristband - General Staff", 1], ["ID Wristband - Senior Staff", 1], ["ID Wristband - Visitor", 1], ["Joint Plug", 1], ["King Plug", 1], ["Knight Plug", 1], ["Maiden Medallion", 1], ["Parking Garage Key Card", 1], ["Pawn Plug", 1], ["Queen Plug", 1], ["Red Book", 1], ["Rook Plug", 1], ["Sewers Key", 1], ["Signal Modulator", 1], ["Spade Key", 1], ["Square Crank", 1], ["Statue Left Arm", 1], ["T-Bar Handle", 1], ["Valve Handle", 1], ["Victory", 1], ["Weapons Locker Key Card", 1]],
+    "useful": [["Handgun Ammo", 40], ["Green Herb", 20], ["Gunpowder", 18], ["Shotgun Shells", 15], ["Red Herb", 13], ["High-Grade Gunpowder - Yellow", 12], ["Blue Herb", 11], ["Hand Grenade", 10], ["Combat Knife", 9], ["Flash Grenade", 9], ["MAG Ammo", 7], ["First Aid Spray", 6], ["Gunpowder - Large", 6], ["Hip Pouch", 6], ["Flamethrower Fuel", 4], ["W-870", 2], ["Anti-tank Rocket", 1], ["Chemical Flamethrower", 1], ["Gun Stock - Matilda", 1], ["High-Capacity Magazine - Matilda", 1], ["Lightning Hawk", 1], ["Long Barrel - Lightning Hawk", 1], ["Long Barrel - W-870", 1], ["Muzzle Brake - Matilda", 1], ["Red Dot Sight - Lightning Hawk", 1], ["Regulator - Flamethrower", 1], ["Shotgun Stock - W-870", 1], ["Trophy A", 1]],
+    "trap": [["Poison Trap", 5]],
+    "filler": [["Lab Digital Video Cassette", 1], ["USS Digital Video Cassette", 1]],
+    "filler_total": 2
   }
 }

@@ -251,7 +251,8 @@
       "branch": "main",
       "path": "ports/tboir/release/tboir-0.4.3-mrap2.apworld",
       "to": "{custom_worlds}",
-      "check": "{custom_worlds}/tboir.apworld", "rename": "tboir.apworld",
+      "check": "{custom_worlds}/tboir.apworld",
+      "rename": "tboir.apworld",
       "label": "tboir.apworld (العالم + Isaac Client)"
     }
   ],
@@ -339,5 +340,13 @@
         "save_slot": "3"
       }
     }
-  ]
+  ],
+  "pool": {
+    "locations": 372,
+    "progression": [["??? Unlock", 1], ["Ashpit Unlock", 1], ["Boss Rush Unlock", 1], ["Burning Basement Unlock", 1], ["Catacombs Unlock", 1], ["Cathedral Unlock", 1], ["Cellar Unlock", 1], ["Cracked Key Unlock", 1], ["Dank Depths Unlock", 1], ["Downpour Unlock", 1], ["Dross Unlock", 1], ["Ehwaz Unlock", 1], ["Flooded Caves Unlock", 1], ["Gehenna Unlock", 1], ["Key Pieces Unlock", 1], ["Knife Pieces Unlock", 1], ["Mausoleum Unlock", 1], ["Mines Unlock", 1], ["Necropolis Unlock", 1], ["Scarred Womb Unlock", 1], ["Sheol Unlock", 1], ["Strange Door Unlock", 1], ["Telescope Lens Unlock", 1], ["The Negative Unlock", 1], ["The Polaroid Unlock", 1], ["Utero Unlock", 1], ["Void Portal Unlock", 1], ["Womb Unlock", 1]],
+    "useful": [["Angel Deal Item", 6], ["Devil Deal Item", 6], ["Progressive Inventory Upgrade", 4], ["1-UP", 3], ["Permanent Damage Up", 3], ["Permanent Luck Up", 3], ["Permanent Range Up", 3], ["Permanent Speed Up", 3], ["Permanent Tears Up", 3], ["Progressive Map Upgrade", 3], ["Planetarium Item", 1]],
+    "trap": [["Curse Trap", 4], ["Paralysis Trap", 4], ["Retro Vision Trap", 4], ["Teleport Trap", 4], ["Troll Bomb Trap", 4], ["Wavy Cap Trap", 4]],
+    "filler": [["Random Coin", 43], ["Random Bomb", 36], ["Random Heart", 36], ["Random Key", 36]],
+    "filler_total": 282
+  }
 }

@@ -73,5 +73,14 @@
     "اكتب عنوان الروم في اللعبة نفسها."
   ],
   "dl_fit": 3,
-  "dl_fit_ar": "تموتون مع بعض وتضحكون: Death Link ممتاز هنا."
+  "dl_fit_ar": "تموتون مع بعض وتضحكون: Death Link ممتاز هنا.",
+  "pool": {
+    "locations": 315,
+    "start": [["McJannek Station Level", 1]],
+    "progression": [["Strength Upgrade", 34], ["Progressive Shop Stock", 7], ["Baseball Bat Unlock", 1], ["Boltzap Unlock", 1], ["C.A.R.T. Cannon Unlock", 1], ["C.A.R.T. Laser Unlock", 1], ["Duct Taped Grenades Unlock", 1], ["Energy Crystal Unlock", 1], ["Explosive Mine Unlock", 1], ["Feather Drone Unlock", 1], ["Frying Pan Unlock", 1], ["Grenade Unlock", 1], ["Gun Unlock", 1], ["Headman Manor Level", 1], ["Human Adventure Cable Unlock", 1], ["Human Grenade Unlock", 1], ["Human Gun Unlock", 1], ["Museum of Human Art Level", 1], ["Photon Blaster Unlock", 1], ["Prodzap Unlock", 1], ["Pulse Pistol Unlock", 1], ["Roll Drone Unlock", 1], ["Roll Staff Unlock", 1], ["Shockwave Grenade Unlock", 1], ["Shotgun Unlock", 1], ["Sledge Hammer Unlock", 1], ["Stun Grenade Unlock", 1], ["Sunstone Valley Resort", 1], ["Swiftbroom Academy Level", 1], ["Sword Unlock", 1], ["Tranq Gun Unlock", 1], ["Trapzap Unlock", 1], ["Void Staff Unlock", 1], ["Zero Gravity Drone Unlock", 1], ["Zero Gravity Staff Unlock", 1]],
+    "useful": [["Progressive Health Pack Unlock", 3], ["C.A.R.T. Unlock", 1], ["Defibro Unlock", 1], ["Duck Bucket Unlock", 1], ["Extraction Tracker Unlock", 1], ["Hauler Unlock", 1], ["Indestructible Drone Unlock", 1], ["Inflatable Hammer Unlock", 1], ["Leaf Blower Unlock", 1], ["POCKET C.A.R.T. Unlock", 1], ["Phase Bridge Unlock", 1], ["Recharge Drone Unlock", 1], ["Recharge Orb Unlock", 1], ["Rubber Duck Unlock", 1], ["Scout Unlock", 1], ["Semibot Walkies Unlock", 1], ["Shockwave Mine Unlock", 1], ["Valuable Tracker Unlock", 1], ["Zero Gravity Orb Unlock", 1]],
+    "trap": [["Monster Lure Trap", 11], ["Audit Trap", 5], ["Extra Monster Trap", 5]],
+    "filler": [["Stamina Upgrade", 37], ["Range Upgrade", 32], ["Crouch Rest Upgrade", 21], ["Health Upgrade", 20]],
+    "filler_total": 199
+  }
 }

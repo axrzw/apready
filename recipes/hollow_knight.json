@@ -224,5 +224,13 @@
     "steam",
     "standalone"
   ],
-  "exe": "hollow_knight.exe"
+  "exe": "hollow_knight.exe",
+  "pool": {
+    "locations": 203,
+    "start": [["Downslash", 1], ["Focus", 1], ["Leftslash", 1], ["Rightslash", 1], ["Swim", 1], ["Tutorial_01", 1], ["Upslash", 1]],
+    "progression": [["Rancid_Egg", 21], ["Mask_Shard", 16], ["Charm_Notch", 8], ["Simple_Key", 4], ["Abyss_Shriek", 1], ["Awoken_Dream_Nail", 1], ["Baldur_Shell", 1], ["City_Crest", 1], ["City_Storerooms_Stag", 1], ["Crossroads_Stag", 1], ["Crystal_Heart", 1], ["Cyclone_Slash", 1], ["Dash_Slash", 1], ["Dashmaster", 1], ["Deep_Focus", 1], ["Defender's_Crest", 1], ["Descending_Dark", 1], ["Desolate_Dive", 1], ["Dirtmouth_Stag", 1], ["Distant_Village_Stag", 1], ["Dream_Gate", 1], ["Dream_Nail", 1], ["Dream_Wielder", 1], ["Dreamshield", 1], ["Elegant_Key", 1], ["Flukenest", 1], ["Fragile_Greed", 1], ["Fragile_Heart", 1], ["Fragile_Strength", 1], ["Fury_of_the_Fallen", 1], ["Gathering_Swarm", 1], ["Glowing_Womb", 1], ["Godtuner", 1], ["Great_Slash", 1], ["Greenpath_Stag", 1], ["Grimmchild2", 1], ["Grubberfly's_Elegy", 1], ["Grubsong", 1], ["Heavy_Blow", 1], ["Herrah", 1], ["Hidden_Station_Stag", 1], ["Hiveblood", 1], ["Howling_Wraiths", 1], ["Isma's_Tear", 1], ["Joni's_Blessing", 1], ["King's_Brand", 1], ["King's_Station_Stag", 1], ["King_Fragment", 1], ["Lifeblood_Core", 1], ["Lifeblood_Heart", 1], ["Longnail", 1], ["Love_Key", 1], ["Lumafly_Lantern", 1], ["Lurien", 1], ["Mantis_Claw", 1], ["Mark_of_Pride", 1], ["Monarch_Wings", 1], ["Monomon", 1], ["Mothwing_Cloak", 1], ["Nailmaster's_Glory", 1], ["Queen's_Gardens_Stag", 1], ["Queen's_Station_Stag", 1], ["Queen_Fragment", 1], ["Quick_Focus", 1], ["Quick_Slash", 1], ["Resting_Grounds_Stag", 1], ["Shade_Cloak", 1], ["Shade_Soul", 1], ["Shaman_Stone", 1], ["Shape_of_Unn", 1], ["Sharp_Shadow", 1], ["Shopkeeper's_Key", 1], ["Soul_Catcher", 1], ["Soul_Eater", 1], ["Spell_Twister", 1], ["Spore_Shroom", 1], ["Sprintmaster", 1], ["Stag_Nest_Stag", 1], ["Stalwart_Shell", 1], ["Steady_Body", 1], ["Thorns_of_Agony", 1], ["Tram_Pass", 1], ["Unbreakable_Greed", 1], ["Unbreakable_Heart", 1], ["Unbreakable_Strength", 1], ["Vengeful_Spirit", 1], ["Void_Heart", 1], ["Wayward_Compass", 1], ["Weaversong", 1], ["World_Sense", 1]],
+    "useful": [["Vessel_Fragment", 9], ["Pale_Ore", 6]],
+    "filler": [["Hallownest_Seal", 17], ["Wanderer's_Journal", 14], ["King's_Idol", 8], ["Lifeblood_Cocoon_Small", 5]],
+    "filler_total": 53
+  }
 }

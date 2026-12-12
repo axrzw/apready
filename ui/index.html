@@ -1437,18 +1437,21 @@ function drawPool(p) {
   const total = l => (l || []).reduce((a, x) => a + x[1], 0);
   const sec = (title, note, items, cls) => items && items.length
     ? [h("div", {class: "pool-sec"}, title, h("span", {class: "faint"}, note)), poolList(items, cls)] : [];
-  const filler = total(p.filler);
+  const names = l => l.flatMap((x, i) => [i ? "، " : "", h("bdi", {}, x[0])]);
+  // one-of-a-kind items (keys, region locks, abilities) first: in Elden Ring "Golden Seed x43" hid them
+  const prog = [...(p.progression || [])].sort((a, b) => a[1] - b[1]);
+  const filler = p.filler_total || total(p.filler);  // the recipe keeps only the first few filler names
   const out = [
-    ...sec("المهمة", "بدونها ما تكمل: مناطق، قدرات، مفاتيح (" + total(p.progression) + ")", p.progression, ""),
+    ...sec("المهمة", "بدونها ما تكمل: مناطق، قدرات، مفاتيح (" + total(p.progression) + ")", prog, ""),
     ...sec("تساعدك", "ترقيات وأشياء حلوة، تقدر تكمل بدونها (" + total(p.useful) + ")", p.useful, ""),
     ...sec("الأفخاخ", "تصير لك أشياء مزعجة لما توصلك (" + total(p.trap) + ")", p.trap, "trap"),
   ];
   if (filler) out.push(h("p", {class: "faint", style: "margin:10px 0 0"},
     "وفوقها " + filler + " غرض عادي" + ((p.filler || []).length ? ": " : ""),
-    ...(p.filler || []).slice(0, 4).map((x, i) => h("span", {class: "ltr"}, (i ? "، " : "") + x[0])),
+    ...names((p.filler || []).slice(0, 4)),
     (p.filler || []).length > 4 ? " ..." : ""));
   if ((p.start || []).length) out.push(h("p", {class: "faint", style: "margin:6px 0 0"}, "تبدأ معك: ",
-    ...p.start.map((x, i) => h("span", {class: "ltr"}, (i ? "، " : "") + x[0]))));
+    ...names(p.start)));
   out.push(h("p", {class: "faint", style: "margin:10px 0 0;font-size:12px"}, "حسب الخيارات الافتراضية. خياراتك تغيّرها شوي (مثل الإضافات والأفخاخ)."));
   $("pool").replaceChildren(...out);
 }

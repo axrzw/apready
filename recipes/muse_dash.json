@@ -263,5 +263,14 @@
       }
     ]
   },
-  "library_hidden": true
+  "library_hidden": true,
+  "pool": {
+    "locations": 90,
+    "start": [["Bass Telekinesis", 1], ["Breaking Dawn", 1], ["Dohna Dohna no Uta", 1], ["Mezame Eurythmics", 1], ["Stra Stella", 1]],
+    "progression": [["Music Sheet", 9], ["Aqua Stars", 1], ["Best One feat.tooko", 1], ["Blackest Luxury Car", 1], ["Cage of Almeria", 1], ["Chasing Daylight", 1], ["Confession", 1], ["Cryogenic", 1], ["DISCO NIGHT", 1], ["Departure Road", 1], ["Dolphin and Broadcast", 1], ["Dysthymia", 1], ["EXIST", 1], ["Echo over you...", 1], ["Etude -Sunset-", 1], ["From the New World", 1], ["Frost Land", 1], ["Funkotsu Saishin Casino", 1], ["Glimmer", 1], ["Goodbye Boss", 1], ["Heart Message feat. Aoi Tokimori", 1], ["Ira", 1], ["Irreplaceable", 1], ["Iyaiya", 1], ["Lian Ai Audio Navigation", 1], ["Lights of Muse", 1], ["Magical Wonderland", 1], ["Medicine of Sing", 1], ["MilK", 1], ["Mopemope", 1], ["Mujinku-Vacuum", 1], ["NISEGAO", 1], ["Night Wander", 1], ["Pancake is Love", 1], ["Say! Fanfare!", 1], ["Spring Carnival", 1], ["Stargazer", 1], ["Tu Hua", 1], ["Yuki no Shizuku Ame no Oto", 1], ["irregulyze", 1], ["midstream jam", 1]],
+    "useful": [["Aqua Stars", 1], ["Best One feat.tooko", 1], ["Blackest Luxury Car", 1], ["Dolphin and Broadcast", 1], ["Dysthymia", 1], ["Echo over you...", 1], ["Frost Land", 1], ["Goodbye Boss", 1], ["Ira", 1], ["Irreplaceable", 1], ["Lian Ai Audio Navigation", 1], ["MilK", 1], ["Night Wander", 1], ["Say! Fanfare!", 1], ["Spring Carnival", 1], ["Tu Hua", 1], ["irregulyze", 1], ["midstream jam", 1]],
+    "trap": [["Gray Scale Trap", 2], ["Bad Apple Trap", 1], ["Focus Line Trap", 1], ["Ripple Trap", 1], ["Vignette Trap", 1]],
+    "filler": [["Great To Perfect (10 Pack)", 13], ["Miss To Great (5 Pack)", 3], ["Extra Life", 1]],
+    "filler_total": 17
+  }
 }

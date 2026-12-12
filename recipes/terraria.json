@@ -296,5 +296,11 @@
   ],
   "dl_fit": 2,
   "dl_fit_ar": "الموت يرجعك للبيت: مقبول ومع الشباب ممتع.",
-  "art_appid": 105600
+  "art_appid": 105600,
+  "pool": {
+    "locations": 63,
+    "progression": [["Hardmode", 1], ["Post-Evil Boss", 1], ["Post-Eye of Cthulhu", 1], ["Post-Goblin Army", 1], ["Post-Pirate Invasion", 1], ["Post-Queen Bee", 1], ["Post-Skeletron", 1], ["Post-Skeletron Prime", 1], ["Post-The Destroyer", 1], ["Post-The Twins", 1]],
+    "filler": [["Post-Deerclops", 1], ["Post-King Slime", 1], ["Post-Old One's Army Tier 1", 1], ["Post-Queen Slime", 1]],
+    "filler_total": 53
+  }
 }
