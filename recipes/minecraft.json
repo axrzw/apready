@@ -30,15 +30,15 @@
       "label": "جبت ملف ماين كرافت حقك من الروم"
     },
     {
+      "type": "write_file",
+      "path": "{tools}/start_minecraft_client.cmd",
+      "content": "@echo off\r\nchcp 65001 >nul\r\nrem Minecraft Client imports kivy before Archipelago tells kivy where its data is (kvui.py), so it crashes\r\nrem when started straight from the command line. Set what kvui.py sets, then start it.\r\nset \"KIVY_DATA_DIR={ap_dir}\\data\"\r\nset KIVY_NO_ARGS=1\r\nif \"{room_file}\"==\"\" (\r\n  start \"\" \"{ap_dir}\\ArchipelagoLauncher.exe\" \"Minecraft Client\"\r\n) else (\r\n  start \"\" \"{ap_dir}\\ArchipelagoLauncher.exe\" \"Minecraft Client\" -- \"{room_file}\"\r\n)\r\n",
+      "label": "Minecraft Client"
+    },
+    {
       "type": "run",
-      "exe": "{ap_dir}/ArchipelagoLauncher.exe",
-      "label": "Minecraft Client",
-      "args": [
-        "Minecraft Client"
-      ],
-      "optional_args": {
-        "--": "{room_file}"
-      }
+      "exe": "{tools}/start_minecraft_client.cmd",
+      "label": "Minecraft Client"
     },
     {
       "type": "manual",
