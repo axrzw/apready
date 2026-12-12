@@ -16,7 +16,9 @@
     {
       "type": "github_release",
       "repo": "LechapelierHD/Re9-archipelago",
-      "asset": "resident_evil_requiem.apworld",
+      "asset": "re9ap_patch_*.zip",
+      "extract": true,
+      "pick": "Data/resident_evil_requiem.apworld",
       "to": "{custom_worlds}",
       "label": "RE Requiem apworld"
     }
@@ -26,6 +28,7 @@
       "type": "github_release",
       "repo": "LechapelierHD/Re9-archipelago",
       "asset": "RE9_AP_Launcher_*.zip",
+      "tag": "v2.1.50",
       "extract": true,
       "to": "{tools}/launcher",
       "check": "{tools}/launcher/RE9.AP.Launcher.exe",
