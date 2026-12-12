@@ -91,6 +91,13 @@
   .pill.warn { color:var(--warn); background:var(--warn-bg); border-color:transparent; }
   .pill.bad { color:var(--bad); background:var(--bad-bg); border-color:transparent; }
   .pill.info { color:var(--info); background:var(--info-bg); border-color:transparent; }
+  .pool-sec { margin:10px 0 4px; font-weight:700; font-size:14px; display:flex; align-items:center; gap:8px; }
+  .pool-sec .faint { font-weight:400; font-size:12px; }
+  .pool-list { display:flex; flex-wrap:wrap; gap:6px; }
+  .pool-list .pill { direction:ltr; font-weight:500; color:var(--text); }
+  .pool-list .pill b { color:var(--dim); font-weight:600; }
+  .pool-list .pill.trap { color:var(--bad); background:var(--bad-bg); border-color:transparent; }
+  .pool-more { background:none; border:0; color:var(--info); cursor:pointer; font:inherit; font-size:12px; padding:3px 6px; }
   .pill.gold { color:var(--gold); background:rgba(242,201,76,.12); border-color:transparent; }
 
   /* ---------- library ---------- */
@@ -460,6 +467,9 @@
               <ul id="tips"></ul></div>
             <div class="card info" id="guideCard"><h3><svg class="i"><use href="#i-book"/></svg>كيف أشغّلها</h3><ol id="guide"></ol></div>
             <div class="card info" id="checksCard"><h3><svg class="i"><use href="#i-target"/></svg>وش التشيكات</h3><p id="checks"></p><p class="faint" id="checksCount" style="margin-top:8px"></p></div>
+            <div class="card info" id="poolCard"><h3><svg class="i"><use href="#i-box"/></svg>وش يروح منك</h3>
+              <p class="faint" style="margin:0 0 10px">هذي الأشياء تنشال من مكانها في لعبتك، وتجيك لما أحد من الشباب (أو أنت) يلقاها في عالمه.</p>
+              <div id="pool"></div></div>
             <div class="card info warn" id="avoidCard"><h3><svg class="i"><use href="#i-alert"/></svg>تجنّب</h3><ul id="avoid"></ul></div>
           </div>
         </div>
@@ -925,6 +935,7 @@ function pick(id) {
   $("checks").textContent = bidi(clean(cur.checks_ar));
   $("checksCount").textContent = cur.checks_count_ar ? "كم تشيك: " + bidi(clean(cur.checks_count_ar)) : "";
   $("checksCard").classList.toggle("hidden", !cur.checks_ar);
+  drawPool(cur.pool);
   $("avoid").replaceChildren(...(cur.avoid_ar || []).map(t => h("li", {}, bidi(clean(t)))));
   $("avoidCard").classList.toggle("hidden", !(cur.avoid_ar || []).length);
   // Death Link: games without it keep the switch on screen, greyed out and locked
@@ -1406,6 +1417,40 @@ function askText(title, text) {
     $("dlgP").after(inp);
     $("dialog").classList.remove("hidden"); inp.focus();
   });
+}
+// «وش يروح منك»: the items the game's apworld takes out of their places (recipe "pool", from CI item-pools with the
+// recipe's default options): the important ones first, then the helpful ones, traps, and how much plain filler.
+function poolList(items, cls, show = 14) {
+  const pill = ([n, c]) => h("span", {class: "pill " + cls}, n, c > 1 ? h("b", {}, " x" + c) : "");
+  const box = h("div", {class: "pool-list"}, ...items.slice(0, show).map(pill));
+  if (items.length > show) {
+    const more = h("button", {class: "pool-more", onclick: () => { more.replaceWith(...items.slice(show).map(pill)); }},
+                   "+ " + (items.length - show) + " ثانية");
+    box.append(more);
+  }
+  return box;
+}
+function drawPool(p) {
+  const card = $("poolCard");
+  if (!p || !(p.progression || []).length && !(p.useful || []).length) { card.classList.add("hidden"); return; }
+  card.classList.remove("hidden");
+  const total = l => (l || []).reduce((a, x) => a + x[1], 0);
+  const sec = (title, note, items, cls) => items && items.length
+    ? [h("div", {class: "pool-sec"}, title, h("span", {class: "faint"}, note)), poolList(items, cls)] : [];
+  const filler = total(p.filler);
+  const out = [
+    ...sec("المهمة", "بدونها ما تكمل: مناطق، قدرات، مفاتيح (" + total(p.progression) + ")", p.progression, ""),
+    ...sec("تساعدك", "ترقيات وأشياء حلوة، تقدر تكمل بدونها (" + total(p.useful) + ")", p.useful, ""),
+    ...sec("الأفخاخ", "تصير لك أشياء مزعجة لما توصلك (" + total(p.trap) + ")", p.trap, "trap"),
+  ];
+  if (filler) out.push(h("p", {class: "faint", style: "margin:10px 0 0"},
+    "وفوقها " + filler + " غرض عادي" + ((p.filler || []).length ? ": " : ""),
+    ...(p.filler || []).slice(0, 4).map((x, i) => h("span", {class: "ltr"}, (i ? "، " : "") + x[0])),
+    (p.filler || []).length > 4 ? " ..." : ""));
+  if ((p.start || []).length) out.push(h("p", {class: "faint", style: "margin:6px 0 0"}, "تبدأ معك: ",
+    ...p.start.map((x, i) => h("span", {class: "ltr"}, (i ? "، " : "") + x[0]))));
+  out.push(h("p", {class: "faint", style: "margin:10px 0 0;font-size:12px"}, "حسب الخيارات الافتراضية. خياراتك تغيّرها شوي (مثل الإضافات والأفخاخ)."));
+  $("pool").replaceChildren(...out);
 }
 async function endSession() {  // stop watching the room, stop the free-deaths relay, forget the link
   let relay = false; try { const pg = await api("/api/ping"); relay = !!(pg.free && pg.free.connected); } catch (e) {}

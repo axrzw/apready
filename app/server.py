@@ -79,6 +79,7 @@ def game_list():
             "tips_ar": r.get("tips_ar", []), "dl_fit": r.get("dl_fit"), "dl_fit_ar": r.get("dl_fit_ar", ""),
             "verified": r.get("verified", False), "notes_ar": r.get("notes_ar", ""),
             "guide_ar": r.get("guide_ar", []), "checks_ar": r.get("checks_ar", ""), "checks_count_ar": r.get("checks_count_ar", ""), "avoid_ar": r.get("avoid_ar", []),
+            "pool": r.get("pool"),  # what the item pool takes from this game (CI item-pools), for «وش يروح منك»
             "options": r.get("options", []), "game": r.get("game", ""), "has_map": bool(r.get("map_tracker")),
             # the toggle is live when the apworld has the option or the mod itself has Death Link
             "death_link": bool(r.get("death_link_key", "death_link")) or bool(r.get("death_link_in_mod")),
