@@ -288,10 +288,12 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError("تابع الروم أول (اضغط العب أو تابع الروم)")
                 FEED["feed"].say("!release")
                 return self.send(200, {"ok": True})
-            if p == "/api/watch/stop":
+            if p in ("/api/watch/stop", "/api/session/end"):  # «إنهاء الجلسة»: stop watching the room
                 if FEED["feed"]:
                     FEED["feed"].stop()
                 FEED["feed"] = None
+                if p == "/api/session/end":  # and the free-deaths relay (a game connected through it drops)
+                    dlproxy.stop()
                 return self.send(200, {"ok": True})
             if p == "/api/game_folder":  # the game is somewhere we don't look: the player shows us the folder
                 r = RECIPES[b["game"]]

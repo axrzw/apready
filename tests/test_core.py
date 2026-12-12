@@ -752,3 +752,30 @@ def test_terraria_calamity_mod_file_is_in_repo():
     for s in steps:
         f = Path(__file__).resolve().parent.parent / s["path"]
         assert f.name == "SeldomArchipelago.tmod" and f.read_bytes()[:4] == b"TMOD"
+
+
+def test_end_session_stops_watcher_and_relay(tmp_path, monkeypatch):
+    """«إنهاء الجلسة»: the room watcher and the free-deaths relay both stop."""
+    from app import dlproxy, server
+    monkeypatch.setenv("APPDATA", str(tmp_path))
+    stopped = []
+
+    class Feed:
+        def stop(self):
+            stopped.append("feed")
+
+    class Relay:
+        def stop(self):
+            stopped.append("relay")
+
+    monkeypatch.setitem(server.FEED, "feed", Feed())
+    monkeypatch.setitem(dlproxy.ACTIVE, "proxy", Relay())
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{srv.server_address[1]}"
+    req = urllib.request.Request(base + "/api/session/end", b"{}", {"Content-Type": "application/json"})
+    assert json.loads(urllib.request.urlopen(req).read()) == {"ok": True}
+    assert stopped == ["feed", "relay"] and server.FEED["feed"] is None and dlproxy.ACTIVE["proxy"] is None
+    feed = json.loads(urllib.request.urlopen(base + "/api/feed?since=0").read())
+    assert feed["status"] == "off"
+    srv.shutdown()
