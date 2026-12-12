@@ -1,6 +1,9 @@
 """Runs the steps of a recipe. Every step is safe to run twice."""
 import fnmatch
+import html
+import io
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -101,6 +104,8 @@ def context(recipe: dict, settings: dict, session: dict = None) -> dict:
         "port": port,
         "address": f"{host}:{port}" if port else host,
         "password": session.get("password", ""),
+        "room": session.get("room", ""),  # the archipelago.gg room id, when the player pasted its link
+        "room_file": "",  # set by a room_file step
     }
 
 
@@ -590,6 +595,10 @@ def run_step(step: dict, ctx: dict, settings: dict, recipe: dict, task: Task):
         webbrowser.open(url)
         task.say("✔ شغّلت اللعبة من ستيم")
 
+    elif t == "room_file":  # my own file from the room page (Minecraft's .apmc): later steps use {room_file}
+        path = room_file(s, ctx, task)
+        ctx["room_file"] = str(path) if path else ""
+
     elif t == "run":
         exe = resolve_path(s["exe"])
         if not exe.exists():
@@ -640,6 +649,68 @@ def _start_after(name: str, cmd: list, cwd: str, timeout: float = 600, poll: flo
         sleep(poll)
         waited += poll
     return False
+
+
+WEBHOST = "https://archipelago.gg"
+
+
+def _get_bytes(url: str) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": "APReady"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read()
+
+
+def find_room_file(page: str, slot: str):
+    """The room page has one table row per player: an archipelago://<name>:None@... link and, for games with a
+    file (Minecraft's .apmc), /dl_patch/<room>/<id>. Returns that link for my slot, or None."""
+    for row in page.split("<tr")[1:]:
+        name = re.search(r'archipelago://([^:"]*):', row)
+        link = re.search(r'/dl_patch/[A-Za-z0-9_-]+/\d+', row)
+        if name and link and html.unescape(name.group(1)) == slot:
+            return WEBHOST + link.group(0)
+    return None
+
+
+def set_container_server(data: bytes, server: str) -> bytes:
+    """An AP container (zip) with "server" in its archipelago.json set to this address (the room, or my relay)."""
+    out = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(data)) as zin, zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            body = zin.read(item)
+            if item.filename == "archipelago.json":
+                manifest = json.loads(body.decode("utf-8"))
+                manifest["server"] = server
+                body = json.dumps(manifest).encode("utf-8")
+            zout.writestr(item.filename, body)
+    return out.getvalue()
+
+
+def room_file(s: dict, ctx: dict, task: Task, get=_get_bytes):
+    """Download my own file from the room page (what the player did by hand), pointed at {address}.
+    Downloaded again on every Play: a room that slept comes back on another port. Offline = the last copy."""
+    room, slot = ctx.get("room"), ctx.get("slot")
+    if not room:
+        task.say("👉 الصق رابط الروم من archipelago.gg عشان أجيب ملفك بنفسي. بدونه حمّله من صفحة الروم (جنب اسمك).")
+        return None
+    dest = Path(s["to"]) / f"{room}_{re.sub(r'[^A-Za-z0-9_-]', '_', slot)}{s.get('ext', '')}"
+    try:
+        link = find_room_file(get(f"{WEBHOST}/room/{room}").decode("utf-8", "replace"), slot)
+        if not link:
+            raise LookupError(slot)
+        data = get(link)
+        if s.get("set_server", True):
+            data = set_container_server(data, ctx["address"])
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+    except LookupError:
+        task.say(f"👉 ما لقيت ملف باسم {slot} في صفحة الروم. تأكد إن اسمك نفس اللي في الروم.")
+        return dest if dest.exists() else None
+    except (OSError, ValueError, zipfile.BadZipFile) as e:
+        if not dest.exists():
+            task.say(f"👉 ما قدرت أحمّل ملفك من صفحة الروم ({e}). حمّله بنفسك من صفحة الروم (جنب اسمك).")
+            return None
+    task.say(f"✔ {s.get('label', 'ملفك من الروم')}")
+    return dest
 
 
 def run_phases(task: Task, recipe: dict, phases: list, session: dict = None, options: dict = None):

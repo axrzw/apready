@@ -24,18 +24,27 @@
   "connect": [],
   "launch": [
     {
+      "type": "room_file",
+      "to": "{tools}",
+      "ext": ".apmc",
+      "label": "جبت ملف ماين كرافت حقك من الروم"
+    },
+    {
       "type": "run",
       "exe": "{ap_dir}/ArchipelagoLauncher.exe",
       "label": "Minecraft Client",
       "args": [
         "Minecraft Client"
-      ]
+      ],
+      "optional_args": {
+        "--": "{room_file}"
+      }
     },
     {
       "type": "manual",
       "id": "connect_minecraft",
       "every_time": true,
-      "text_ar": "أول مرة في الروم: نزّل ملف .apmc حقك من صفحة الروم (جنب اسمك)، وفي Minecraft Client اضغط Open APMC File واختاره (وافق على EULA أول مرة). بعدها اختر عالمك من القائمة. السيرفر يشتغل: خل نافذته مفتوحة. افتح ماين كرافت جافا على نفس الإصدار وادخل Multiplayer > Direct Connection > localhost. لما الكل يدخل اكتب /start."
+      "text_ar": "Minecraft Client يجهز السيرفر ويشغله لحاله (أول مرة يحمّل Java و NeoForge ويسألك عن EULA حق ماين كرافت: اضغط Yes). خل نافذته مفتوحة. افتح ماين كرافت جافا على الإصدار اللي يكتبه، وادخل Multiplayer > Add Server واكتب localhost (مرة وحدة، بعدها تلقاه في القائمة). لما يدخل الكل اكتب /start."
     }
   ],
   "options": [
@@ -102,10 +111,9 @@
   ],
   "guide_ar": [
     "تحتاج ماين كرافت جافا (من Minecraft Launcher، مو من ستيم).",
-    "المستضيف يحتاج نفس البرنامج: هو يركّب ملفات ماين كرافت لحاله لما يولّد.",
-    "اضغط ▶ العب: ينفتح Minecraft Client.",
-    "أول مرة في الروم: نزّل ملف .apmc حقك من صفحة الروم، واضغط Open APMC File واختاره. يجهز السيرفر لحاله (Java و NeoForge).",
-    "افتح ماين كرافت جافا على الإصدار اللي يكتبه، وادخل Multiplayer > Direct Connection > localhost.",
+    "الصق رابط الروم واضغط العب: البرنامج يجيب ملفك من الروم ويشغّل السيرفر حقك لحاله.",
+    "أول مرة: يحمّل Java و NeoForge ويسألك عن EULA حق ماين كرافت، اضغط Yes.",
+    "افتح ماين كرافت جافا على الإصدار اللي يكتبه، وMultiplayer > Add Server > localhost (مرة وحدة، بعدها تلقاه في القائمة).",
     "لما يدخل الكل، اكتب /start."
   ],
   "checks_ar": "الإنجازات (Advancements): كل إنجاز تاخذه تشيك. ينرسل لحاله.",
