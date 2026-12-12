@@ -30,9 +30,16 @@
       "label": "جبت ملف ماين كرافت حقك من الروم"
     },
     {
+      "type": "minecraft_server",
+      "path": "{appdata}/.minecraft/servers.dat",
+      "name": "My Ready AP",
+      "ip": "127.0.0.1",
+      "label": "السيرفر حقك صار أول واحد في قائمة Multiplayer"
+    },
+    {
       "type": "write_file",
       "path": "{tools}/start_minecraft_client.cmd",
-      "content": "@echo off\r\nchcp 65001 >nul\r\nrem Minecraft Client imports kivy before Archipelago tells kivy where its data is (kvui.py), so it crashes\r\nrem when started straight from the command line. Set what kvui.py sets, then start it.\r\nset \"KIVY_DATA_DIR={ap_dir}\\data\"\r\nset KIVY_NO_ARGS=1\r\nif \"{room_file}\"==\"\" (\r\n  start \"\" \"{ap_dir}\\ArchipelagoLauncher.exe\" \"Minecraft Client\"\r\n) else (\r\n  start \"\" \"{ap_dir}\\ArchipelagoLauncher.exe\" \"Minecraft Client\" -- \"{room_file}\"\r\n)\r\n",
+      "content": "@echo off\r\nchcp 65001 >nul\r\nrem Minecraft Client imports kivy before Archipelago tells kivy where its data is (kvui.py), so it crashes\r\nrem when started straight from the command line. Set what kvui.py sets, then start it.\r\nset \"KIVY_DATA_DIR={ap_dir}\\data\"\r\nset KIVY_NO_ARGS=1\r\nif \"{room_file}\"==\"\" (\r\n  start \"\" \"{ap_dir}\\ArchipelagoLauncher.exe\" \"Minecraft Client\"\r\n) else (\r\n  start \"\" \"{ap_dir}\\ArchipelagoLauncher.exe\" \"Minecraft Client\" -- \"{room_file}\"\r\n)\r\nrem Then open Minecraft Launcher (Microsoft Store / Xbox app install first, else the old installer's exe).\r\nset \"MCL=%ProgramFiles(x86)%\\Minecraft Launcher\\MinecraftLauncher.exe\"\r\nif exist \"%LOCALAPPDATA%\\Packages\\Microsoft.4297127D64EC6_8wekyb3d8bbwe\" (\r\n  start \"\" explorer.exe \"shell:AppsFolder\\Microsoft.4297127D64EC6_8wekyb3d8bbwe!Minecraft\"\r\n) else if exist \"%MCL%\" (\r\n  start \"\" \"%MCL%\"\r\n)\r\n",
       "label": "Minecraft Client"
     },
     {
@@ -44,7 +51,7 @@
       "type": "manual",
       "id": "connect_minecraft",
       "every_time": true,
-      "text_ar": "Minecraft Client يجهز السيرفر ويشغله لحاله (أول مرة يحمّل Java و NeoForge ويسألك عن EULA حق ماين كرافت: اضغط Yes). خل نافذته مفتوحة. افتح ماين كرافت جافا على الإصدار اللي يكتبه، وادخل Multiplayer > Add Server واكتب localhost (مرة وحدة، بعدها تلقاه في القائمة). لما يدخل الكل اكتب /start."
+      "text_ar": "نافذة Minecraft Client تشغّل السيرفر حقك (أول مرة تحمّل Java و NeoForge وتسألك عن EULA حق ماين كرافت: اضغط Yes). خلها مفتوحة. Minecraft Launcher ينفتح لحاله: اختر نفس الإصدار اللي في الشريط الأخضر واضغط Play، وفي Multiplayer بتلقى «My Ready AP» أول واحد: ادخله. لما يدخل الكل اكتب /start."
     }
   ],
   "options": [
@@ -111,9 +118,9 @@
   ],
   "guide_ar": [
     "تحتاج ماين كرافت جافا (من Minecraft Launcher، مو من ستيم).",
-    "الصق رابط الروم واضغط العب: البرنامج يجيب ملفك من الروم ويشغّل السيرفر حقك لحاله.",
+    "الصق رابط الروم واضغط العب: البرنامج يجيب ملفك من الروم، يشغّل السيرفر حقك، ويفتح Minecraft Launcher.",
     "أول مرة: يحمّل Java و NeoForge ويسألك عن EULA حق ماين كرافت، اضغط Yes.",
-    "افتح ماين كرافت جافا على الإصدار اللي يكتبه، وMultiplayer > Add Server > localhost (مرة وحدة، بعدها تلقاه في القائمة).",
+    "في اللانشر اختر نفس الإصدار المكتوب في نافذة السيرفر (الشريط الأخضر) واضغط Play، وفي Multiplayer ادخل «My Ready AP».",
     "لما يدخل الكل، اكتب /start."
   ],
   "checks_ar": "الإنجازات (Advancements): كل إنجاز تاخذه تشيك. ينرسل لحاله.",
