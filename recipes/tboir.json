@@ -81,6 +81,19 @@
           }
         },
         {
+          "value": "endgame_any",
+          "label_ar": "واحد من Mega Satan أو Beast أو Mother أو Delirium",
+          "yaml": {
+            "goals": [
+              "Mega Satan",
+              "Beast",
+              "Mother",
+              "Delirium"
+            ],
+            "goal_amount": 1
+          }
+        },
+        {
           "value": "endgame",
           "label_ar": "Mega Satan و Beast و Mother و Delirium (طويلة جداً)",
           "yaml": {
