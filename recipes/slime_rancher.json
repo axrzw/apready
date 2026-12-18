@@ -1,0 +1,234 @@
+{
+  "id": "slime_rancher",
+  "name": "Slime Rancher",
+  "name_ar": "سلايم رانشر",
+  "game": "Slime Rancher",
+  "steam_appid": 433340,
+  "verified": false,
+  "notes_ar": "SWCreeperKing (Slimipelago): مود MelonLoader 0.7.3 + apworld 0.3.2.1. البرنامج يكتب بيانات الروم و Death Link في ملف المود. يبي .NET 6.",
+  "sources": [
+    "https://github.com/SWCreeperKing/Slimipelago",
+    "https://github.com/LavaGang/MelonLoader"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "SWCreeperKing/Slimipelago",
+      "tag": "v0.3.2.1",
+      "asset": "slime_rancher.apworld",
+      "to": "{custom_worlds}",
+      "label": "Slime Rancher apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "LavaGang/MelonLoader",
+      "tag": "v0.7.3",
+      "asset": "MelonLoader.x64.zip",
+      "extract": true,
+      "to": "{game_dir}",
+      "check": "{game_dir}/version.dll",
+      "label": "MelonLoader 0.7.3"
+    },
+    {
+      "type": "github_release",
+      "repo": "SWCreeperKing/Slimipelago",
+      "tag": "v0.3.2.1",
+      "asset": "Slimipelago.zip",
+      "extract": true,
+      "strip_top_folder": true,
+      "to": "{game_dir}",
+      "check": "{game_dir}/Mods/Slimipelago.dll",
+      "label": "مود Slimipelago"
+    }
+  ],
+  "connect": [
+    {
+      "type": "write_file",
+      "path": "{game_dir}/ApConnection.json",
+      "merge": true,
+      "bools": [
+        "DeathLink"
+      ],
+      "content": {
+        "AddressPort": "{address}",
+        "SlotName": "{slot}",
+        "Password": "{password}",
+        "DeathLink": "{death_link}"
+      },
+      "label": "بيانات الاتصال"
+    }
+  ],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 433340
+    },
+    {
+      "type": "manual",
+      "id": "connect_slime",
+      "every_time": true,
+      "text_ar": "أول تشغيل: MelonLoader يجهز نفسه دقيقة، استنى. من الإعدادات افتح Archipelago: البيانات معبّاة ({address} و {slot})، اضغط Connect، وبعدها سوّ حفظة جديدة."
+    }
+  ],
+  "options": [
+    {
+      "key": "goal_type",
+      "label_ar": "الهدف",
+      "help_ar": "",
+      "default": "notes",
+      "choices": [
+        {
+          "value": "notes",
+          "label_ar": "تقرا كل ملاحظات Hobson"
+        },
+        {
+          "value": "7Zee",
+          "label_ar": "تشتري كل رتب 7Zee"
+        },
+        {
+          "value": "credits",
+          "label_ar": "توصل للنهاية"
+        },
+        {
+          "value": "mail",
+          "label_ar": "تجمع رسائل Casey"
+        }
+      ]
+    },
+    {
+      "key": "mail_count",
+      "label_ar": "كم رسالة (لهدف الرسائل)",
+      "help_ar": "",
+      "default": 8,
+      "min": 8,
+      "max": 20,
+      "advanced": true
+    },
+    {
+      "key": "plortsanity",
+      "label_ar": "بيع كل Plort أول مرة تشيك",
+      "help_ar": "",
+      "default": "all_except_gold",
+      "choices": [
+        {
+          "value": "off",
+          "label_ar": "لا"
+        },
+        {
+          "value": "all_except_gold",
+          "label_ar": "كلها إلا الذهبي"
+        },
+        {
+          "value": "all",
+          "label_ar": "كلها"
+        }
+      ]
+    },
+    {
+      "key": "start_with_dry_reef",
+      "label_ar": "Dry Reef مفتوحة من البداية",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "start_with_drone",
+      "label_ar": "معك Drone من البداية",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "include_7z",
+      "label_ar": "أشياء 7Zee تشيكات",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "include_ogden",
+      "label_ar": "Ogden's Retreat",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "include_mochi",
+      "label_ar": "Mochi's Manor",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "include_viktor",
+      "label_ar": "Viktor's Workshop",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "postgame",
+      "label_ar": "أماكن بعد النهاية",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "enable_stylish_dlc_treasure_pods",
+      "label_ar": "عندي إضافة Secret Style",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    }
+  ],
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_percent": 0
+      },
+      "some": {
+        "trap_percent": 15
+      },
+      "lots": {
+        "trap_percent": 40
+      }
+    }
+  },
+  "death_link_key": null,
+  "death_link_in_mod": true,
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يركّب MelonLoader والمود.",
+    "اضغط ▶ العب: يكتب بيانات الروم في ملف المود.",
+    "من الإعدادات افتح Archipelago واضغط Connect، وبعدها سوّ حفظة جديدة.",
+    "الماركرات على الخريطة توريك التشيكات: الغامقة لسا ما تقدر توصلها."
+  ],
+  "checks_ar": "ترقيات Ogden الشخصية، وقطع الخريطة، والـ Treasure Pods، وملاحظات Hobson، وبيع كل Plort أول مرة. ينرسل لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "لازم .NET 6 على الجهاز (MelonLoader يطلبه).",
+    "ما تقدر تفتح حفظة قبل ما تتصل: عادي.",
+    "لو المود ما اشتغل شوف إن مجلد Mods/SW_CreeperKing.Slimipelago ما قدامه ~."
+  ],
+  "length": "medium",
+  "genres": [
+    "chill"
+  ],
+  "beginner": true,
+  "dl_fit": 3,
+  "dl_fit_ar": "قليل تموت: Death Link ما يضر.",
+  "tips_ar": [
+    "الخريطة فيها علامات لكل تشيك: الصفرا عليها Hint."
+  ],
+  "exe": "SlimeRancher.exe",
+  "pool": {
+    "locations": 152,
+    "start": [["Drone", 1], ["Region Unlock: Dry Reef", 1], ["Region Unlock: Mochi's Manor", 1], ["Region Unlock: Nimble Valley", 1], ["Region Unlock: Ogden's Retreat", 1], ["Region Unlock: The Slimeulations", 1], ["Region Unlock: The Wilds", 1], ["Region Unlock: Viktor's Workshop", 1]],
+    "progression": [["Progressive Max Energy", 3], ["Progressive Treasure Cracker", 3], ["Progressive Jetpack", 2], ["Region Unlock: Ancient Ruins", 1], ["Region Unlock: Ancient Ruins Transition", 1], ["Region Unlock: Glass Desert", 1], ["Region Unlock: Indigo Quarry", 1], ["Region Unlock: Moss Blanket", 1], ["Region Unlock: The Docks", 1], ["Region Unlock: The Grotto", 1], ["Region Unlock: The Lab", 1], ["Region Unlock: The Overgrowth", 1]],
+    "useful": [["Progressive Market Stonks", 5], ["Advanced Drone", 4], ["Drone", 4], ["Progressive Max Ammo", 4], ["Progressive Max Health", 4], ["Market Link", 3], ["Progressive Run Efficiency", 2], ["Air Burst", 1], ["Golden Sure Shot", 1], ["Liquid Slot", 1]],
+    "trap": [["Trap Slime", 15]],
+    "filler": [["81x Newbucks", 26], ["75x Newbucks", 23], ["99x Newbucks", 22], ["100x Newbucks", 20]],
+    "filler_total": 91
+  }
+}

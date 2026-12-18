@@ -1,0 +1,164 @@
+{
+  "id": "shapez",
+  "name": "shapez",
+  "name_ar": "شيبز",
+  "game": "shapez",
+  "steam_appid": 1318690,
+  "verified": false,
+  "notes_ar": "رسمية في Archipelago. المود shapezipelago (ملف .js) ينحط في مجلد مودات اللعبة. لعبة مصانع هادية.",
+  "sources": [
+    "https://archipelago.gg/tutorial/shapez/setup/en",
+    "https://github.com/BlastSlimey/shapezipelago"
+  ],
+  "apworld": [
+    {
+      "type": "apworld_builtin"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "BlastSlimey/shapezipelago",
+      "tag": "0.6.3",
+      "asset": "shapezipelago@0.6.3.js",
+      "to": "{appdata}/shapez.io/mods",
+      "check": "{appdata}/shapez.io/mods/shapezipelago@0.6.3.js",
+      "label": "مود shapezipelago"
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 1318690
+    },
+    {
+      "type": "manual",
+      "id": "connect_shapez",
+      "every_time": true,
+      "text_ar": "في القائمة الرئيسية اكتب الاسم {slot} والعنوان {host} والبورت {port} والباسورد لو فيه، واضغط Connect، وبعدها ابدأ لعبة جديدة. بعدها الحفظة تتصل لحالها."
+    }
+  ],
+  "options": [
+    {
+      "key": "goal",
+      "label_ar": "الهدف",
+      "help_ar": "",
+      "default": "vanilla",
+      "choices": [
+        {
+          "value": "vanilla",
+          "label_ar": "تخلص المستوى 26"
+        },
+        {
+          "value": "mam",
+          "label_ar": "آلة تصنع كل شي (MAM)"
+        },
+        {
+          "value": "even_fasterer",
+          "label_ar": "ترقيات للآخر"
+        },
+        {
+          "value": "efficiency_iii",
+          "label_ar": "Efficiency III"
+        }
+      ]
+    },
+    {
+      "key": "required_shapes_multiplier",
+      "label_ar": "كمية الأشكال المطلوبة",
+      "help_ar": "10 = عادي. أقل = أسرع.",
+      "default": 5,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "key": "include_achievements",
+      "label_ar": "الإنجازات تشيكات",
+      "help_ar": "",
+      "default": true
+    },
+    {
+      "key": "randomize_level_requirements",
+      "label_ar": "أشكال المستويات عشوائية",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "randomize_upgrade_requirements",
+      "label_ar": "أشكال الترقيات عشوائية",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "lock_belt_and_extractor",
+      "label_ar": "السير والمستخرج أغراض",
+      "help_ar": "بداية صعبة.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "shapesanity_amount",
+      "label_ar": "كم شكل Shapesanity",
+      "help_ar": "",
+      "default": 50,
+      "min": 4,
+      "max": 1000,
+      "advanced": true
+    },
+    {
+      "key": "toolbar_shuffling",
+      "label_ar": "خلط شريط الأدوات",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    }
+  ],
+  "traps": {
+    "amount": {
+      "none": {
+        "traps_percentage": 0
+      },
+      "some": {
+        "traps_percentage": 10
+      },
+      "lots": {
+        "traps_percentage": 30
+      }
+    }
+  },
+  "death_link_key": null,
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يحط المود في مجلد مودات اللعبة.",
+    "اضغط ▶ العب.",
+    "في القائمة اكتب اسمك والعنوان والبورت واضغط Connect، وابدأ لعبة جديدة.",
+    "من الإعدادات طفّ HINTS & TUTORIALS، وإلا المحل يتقفل شوي."
+  ],
+  "checks_ar": "تخليص المستويات، والترقيات، والإنجازات، وأول مرة توصّل شكل معيّن (Shapesanity). ينرسل لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "لو تغيّر بورت الروم: اكتب البيانات من جديد وافتح نفس الحفظة."
+  ],
+  "length": "medium",
+  "genres": [
+    "chill",
+    "puzzle"
+  ],
+  "beginner": true,
+  "dl_fit": 3,
+  "dl_fit_ar": "ما فيها موت، فـ Death Link مقفول (اللعبة نفسها ما فيها).",
+  "tips_ar": [
+    "تشغّلها بـ -dev تقدر تكتب أوامر الروم من كونسول اللعبة."
+  ],
+  "pool": {
+    "locations": 139,
+    "start": [["Belt", 1], ["Extractor", 1]],
+    "progression": [["Big Belt Upgrade", 13], ["Balancer", 1], ["Blueprints", 1], ["Color Mixer", 1], ["Compact Merger", 1], ["Compact Splitter", 1], ["Constant Signal", 1], ["Cutter", 1], ["Double Painter", 1], ["Painter", 1], ["Quad Cutter", 1], ["Quad Painter", 1], ["Rotator", 1], ["Rotator (180°)", 1], ["Rotator (CCW)", 1], ["Stacker", 1], ["Storage", 1], ["Switch", 1], ["Trash", 1], ["Tunnel", 1], ["Wires", 1]],
+    "useful": [["Big Miner Upgrade", 12], ["Big Painting Upgrade", 11], ["Big Processors Upgrade", 8], ["Belt Reader", 1], ["Chaining Extractor", 1], ["Display", 1], ["Item Filter", 1], ["Logic Gates", 1], ["Tunnel Tier II", 1], ["Virtual Processing", 1]],
+    "trap": [["Locked Building Trap", 5], ["Inventory Draining Trap", 3], ["Belts Clearing Trap", 2], ["Malfunctioning Trap", 2], ["Throttled Building Trap", 1]],
+    "filler": [["Blueprint Shapes Bundle", 14], ["Small Belt Upgrade", 9], ["Upgrade Shapes Bundle", 9], ["Level Shapes Bundle", 8]],
+    "filler_total": 55
+  }
+}

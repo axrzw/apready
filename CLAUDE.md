@@ -219,7 +219,7 @@ Placeholders: `{steam} {sourcemods} {game_dir} {ap_dir} {custom_worlds} {tools} 
 `bools` (keys to write as JSON true/false).
 
 ## Status (Nov 2026)
-65 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
+70 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
 (Minecraft: Java edition, the card says «مو من ستيم»). The Nov 2026
 work (PR #1, branch `claude/claude-md-recipes-review-j78ner`) did:
 - Checked every recipe against its sources and the real release files: repo, asset globs,
@@ -531,6 +531,25 @@ Every recipe option generated locally with the real apworlds (12 cases + one 4-g
   every existing recipe value affected ("off", TUNIC yes/no) is a Choice/TextChoice name, checked in each apworld.
 - Not added yet: Pizza Tower (GameBanana + data.win xdelta patch), Keep Talking and Nobody Explodes (two-person
   defuser/expert with a web client).
+
+### Wave 3: Undertale, Lingo, Overcooked! 2, shapez, Slime Rancher (Dec 2026)
+15 option cases + one 7-player room generated locally; dry-run and item-pools CI pass.
+- Undertale (`undertale`, core): the Undertale Client patches a COPY of the game in `{ap_dir}/Undertale`. The app makes
+  that copy itself (step `copy` with new `exclude`: no steam_api.dll, or the copy starts the Steam one;
+  skip_if_exists data.win so the patched file is never overwritten), then the player types `/patch` once (no path on
+  screen: /auto_patch needs the game folder). The client ignores --connect/--name: the player types /connect. Death Link
+  is the client's /deathlink (`death_link_in_mod`). min_app 1.3.1 (exclude).
+- Lingo (`lingo`, core): Workshop 3092505110; Settings > Level > Archipelago. fix_if: reduced checks need no door
+  shuffle; no doors + no colors = no progression items (refused in a multiworld), so colors go on.
+- Overcooked! 2 (`overcooked2`, core): oc2-modding v1.9.9 zip into {tools}, its install .bat run with
+  `nopause "<game>\Overcooked2.exe"` (no file picker). `deathlink` Choice via `death_link_on_from` (death_only /
+  death_and_overcook, off = disabled); min_app 1.3.1. Co-op guests sign in with the same slot.
+- shapez (`shapez`, core; options identical to BlastSlimey 0.6.3): shapezipelago@0.6.3.js into %APPDATA%/shapez.io/mods.
+  No Death Link in the game (toggle locked).
+- Slime Rancher (`slime_rancher`): SWCreeperKing/Slimipelago v0.3.2.1 + MelonLoader v0.7.3 (the README's "7.3"); connect
+  merges `{game_dir}/ApConnection.json` (AddressPort, SlotName, Password, DeathLink bool: Death Link lives in the mod).
+- Not added: Vampire Survivors (needs a Steam downpatch since game 1.15), Dead Cells (own GUI installer + DCCM, author
+  says it suits long async), Rain World (no releases on GitHub).
 
 ### Games from the Archipelago games sheet still to add
 Supermarket Simulator (BepInEx 6 bleeding-edge build is not on

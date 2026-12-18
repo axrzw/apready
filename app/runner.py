@@ -504,8 +504,9 @@ def run_step(step: dict, ctx: dict, settings: dict, recipe: dict, task: Task):
         if not src.exists():  # e.g. DOOM.WAD: the game's own file, never downloaded by us
             raise RuntimeError(s.get("missing_ar") or f"ما لقيت {src.name} في ملفات اللعبة. تأكد إن اللعبة مثبتة كاملة في ستيم.")
         dst.parent.mkdir(parents=True, exist_ok=True)
-        if src.is_dir():
-            shutil.copytree(src, dst, dirs_exist_ok=True)
+        if src.is_dir():  # exclude: names left out (Undertale's copy runs without steam_api.dll)
+            ignore = shutil.ignore_patterns(*s["exclude"]) if s.get("exclude") else None
+            shutil.copytree(src, dst, dirs_exist_ok=True, ignore=ignore)
         else:
             shutil.copy2(src, dst)
         task.say(f"✔ نسخت {src.name}")

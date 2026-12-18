@@ -1,0 +1,226 @@
+{
+  "id": "overcooked2",
+  "name": "Overcooked! 2",
+  "name_ar": "أوفركوكد 2",
+  "game": "Overcooked! 2",
+  "steam_appid": 728880,
+  "verified": false,
+  "notes_ar": "رسمية في Archipelago. المود OC2-Modding (toasterparty) يركّب BepInEx في مجلد اللعبة. تطبخون مع بعض: مطبخ واحد = لاعب واحد في الروم، والضيوف يدخلون بنفس الاسم.",
+  "sources": [
+    "https://archipelago.gg/tutorial/Overcooked!%202/setup/en",
+    "https://github.com/toasterparty/oc2-modding"
+  ],
+  "apworld": [
+    {
+      "type": "apworld_builtin"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "toasterparty/oc2-modding",
+      "tag": "v1.9.9",
+      "asset": "oc2-modding-v*.zip",
+      "extract": true,
+      "to": "{tools}/oc2-modding",
+      "check": "{tools}/oc2-modding/oc2-modding-v1.9.9/oc2-modding-install.bat",
+      "label": "OC2-Modding"
+    },
+    {
+      "type": "run",
+      "exe": "{tools}/oc2-modding/oc2-modding-v1.9.9/oc2-modding-install.bat",
+      "args": [
+        "nopause",
+        "{game_dir}\\Overcooked2.exe"
+      ],
+      "wait": true,
+      "skip_if_exists": "{game_dir}/BepInEx/plugins/com.github.toasterparty.oc2modding.steam.dll",
+      "label": "تركيب المود في اللعبة"
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 728880
+    },
+    {
+      "type": "manual",
+      "id": "connect_oc2",
+      "every_time": true,
+      "text_ar": "بعد شاشة البداية تطلع نافذة الدخول: السيرفر {address} والاسم {slot} والباسورد لو فيه. اللي يطبخ معك من جهازه يكتب نفس البيانات."
+    }
+  ],
+  "options": [
+    {
+      "key": "stars_to_win",
+      "label_ar": "كم نجمة عشان تفوز",
+      "help_ar": "أقل = أقصر.",
+      "default": 60,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "key": "star_threshold_scale",
+      "label_ar": "صعوبة النجوم %",
+      "help_ar": "أقل = أسهل تاخذ نجوم.",
+      "default": 35,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "key": "mrap_dl_mode",
+      "app_only": true,
+      "deathlink": true,
+      "label_ar": "وش ينرسل",
+      "help_ar": "",
+      "default": "death_only",
+      "choices": [
+        {
+          "value": "death_only",
+          "label_ar": "لما تموت بس"
+        },
+        {
+          "value": "death_and_overcook",
+          "label_ar": "لما تموت أو يحترق الأكل"
+        }
+      ]
+    },
+    {
+      "key": "shuffle_level_order",
+      "label_ar": "خلط ترتيب المطابخ",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "include_dlcs",
+      "label_ar": "الإضافات اللي عندك",
+      "help_ar": "المطابخ تنسحب منها لو الخلط شغّال.",
+      "default": [
+        "Story",
+        "Seasonal"
+      ],
+      "multi": true,
+      "advanced": true,
+      "choices": [
+        {
+          "value": "Story",
+          "label_ar": "القصة"
+        },
+        {
+          "value": "Seasonal",
+          "label_ar": "المواسم (مجانية)"
+        },
+        {
+          "value": "Surf 'n' Turf",
+          "label_ar": "Surf 'n' Turf"
+        },
+        {
+          "value": "Campfire Cook Off",
+          "label_ar": "Campfire Cook Off"
+        },
+        {
+          "value": "Night of the Hangry Horde",
+          "label_ar": "Night of the Hangry Horde"
+        },
+        {
+          "value": "Carnival of Chaos",
+          "label_ar": "Carnival of Chaos"
+        }
+      ]
+    },
+    {
+      "key": "include_horde_levels",
+      "label_ar": "مراحل Horde",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "kevin_levels",
+      "label_ar": "مراحل Kevin",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "prep_levels",
+      "label_ar": "مراحل التحضير",
+      "help_ar": "",
+      "default": "excluded",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "original",
+          "label_ar": "الأصلية"
+        },
+        {
+          "value": "excluded",
+          "label_ar": "بدونها"
+        },
+        {
+          "value": "all_you_can_eat",
+          "label_ar": "كلها"
+        }
+      ]
+    },
+    {
+      "key": "shorter_level_duration",
+      "label_ar": "مراحل أقصر",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "always_serve_oldest_order",
+      "label_ar": "أقدم طلب يتسلّم أول",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "always_preserve_cooking_progress",
+      "label_ar": "الطبخ ما يضيع لو شلت القدر",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    }
+  ],
+  "death_link_key": "deathlink",
+  "death_link_on_from": "mrap_dl_mode",
+  "death_link_off": "disabled",
+  "min_app": "1.3.1",
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: ينزّل OC2-Modding ويركّبه في مجلد اللعبة.",
+    "اضغط ▶ العب.",
+    "بعد شاشة البداية اكتب السيرفر واسمك في نافذة الدخول.",
+    "اطبخ: النجوم في كل مطبخ ترسل تشيكات، والأغراض تفتح لك حركات وأشياء."
+  ],
+  "checks_ar": "النجوم في كل مطبخ (1 و2 و3) وتخليص المطابخ. ينرسل لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "ستيم أو Epic بس (مو Game Pass).",
+    "حفظتك الأصلية ما تنمسح: المود يستخدم حفظة مؤقتة.",
+    "اللي يطبخ معك لازم عنده نفس نسخة المود."
+  ],
+  "length": "medium",
+  "genres": [
+    "chill",
+    "coop"
+  ],
+  "beginner": true,
+  "dl_fit": 2,
+  "dl_fit_ar": "الموت هنا تطيح من المطبخ وترجع بعد ثواني: Death Link خفيف.",
+  "tips_ar": [
+    "تلعبونها مع بعض في مطبخ واحد: يكفي واحد منكم في الروم."
+  ],
+  "exe": "Overcooked2.exe",
+  "pool": {
+    "locations": 43,
+    "progression": [["Blue Ramp", 1], ["Calmer Unbread", 1], ["Clean Dishes", 1], ["Coin Purse", 1], ["Control Stick Batteries", 1], ["Dark Green Ramp", 1], ["Dish Scrubber", 1], ["Faster Condiment/Drink Switch", 1], ["Fire Extinguisher", 1], ["Green Ramp", 1], ["Kevin-1", 1], ["Kevin-2", 1], ["Kevin-3", 1], ["Kevin-4", 1], ["Kevin-5", 1], ["Kevin-6", 1], ["Kevin-7", 1], ["Kevin-8", 1], ["Larger Tip Jar", 1], ["Pink Ramp", 1], ["Progressive Dash", 1], ["Progressive Throw/Catch", 1], ["Purple Ramp", 1], ["Red Ramp", 1], ["Sharp Knife", 1], ["Spare Plate", 1], ["Wok Wheels", 1], ["Yellow Ramp", 1]],
+    "useful": [["Bonus Star", 6], ["Order Lookahead", 2], ["Burn Leniency", 1], ["Faster Respawn Time", 1], ["Guest Patience", 1], ["Larger Tip Jar", 1], ["Progressive Dash", 1], ["Progressive Throw/Catch", 1]],
+    "filler": [["Emote Wheel", 1]],
+    "filler_total": 1
+  }
+}

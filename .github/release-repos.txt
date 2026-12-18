@@ -1,4 +1,6 @@
-BepInEx/BepInEx
-spelunky-fyi/Playlunky
-spelunky-fyi/modlunky2
-GreenPower713/KTaNE-Archipelago-Expert-Manuals
+toasterparty/oc2-modding
+BlastSlimey/shapezipelago
+SaltiestSyrup/Archipelago-RainWorld
+SWCreeperKing/Slimipelago
+Maxlamenace572/DeadCellsArchipelago
+SWCreeperKing/ArchipelagoSurvivors
