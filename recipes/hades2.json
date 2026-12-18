@@ -1,0 +1,295 @@
+{
+  "id": "hades2",
+  "name": "Hades II",
+  "name_ar": "هايدس 2",
+  "game": "Hades2Rogue",
+  "steam_appid": 1145350,
+  "verified": false,
+  "notes_ar": "Hades2Archipelago (BrittisH39): مود من Thunderstore على Hell2Modding، وكلاينت يكلّمه من داخل الجهاز. المود والـ apworld لازم نفس النسخة، فالبرنامج مثبّتهم على 0.11.0.",
+  "sources": [
+    "https://github.com/BrittisH39/Hades2Archipelago",
+    "https://thunderstore.io/c/hades-ii/p/BrittisH39/Hades2RogueArchipelago/",
+    "https://thunderstore.io/c/hades-ii/p/Hell2Modding/Hell2Modding/"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "BrittisH39/Hades2Archipelago",
+      "asset": "Hades2Rogue.apworld",
+      "tag": "v0.11.0",
+      "to": "{custom_worlds}",
+      "label": "Hades II apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "thunderstore",
+      "loader": "rom",
+      "packages": [
+        "BrittisH39-Hades2RogueArchipelago-0.11.0"
+      ],
+      "label": "مود Hades II Archipelago"
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "run",
+      "exe": "{ap_dir}/ArchipelagoLauncher.exe",
+      "label": "Hades 2 Rogue Client",
+      "args": [
+        "Hades 2 Rogue Client",
+        "--",
+        "--connect",
+        "{address}",
+        "--name",
+        "{slot}"
+      ],
+      "optional_args": {
+        "--password": "{password}"
+      }
+    },
+    {
+      "type": "steam_launch",
+      "appid": 1145350
+    },
+    {
+      "type": "manual",
+      "id": "play_hades2",
+      "every_time": true,
+      "text_ar": "خلّ نافذة كلاينت Hades 2 مفتوحة، وابدأ ملف حفظ جديد (New Game). المود يتصل بالكلاينت لحاله."
+    }
+  ],
+  "options": [
+    {
+      "key": "mrap_goal",
+      "app_only": true,
+      "label_ar": "الهدف",
+      "help_ar": "وش لازم تذبح عشان تفوز.",
+      "default": "either",
+      "choices": [
+        {
+          "value": "underworld",
+          "label_ar": "Chronos (طريق تحت الأرض بس)",
+          "yaml": {
+            "goals_required": [
+              "Underworld"
+            ],
+            "include_regions": [
+              "Underworld"
+            ],
+            "starting_route": "underworld",
+            "goal_mode": "all_selected"
+          }
+        },
+        {
+          "value": "either",
+          "label_ar": "Chronos أو Typhon (أي واحد)",
+          "yaml": {
+            "goals_required": [
+              "Underworld",
+              "Surface"
+            ],
+            "include_regions": [
+              "Underworld",
+              "Surface"
+            ],
+            "goal_mode": "any_selected"
+          }
+        },
+        {
+          "value": "both",
+          "label_ar": "Chronos و Typhon الاثنين (طويلة)",
+          "yaml": {
+            "goals_required": [
+              "Underworld",
+              "Surface"
+            ],
+            "include_regions": [
+              "Underworld",
+              "Surface"
+            ],
+            "goal_mode": "all_selected"
+          }
+        }
+      ]
+    },
+    {
+      "key": "initial_weapon",
+      "label_ar": "سلاحك الأول",
+      "help_ar": "باقي الأسلحة توصلك من الشباب.",
+      "default": "random",
+      "choices": [
+        {
+          "value": "random",
+          "label_ar": "عشوائي"
+        },
+        {
+          "value": "Staff",
+          "label_ar": "العصا (Staff)"
+        },
+        {
+          "value": "Blades",
+          "label_ar": "الشفرات (Blades)"
+        },
+        {
+          "value": "Flames",
+          "label_ar": "اللهب (Flames)"
+        },
+        {
+          "value": "Axe",
+          "label_ar": "الفأس (Axe)"
+        },
+        {
+          "value": "Skull",
+          "label_ar": "الجمجمة (Skull)"
+        },
+        {
+          "value": "Coat",
+          "label_ar": "المعطف (Coat)"
+        }
+      ]
+    },
+    {
+      "key": "reverse_vow",
+      "label_ar": "تبدأ صعبة وتخف",
+      "help_ar": "تبدأ الجولات وفيها Vows (صعوبة زيادة)، وكل غرض يوصلك يشيل وحدة.",
+      "default": true
+    },
+    {
+      "key": "deathlink_amnesty",
+      "label_ar": "كل كم موتة ترسل وحدة للشباب",
+      "help_ar": "كل موتة تنهي الجولة. 2 = كل موتتين ترسل وحدة.",
+      "default": 2,
+      "min": 1,
+      "max": 5,
+      "deathlink": true
+    },
+    {
+      "key": "deathlink_percent",
+      "label_ar": "لما يجيك Death Link كم ينقص من صحتك",
+      "help_ar": "100 = تموت. أقل = ينقص هالنسبة من صحتك بس.",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "deathlink": true
+    },
+    {
+      "key": "weapons_clears_needed",
+      "label_ar": "كم سلاح لازم تفوز فيه",
+      "default": 1,
+      "min": 1,
+      "max": 6,
+      "advanced": true
+    },
+    {
+      "key": "enemysanity",
+      "label_ar": "الأعداء",
+      "help_ar": "عادي + كل نوع عدو تذبحه أول مرة تشيك (الافتراضي).",
+      "default": "vanilla_plus_locations",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "vanilla",
+          "label_ar": "عادي"
+        },
+        {
+          "value": "vanilla_plus_locations",
+          "label_ar": "عادي + تشيكات"
+        },
+        {
+          "value": "shuffled",
+          "label_ar": "مخلوطين"
+        },
+        {
+          "value": "shuffled_plus_locations",
+          "label_ar": "مخلوطين + تشيكات"
+        }
+      ]
+    },
+    {
+      "key": "aspectsanity",
+      "label_ar": "الـ Aspects",
+      "default": "progressive",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "unlocked",
+          "label_ar": "مفتوحة من البداية"
+        },
+        {
+          "value": "randomized",
+          "label_ar": "أغراض"
+        },
+        {
+          "value": "progressive",
+          "label_ar": "أغراض تتطور"
+        },
+        {
+          "value": "per_aspect",
+          "label_ar": "لكل Aspect لحاله"
+        }
+      ]
+    },
+    {
+      "key": "godsanity",
+      "label_ar": "الآلهة أغراض",
+      "help_ar": "لو شغلته ما يطلع لك إله لين يوصلك غرضه.",
+      "default": "unlocked",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "unlocked",
+          "label_ar": "لا"
+        },
+        {
+          "value": "no_waste_same_odds",
+          "label_ar": "إيه"
+        }
+      ]
+    },
+    {
+      "key": "trap_percentage",
+      "label_ar": "نسبة الأفخاخ",
+      "help_ar": "تجريبي.",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "advanced": true
+    }
+  ],
+  "fixed_options": {
+    "include_zagreus_journey": false
+  },
+  "free_deaths_native": true,
+  "guide_ar": [
+    "اضغط «العب»: ينفتح كلاينت Hades 2 ويتصل بالروم، وبعدها تنفتح اللعبة من ستيم.",
+    "خلّ نافذة الكلاينت مفتوحة طول اللعب.",
+    "ابدأ ملف حفظ جديد (New Game).",
+    "كل غرفة جديدة تخلّصها ترسل تشيك."
+  ],
+  "checks_ar": "أول مرة تخلّص عدد معيّن من الغرف في جولة (1، 2، 3...) تشيك، وأول مرة تذبح كل نوع عدو، وأول كلام مع كل شخصية. المود يرسلها للكلاينت لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "لا تسكّر نافذة الكلاينت وأنت تلعب: المود يرسل كل شي عن طريقها.",
+    "لا تكمل ملف حفظ قديم: ابدأ ملف جديد لكل روم.",
+    "لا تركّب نسخة ثانية من المود من r2modman: البرنامج ركّبه في مجلد اللعبة."
+  ],
+  "death_link_key": "deathlink",
+  "length": "medium",
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "dl_fit": 2,
+  "dl_fit_ar": "كل موتة تنهي الجولة، فخلّ «كل كم موتة» على 2 أو أكثر، أو خلّ الـ Death Link ينقص صحة بدل ما يقتل.",
+  "tips_ar": [
+    "«تبدأ صعبة وتخف»: أول الجولات صعبة، وكل غرض يوصلك يسهّلها.",
+    "لو تأخرت التشيكات، شيك إن نافذة الكلاينت مفتوحة ومتصلة."
+  ],
+  "stores": [
+    "steam",
+    "epic"
+  ],
+  "exe": "Ship/Hades2.exe"
+}

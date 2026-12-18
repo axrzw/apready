@@ -340,5 +340,13 @@
     "steam",
     "epic"
   ],
-  "exe": "x64/Hades.exe"
+  "exe": "x64/Hades.exe",
+  "pool": {
+    "locations": 122,
+    "start": [["Attack", 1], ["Call", 1], ["Cast", 1], ["Dash", 1], ["Special", 1]],
+    "progression": [["Hard Labor Pact Level", 3], ["Routine Inspection Pact Level", 3], ["Extreme Measures Pact Level", 2], ["Jury Summons Pact Level", 2], ["Lasting Consequences Pact Level", 2], ["Tight Deadline Pact Level", 2], ["Achilles Keepsake", 1], ["Aphrodite Keepsake", 1], ["Approval Process Pact Level", 1], ["Ares Keepsake", 1], ["Artemis Keepsake", 1], ["Athena Keepsake", 1], ["Benefits Package Pact Level", 1], ["Bow Hidden Aspect", 1], ["Bow Weapon Unlock Item", 1], ["Brilliant Gemstones Item", 1], ["Calisthenics Program Pact Level", 1], ["Cerberus Keepsake", 1], ["Chaos Keepsake", 1], ["Charon Keepsake", 1], ["Convenience Fee Pact Level", 1], ["Court Musician Sentence Item", 1], ["Court Musician Stand Item", 1], ["Damage Control Pact Level", 1], ["Darker Thirst Item", 1], ["Deluxe Contractor Desk Item", 1], ["Demeter Keepsake", 1], ["Dionysus Keepsake", 1], ["Dusa Keepsake", 1], ["Eurydice Keepsake", 1], ["Fated Keys Item", 1], ["Fishing Rod Item", 1], ["Fist Hidden Aspect", 1], ["Fist Weapon Unlock Item", 1], ["Forced Overtime Pact Level", 1], ["Fountain Asphodel Item", 1], ["Fountain Elysium Item", 1], ["Fountain Tartarus Item", 1], ["Fountain Upgrade1 Item", 1], ["Fountain Upgrade2 Item", 1], ["Gun Hidden Aspect", 1], ["Gun Weapon Unlock Item", 1], ["Heightened Security Pact Level", 1], ["Hermes Keepsake", 1], ["Hypnos Keepsake", 1], ["Infernal Trove1 Item", 1], ["Infernal Trove2 Item", 1], ["Infernal Trove3 Item", 1], ["Keepsake Collection Item", 1], ["Megaera Keepsake", 1], ["Middle Management Pact Level", 1], ["Nyx Keepsake", 1], ["Orpheus Keepsake", 1], ["Patroclus Keepsake", 1], ["Pitch Black Darkness Item", 1], ["Poseidon Keepsake", 1], ["Shield Hidden Aspect", 1], ["Shield Weapon Unlock Item", 1], ["Sisyphus Keepsake", 1], ["Skelly Keepsake", 1], ["Spear Hidden Aspect", 1], ["Spear Weapon Unlock Item", 1], ["Sword Hidden Aspect", 1], ["Thanatos Keepsake", 1], ["Underworld Customs Pact Level", 1], ["Urns Of Wealth1 Item", 1], ["Urns Of Wealth2 Item", 1], ["Urns Of Wealth3 Item", 1], ["Vanquishers Keep Item", 1], ["Vintage Nectar Item", 1], ["Zeus Keepsake", 1]],
+    "trap": [["Health Punishment", 1], ["Money Punishment", 1]],
+    "filler": [["Darkness", 11], ["Ambrosia", 5], ["Diamonds", 5], ["Gemstones", 5]],
+    "filler_total": 41
+  }
 }

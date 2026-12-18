@@ -794,3 +794,26 @@ def test_recipe_pools_are_well_formed():
                 assert isinstance(pair[0], str) and isinstance(pair[1], int) and pair[1] > 0, (rid, k, pair)
         if p.get("filler"):
             assert p["filler_total"] >= sum(c for _, c in p["filler"]), rid
+
+
+def test_thunderstore_rom_layout_and_pin(tmp_path):
+    """Hades II mods (ReturnOfModding / Hell2Modding) without r2modman: the loader next to Ship/Hades2.exe, each mod in
+    Ship/ReturnOfModding/plugins/<Ns-Name> (its GUID) with manifest.json, plugins_data/ beside; "Ns-Name-1.2.3" pins."""
+    t = runner.thunderstore_target_rom
+    assert t("Hell2Modding-Hell2Modding", "ReturnOfModdingPack/d3d12.dll") == "Ship/d3d12.dll"
+    assert t("Hell2Modding-Hell2Modding", "README.md") == ""
+    m = "BrittisH39-Hades2RogueArchipelago"
+    assert t(m, "main.lua") == f"Ship/ReturnOfModding/plugins/{m}/main.lua"
+    assert t(m, "manifest.json") == f"Ship/ReturnOfModding/plugins/{m}/manifest.json"
+    assert t(m, "plugins_data/x.pkg") == f"Ship/ReturnOfModding/plugins_data/{m}/x.pkg"
+    asked = []
+    monkey = runner.thunderstore_latest
+    runner.thunderstore_latest = lambda full: asked.append(full) or "9.9.9"
+    try:
+        z = tmp_path / "a.zip"
+        with zipfile.ZipFile(z, "w") as zf:
+            zf.writestr("manifest.json", '{"dependencies": []}')
+        got = runner.thunderstore_resolve([m + "-0.11.0", "A-B"], lambda f, v: z)
+    finally:
+        runner.thunderstore_latest = monkey
+    assert dict((f, v) for f, v, _ in got) == {m: "0.11.0", "A-B": "9.9.9"} and asked == ["A-B"]
