@@ -1,0 +1,195 @@
+{
+  "id": "slay_the_spire",
+  "name": "Slay the Spire",
+  "name_ar": "سلاي ذا سباير",
+  "game": "Slay the Spire",
+  "steam_appid": 646570,
+  "verified": false,
+  "min_app": "1.3.0",
+  "notes_ar": "مودات من الورشة (ModTheSpire و BaseMod و Archipelago Multiworld Randomizer) والـ apworld من cjmang (2.3.5). كل جولة (run) بشخصية، والتشيكات من الطوابق والكروت والـ relics. الـ Death Link هنا يخصم نسبة من صحتك، ما يذبحك على طول.",
+  "sources": [
+    "https://github.com/cjmang/StS-AP-World",
+    "https://github.com/cjmang/StS-AP-World/blob/sts/worlds/spire/docs/slay-the-spire_en.md"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "cjmang/StS-AP-World",
+      "tag": "2.3.5",
+      "asset": "spire.apworld",
+      "to": "{custom_worlds}",
+      "label": "Slay the Spire apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "workshop",
+      "id": "workshop_mts",
+      "workshop_id": "1605060445",
+      "label": "ModTheSpire",
+      "text_ar": "انفتحت صفحة ModTheSpire في الورشة. اضغط Subscribe واستنى ستيم ينزله، وبعدها ارجع واضغط سويتها."
+    },
+    {
+      "type": "workshop",
+      "id": "workshop_basemod",
+      "workshop_id": "1605833019",
+      "label": "BaseMod",
+      "text_ar": "انفتحت صفحة BaseMod في الورشة. اضغط Subscribe واستنى ستيم ينزله، وبعدها ارجع واضغط سويتها."
+    },
+    {
+      "type": "workshop",
+      "id": "workshop_archipelago",
+      "workshop_id": "3488453081",
+      "label": "Archipelago Multiworld Randomizer",
+      "text_ar": "انفتحت صفحة Archipelago Multiworld Randomizer في الورشة. اضغط Subscribe واستنى ستيم ينزله، وبعدها ارجع واضغط سويتها."
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 646570
+    },
+    {
+      "type": "manual",
+      "id": "connect_sts",
+      "every_time": true,
+      "text_ar": "ستيم يسألك: اختار Play With Mods. في شاشة المودات شغّل BaseMod و Archipelago Multiworld Randomizer بس، واضغط Play. بعدها من القائمة Archipelago اكتب العنوان {address} والاسم {slot} والباسورد لو فيه، واضغط Connect."
+    }
+  ],
+  "options": [
+    {
+      "key": "characters",
+      "label_ar": "الشخصيات",
+      "help_ar": "اللي ممكن تلعب فيهم. البرنامج يختار منهم العدد اللي تحت.",
+      "default": [
+        "Ironclad",
+        "Silent",
+        "Defect",
+        "Watcher"
+      ],
+      "multi": true,
+      "choices": [
+        {
+          "value": "Ironclad",
+          "label_ar": "Ironclad"
+        },
+        {
+          "value": "Silent",
+          "label_ar": "Silent"
+        },
+        {
+          "value": "Defect",
+          "label_ar": "Defect"
+        },
+        {
+          "value": "Watcher",
+          "label_ar": "Watcher"
+        }
+      ]
+    },
+    {
+      "key": "pick_num_characters",
+      "label_ar": "كم شخصية تلعب",
+      "help_ar": "يختار هالعدد عشوائي من الشخصيات اللي فوق. 0 = كلهم.",
+      "default": 2,
+      "min": 0,
+      "max": 4
+    },
+    {
+      "key": "num_chars_goal",
+      "label_ar": "كم شخصية لازم تخلص فيها",
+      "help_ar": "0 = كل الشخصيات اللي انختارت. 1 = أقصر جولة.",
+      "default": 0,
+      "min": 0,
+      "max": 4
+    },
+    {
+      "key": "ascension",
+      "label_ar": "الـ Ascension",
+      "help_ar": "0 = عادي. أعلى = أصعب.",
+      "default": 1,
+      "min": 0,
+      "max": 20
+    },
+    {
+      "key": "death_link_percent",
+      "app_only": true,
+      "deathlink": true,
+      "label_ar": "كم ينقص من صحتك",
+      "help_ar": "لما يموت أحد، ينقص من صحتك هالنسبة. 100 = تموت معه.",
+      "default": 50,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "key": "final_act",
+      "label_ar": "الفصل الأخير",
+      "help_ar": "لازم تجمع المفاتيح الثلاث وتذبح زعيم الفصل الرابع. أطول.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "campfire_sanity",
+      "label_ar": "النار في الخلط",
+      "help_ar": "الراحة والتقوية عند النار تصير أغراض.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "shop_sanity",
+      "label_ar": "المحل في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "gold_sanity",
+      "label_ar": "الذهب في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "potion_sanity",
+      "label_ar": "الجرعات في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "trap_chance",
+      "label_ar": "نسبة الأفخاخ %",
+      "help_ar": "من الأغراض العادية كم تصير أفخاخ.",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "advanced": true
+    }
+  ],
+  "death_link_key": "death_link",
+  "death_link_on_from": "death_link_percent",
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: تنفتح صفحات المودات الثلاث في الورشة، اضغط Subscribe على كل وحدة.",
+    "اضغط ▶ العب، واختار Play With Mods.",
+    "في شاشة المودات شغّل BaseMod و Archipelago بس، واضغط Play.",
+    "من قائمة Archipelago في اللعبة اكتب العنوان واسمك واضغط Connect، وابدأ جولة."
+  ],
+  "checks_ar": "الطوابق، والكروت والـ relics بعد المعارك، والزعماء. كل جولة تكمل من حيث وقفت، والأغراض اللي تجيك تعطيك كروت و relics وذهب.",
+  "avoid_ar": [
+    "لا تشغّل مودات ثانية غير BaseMod و Archipelago.",
+    "خلك متصل طول الجولة."
+  ],
+  "checks_count_ar": "العدد بالضبط يعتمد على خياراتك، ويطلع لكل لاعب في صفحة الروم بعد التوليد.",
+  "length": "short",
+  "genres": [
+    "chill",
+    "puzzle"
+  ],
+  "beginner": true,
+  "dl_fit": 2,
+  "dl_fit_ar": "الـ Death Link ينقص صحتك بالنسبة اللي تختارها (العادي النص)، ما يذبحك على طول.",
+  "tips_ar": [
+    "تبي Death Link أخف؟ نزّل «كم ينقص من صحتك» داخل مربع الـ Death Link."
+  ]
+}

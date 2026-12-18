@@ -17,6 +17,16 @@ class RecipeError(ValueError):
     pass
 
 
+def app_at_least(need: str) -> bool:
+    """True for a dev run, or when this exe's release tag is need or newer (v1.3.0 >= 1.3.0)."""
+    from ._version import VERSION
+    def nums(v):
+        m = re.match(r"v?(\d+)\.(\d+)\.(\d+)", v.strip())
+        return tuple(int(x) for x in m.groups()) if m else None
+    have, want = nums(VERSION), nums(need)
+    return have is None or want is None or have >= want
+
+
 def validate(r: dict, source: str = "") -> dict:
     for key in ("id", "name", "game", "steam_appid"):
         if key not in r:
@@ -38,6 +48,12 @@ def validate(r: dict, source: str = "") -> dict:
             for k in (step.get("when") or {}):  # a step that only runs for some choices (Terraria + Calamity)
                 if k not in {o.get("key") for o in r.get("options", [])}:
                     raise RecipeError(f"{source}: {phase}[{i}] 'when' names unknown option '{k}'")
+    src = r.get("death_link_on_from")  # Death Link value taken from an option (Slay the Spire's percent)
+    if src is not None and not any(o.get("key") == src and o.get("app_only") and "min" in o for o in r.get("options", [])):
+        raise RecipeError(f"{source}: death_link_on_from must name an app_only number option")
+    need = r.get("min_app")  # a recipe that needs a newer app: skipped here, so the shipped copy (if any) is kept
+    if need and not app_at_least(str(need)):
+        raise RecipeError(f"{source}: needs My Ready AP {need} or newer")
     mt = r.get("map_tracker")
     if mt is not None:  # PopTracker map pack (app/maptracker.py): only the pack's own GitHub releases/tags
         if not isinstance(mt, dict) or not isinstance(mt.get("uid"), str) or not mt["uid"] or not re.fullmatch(
@@ -289,6 +305,19 @@ def ids_from_text(recipe: dict, o: dict, text: str) -> tuple:
     return [n for n in found if n in ok], [n for n in found if n not in ok]
 
 
+def death_link_value(recipe: dict, chosen: dict, death_link: bool):
+    """What the Death Link key gets. Normally true/false; a recipe whose apworld takes a number instead
+    ("death_link_on_from": an app_only option, Slay the Spire: % of health lost) writes that option's value when
+    the toggle is on and 0 when it's off, so `true` never reaches a Range that refuses it."""
+    src = recipe.get("death_link_on_from")
+    if not src:
+        return death_link
+    if not death_link:
+        return 0
+    o = next(x for x in recipe.get("options", []) if x["key"] == src)
+    return clean_value(o, chosen.get(src, o["default"]))
+
+
 def build_yaml(recipe: dict, player_name: str, chosen: dict, death_link: bool,
                extra_text: str = "") -> str:
     game = recipe["game"]
@@ -335,8 +364,9 @@ def build_yaml(recipe: dict, player_name: str, chosen: dict, death_link: bool,
         if all(values.get(k) in v for k, v in rule["if"].items()):
             values.update(rule["set"])
     dl_key = recipe.get("death_link_key", "death_link")
+    dl_value = death_link_value(recipe, chosen, death_link)
     if dl_key:
-        values[dl_key] = death_link
+        values[dl_key] = dl_value
     values.update(recipe.get("fixed_options", {}))
     values.update(apply_traps(recipe, chosen))
     values.update(added)
@@ -349,7 +379,7 @@ def build_yaml(recipe: dict, player_name: str, chosen: dict, death_link: bool,
             extra[k] = list(dict.fromkeys(x + typed))
     values.update(extra)  # advanced overrides win
     if dl_key:
-        values[dl_key] = death_link  # Death Link toggle always wins
+        values[dl_key] = dl_value  # Death Link toggle always wins
     for k, v in values.items():
         lines.append(f"  {k}: {_yaml_value(v)}")
     return "\n".join(lines) + "\n"
