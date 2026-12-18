@@ -261,5 +261,13 @@
         "shuffle_colors": true
       }
     }
-  ]
+  ],
+  "pool": {
+    "locations": 155,
+    "progression": [["Black", 1], ["Blue", 1], ["Brown", 1], ["Gray", 1], ["Green", 1], ["Orange", 1], ["Pilgrim Room - Sun Painting", 1], ["Purple", 1], ["Red", 1], ["Yellow", 1]],
+    "useful": [["Puzzle Skip", 23]],
+    "trap": [["Iceland Trap", 10], ["Slowness Trap", 10], ["Atbash Trap", 9]],
+    "filler": [["Wanderlust", 25], ["Empty White Hallways", 24], [":)", 23], ["The Feeling of Being Lost", 21]],
+    "filler_total": 93
+  }
 }

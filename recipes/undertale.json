@@ -192,5 +192,13 @@
   "tips_ar": [
     "/online في الكلاينت يخليك تشوف لاعبين Undertale الثانيين في عالمك."
   ],
-  "min_app": "1.3.1"
+  "min_app": "1.3.1",
+  "pool": {
+    "locations": 48,
+    "start": [["ACT", 1], ["FIGHT", 1], ["ITEM", 1], ["MERCY", 1], ["Ruins Key", 1]],
+    "progression": [["Punch Card", 5], ["1000G", 2], ["Core Key", 1], ["Hotland Key", 1], ["Left Home Key", 1], ["Mettaton Plush", 1], ["Right Home Key", 1], ["Snowdin Key", 1], ["Waterfall Key", 1]],
+    "useful": [["500G", 2], ["100G", 1], ["Ballet Shoes", 1], ["Burnt Pan", 1], ["Butterscotch Pie", 1], ["Cloudy Glasses", 1], ["Cowboy Hat", 1], ["Empty Gun", 1], ["Faded Ribbon", 1], ["Heart Locket", 1], ["Instant Noodles", 1], ["Manly Bandanna", 1], ["Old Tutu", 1], ["Snowman Piece", 1], ["Stained Apron", 1], ["Torn Notebook", 1], ["Tough Glove", 1], ["Toy Knife", 1], ["Worn Dagger", 1], ["temy armor", 1]],
+    "filler": [["Spider Donut", 3], ["Astronaut Food", 2], ["Temmie Flakes", 2], ["Abandoned Quiche", 1]],
+    "filler_total": 13
+  }
 }

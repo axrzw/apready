@@ -215,5 +215,12 @@
   "tips_ar": [
     "تلعبونها مع بعض في مطبخ واحد: يكفي واحد منكم في الروم."
   ],
-  "exe": "Overcooked2.exe"
+  "exe": "Overcooked2.exe",
+  "pool": {
+    "locations": 43,
+    "progression": [["Blue Ramp", 1], ["Calmer Unbread", 1], ["Clean Dishes", 1], ["Coin Purse", 1], ["Control Stick Batteries", 1], ["Dark Green Ramp", 1], ["Dish Scrubber", 1], ["Faster Condiment/Drink Switch", 1], ["Fire Extinguisher", 1], ["Green Ramp", 1], ["Kevin-1", 1], ["Kevin-2", 1], ["Kevin-3", 1], ["Kevin-4", 1], ["Kevin-5", 1], ["Kevin-6", 1], ["Kevin-7", 1], ["Kevin-8", 1], ["Larger Tip Jar", 1], ["Pink Ramp", 1], ["Progressive Dash", 1], ["Progressive Throw/Catch", 1], ["Purple Ramp", 1], ["Red Ramp", 1], ["Sharp Knife", 1], ["Spare Plate", 1], ["Wok Wheels", 1], ["Yellow Ramp", 1]],
+    "useful": [["Bonus Star", 6], ["Order Lookahead", 2], ["Burn Leniency", 1], ["Faster Respawn Time", 1], ["Guest Patience", 1], ["Larger Tip Jar", 1], ["Progressive Dash", 1], ["Progressive Throw/Catch", 1]],
+    "filler": [["Emote Wheel", 1]],
+    "filler_total": 1
+  }
 }

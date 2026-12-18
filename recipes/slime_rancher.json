@@ -221,5 +221,14 @@
   "tips_ar": [
     "الخريطة فيها علامات لكل تشيك: الصفرا عليها Hint."
   ],
-  "exe": "SlimeRancher.exe"
+  "exe": "SlimeRancher.exe",
+  "pool": {
+    "locations": 152,
+    "start": [["Drone", 1], ["Region Unlock: Dry Reef", 1], ["Region Unlock: Mochi's Manor", 1], ["Region Unlock: Nimble Valley", 1], ["Region Unlock: Ogden's Retreat", 1], ["Region Unlock: The Slimeulations", 1], ["Region Unlock: The Wilds", 1], ["Region Unlock: Viktor's Workshop", 1]],
+    "progression": [["Progressive Max Energy", 3], ["Progressive Treasure Cracker", 3], ["Progressive Jetpack", 2], ["Region Unlock: Ancient Ruins", 1], ["Region Unlock: Ancient Ruins Transition", 1], ["Region Unlock: Glass Desert", 1], ["Region Unlock: Indigo Quarry", 1], ["Region Unlock: Moss Blanket", 1], ["Region Unlock: The Docks", 1], ["Region Unlock: The Grotto", 1], ["Region Unlock: The Lab", 1], ["Region Unlock: The Overgrowth", 1]],
+    "useful": [["Progressive Market Stonks", 5], ["Advanced Drone", 4], ["Drone", 4], ["Progressive Max Ammo", 4], ["Progressive Max Health", 4], ["Market Link", 3], ["Progressive Run Efficiency", 2], ["Air Burst", 1], ["Golden Sure Shot", 1], ["Liquid Slot", 1]],
+    "trap": [["Trap Slime", 15]],
+    "filler": [["81x Newbucks", 26], ["75x Newbucks", 23], ["99x Newbucks", 22], ["100x Newbucks", 20]],
+    "filler_total": 91
+  }
 }
