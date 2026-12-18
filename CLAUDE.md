@@ -538,7 +538,7 @@ Every recipe option generated locally with the real apworlds (12 cases + one 4-g
   that copy itself (step `copy` with new `exclude`: no steam_api.dll, or the copy starts the Steam one;
   skip_if_exists data.win so the patched file is never overwritten), then the player types `/patch` once (no path on
   screen: /auto_patch needs the game folder). The client ignores --connect/--name: the player types /connect. Death Link
-  is the client's /deathlink (`death_link_in_mod`). min_app 1.3.1 (exclude).
+  is the client's /deathlink (`death_link_in_mod`). min_app 1.3.2 (exclude came after the v1.3.1 build).
 - Lingo (`lingo`, core): Workshop 3092505110; Settings > Level > Archipelago. fix_if: reduced checks need no door
   shuffle; no doors + no colors = no progression items (refused in a multiworld), so colors go on.
 - Overcooked! 2 (`overcooked2`, core): oc2-modding v1.9.9 zip into {tools}, its install .bat run with
