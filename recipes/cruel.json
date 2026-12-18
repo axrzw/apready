@@ -134,5 +134,13 @@
         "label_ar": "نص دمك (ما يقتل)"
       }
     ]
+  },
+  "pool": {
+    "locations": 47,
+    "progression": [["Floor Key", 7]],
+    "useful": [["Starting Can", 3]],
+    "trap": [["Can Thief", 3], ["Half Health", 2]],
+    "filler": [["Can of Soda", 18], ["Full Heal", 14]],
+    "filler_total": 32
   }
 }
