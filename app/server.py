@@ -228,7 +228,7 @@ class Handler(BaseHTTPRequestHandler):
                 if b.get("slot"):
                     s["player_name"] = rec.safe_slot(me["name"])
                     save_settings(s)
-                r = next((x for x in RECIPES.values() if x.get("game") == me["game"]), None)
+                r = next((x for x in RECIPES.values() if x.get("game") == me["game"] and not x.get("no_room")), None)
                 if not r:
                     raise ValueError(f"لعبتك في هذا الروم ({me['game']}) ما لها وصفة في البرنامج.")
                 return self.send(200, {"game": r["id"], "slot": me["name"],
@@ -258,7 +258,7 @@ class Handler(BaseHTTPRequestHandler):
                 f = FEED["feed"]
                 if not f or f.status != "connected":
                     return self.send(400, {"error": "تابع الروم أول (اضغط العب أو تابع الروم)"})
-                r = next((x for x in RECIPES.values() if x.get("game") == f.my_game()), None)
+                r = next((x for x in RECIPES.values() if x.get("game") == f.my_game() and not x.get("no_room")), None)
                 if not r or not r.get("map_tracker"):
                     return self.send(400, {"error": "لعبتك ما لها خريطة تراكر للحين"})
                 t = runner.start(maptracker.open_map, r, _options(r, {}, yaml_first=True),
