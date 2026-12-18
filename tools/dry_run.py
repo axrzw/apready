@@ -22,6 +22,7 @@ GAME_FILES = {
     "doom_1993": ["base/DOOM.WAD"],
     "doom_ii": ["base/DOOM2.WAD"],
     "heretic": ["base/HERETIC.WAD"],
+    "cruel_recon": ["Cruel.exe"],
     "undertale": ["UNDERTALE.exe", "data.win", "steam_api.dll"],
 }
 
