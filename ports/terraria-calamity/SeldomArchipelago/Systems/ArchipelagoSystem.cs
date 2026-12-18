@@ -126,6 +126,14 @@ namespace SeldomArchipelago.Systems
                 {
                     lastConnect = $"Tried {where}: {string.Join("; ", failure.Errors)}";
                     Mod.Logger.Warn($"Archipelago login failed: {lastConnect}");
+                    // My Ready AP: a connection that never reached the room is a LoginFailure with no error codes
+                    // (ErrorCodes[0] used to throw "Index was outside the bounds of the array" and hide the reason)
+                    if (failure.ErrorCodes == null || failure.ErrorCodes.Length == 0)
+                    {
+                        lastConnect += " (no answer: keep My Ready AP open after Play, and open the room link so the room wakes up)";
+                        status = ConnectStatus.Unset;
+                        return;
+                    }
                     var error = failure.ErrorCodes[0];  // don't think it's important to get multiple
                     status = error switch
                     {

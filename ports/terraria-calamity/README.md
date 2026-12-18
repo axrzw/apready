@@ -9,6 +9,10 @@ re-read on world load, the reason a connection failed in Status()). Tested on th
 Calamity 2.2.4 + local Archipelago 0.6.8 server: connect, `Reward:` items received (Corrupt Flask, Amidias' Spark, Abyssal
 Amulet), Desert Scourge kill sent. Version above the Workshop 2.2, so tModLoader prefers it.
 
+2.2.3: a connection that never reached the room (My Ready AP closed, so the free-deaths relay at 127.0.0.1 is gone, or
+the room asleep) showed "Index was outside the bounds of the array" (ErrorCodes[0] on an empty list); now it shows the
+real reason and what to do.
+
 Older notes (2.1.x):
 
 `SeldomArchipelago/` is Seldom-SE/archipelago_terraria_client (MIT, commit in `UPSTREAM_COMMIT`) with only the
