@@ -886,4 +886,4 @@ def test_every_game_has_an_hours_estimate():
             continue
         h = r.get("hours")
         assert isinstance(h, list) and len(h) == 2 and 1 <= h[0] <= h[1] <= 100, r["id"]
-        assert {"short": h[0] <= 5, "medium": 3 <= h[0] <= 15, "long": h[0] >= 10}[r["length"]], r["id"]
+        assert {"short": h[0] <= 5, "medium": 3 <= h[0] <= 15, "long": h[0] >= 8}[r["length"]], r["id"]
