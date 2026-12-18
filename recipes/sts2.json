@@ -172,5 +172,14 @@
   "tips_ar": [
     "تقدرون تلعبونها مع بعض بنفس الجولة: كل واحد بسلوته."
   ],
-  "exe": "SlayTheSpire2.exe"
+  "exe": "SlayTheSpire2.exe",
+  "pool": {
+    "locations": 126,
+    "start": [["Ironclad Unlock", 1]],
+    "progression": [["Ironclad Card Reward", 10], ["Ironclad Relic", 10], ["Ironclad Elite Gold", 9], ["Ironclad Chest Gold", 3], ["Ironclad Progressive Rest", 3], ["Ironclad Progressive Smith", 3], ["Ironclad Boss Gold", 2], ["Ironclad Progressive Ancient", 2], ["Ironclad Rare Card Reward", 2], ["Ironclad Shop Card Slot", 2], ["Ironclad Shop Potion Slot", 2], ["Ironclad Shop Relic Slot", 2], ["Ironclad Shop Colorless Card Slot", 1]],
+    "useful": [["Ironclad Combat Gold", 16], ["Ironclad Potion", 9]],
+    "trap": [["Dazed Trap", 1], ["Frail Trap", 1], ["Vakuu Trap", 1], ["Vulnerable Trap", 1], ["Weak Trap", 1]],
+    "filler": [["Artifact", 6], ["Dexterity", 6], ["Free Skill", 5], ["Thorns", 5]],
+    "filler_total": 45
+  }
 }

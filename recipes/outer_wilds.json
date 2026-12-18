@@ -227,5 +227,14 @@
   "tips_ar": [
     "الأحسن واحد لعبها قبل: الألغاز تعتمد على إنك تعرف اللعبة."
   ],
-  "exe": "OuterWilds.exe"
+  "exe": "OuterWilds.exe",
+  "pool": {
+    "locations": 87,
+    "start": [["Distance Indicator", 1], ["Ship Jetpack Refueler", 1], ["Ship Lights", 1], ["Ship Medkit", 1], ["Spacesuit", 1], ["Velocity Indicator", 1]],
+    "progression": [["Coordinates", 1], ["Deep Space Radio Frequency", 1], ["Distress Beacon Frequency", 1], ["Electrical Insulation", 1], ["Entanglement Rule", 1], ["Escape Pod 3 Signal", 1], ["Feldspar's Signal", 1], ["Ghost Matter Wavelength", 1], ["Hide & Seek Frequency", 1], ["Imaging Rule", 1], ["Launch Codes", 1], ["Nomai Warp Codes", 1], ["Quantum Fluctuations Frequency", 1], ["Quantum Moon Signal", 1], ["Scout", 1], ["Shrine Door Codes", 1], ["Signalscope", 1], ["Silent Running Mode", 1], ["Tornado Aerodynamic Adjustments", 1], ["Translator", 1], ["Warp Core Installation Manual", 1]],
+    "useful": [["Boost Duration Upgrade", 3], ["Fuel Capacity Upgrade", 3], ["Oxygen Capacity Upgrade", 3], ["Autopilot", 1], ["Eject Button", 1], ["Landing Camera", 1], ["Surface Integrity Scanner", 1], ["Velocity Matcher", 1]],
+    "trap": [["Ship Damage Trap", 6], ["Nap Trap", 3], ["Suit Puncture Trap", 2]],
+    "filler": [["Oxygen Refill", 13], ["Jetpack Fuel Refill", 10], ["Marshmallow", 5], ["Burnt Marshmallow", 1]],
+    "filler_total": 41
+  }
 }

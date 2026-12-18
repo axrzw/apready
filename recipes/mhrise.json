@@ -203,5 +203,14 @@
   "tips_ar": [
     "ابدأ بالوحش اللي يجيك من البداية، كل صيدة تفتح رخص للشباب."
   ],
-  "exe": "MonsterHunterRise.exe"
+  "exe": "MonsterHunterRise.exe",
+  "pool": {
+    "locations": 30,
+    "start": [["Great Wroggi License", 1], ["Light Bowgun License", 1]],
+    "progression": [["Arzuros License", 1], ["Bishaten License", 1], ["Chameleos License", 1], ["Goss Harag License", 1], ["Kushala Daora License", 1], ["Rajang License", 1], ["Rathalos License", 1], ["Rathian License", 1], ["Royal Ludroth License", 1], ["Teostra License", 1], ["Thunder Serpent Narwa License", 1], ["Tigrex License", 1], ["Victory", 1], ["Wind Serpent Ibushi License", 1], ["Zinogre License", 1]],
+    "useful": [["Bow License", 1], ["Charge Blade License", 1], ["Dual Blades License", 1], ["Great Sword License", 1], ["Gunlance License", 1], ["Hammer License", 1], ["Heavy Bowgun License", 1], ["Hunting Horn License", 1], ["Insect Glaive License", 1], ["Lance License", 1], ["Long Sword License", 1], ["Switch Axe License", 1], ["Sword & Shield License", 1]],
+    "trap": [["Debuff Trap", 1]],
+    "filler": [["Full Heal", 1]],
+    "filler_total": 1
+  }
 }

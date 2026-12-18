@@ -219,7 +219,7 @@ Placeholders: `{steam} {sourcemods} {game_dir} {ap_dir} {custom_worlds} {tools} 
 `bools` (keys to write as JSON true/false).
 
 ## Status (Nov 2026)
-70 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
+76 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
 (Minecraft: Java edition, the card says «مو من ستيم»). The Nov 2026
 work (PR #1, branch `claude/claude-md-recipes-review-j78ner`) did:
 - Checked every recipe against its sources and the real release files: repo, asset globs,
@@ -555,6 +555,31 @@ Every recipe option generated locally with the real apworlds (12 cases + one 4-g
   merges `{game_dir}/ApConnection.json` (AddressPort, SlotName, Password, DeathLink bool: Death Link lives in the mod).
 - Not added: Vampire Survivors (needs a Steam downpatch since game 1.15), Dead Cells (own GUI installer + DCCM, author
   says it suits long async), Rain World (no releases on GitHub).
+
+### Wave 4: Monster Hunter Rise, Slay the Spire 2, Outer Wilds, Rogue Legacy 2, Dead Rising DR, Stacklands (Dec 2026)
+19 option cases + one 6-game room generated locally with the real apworlds (Archipelago 0.6.8).
+- Monster Hunter Rise (`mhrise`): LittleLudroth 0.5.6 (needs Archipelago >= 0.6.7 to generate) + REFramework v1.5.9.1 MHRISE.zip;
+  mhrise-client.zip mirrors the game folder. Its AP_REF reads reframework/data/AP_REF.json (APHost/APSlot/APPassword) like the
+  RE clients, so connect writes it. «عندي إضافة Sunbreak» off by default (the apworld's default is on); the Sunbreak quest pool
+  `sets` it, fix_if drops Risen without it. Death Link key `deathlink`. Author: offline/solo only.
+- Slay the Spire 2 (`sts2`): dlueben1 2.3.0 spire2.apworld; Workshop RitsuLib 3747602295 + mod 3748826296. Connect typed in the
+  main menu. death_link_damage_percent (0-100, 0 = only a Death Fragment curse) is a Death Link sub-option, default 50 (as StS1).
+  Co-op runs supported by the mod. FAMILY "spire" with slay_the_spire.
+- Outer Wilds (`outer_wilds`): Ixrec 1.4.3 (repo now IxrecsRandomizers, GitHub redirects) installed the way the Mod Manager does:
+  OWML 2.16.3 zip into {tools}/owml, deps from the mod's manifest (xen.EnableMeditation 1.0.0, dgarro.CustomShipLogModes 1.2.1,
+  URLs from ow-mods/ow-mod-db database.json) and the mod into owml/Mods/<uniqueName>. Connect writes OWML.Config.json gamePath;
+  launch = OWML.Launcher.exe (Steam's Play would start it without mods). Connection typed in New Random Expedition (kept per
+  save). `death_link` is a Choice off/default/all_deaths: death_link_on_from `mrap_dl_mode`, off "off", min_app 1.3.1.
+- Rogue Legacy 2 (`rogue_legacy_2`): zaphim12 1.2.0, BepInEx 5.4.23.2 x64; connect writes
+  BepInEx/config/RL2Archipelago/connection-data.json (Hostname, Port int, SlotName, Password; Paths.ConfigPath in Plugin.cs).
+- Dead Rising Deluxe Remaster (`drdr`): Str8UpWHITE64 DRAP 1.1.1 zip (its own dinput8.dll = REFramework + lua-apclientpp) into the
+  game folder; same AP_REF.json connect. Follow the client's Scoops tab, not the game HUD.
+- Stacklands (`stacklands`): JammyGeeza 0.2.7 into LocalLow/sokpop/Stacklands/Mods/StacklandsRandomizer; connect merges the mod's
+  config.json (Server, Slot Name, Password, Deathlink, Auto-Connect; keys from Mod.cs Config.GetEntry; format not tested in game).
+  Death Link lives in the mod (`death_link_in_mod`). The goal is sent with the mod's Send Goal button.
+- Looked at, not added yet: Baldur's Gate 3 (Script Extender + load order), Ori WotW (apworld only, client elsewhere), ANIMAL WELL,
+  Oblivion Remastered, Psychonauts, DELTARUNE, SA2B, Skul, Dome Keeper. CRUEL (Steam 2689470, James Dornan): no Archipelago
+  support anywhere (sheet + GitHub, Dec 2026); would be our own port.
 
 ### Games from the Archipelago games sheet still to add
 Supermarket Simulator (BepInEx 6 bleeding-edge build is not on

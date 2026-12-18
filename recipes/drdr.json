@@ -147,5 +147,14 @@
   "tips_ar": [
     "خل ScoopSanity شغال: ما يطاردك الوقت."
   ],
-  "exe": "DRDR.exe"
+  "exe": "DRDR.exe",
+  "pool": {
+    "locations": 364,
+    "start": [["DAY2_06_AM", 1], ["DAY2_11_AM", 1], ["DAY3_00_AM", 1], ["DAY3_11_AM", 1], ["DAY4_12_PM", 1]],
+    "progression": [["Parasol", 2], ["Raw Meat", 2], ["A Mother's Lament", 1], ["A Promise to Isabela", 1], ["A Sick Man", 1], ["A Strange Group", 1], ["A Temporary Agreement", 1], ["A Woman in Despair", 1], ["Above the Law", 1], ["Al Fresca Plaza key", 1], ["Antique Lover", 1], ["Backup for Brad", 1], ["Barricade Pair", 1], ["Bowling Ball", 1], ["Carlito's Hideout key", 1], ["Cletus", 1], ["Colby's Movieland key", 1], ["Crislip's Home Saloon key", 1], ["Cut from the Same Cloth", 1], ["Dressed for Action", 1], ["Entrance Plaza key", 1], ["Food Court key", 1], ["Girl Hunting", 1], ["Golf Club", 1], ["Gun Shop Standoff", 1], ["Handgun", 1], ["Hanging by a Thread", 1], ["Heavy Machinegun", 1], ["Hideout", 1], ["Image in the Monitor", 1], ["Japanese Tourists", 1], ["Jessie's Discovery", 1], ["Leisure Park key", 1], ["Long Haired Punk", 1], ["Lovers", 1], ["Machinegun", 1], ["Maintenance Tunnel Access Key", 1], ["Maintenance Tunnel key", 1], ["Mark of the Sniper", 1], ["Medicine Run", 1], ["North Plaza key", 1], ["Out of Control", 1], ["Paradise Plaza key", 1], ["Photo Challenge", 1], ["Photographer's Pride", 1], ["Professor's Past", 1], ["Rescue the Professor", 1], ["Restaurant Man", 1], ["Rooftop key", 1], ["Santa Cabeza", 1], ["Seon's Food and Stuff key", 1], ["Shadow of the North Plaza", 1], ["Shotgun", 1], ["Sniper Rifle", 1], ["Submachine Gun", 1], ["The Butcher", 1], ["The Convicts", 1], ["The Coward", 1], ["The Cult", 1], ["The Drunkard", 1], ["The Hatchet Man", 1], ["The Last Resort", 1], ["The Woman Left Behind", 1], ["The Woman Who Didn't Make it", 1], ["Twin Sisters", 1], ["Uncooked Pizza", 1], ["Victory", 1], ["Warehouse key", 1], ["Wonderland Plaza key", 1], ["Zombie Ride", 1]],
+    "useful": [["Progressive Health Upgrade", 8], ["Progressive Item Slot Upgrade", 8], ["Progressive Attack Upgrade", 6], ["Progressive Throw Upgrade", 4], ["Progressive Run Level Upgrade", 2], ["Disembowel", 1], ["Double Lariat", 1], ["Face Crusher", 1], ["Flying Dodge", 1], ["Football Tackle", 1], ["Giant Swing", 1], ["Hammer Throw", 1], ["Judo Throw", 1], ["Jump Kick", 1], ["Karate Chop", 1], ["Kick Back", 1], ["Knee Drop", 1], ["Lift Up", 1], ["Neck Twist", 1], ["Power Push", 1], ["Roundhouse Kick", 1], ["Somersault Kick", 1], ["Suplex", 1], ["Wall Kick", 1], ["Zombie Walk", 1]],
+    "trap": [["Slow Trap", 7], ["Special Forces Trap", 7], ["Zombait Trap", 7], ["Damage Player Trap", 6], ["Hostile NPC Trap", 6], ["Stomach Ache Trap", 6]],
+    "filler": [["Cabbage", 2], ["Energizer Effect", 2], ["Orange", 2], ["Pie", 2]],
+    "filler_total": 205
+  }
 }

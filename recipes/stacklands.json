@@ -194,5 +194,13 @@
   "tips_ar": [
     "خل القمر طويل لو أول مرة تلعبها."
   ],
-  "exe": "Stacklands.exe"
+  "exe": "Stacklands.exe",
+  "pool": {
+    "locations": 93,
+    "progression": [["Curious Cuisine Booster Pack", 1], ["Explorers Booster Pack", 1], ["Humble Beginnings Booster Pack", 1], ["Idea: Brick", 1], ["Idea: Brickyard", 1], ["Idea: Campfire", 1], ["Idea: Club", 1], ["Idea: Coin Chest", 1], ["Idea: Cooked Meat", 1], ["Idea: Farm", 1], ["Idea: Frittata", 1], ["Idea: Growth", 1], ["Idea: House", 1], ["Idea: Iron Bar", 1], ["Idea: Iron Shield", 1], ["Idea: Lumber Camp", 1], ["Idea: Magic Wand", 1], ["Idea: Market", 1], ["Idea: Offspring", 1], ["Idea: Omelette", 1], ["Idea: Plank", 1], ["Idea: Quarry", 1], ["Idea: Shed", 1], ["Idea: Slingshot", 1], ["Idea: Smelter", 1], ["Idea: Smithy", 1], ["Idea: Spear", 1], ["Idea: Spiked Plank", 1], ["Idea: Stable Portal", 1], ["Idea: Stick", 1], ["Idea: Stove", 1], ["Idea: Sword", 1], ["Idea: Temple", 1], ["Idea: Throwing Stars", 1], ["Idea: University", 1], ["Idea: Warehouse", 1], ["Idea: Wooden Shield", 1], ["Logic and Reason Booster Pack", 1], ["Order and Structure Booster Pack", 1], ["Reap & Sow Booster Pack", 1], ["Seeking Wisdom Booster Pack", 1], ["The Armory Booster Pack", 1]],
+    "useful": [["Idea: Animal Pen", 1], ["Idea: Axe", 1], ["Idea: Chainmail Armor", 1], ["Idea: Chicken", 1], ["Idea: Hammer", 1], ["Idea: Iron Mine", 1], ["Idea: Pickaxe", 1], ["Idea: Resource Chest", 1], ["Idea: Sawmill", 1]],
+    "trap": [["Mob Trap", 2], ["Feed Villagers Trap", 1], ["Sell Cards Trap", 1], ["Strange Portal Trap", 1]],
+    "filler": [["Mainland Resource Booster Pack", 22], ["Idea: Bone Spear", 1], ["Idea: Boomerang", 1], ["Idea: Breeding Pen", 1]],
+    "filler_total": 37
+  }
 }
