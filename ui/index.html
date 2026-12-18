@@ -1242,7 +1242,7 @@ function saveQuick() { try { localStorage.setItem("mrap.quick", JSON.stringify(Q
 function drawQuick() {
   if (!S) return;
   if (!QUICK.length) QUICK = [{name: $("name").value || "", game: "", dl: true}, {name: "", game: "", dl: true}];
-  const games = [...S.games].sort((a, b) => a.name.localeCompare(b.name));
+  const games = S.games.filter(g => !g.no_room).sort((a, b) => a.name.localeCompare(b.name));
   $("quickRows").replaceChildren(...QUICK.map((q, i) => {
     const name = h("input", {class: "ltr", placeholder: "الاسم (بالإنجليزي)", value: q.name, maxlength: "16"});
     name.oninput = () => { q.name = name.value; saveQuick(); };
