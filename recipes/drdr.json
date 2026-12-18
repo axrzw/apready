@@ -1,0 +1,151 @@
+{
+  "id": "drdr",
+  "name": "Dead Rising Deluxe Remaster",
+  "name_ar": "ديد رايزنق",
+  "game": "Dead Rising Deluxe Remaster",
+  "steam_appid": 2527390,
+  "verified": false,
+  "notes_ar": "Str8UpWHITE64 (DRAP) 1.1.1: الملف فيه REFramework والعميل. البرنامج يكتب بيانات الروم في AP_REF.",
+  "sources": [
+    "https://github.com/Str8UpWHITE64/DRAP"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "Str8UpWHITE64/DRAP",
+      "tag": "1.1.1",
+      "asset": "drdr.apworld",
+      "to": "{custom_worlds}",
+      "label": "DRDR apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "Str8UpWHITE64/DRAP",
+      "tag": "1.1.1",
+      "asset": "DRAP_1.1.1.zip",
+      "to": "{game_dir}",
+      "label": "DRAP (REFramework + العميل)",
+      "extract": true,
+      "check": "{game_dir}/reframework/autorun/AP_DRDR_main.lua"
+    }
+  ],
+  "connect": [
+    {
+      "type": "write_file",
+      "label": "بيانات الاتصال",
+      "merge": true,
+      "path": "{game_dir}/reframework/data/AP_REF.json",
+      "content": {
+        "APHost": "{address}",
+        "APSlot": "{slot}",
+        "APPassword": "{password}"
+      }
+    }
+  ],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 2527390
+    },
+    {
+      "type": "manual",
+      "id": "connect_drdr",
+      "every_time": true,
+      "text_ar": "داخل اللعبة اضغط Insert: في نافذة Archipelago تلقى العنوان والاسم مكتوبة لك، اضغط Connect. بعدها ابدأ New Game. تبويب Scoops يقولك وش المهمة الجاية."
+    }
+  ],
+  "options": [
+    {
+      "key": "goal",
+      "label_ar": "الهدف",
+      "help_ar": "Savior أقصر: ترجّع ناجين لغرفة الأمن بس.",
+      "default": "ending_s",
+      "choices": [
+        {
+          "value": "ending_s",
+          "label_ar": "Ending S (القصة + Overtime)"
+        },
+        {
+          "value": "ending_a",
+          "label_ar": "Ending A (القصة)"
+        },
+        {
+          "value": "savior",
+          "label_ar": "Savior (الناجين)"
+        }
+      ]
+    },
+    {
+      "key": "number_of_survivors",
+      "label_ar": "كم ناجي (لـ Savior)",
+      "help_ar": "",
+      "default": 35,
+      "min": 1,
+      "max": 48
+    },
+    {
+      "key": "scoop_sanity",
+      "label_ar": "الوقت واقف (ScoopSanity)",
+      "help_ar": "الساعة توقف بعد Jessie، والمهمات بترتيب عشوائي. أريح.",
+      "default": true
+    },
+    {
+      "key": "restricted_item_mode",
+      "label_ar": "ما تقدر تشيل سلاح إلا لما يوصلك",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "door_randomizer",
+      "label_ar": "الأبواب متلخبطة",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    }
+  ],
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_percentage": 0
+      },
+      "some": {
+        "trap_percentage": 15
+      },
+      "lots": {
+        "trap_percentage": 35
+      }
+    }
+  },
+  "death_link_key": "death_link",
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يحط REFramework والعميل في مجلد اللعبة.",
+    "اضغط ▶ العب: يكتب بيانات الروم.",
+    "في اللعبة اضغط Insert واضغط Connect، وبعدها New Game.",
+    "اتبع تبويب Scoops في نافذة العميل، مو الـ HUD حق اللعبة."
+  ],
+  "checks_ar": "المهمات (Scoops)، والناجين، والزعماء (Psychopaths)، والمستويات، والصور (PP stickers). ينرسل لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "لا تضغط Done على مهمة في تبويب Scoops إلا لو خربانة.",
+    "اقرأ Known Bugs لو الناجين اختفوا."
+  ],
+  "length": "long",
+  "hours": [
+    10,
+    20
+  ],
+  "genres": [
+    "action",
+    "horror"
+  ],
+  "beginner": false,
+  "dl_fit": 2,
+  "dl_fit_ar": "الموت مو كثير، بس يرجعك لآخر حفظة.",
+  "tips_ar": [
+    "خل ScoopSanity شغال: ما يطاردك الوقت."
+  ],
+  "exe": "DRDR.exe"
+}

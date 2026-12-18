@@ -1,0 +1,207 @@
+{
+  "id": "mhrise",
+  "name": "Monster Hunter Rise",
+  "name_ar": "مونستر هنتر رايز",
+  "game": "Monster Hunter Rise",
+  "steam_appid": 1446780,
+  "verified": false,
+  "notes_ar": "LittleLudroth (MHRise-APWorld) 0.5.6: عميل Lua داخل REFramework. البرنامج يكتب بيانات الروم في ملف AP_REF.",
+  "sources": [
+    "https://github.com/LittleLudroth/MHRise-APWorld",
+    "https://github.com/praydog/REFramework"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "LittleLudroth/MHRise-APWorld",
+      "tag": "v0.5.6",
+      "asset": "mhrise.apworld",
+      "to": "{custom_worlds}",
+      "label": "MH Rise apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "praydog/REFramework",
+      "tag": "v1.5.9.1",
+      "asset": "MHRISE.zip",
+      "to": "{game_dir}",
+      "label": "REFramework",
+      "extract": true,
+      "check": "{game_dir}/dinput8.dll"
+    },
+    {
+      "type": "github_release",
+      "repo": "LittleLudroth/MHRise-APWorld",
+      "tag": "v0.5.6",
+      "asset": "mhrise-client.zip",
+      "to": "{game_dir}",
+      "label": "عميل Archipelago",
+      "extract": true,
+      "check": "{game_dir}/reframework/autorun/MHRiseAP.lua"
+    }
+  ],
+  "connect": [
+    {
+      "type": "write_file",
+      "label": "بيانات الاتصال",
+      "merge": true,
+      "path": "{game_dir}/reframework/data/AP_REF.json",
+      "content": {
+        "APHost": "{address}",
+        "APSlot": "{slot}",
+        "APPassword": "{password}"
+      }
+    }
+  ],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 1446780
+    },
+    {
+      "type": "manual",
+      "id": "connect_mhrise",
+      "every_time": true,
+      "text_ar": "داخل اللعبة اضغط Insert: في نافذة AP_REF Connect تلقى العنوان والاسم مكتوبة لك، اضغط Connect بس. بعدها تطلع نافذة Tracker فيها الوحوش اللي معك رخصتها."
+    }
+  ],
+  "options": [
+    {
+      "key": "mode",
+      "label_ar": "طريقة اللعب",
+      "help_ar": "الرخص: كل وحش يبي رخصة، تصيده بعد ما توصلك. المهمات: مهمات القصة وحوشها متلخبطة وكل مهمة تبي مفتاح.",
+      "default": "hunt_a_thon",
+      "choices": [
+        {
+          "value": "hunt_a_thon",
+          "label_ar": "رخص الصيد"
+        },
+        {
+          "value": "quest_rando",
+          "label_ar": "مهمات القصة"
+        }
+      ]
+    },
+    {
+      "key": "include_sunbreak",
+      "label_ar": "عندي إضافة Sunbreak",
+      "help_ar": "تدخل وحوش ومهمات Sunbreak.",
+      "default": false
+    },
+    {
+      "key": "monster_count",
+      "label_ar": "كم وحش (للرخص)",
+      "help_ar": "كل ما زادوا طالت.",
+      "default": 15,
+      "min": 3,
+      "max": 72
+    },
+    {
+      "key": "quest_rando_pool",
+      "label_ar": "أي مهمات (للمهمات)",
+      "help_ar": "",
+      "default": "quest_rando_village",
+      "choices": [
+        {
+          "value": "quest_rando_village",
+          "label_ar": "القرية (18 مهمة)"
+        },
+        {
+          "value": "quest_rando_hub",
+          "label_ar": "الـ Hub (60 مهمة)"
+        },
+        {
+          "value": "quest_rando_sunbreak",
+          "label_ar": "Sunbreak (119 مهمة)",
+          "sets": {
+            "include_sunbreak": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "include_weapons",
+      "label_ar": "رخص الأسلحة",
+      "help_ar": "السلاح نفسه يبي رخصة عشان تنحسب صيدتك.",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "include_risen",
+      "label_ar": "الـ Risen Elder Dragons",
+      "help_ar": "تبي Sunbreak.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "questsanity",
+      "label_ar": "المهمات الجانبية بعد",
+      "help_ar": "للمهمات بس.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "randomize_quest_monsters",
+      "label_ar": "خلط وحوش المهمات",
+      "help_ar": "للمهمات بس.",
+      "default": true,
+      "advanced": true
+    }
+  ],
+  "fix_if": [
+    {
+      "if": {
+        "include_sunbreak": [
+          false
+        ]
+      },
+      "set": {
+        "include_risen": false
+      }
+    }
+  ],
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_chance": 0
+      },
+      "some": {
+        "trap_chance": 15
+      },
+      "lots": {
+        "trap_chance": 35
+      }
+    }
+  },
+  "death_link_key": "deathlink",
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يركّب REFramework وعميل Archipelago.",
+    "اضغط ▶ العب: يكتب بيانات الروم.",
+    "في اللعبة اضغط Insert واضغط Connect في نافذة AP_REF Connect.",
+    "نافذة Tracker توريك الوحوش اللي تقدر تصيدها الحين: صيد وحش بدون رخصته ما ينحسب."
+  ],
+  "checks_ar": "صيد كل وحش كبير معك رخصته (وبسلاح معك رخصته) يرسل تشيكات. في طريقة المهمات: تخليص كل مهمة.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "العب لحالك أو أوفلاين: المطوّر ينصح ما تلعب أونلاين والمود شغال.",
+    "خذ نسخة من حفظتك قبل (Steam/userdata/<رقمك>/1446780).",
+    "طريقة المهمات تبي حفظة جديدة."
+  ],
+  "length": "long",
+  "hours": [
+    10,
+    25
+  ],
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "dl_fit": 2,
+  "dl_fit_ar": "الإغماء (Faint) يحسب موت. تقدر تطفيه من داخل اللعبة.",
+  "tips_ar": [
+    "ابدأ بالوحش اللي يجيك من البداية، كل صيدة تفتح رخص للشباب."
+  ],
+  "exe": "MonsterHunterRise.exe"
+}

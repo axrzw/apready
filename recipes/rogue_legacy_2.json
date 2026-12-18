@@ -1,0 +1,187 @@
+{
+  "id": "rogue_legacy_2",
+  "name": "Rogue Legacy 2",
+  "name_ar": "روق ليقسي 2",
+  "game": "Rogue Legacy 2",
+  "steam_appid": 1253920,
+  "verified": false,
+  "notes_ar": "zaphim12 (RL2Archipelago) 1.2.0: مود BepInEx 5. البرنامج يكتب بيانات الروم في ملف المود.",
+  "sources": [
+    "https://github.com/zaphim12/RL2Archipelago",
+    "https://github.com/BepInEx/BepInEx"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "zaphim12/RL2Archipelago",
+      "tag": "v1.2.0",
+      "asset": "rogue_legacy_2.apworld",
+      "to": "{custom_worlds}",
+      "label": "RL2 apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "BepInEx/BepInEx",
+      "tag": "v5.4.23.2",
+      "asset": "BepInEx_win_x64_5.4.23.2.zip",
+      "to": "{game_dir}",
+      "label": "BepInEx 5",
+      "extract": true,
+      "check": "{game_dir}/winhttp.dll"
+    },
+    {
+      "type": "github_release",
+      "repo": "zaphim12/RL2Archipelago",
+      "tag": "v1.2.0",
+      "asset": "RL2Archipelago.zip",
+      "to": "{game_dir}/BepInEx/plugins",
+      "label": "مود RL2Archipelago",
+      "extract": true,
+      "check": "{game_dir}/BepInEx/plugins/RL2Archipelago/RL2Archipelago.dll"
+    }
+  ],
+  "connect": [
+    {
+      "type": "write_file",
+      "label": "بيانات الاتصال",
+      "merge": true,
+      "ints": [
+        "Port"
+      ],
+      "path": "{game_dir}/BepInEx/config/RL2Archipelago/connection-data.json",
+      "content": {
+        "Hostname": "{host}",
+        "Port": "{port}",
+        "SlotName": "{slot}",
+        "Password": "{password}"
+      }
+    }
+  ],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 1253920
+    },
+    {
+      "type": "manual",
+      "id": "connect_rl2",
+      "every_time": true,
+      "text_ar": "في القائمة اضغط Connect to Archipelago: البيانات معبّاة، اضغط Connect. أول مرة يسألك عن الـ Burdens، اتركها لو ما تبي صعوبة زيادة."
+    }
+  ],
+  "options": [
+    {
+      "key": "journal_checks",
+      "label_ar": "المذكرات",
+      "help_ar": "",
+      "default": "grouped",
+      "choices": [
+        {
+          "value": "disabled",
+          "label_ar": "مو تشيكات"
+        },
+        {
+          "value": "grouped",
+          "label_ar": "مجموعة"
+        },
+        {
+          "value": "individual",
+          "label_ar": "كل وحدة لحالها"
+        }
+      ]
+    },
+    {
+      "key": "mastery_checks",
+      "label_ar": "مستويات الكلاسات",
+      "help_ar": "",
+      "default": "total",
+      "choices": [
+        {
+          "value": "disabled",
+          "label_ar": "مو تشيكات"
+        },
+        {
+          "value": "total",
+          "label_ar": "المجموع"
+        },
+        {
+          "value": "per_class",
+          "label_ar": "لكل كلاس"
+        }
+      ]
+    },
+    {
+      "key": "manor_layout",
+      "label_ar": "ترقيات البيت",
+      "help_ar": "",
+      "default": "tree",
+      "choices": [
+        {
+          "value": "tree",
+          "label_ar": "شجرة (زي اللعبة)"
+        },
+        {
+          "value": "shop",
+          "label_ar": "متجر"
+        }
+      ],
+      "advanced": true
+    },
+    {
+      "key": "randomize_starting_class",
+      "label_ar": "كلاس البداية عشوائي",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "early_npc_unlocks",
+      "label_ar": "الشخصيات المهمة مفتوحة بدري",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    }
+  ],
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_count": 0
+      },
+      "some": {
+        "trap_count": 3
+      },
+      "lots": {
+        "trap_count": 10
+      }
+    }
+  },
+  "death_link_key": "death_link",
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يركّب BepInEx والمود.",
+    "اضغط ▶ العب: يكتب بيانات الروم.",
+    "في القائمة اضغط Connect to Archipelago ثم Connect، وابدأ.",
+    "تموت كثير وهذا عادي: كل موت جيل جديد."
+  ],
+  "checks_ar": "صناديق الـ Fairy والعادية، والزعماء، والمذكرات، وترقيات البيت، ومستويات الكلاسات، والتماثيل. ينرسل لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "لو ما طلع Connect to Archipelago في القائمة، BepInEx ما اشتغل: شغّل اللعبة مرة ثانية."
+  ],
+  "length": "long",
+  "hours": [
+    12,
+    25
+  ],
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "dl_fit": 1,
+  "dl_fit_ar": "روق لايت: تموت كثير، والـ Death Link بيقتل الشباب كثير.",
+  "tips_ar": [
+    "خل الـ Death Link طافي لو الشباب يلعبون ألعاب طويلة."
+  ],
+  "exe": "Rogue Legacy 2.exe"
+}

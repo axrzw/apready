@@ -1,0 +1,198 @@
+{
+  "id": "stacklands",
+  "name": "Stacklands",
+  "name_ar": "ستاكلاندز",
+  "game": "Stacklands",
+  "steam_appid": 1948280,
+  "verified": false,
+  "notes_ar": "JammyGeeza (Stacklands-Randomizer) 0.2.7: المود في مجلد Mods حق اللعبة. البرنامج يكتب بيانات الروم و Death Link في config.json حق المود (ما انجرب في اللعبة).",
+  "sources": [
+    "https://github.com/JammyGeeza/Stacklands-Randomizer"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "JammyGeeza/Stacklands-Randomizer",
+      "tag": "v0.2.7",
+      "asset": "stacklands.apworld",
+      "to": "{custom_worlds}",
+      "label": "Stacklands apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "JammyGeeza/Stacklands-Randomizer",
+      "tag": "v0.2.7",
+      "asset": "StacklandsRandomizer_v0.2.7.zip",
+      "to": "{locallow}/sokpop/Stacklands/Mods",
+      "label": "مود Archipelago Randomizer",
+      "extract": true,
+      "check": "{locallow}/sokpop/Stacklands/Mods/StacklandsRandomizer/StacklandsRandomizer.dll"
+    }
+  ],
+  "connect": [
+    {
+      "type": "write_file",
+      "label": "بيانات الاتصال",
+      "merge": true,
+      "bools": [
+        "Deathlink",
+        "Auto-Connect"
+      ],
+      "path": "{locallow}/sokpop/Stacklands/Mods/StacklandsRandomizer/config.json",
+      "content": {
+        "Server": "{address}",
+        "Slot Name": "{slot}",
+        "Password": "{password}",
+        "Deathlink": "{death_link}",
+        "Auto-Connect": "true"
+      }
+    }
+  ],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 1948280
+    },
+    {
+      "type": "manual",
+      "id": "connect_stacklands",
+      "every_time": true,
+      "text_ar": "المود يتصل لحاله. لو ما اتصل: Mods ثم Archipelago Randomizer، البيانات معبّاة، اضغط Connect (اللعبة تعيد تشغيل نفسها). لما تخلص هدفك اضغط Send Goal من نفس المكان."
+    }
+  ],
+  "options": [
+    {
+      "key": "boards",
+      "label_ar": "الخرائط",
+      "help_ar": "",
+      "default": "mainland_and_forest",
+      "choices": [
+        {
+          "value": "mainland_only",
+          "label_ar": "Mainland بس"
+        },
+        {
+          "value": "mainland_and_forest",
+          "label_ar": "Mainland و Dark Forest"
+        },
+        {
+          "value": "mainland_and_island",
+          "label_ar": "Mainland و Island"
+        },
+        {
+          "value": "all",
+          "label_ar": "كلها"
+        }
+      ]
+    },
+    {
+      "key": "goal",
+      "label_ar": "الهدف",
+      "help_ar": "",
+      "default": "all_bosses",
+      "choices": [
+        {
+          "value": "all_bosses",
+          "label_ar": "كل الزعماء"
+        },
+        {
+          "value": "random_boss",
+          "label_ar": "زعيم واحد عشوائي"
+        }
+      ]
+    },
+    {
+      "key": "moon_length",
+      "label_ar": "طول القمر",
+      "help_ar": "",
+      "default": "normal",
+      "choices": [
+        {
+          "value": "short",
+          "label_ar": "قصير"
+        },
+        {
+          "value": "normal",
+          "label_ar": "عادي"
+        },
+        {
+          "value": "long",
+          "label_ar": "طويل"
+        }
+      ]
+    },
+    {
+      "key": "pausing",
+      "label_ar": "تقدر توقف الوقت",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "structuresanity",
+      "label_ar": "كل مبنى أول مرة تشيك",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "foodsanity",
+      "label_ar": "كل أكلة أول مرة تشيك",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "equipmentsanity",
+      "label_ar": "كل عدة أول مرة تشيك",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    }
+  ],
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_fill": 0
+      },
+      "some": {
+        "trap_fill": 20
+      },
+      "lots": {
+        "trap_fill": 45
+      }
+    }
+  },
+  "death_link_key": null,
+  "death_link_in_mod": true,
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يحط المود في مجلد Mods حق اللعبة.",
+    "اضغط ▶ العب: يكتب بيانات الروم في ملف المود، ويتصل لحاله.",
+    "لو ما اتصل: Mods ثم Archipelago Randomizer ثم Connect.",
+    "لما تخلص هدفك اضغط Send Goal."
+  ],
+  "checks_ar": "كل Quest في الخرائط، ومع الخيارات: أول مبنى/أكلة/عدة/مكان/وحش. ينرسل لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "الهدف ما ينرسل لحاله: لازم تضغط Send Goal بعد ما تخلص.",
+    "Stacklands 2000 و Cursed Worlds مو مدعومة."
+  ],
+  "length": "medium",
+  "hours": [
+    5,
+    10
+  ],
+  "genres": [
+    "chill",
+    "puzzle"
+  ],
+  "beginner": true,
+  "dl_fit": 3,
+  "dl_fit_ar": "الـ Death Link يقتل قروي واحد بس.",
+  "tips_ar": [
+    "خل القمر طويل لو أول مرة تلعبها."
+  ],
+  "exe": "Stacklands.exe"
+}
