@@ -12,7 +12,7 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from ._version import VERSION
-from . import groupcheck, stores, dlproxy, host, install, maptracker, recipes as rec, roomfeed, runner, steam, updates, window
+from . import groupcheck, stores, dlproxy, host, install, maptracker, recipes as rec, roomfeed, runner, steam, tls, updates, window
 from .paths import base_dir, data_dir, load_settings, players_dir, save_settings
 
 TASKS = {}
@@ -487,6 +487,7 @@ def _options(recipe: dict, body: dict, yaml_first: bool = False) -> dict:
 
 def main(open_browser=True, port=0):
     """open_browser: run as the app (own window, one copy at a time, quits when the window closes)."""
+    tls.install()  # archipelago.gg's newer Let's Encrypt chain on PCs whose store lacks its root
     frozen = getattr(sys, "frozen", False) and sys.platform == "win32"
     if open_browser and frozen and install.relocate():
         return  # this was the downloaded copy: the installed one (with desktop shortcut) is starting

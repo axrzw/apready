@@ -20,6 +20,7 @@ import time
 import urllib.request
 import uuid
 from pathlib import Path
+from app import tls
 
 AP_VERSION = {"major": 0, "minor": 6, "build": 0, "class": "Version"}
 FLAG_PROGRESSION, FLAG_USEFUL, FLAG_TRAP = 1, 2, 4
@@ -76,7 +77,7 @@ class WebSocket:
     def __init__(self, host: str, port: int, secure: bool, timeout: float = 15):
         raw = socket.create_connection((host, port), timeout=timeout)
         if secure:
-            raw = ssl.create_default_context().wrap_socket(raw, server_hostname=host)
+            raw = tls.context().wrap_socket(raw, server_hostname=host)
         self.sock = raw
         key = base64.b64encode(os.urandom(16)).decode()
         req = (f"GET / HTTP/1.1\r\nHost: {host}:{port}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
