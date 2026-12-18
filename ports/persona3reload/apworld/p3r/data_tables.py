@@ -35,7 +35,13 @@ FILLER = ["Yen x5000", "Yen x10000", "Medicine Bundle", "SP Bundle"]
 # traps: the mini-game ones open a short game over the screen (Sonic Adventure 2 AP style), the rest hit the party
 MINIGAME_TRAPS = ["Math Quiz Trap", "Arrow Sequence Trap", "Memory Trap", "Reaction Trap"]
 PARTY_TRAPS = ["Fatigue Trap", "Fear Trap", "Yen Loss Trap"]
-TRAPS = MINIGAME_TRAPS + PARTY_TRAPS
+# added in 0.2.0 (at the end, so the ids above keep their numbers)
+MORE_TRAPS = ["Heavy Yen Loss Trap", "Poison Trap", "Panic Trap", "Charm Trap", "HP Drain Trap", "SP Drain Trap",
+              "Missing Member Trap"]
+TRAPS = MINIGAME_TRAPS + PARTY_TRAPS + MORE_TRAPS
+# what the P3RAP mod (0.2.0) can do: the battle ones wait for the next battle, Missing Member waits for Tartarus
+WORKING_TRAPS = ["Yen Loss Trap", "Heavy Yen Loss Trap", "Fear Trap", "Poison Trap", "Panic Trap", "Charm Trap",
+                 "HP Drain Trap", "SP Drain Trap", "Missing Member Trap"]
 
 
 def block_of(floor: int) -> str:
