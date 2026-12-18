@@ -1,0 +1,155 @@
+{
+  "id": "shapez",
+  "name": "shapez",
+  "name_ar": "شيبز",
+  "game": "shapez",
+  "steam_appid": 1318690,
+  "verified": false,
+  "notes_ar": "رسمية في Archipelago. المود shapezipelago (ملف .js) ينحط في مجلد مودات اللعبة. لعبة مصانع هادية.",
+  "sources": [
+    "https://archipelago.gg/tutorial/shapez/setup/en",
+    "https://github.com/BlastSlimey/shapezipelago"
+  ],
+  "apworld": [
+    {
+      "type": "apworld_builtin"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "BlastSlimey/shapezipelago",
+      "tag": "0.6.3",
+      "asset": "shapezipelago@0.6.3.js",
+      "to": "{appdata}/shapez.io/mods",
+      "check": "{appdata}/shapez.io/mods/shapezipelago@0.6.3.js",
+      "label": "مود shapezipelago"
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 1318690
+    },
+    {
+      "type": "manual",
+      "id": "connect_shapez",
+      "every_time": true,
+      "text_ar": "في القائمة الرئيسية اكتب الاسم {slot} والعنوان {host} والبورت {port} والباسورد لو فيه، واضغط Connect، وبعدها ابدأ لعبة جديدة. بعدها الحفظة تتصل لحالها."
+    }
+  ],
+  "options": [
+    {
+      "key": "goal",
+      "label_ar": "الهدف",
+      "help_ar": "",
+      "default": "vanilla",
+      "choices": [
+        {
+          "value": "vanilla",
+          "label_ar": "تخلص المستوى 26"
+        },
+        {
+          "value": "mam",
+          "label_ar": "آلة تصنع كل شي (MAM)"
+        },
+        {
+          "value": "even_fasterer",
+          "label_ar": "ترقيات للآخر"
+        },
+        {
+          "value": "efficiency_iii",
+          "label_ar": "Efficiency III"
+        }
+      ]
+    },
+    {
+      "key": "required_shapes_multiplier",
+      "label_ar": "كمية الأشكال المطلوبة",
+      "help_ar": "10 = عادي. أقل = أسرع.",
+      "default": 5,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "key": "include_achievements",
+      "label_ar": "الإنجازات تشيكات",
+      "help_ar": "",
+      "default": true
+    },
+    {
+      "key": "randomize_level_requirements",
+      "label_ar": "أشكال المستويات عشوائية",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "randomize_upgrade_requirements",
+      "label_ar": "أشكال الترقيات عشوائية",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "lock_belt_and_extractor",
+      "label_ar": "السير والمستخرج أغراض",
+      "help_ar": "بداية صعبة.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "shapesanity_amount",
+      "label_ar": "كم شكل Shapesanity",
+      "help_ar": "",
+      "default": 50,
+      "min": 4,
+      "max": 1000,
+      "advanced": true
+    },
+    {
+      "key": "toolbar_shuffling",
+      "label_ar": "خلط شريط الأدوات",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    }
+  ],
+  "traps": {
+    "amount": {
+      "none": {
+        "traps_percentage": 0
+      },
+      "some": {
+        "traps_percentage": 10
+      },
+      "lots": {
+        "traps_percentage": 30
+      }
+    }
+  },
+  "death_link_key": null,
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يحط المود في مجلد مودات اللعبة.",
+    "اضغط ▶ العب.",
+    "في القائمة اكتب اسمك والعنوان والبورت واضغط Connect، وابدأ لعبة جديدة.",
+    "من الإعدادات طفّ HINTS & TUTORIALS، وإلا المحل يتقفل شوي."
+  ],
+  "checks_ar": "تخليص المستويات، والترقيات، والإنجازات، وأول مرة توصّل شكل معيّن (Shapesanity). ينرسل لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "لو تغيّر بورت الروم: اكتب البيانات من جديد وافتح نفس الحفظة."
+  ],
+  "length": "medium",
+  "genres": [
+    "chill",
+    "puzzle"
+  ],
+  "beginner": true,
+  "dl_fit": 3,
+  "dl_fit_ar": "ما فيها موت، فـ Death Link مقفول (اللعبة نفسها ما فيها).",
+  "tips_ar": [
+    "تشغّلها بـ -dev تقدر تكتب أوامر الروم من كونسول اللعبة."
+  ]
+}

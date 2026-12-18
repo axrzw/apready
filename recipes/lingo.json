@@ -1,0 +1,265 @@
+{
+  "id": "lingo",
+  "name": "Lingo",
+  "name_ar": "لينقو",
+  "game": "Lingo",
+  "steam_appid": 1814170,
+  "verified": false,
+  "notes_ar": "رسمية في Archipelago. المود من الورشة. ألغاز كلمات بالإنجليزي: مناسبة لمن يحب الألغاز.",
+  "sources": [
+    "https://archipelago.gg/tutorial/Lingo/setup/en",
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=3092505110"
+  ],
+  "apworld": [
+    {
+      "type": "apworld_builtin"
+    }
+  ],
+  "install": [
+    {
+      "type": "workshop",
+      "id": "workshop_lingo",
+      "workshop_id": "3092505110",
+      "label": "Lingo Archipelago Randomizer",
+      "text_ar": "انفتحت صفحة Lingo Archipelago Randomizer في الورشة. اضغط Subscribe واستنى ستيم ينزله، وبعدها ارجع واضغط سويتها."
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 1814170
+    },
+    {
+      "type": "manual",
+      "id": "connect_lingo",
+      "every_time": true,
+      "text_ar": "أول مرة: Settings ثم Level واختار Archipelago. بعدها New Game (خل الاسم فاضي)، واكتب العنوان {address} والاسم {slot} والباسورد لو فيه، واضغط Connect."
+    }
+  ],
+  "options": [
+    {
+      "key": "victory_condition",
+      "label_ar": "الهدف",
+      "help_ar": "",
+      "default": "the_end",
+      "choices": [
+        {
+          "value": "the_end",
+          "label_ar": "THE END فوق البرج"
+        },
+        {
+          "value": "the_master",
+          "label_ar": "THE MASTER (أطول)"
+        },
+        {
+          "value": "level_2",
+          "label_ar": "LEVEL 2"
+        },
+        {
+          "value": "pilgrimage",
+          "label_ar": "Pilgrimage"
+        }
+      ]
+    },
+    {
+      "key": "shuffle_doors",
+      "label_ar": "الأبواب",
+      "help_ar": "مقفولة لين يجيك مفتاحها.",
+      "default": "none",
+      "choices": [
+        {
+          "value": "none",
+          "label_ar": "عادية"
+        },
+        {
+          "value": "panels",
+          "label_ar": "الألغاز تنفتح بأغراض"
+        },
+        {
+          "value": "doors",
+          "label_ar": "الأبواب تنفتح بأغراض"
+        }
+      ]
+    },
+    {
+      "key": "location_checks",
+      "label_ar": "كم تشيك",
+      "help_ar": "«أقل» ما ينفع مع قفل الأبواب، فيرجع عادي.",
+      "default": "normal",
+      "choices": [
+        {
+          "value": "reduced",
+          "label_ar": "أقل"
+        },
+        {
+          "value": "normal",
+          "label_ar": "عادي"
+        },
+        {
+          "value": "insanity",
+          "label_ar": "كل لغز"
+        }
+      ]
+    },
+    {
+      "key": "shuffle_colors",
+      "label_ar": "الألوان في الخلط",
+      "help_ar": "ألغاز كل لون تنفتح لما يجيك اللون. لازم هذا أو قفل الأبواب، وإلا ما فيه شي يجيك من الشباب.",
+      "default": true
+    },
+    {
+      "key": "group_doors",
+      "label_ar": "الأبواب مجمّعة",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "shuffle_panels",
+      "label_ar": "ترتيب الألغاز",
+      "help_ar": "",
+      "default": "none",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "none",
+          "label_ar": "الأصلي"
+        },
+        {
+          "value": "rearrange",
+          "label_ar": "متلخبط"
+        }
+      ]
+    },
+    {
+      "key": "shuffle_paintings",
+      "label_ar": "خلط اللوحات (البوابات)",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "sunwarp_access",
+      "label_ar": "الـ Sunwarps",
+      "help_ar": "",
+      "default": "normal",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "normal",
+          "label_ar": "عادية"
+        },
+        {
+          "value": "disabled",
+          "label_ar": "مقفولة"
+        },
+        {
+          "value": "unlock",
+          "label_ar": "تنفتح بغرض"
+        },
+        {
+          "value": "individual",
+          "label_ar": "كل واحد بغرض"
+        },
+        {
+          "value": "progressive",
+          "label_ar": "بالتدريج"
+        }
+      ]
+    },
+    {
+      "key": "mastery_achievements",
+      "label_ar": "كم إنجاز لـ THE MASTER",
+      "help_ar": "",
+      "default": 21,
+      "min": 1,
+      "max": 24,
+      "advanced": true
+    },
+    {
+      "key": "level_2_requirement",
+      "label_ar": "كم لغز لـ LEVEL 2",
+      "help_ar": "",
+      "default": 223,
+      "min": 1,
+      "max": 800,
+      "advanced": true
+    },
+    {
+      "key": "puzzle_skip_percentage",
+      "label_ar": "نسبة تخطي الألغاز %",
+      "help_ar": "من الأغراض العادية كم تصير «تخطي لغز».",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "advanced": true
+    }
+  ],
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_percentage": 0
+      },
+      "some": {
+        "trap_percentage": 20
+      },
+      "lots": {
+        "trap_percentage": 40
+      }
+    }
+  },
+  "death_link_key": "death_link",
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: اشترك في المود من الورشة.",
+    "اضغط ▶ العب.",
+    "من Settings ثم Level اختار Archipelago، وبعدها New Game واكتب العنوان واسمك.",
+    "حل الألغاز: كل لغز محسوب يرسل تشيك."
+  ],
+  "checks_ar": "حل الألغاز (اللوحات) والإنجازات. ينرسل لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "لو بتلعب اللعبة الأصلية بعدها، سكّرها وشغّلها من جديد.",
+    "الألغاز بالإنجليزي."
+  ],
+  "length": "medium",
+  "genres": [
+    "puzzle",
+    "chill"
+  ],
+  "beginner": false,
+  "dl_fit": 3,
+  "dl_fit_ar": "ما تموت أبد. Death Link يرجعك لغرفة البداية بس.",
+  "tips_ar": [
+    "Lingo AP Tracker يوريك وش تقدر تحل الحين."
+  ],
+  "fix_if": [
+    {
+      "if": {
+        "location_checks": [
+          "reduced"
+        ],
+        "shuffle_doors": [
+          "panels",
+          "doors"
+        ]
+      },
+      "set": {
+        "location_checks": "normal"
+      }
+    },
+    {
+      "if": {
+        "shuffle_doors": [
+          "none"
+        ],
+        "shuffle_colors": [
+          false
+        ]
+      },
+      "set": {
+        "shuffle_colors": true
+      }
+    }
+  ]
+}

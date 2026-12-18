@@ -1,0 +1,196 @@
+{
+  "id": "undertale",
+  "name": "Undertale",
+  "name_ar": "أندرتيل",
+  "game": "Undertale",
+  "steam_appid": 391540,
+  "verified": false,
+  "notes_ar": "رسمية في Archipelago. البرنامج ينسخ اللعبة لمجلد Archipelago (بدون ملف ستيم)، والكلاينت (Undertale Client) يعدّل النسخة بأمر /patch مرة وحدة. لعبتك الأصلية ما تتغير.",
+  "sources": [
+    "https://archipelago.gg/tutorial/Undertale/setup/en"
+  ],
+  "apworld": [
+    {
+      "type": "apworld_builtin"
+    }
+  ],
+  "install": [
+    {
+      "type": "copy",
+      "from": "{game_dir}",
+      "to": "{ap_dir}/Undertale",
+      "exclude": [
+        "steam_api.dll"
+      ],
+      "skip_if_exists": "{ap_dir}/Undertale/data.win",
+      "missing_ar": "ما لقيت Undertale. تأكد إنها مثبتة في ستيم.",
+      "label": "نسخة من اللعبة للـ Archipelago"
+    },
+    {
+      "type": "manual",
+      "id": "undertale_patch",
+      "label": "تعديل النسخة",
+      "done_if_exists": "{ap_dir}/Undertale/Custom Sprites/Which Character.txt",
+      "open_exe": "{ap_dir}/ArchipelagoLauncher.exe",
+      "text_ar": "مرة وحدة: من Archipelago Launcher افتح Undertale Client واكتب فيه /patch واضغط Enter، واستنى Patched. بعدها ارجع واضغط سويتها."
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "run",
+      "exe": "{ap_dir}/ArchipelagoLauncher.exe",
+      "label": "Undertale Client",
+      "args": [
+        "Undertale Client"
+      ]
+    },
+    {
+      "type": "run",
+      "exe": "{ap_dir}/Undertale/UNDERTALE.exe"
+    },
+    {
+      "type": "manual",
+      "id": "connect_undertale",
+      "every_time": true,
+      "text_ar": "في Undertale Client اكتب: /connect {address} وبعدها اسمك {slot}. Death Link {death_link_ar}: لو تبيه اكتب /deathlink. خل الكلاينت مفتوح والعب من النسخة اللي انفتحت."
+    }
+  ],
+  "options": [
+    {
+      "key": "route_required",
+      "label_ar": "النهاية المطلوبة",
+      "help_ar": "",
+      "default": "neutral",
+      "choices": [
+        {
+          "value": "neutral",
+          "label_ar": "Neutral (الأقصر)"
+        },
+        {
+          "value": "pacifist",
+          "label_ar": "Pacifist"
+        },
+        {
+          "value": "genocide",
+          "label_ar": "Genocide"
+        },
+        {
+          "value": "all_routes",
+          "label_ar": "كل النهايات"
+        }
+      ]
+    },
+    {
+      "key": "starting_area",
+      "label_ar": "تبدأ من",
+      "help_ar": "",
+      "default": "ruins",
+      "choices": [
+        {
+          "value": "ruins",
+          "label_ar": "Ruins"
+        },
+        {
+          "value": "snowdin",
+          "label_ar": "Snowdin"
+        },
+        {
+          "value": "waterfall",
+          "label_ar": "Waterfall"
+        },
+        {
+          "value": "hotland",
+          "label_ar": "Hotland"
+        },
+        {
+          "value": "core",
+          "label_ar": "Core"
+        }
+      ]
+    },
+    {
+      "key": "key_hunt",
+      "label_ar": "جمع قطع المفتاح",
+      "help_ar": "الطريق للنهاية ينفتح بقطع مفتاح من الشباب.",
+      "default": false
+    },
+    {
+      "key": "key_pieces",
+      "label_ar": "كم قطعة",
+      "help_ar": "",
+      "default": 5,
+      "min": 1,
+      "max": 10,
+      "advanced": true
+    },
+    {
+      "key": "rando_love",
+      "label_ar": "الـ LOVE في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "rando_stats",
+      "label_ar": "الإحصائيات في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "temy_include",
+      "label_ar": "Temmie Village",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "prog_weapons",
+      "label_ar": "الأسلحة بالتدريج",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "prog_armor",
+      "label_ar": "الدروع بالتدريج",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "rando_item_button",
+      "label_ar": "أزرار القتال في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    }
+  ],
+  "death_link_key": null,
+  "death_link_in_mod": true,
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: ينسخ اللعبة، وبعدها مرة وحدة تكتب /patch في Undertale Client.",
+    "اضغط ▶ العب: يفتح الكلاينت والنسخة المعدّلة.",
+    "في الكلاينت اكتب /connect والعنوان، واسمك.",
+    "العب عادي: الأغراض تجيك في الشنطة."
+  ],
+  "checks_ar": "الأغراض في الأرض والصناديق، وأغراض المحلات، والزعماء. ينرسل لحاله عن طريق الكلاينت.",
+  "checks_count_ar": "يعتمد على النهاية المطلوبة، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "العب من النسخة اللي في مجلد Archipelago، مو من ستيم.",
+    "خل Undertale Client مفتوح طول اللعب.",
+    "Genocide طويلة ومتعبة، ابدأ بـ Neutral."
+  ],
+  "length": "short",
+  "genres": [
+    "chill"
+  ],
+  "beginner": true,
+  "dl_fit": 3,
+  "dl_fit_ar": "قليل تموت فيها: Death Link ما يضر.",
+  "tips_ar": [
+    "/online في الكلاينت يخليك تشوف لاعبين Undertale الثانيين في عالمك."
+  ],
+  "min_app": "1.3.1"
+}

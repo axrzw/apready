@@ -863,3 +863,16 @@ def test_death_link_from_a_choice_and_yaml_quoting():
     assert rec._yaml_value("easy") == "easy" and rec._yaml_value("true") == "true"
     assert "shortcut_mode: \"off\"" in rec.build_yaml(R["spelunky2"], "A", {"shortcut_mode": "off"}, True)
     assert "goal_level: 33" in rec.build_yaml(R["ultrakill"], "A", {}, True)
+
+
+def test_copy_folder_leaves_out_excluded(tmp_path):
+    # Undertale: the Archipelago copy of the game must not have steam_api.dll (it would start the Steam copy)
+    from app import runner
+    src = tmp_path / "Undertale"
+    src.mkdir()
+    for n in ("data.win", "UNDERTALE.exe", "steam_api.dll"):
+        (src / n).write_text("x")
+    dst = tmp_path / "ap" / "Undertale"
+    runner.run_step({"type": "copy", "from": str(src), "to": str(dst), "exclude": ["steam_api.dll"]},
+                    {}, _settings(), {"id": "t", "steam_appid": 1}, _T())
+    assert sorted(p.name for p in dst.iterdir()) == ["UNDERTALE.exe", "data.win"]
