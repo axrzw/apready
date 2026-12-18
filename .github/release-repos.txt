@@ -1,3 +1,4 @@
 # repos whose releases the release-info workflow lists
-NaixGames/Polycosmos
-BrittisH39/Hades2Archipelago
+SGG-Modding/ModImporter
+SGG-Modding/ModUtil
+NaixGames/StyxScribeWithoutREPL
