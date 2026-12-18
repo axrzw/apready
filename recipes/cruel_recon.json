@@ -1,0 +1,68 @@
+{
+  "id": "cruel_recon",
+  "name": "CRUEL (تجهيز المود)",
+  "name_ar": "كرول: المسجّل",
+  "game": "CRUEL",
+  "steam_appid": 2689470,
+  "verified": false,
+  "library_hidden": true,
+  "art_appid": 2689470,
+  "notes_ar": "مو جولة Archipelago للحين: هذا «المسجّل» اللي نحتاجه عشان نبني مود Archipelago لـ CRUEL. يحط ملف override.cfg ومجلد CruelAP جنب اللعبة، ويسجّل أسماء أجزاء اللعبة ووش يتغيّر وأنت تلعب. ما يغيّر شي في اللعبة ولا حفظك.",
+  "sources": [
+    "https://github.com/axrzw/apready/tree/main/ports/cruel"
+  ],
+  "apworld": [],
+  "install": [
+    {
+      "type": "github_file",
+      "repo": "axrzw/apready",
+      "branch": "main",
+      "path": "ports/cruel/recon/CruelAPRecon-0.1.0.zip",
+      "extract": true,
+      "to": "{game_dir}",
+      "check": "{game_dir}/CruelAP/recon.gd",
+      "label": "المسجّل (CruelAP)"
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "label": "CRUEL"
+    },
+    {
+      "type": "manual",
+      "id": "cruel_recon_play",
+      "every_time": true,
+      "open_folder": "{game_dir}/CruelAP/recon",
+      "text_ar": "العب جولة Murder وحدة عادي (10 لين 20 دقيقة). حاول خلالها: تشتري Perk من المتجر، تقامر مرة على تلفزيون Luck، تأكّل الكلب علبة، ترمي عدو من الشباك، وتموت مرة أو تخلص. لو تقدر افتح بعدها Endless دقيقة. اضغط F7 بعد كل حدث مهم. لما تخلص سكّر اللعبة، واضغط «العب» مرة ثانية يفتح لك المجلد: ارسل ملف recon_ اللي فيه."
+    }
+  ],
+  "options": [],
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يحط المسجّل جنب اللعبة.",
+    "اضغط ▶ العب: اللعبة تفتح من ستيم.",
+    "العب جولة وحدة (10 لين 20 دقيقة)، واضغط F7 بعد كل شي مهم.",
+    "سكّر اللعبة وارسل ملف recon_."
+  ],
+  "checks_ar": "ما فيه تشيكات: هذا مسجّل بس، يجهّز للمود الحقيقي.",
+  "checks_count_ar": "ولا تشيك: هذا للتجهيز بس.",
+  "avoid_ar": [
+    "لو اللعبة ما فتحت بعد التركيب، احذف ملف override.cfg من مجلد اللعبة وقل لنا."
+  ],
+  "tips_ar": [
+    "F7 بعد كل حدث مهم: كذا نعرف أي رقم يخص أي شي."
+  ],
+  "length": "short",
+  "hours": [
+    1,
+    1
+  ],
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "death_link_key": null,
+  "no_room": true,
+  "exe": "Cruel.exe"
+}
