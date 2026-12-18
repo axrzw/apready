@@ -1,0 +1,300 @@
+{
+  "id": "ultrakill",
+  "name": "ULTRAKILL",
+  "name_ar": "ألتراكل",
+  "game": "ULTRAKILL",
+  "steam_appid": 1229490,
+  "verified": false,
+  "notes_ar": "TRPG0: مود Archipelago من Thunderstore (BepInEx + PluginConfigurator) ومعه NoTutorial. المود والـ apworld مثبّتين على 3.5.7. الاتصال تكتبه في إعدادات المود داخل اللعبة.",
+  "sources": [
+    "https://github.com/TRPG0/ArchipelagoULTRAKILL",
+    "https://thunderstore.io/c/ultrakill/p/TRPG/Archipelago/"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "TRPG0/ArchipelagoULTRAKILL",
+      "tag": "3.5.7",
+      "asset": "ultrakill.apworld",
+      "to": "{custom_worlds}",
+      "label": "ULTRAKILL apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "thunderstore",
+      "packages": [
+        "TRPG-Archipelago-3.5.7",
+        "TRPG-NoTutorial-1.0.0"
+      ],
+      "label": "مود Archipelago + NoTutorial (Thunderstore)"
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 1229490
+    },
+    {
+      "type": "manual",
+      "id": "connect_ultrakill",
+      "every_time": true,
+      "text_ar": "أول مرة: اختار سيف جديد فاضي (لا تلعب التدريب). بعدها Options ثم PLUGIN CONFIG ثم Configure جنب Archipelago ثم PLAYER SETTINGS: الاسم {slot} والعنوان {address} والباسورد لو فيه، واضغط Connect. أو اضغط F8 واكتب: connect {address} {slot}"
+    }
+  ],
+  "options": [
+    {
+      "key": "goal_level",
+      "label_ar": "المرحلة الأخيرة",
+      "help_ar": "تخلصها وتفوز. تنفتح بعد ما تخلص العدد اللي تحت من المراحل.",
+      "default": 33,
+      "choices": [
+        {
+          "value": 5,
+          "label_ar": "0-5 (آخر الفصل الأول، قصيرة)"
+        },
+        {
+          "value": 9,
+          "label_ar": "1-4"
+        },
+        {
+          "value": 15,
+          "label_ar": "3-2"
+        },
+        {
+          "value": 23,
+          "label_ar": "5-4"
+        },
+        {
+          "value": 25,
+          "label_ar": "6-2"
+        },
+        {
+          "value": 29,
+          "label_ar": "7-4"
+        },
+        {
+          "value": 33,
+          "label_ar": "8-4 (الأخيرة)"
+        }
+      ]
+    },
+    {
+      "key": "goal_requirement",
+      "label_ar": "كم مرحلة قبل الأخيرة",
+      "help_ar": "أقل = أقصر.",
+      "default": 15,
+      "min": 5,
+      "max": 42
+    },
+    {
+      "key": "unlock_type",
+      "label_ar": "وش ينفتح",
+      "help_ar": "",
+      "default": "levels",
+      "choices": [
+        {
+          "value": "levels",
+          "label_ar": "مرحلة مرحلة"
+        },
+        {
+          "value": "layers",
+          "label_ar": "فصل كامل مرة وحدة (أسرع)"
+        }
+      ]
+    },
+    {
+      "key": "death_link_amnesty",
+      "deathlink": true,
+      "label_ar": "كل كم موتة ترسل",
+      "help_ar": "تموت هالعدد قبل ما ينرسل موت للشباب. 1 = كل موتة.",
+      "default": 3,
+      "min": 1,
+      "max": 10
+    },
+    {
+      "key": "perfect_goal",
+      "label_ar": "الأخيرة لازم P-Rank",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "start_level",
+      "label_ar": "مرحلة البداية",
+      "help_ar": "",
+      "default": 1,
+      "advanced": true,
+      "choices": [
+        {
+          "value": 1,
+          "label_ar": "0-1"
+        },
+        {
+          "value": 2,
+          "label_ar": "0-2"
+        },
+        {
+          "value": 6,
+          "label_ar": "1-1"
+        },
+        {
+          "value": 7,
+          "label_ar": "1-2"
+        },
+        {
+          "value": 8,
+          "label_ar": "1-3"
+        },
+        {
+          "value": 12,
+          "label_ar": "2-3"
+        },
+        {
+          "value": 14,
+          "label_ar": "3-1"
+        },
+        {
+          "value": 17,
+          "label_ar": "4-2"
+        },
+        {
+          "value": 31,
+          "label_ar": "8-2"
+        },
+        {
+          "value": 32,
+          "label_ar": "8-3"
+        }
+      ]
+    },
+    {
+      "key": "enemy_rewards",
+      "label_ar": "قتل الأعداء يعطي تشيكات",
+      "help_ar": "",
+      "default": "disabled",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "disabled",
+          "label_ar": "لا"
+        },
+        {
+          "value": "bosses",
+          "label_ar": "الزعماء"
+        },
+        {
+          "value": "extra",
+          "label_ar": "زعماء وأعداء مميزين"
+        },
+        {
+          "value": "all",
+          "label_ar": "كل نوع عدو"
+        }
+      ]
+    },
+    {
+      "key": "challenge_rewards",
+      "label_ar": "تحديات المراحل تعطي تشيكات",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "p_rank_rewards",
+      "label_ar": "P-Rank يعطي تشيكات",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "randomize_secondary_fire",
+      "label_ar": "الضربة الثانية للأسلحة في الخلط",
+      "help_ar": "",
+      "default": "disabled",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "disabled",
+          "label_ar": "لا"
+        },
+        {
+          "value": "split",
+          "label_ar": "كل سلاح لحاله"
+        },
+        {
+          "value": "progressive",
+          "label_ar": "بالتدريج"
+        }
+      ]
+    },
+    {
+      "key": "randomize_skulls",
+      "label_ar": "الجماجم (المفاتيح) في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "start_with_slide",
+      "label_ar": "تبدأ معك الزحلقة",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "start_with_slam",
+      "label_ar": "تبدأ معك الضربة لتحت",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "music_randomizer",
+      "label_ar": "خلط الموسيقى",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    }
+  ],
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_percent": 0
+      },
+      "some": {
+        "trap_percent": 25
+      },
+      "lots": {
+        "trap_percent": 50
+      }
+    }
+  },
+  "death_link_key": "death_link",
+  "free_deaths_native": true,
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يركّب BepInEx ومود Archipelago و NoTutorial.",
+    "اضغط ▶ العب، واختار سيف جديد فاضي.",
+    "من Options ثم PLUGIN CONFIG ثم Archipelago ثم PLAYER SETTINGS اكتب اسمك والعنوان واضغط Connect.",
+    "المراحل تنفتح بالأغراض اللي تجيك. تقدر تغيّر الصعوبة متى ما بغيت."
+  ],
+  "checks_ar": "الأسرار في كل مرحلة، ونهاية المراحل، واختياري: التحديات والـ P-Rank والأعداء. ينرسل لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "لا تلعب التدريب في سيف Archipelago: يقفل السيف عن الاتصال.",
+    "كل روم بسيف جديد.",
+    "الأسلحة والذراع أغراض: بتبدأ ناقص، عادي."
+  ],
+  "length": "medium",
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "dl_fit": 2,
+  "dl_fit_ar": "تموت كثير بس ترجع من نقطة قريبة: خلّ «كل كم موتة ترسل» 3 أو أكثر.",
+  "tips_ar": [
+    "F8 يفتح كونسول المود: say !hint اسم الغرض."
+  ],
+  "exe": "ULTRAKILL.exe"
+}

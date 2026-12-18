@@ -1,0 +1,253 @@
+{
+  "id": "spelunky2",
+  "name": "Spelunky 2",
+  "name_ar": "سبيلنكي 2",
+  "game": "Spelunky 2",
+  "steam_appid": 418530,
+  "verified": false,
+  "notes_ar": "DDR-Khat: مود Lua على Playlunky (محمّل مودات سبيلنكي). البرنامج يركّب Playlunky والمود ويعبّي بيانات الروم، ويشغّل اللعبة بحفظة Playlunky منفصلة عشان ما تخرب حفظتك.",
+  "sources": [
+    "https://github.com/DDR-Khat/Spelunky2-Archipelago",
+    "https://github.com/spelunky-fyi/Playlunky"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "DDR-Khat/Spelunky2-Archipelago",
+      "tag": "0.5.1",
+      "asset": "spelunky2.apworld",
+      "to": "{custom_worlds}",
+      "label": "Spelunky 2 apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "spelunky-fyi/Playlunky",
+      "tag": "v0.19.1",
+      "asset": "playlunky_v*.zip",
+      "extract": true,
+      "to": "{game_dir}",
+      "check": "{game_dir}/playlunky_launcher.exe",
+      "label": "Playlunky"
+    },
+    {
+      "type": "github_release",
+      "repo": "DDR-Khat/Spelunky2-Archipelago",
+      "tag": "0.5.1",
+      "asset": "Spelunky2-Archipelago.zip",
+      "extract": true,
+      "to": "{game_dir}/Mods/Packs/Archipelago",
+      "check": "{game_dir}/Mods/Packs/Archipelago/main.lua",
+      "label": "مود Archipelago"
+    },
+    {
+      "type": "ini_set",
+      "path": "{game_dir}/playlunky.ini",
+      "section": "general_settings",
+      "values": {
+        "use_playlunky_save": "true"
+      },
+      "label": "حفظة منفصلة للمودات"
+    }
+  ],
+  "connect": [
+    {
+      "type": "write_file",
+      "path": "{game_dir}/Mods/Data/Archipelago/login.json",
+      "content": {
+        "slot": "{slot}",
+        "ip": "{host}",
+        "port": "{port}",
+        "password": "{password}"
+      },
+      "label": "بيانات الاتصال"
+    }
+  ],
+  "launch": [
+    {
+      "type": "run",
+      "exe": "{game_dir}/playlunky_launcher.exe",
+      "cwd": "{game_dir}"
+    },
+    {
+      "type": "manual",
+      "id": "connect_spelunky2",
+      "every_time": true,
+      "text_ar": "في القائمة الرئيسية تطلع نافذة Playlunky: شغّل Archipelago (يبي unsafe mode، وافق). بعدها نافذة الاتصال معبّاة ({address} و {slot})، اضغط Connect واستنى Slot Connected فوق يسار."
+    }
+  ],
+  "options": [
+    {
+      "key": "goal",
+      "label_ar": "الهدف",
+      "help_ar": "",
+      "default": "easy",
+      "choices": [
+        {
+          "value": "easy",
+          "label_ar": "النهاية العادية (Tiamat في 6-4)"
+        },
+        {
+          "value": "hard",
+          "label_ar": "النهاية الصعبة (Hundun في 7-4)"
+        },
+        {
+          "value": "co",
+          "label_ar": "Cosmic Ocean (طويلة جدا)"
+        }
+      ]
+    },
+    {
+      "key": "goal_level",
+      "label_ar": "مرحلة Cosmic Ocean",
+      "help_ar": "بس لو الهدف Cosmic Ocean.",
+      "default": 30,
+      "min": 5,
+      "max": 99,
+      "advanced": true
+    },
+    {
+      "key": "death_link_amnesty_count",
+      "deathlink": true,
+      "label_ar": "كل كم موتة ترسل",
+      "help_ar": "تموت هالعدد قبل ما ينرسل موت للشباب.",
+      "default": 2,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "key": "death_link_grace_count",
+      "deathlink": true,
+      "label_ar": "كم موت من الشباب قبل ما تموت",
+      "help_ar": "",
+      "default": 2,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "key": "bypass_ankh",
+      "deathlink": true,
+      "label_ar": "الـ Ankh ما ينقذك من Death Link",
+      "help_ar": "",
+      "default": false
+    },
+    {
+      "key": "progressive_worlds",
+      "label_ar": "العوالم تنفتح بالترتيب",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "shortcut_mode",
+      "label_ar": "الاختصارات",
+      "help_ar": "",
+      "default": "progressive",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "off",
+          "label_ar": "بدون"
+        },
+        {
+          "value": "progressive",
+          "label_ar": "بالترتيب"
+        },
+        {
+          "value": "individual",
+          "label_ar": "كل واحد لحاله"
+        }
+      ]
+    },
+    {
+      "key": "starting_health",
+      "label_ar": "الصحة بالبداية",
+      "help_ar": "",
+      "default": 4,
+      "min": 1,
+      "max": 10,
+      "advanced": true
+    },
+    {
+      "key": "starting_bombs",
+      "label_ar": "القنابل بالبداية",
+      "help_ar": "",
+      "default": 4,
+      "min": 0,
+      "max": 10,
+      "advanced": true
+    },
+    {
+      "key": "starting_ropes",
+      "label_ar": "الحبال بالبداية",
+      "help_ar": "",
+      "default": 4,
+      "min": 0,
+      "max": 10,
+      "advanced": true
+    },
+    {
+      "key": "starting_wallet",
+      "label_ar": "الفلوس اللي توصلك تبقى معك كل جولة",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "include_hard_locations",
+      "label_ar": "تشيكات صعبة ونادرة",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "goal_ironman",
+      "label_ar": "Ironman (جولة وحدة بدون موت)",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    }
+  ],
+  "traps": {
+    "amount": {
+      "none": {
+        "enable_traps": false
+      },
+      "some": {
+        "enable_traps": true,
+        "trap_weight": 15
+      },
+      "lots": {
+        "enable_traps": true,
+        "trap_weight": 30
+      }
+    }
+  },
+  "death_link_key": "death_link",
+  "free_deaths_native": true,
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يركّب Playlunky والمود.",
+    "اضغط ▶ العب: يعبّي بيانات الروم ويشغّل اللعبة من Playlunky.",
+    "في القائمة الرئيسية شغّل المود Archipelago من نافذة Playlunky (يبي unsafe mode) واضغط Connect.",
+    "كل شي جديد تشوفه أول مرة في الـ Journal = تشيك."
+  ],
+  "checks_ar": "كل صفحة في الـ Journal: أول مرة تشوف عالم أو غرض أو شخصية أو عدو أو فخ. ينرسل لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "طفّ Cross-Progress AutoSync من إعدادات اللعبة، وإلا المود ما يشتغل.",
+    "شغّلها من البرنامج (Playlunky)، مو من ستيم مباشرة.",
+    "لو طلع Socket Error: invalid http status، سكّر اللعبة وشغّلها ثاني."
+  ],
+  "length": "medium",
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "dl_fit": 1,
+  "dl_fit_ar": "تموت كثير جدا! خلّ «كل كم موتة ترسل» 2 أو أكثر.",
+  "tips_ar": [
+    "العوالم المقفولة ترجعك لأول عالم وتبقى أغراضك معك."
+  ],
+  "exe": "Spel2.exe"
+}

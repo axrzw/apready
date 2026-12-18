@@ -195,6 +195,9 @@ def load_all(folder: Path = None, extra: Path = None) -> dict:
     return out
 
 
+_YAML_WORDS = {"y", "n", "yes", "no", "on", "off", "null", "nan", "inf"}  # "true"/"false" stay plain: they mean the booleans
+
+
 def _yaml_value(v) -> str:
     if isinstance(v, (list, tuple, set)):  # OptionSet / OptionList: a YAML flow list
         return json.dumps(sorted(v) if isinstance(v, set) else list(v), ensure_ascii=False)
@@ -205,7 +208,9 @@ def _yaml_value(v) -> str:
     if isinstance(v, (int, float)):
         return str(v)
     s = str(v)
-    if re.fullmatch(r"[A-Za-z0-9_\-]+", s):
+    # plain only when YAML reads it back as the same string: "8_4" is the number 84, "0_5" is 5 and
+    # "off"/"yes" are booleans in YAML 1.1 (ULTRAKILL's level names broke generation, Dec 2026)
+    if re.fullmatch(r"[A-Za-z][A-Za-z0-9_\-]*", s) and s.lower() not in _YAML_WORDS:
         return s
     return json.dumps(s, ensure_ascii=False)
 
