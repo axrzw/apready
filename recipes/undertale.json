@@ -192,7 +192,7 @@
   "tips_ar": [
     "/online في الكلاينت يخليك تشوف لاعبين Undertale الثانيين في عالمك."
   ],
-  "min_app": "1.3.1",
+  "min_app": "1.3.2",
   "pool": {
     "locations": 48,
     "start": [["ACT", 1], ["FIGHT", 1], ["ITEM", 1], ["MERCY", 1], ["Ruins Key", 1]],
