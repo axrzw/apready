@@ -315,6 +315,7 @@
     "لو أغنية ما نزلت لحالها: اكتب /download next في نافذة الكلاينت."
   ],
   "length": "short",
+  "hours": [2, 4],
   "genres": [
     "chill"
   ],

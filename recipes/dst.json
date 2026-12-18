@@ -162,6 +162,7 @@
     }
   ],
   "length": "long",
+  "hours": [10, 20],
   "genres": [
     "coop",
     "chill"

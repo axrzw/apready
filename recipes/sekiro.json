@@ -179,6 +179,7 @@
     "download": "https://github.com/vonTungsten/Sekiro-Poptracker/archive/refs/tags/v0.1.0.zip"
   },
   "length": "long",
+  "hours": [20, 35],
   "genres": [
     "action"
   ],

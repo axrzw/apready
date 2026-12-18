@@ -224,6 +224,7 @@
     }
   ],
   "length": "long",
+  "hours": [30, 60],
   "genres": [
     "action"
   ],

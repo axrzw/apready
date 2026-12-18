@@ -284,6 +284,7 @@
     "download": "https://github.com/SerpentAI/TerrariaAPTracker/archive/refs/tags/0.1.5.zip"
   },
   "length": "long",
+  "hours": [15, 30],
   "genres": [
     "action",
     "coop",

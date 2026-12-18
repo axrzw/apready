@@ -472,6 +472,7 @@
     "download": "https://github.com/BenDipp/HitmanPopTracker/releases/download/v0.4.0/HitmanPopTracker_0.4.0.zip"
   },
   "length": "medium",
+  "hours": [4, 8],
   "genres": [
     "action",
     "puzzle"

@@ -172,6 +172,7 @@
   },
   "death_link_key": "death_link",
   "length": "long",
+  "hours": [25, 40],
   "genres": [
     "action"
   ],
