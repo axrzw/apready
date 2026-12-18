@@ -1,9 +1,1 @@
 # owner/repo tag asset [grep regex | FILE:<path>]
-tathxo/DSAP v0.3.2 dsr-Windows-x64.zip
-tathxo/DSAP v0.3.2 dsr.apworld
-WildBunnie/DarkSoulsII-Archipelago v0.5.5-hotfix dark_souls_2.apworld
-Xtruh/LiesOfAP 0.1.7 SteamVersion.zip
-Xtruh/LiesOfAP 0.1.7 liesofp.apworld
-Ixrec/NineSolsArchipelagoRandomizer 0.7.4 Ixrec-ArchipelagoRandomizer-0.7.4.zip
-Ixrec/NineSolsArchipelagoRandomizer 0.7.4 nine_sols.apworld
-Cousinit117/Deep-Rock-Galactic-AP 1.7.0 deep_rock_galactic.apworld

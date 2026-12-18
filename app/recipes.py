@@ -49,8 +49,9 @@ def validate(r: dict, source: str = "") -> dict:
                 if k not in {o.get("key") for o in r.get("options", [])}:
                     raise RecipeError(f"{source}: {phase}[{i}] 'when' names unknown option '{k}'")
     src = r.get("death_link_on_from")  # Death Link value taken from an option (Slay the Spire's percent)
-    if src is not None and not any(o.get("key") == src and o.get("app_only") and "min" in o for o in r.get("options", [])):
-        raise RecipeError(f"{source}: death_link_on_from must name an app_only number option")
+    if src is not None and not any(o.get("key") == src and o.get("app_only") and ("min" in o or o.get("choices"))
+                                   for o in r.get("options", [])):
+        raise RecipeError(f"{source}: death_link_on_from must name an app_only number or choice option")
     need = r.get("min_app")  # a recipe that needs a newer app: skipped here, so the shipped copy (if any) is kept
     if need and not app_at_least(str(need)):
         raise RecipeError(f"{source}: needs My Ready AP {need} or newer")
@@ -307,13 +308,14 @@ def ids_from_text(recipe: dict, o: dict, text: str) -> tuple:
 
 def death_link_value(recipe: dict, chosen: dict, death_link: bool):
     """What the Death Link key gets. Normally true/false; a recipe whose apworld takes a number instead
-    ("death_link_on_from": an app_only option, Slay the Spire: % of health lost) writes that option's value when
-    the toggle is on and 0 when it's off, so `true` never reaches a Range that refuses it."""
+    ("death_link_on_from": an app_only option, Slay the Spire: % of health lost; Ori: partial / full) writes that
+    option's value when the toggle is on and `death_link_off` (default 0) when it's off, so `true` never reaches a
+    Range or Choice that refuses it."""
     src = recipe.get("death_link_on_from")
     if not src:
         return death_link
     if not death_link:
-        return 0
+        return recipe.get("death_link_off", 0)
     o = next(x for x in recipe.get("options", []) if x["key"] == src)
     return clean_value(o, chosen.get(src, o["default"]))
 

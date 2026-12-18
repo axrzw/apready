@@ -1,7 +1,4 @@
-TRPG0/ArchipelagoULTRAKILL
-CazIsABoi/Archipelago
-DDR-Khat/Spelunky2-Archipelago
-GreenPower713/Archipelago
-unsafetyskizzers/Archipelago
-c-ostic/Archipelago
-c-ostic/OriBFArchipelago
+BepInEx/BepInEx
+spelunky-fyi/Playlunky
+spelunky-fyi/modlunky2
+GreenPower713/KTaNE-Archipelago-Expert-Manuals

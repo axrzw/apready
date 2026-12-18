@@ -107,6 +107,8 @@ def _dl_on(text: str, key) -> bool:
     v = m.group(1).strip().strip("'\"").lower()
     if v in ("true", "on", "1", "yes") or (v.isdigit() and int(v) > 0):  # a percent (Slay the Spire: 50) = on
         return True
+    if v and v not in ("false", "off", "0", "no", "disabled", "none", "random") and not v.startswith(("{", "[")):
+        return True  # a Death Link choice by name (Ori: partial / full)
     if v == "":  # weights on the next lines: on if any truthy choice has weight
         tail = text[m.end():].splitlines()[:4]
         return any(re.match(r"\s+['\"]?(true|on)['\"]?:\s*[1-9]", t) for t in tail)
