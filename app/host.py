@@ -79,7 +79,7 @@ WEBHOST = "https://archipelago.gg"
 
 
 def scan_players(all_recipes: dict) -> list:
-    by_game = {r["game"]: r for r in all_recipes.values()}
+    by_game = {r["game"]: r for r in all_recipes.values() if not r.get("no_room")}  # a recon recipe shares the game name
     out = []
     for f in sorted(players_dir().glob("*.y*ml")):
         text = f.read_text(encoding="utf-8", errors="ignore")
