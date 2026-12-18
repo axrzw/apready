@@ -1,4 +1,2 @@
 # repos whose releases the release-info workflow lists
-SGG-Modding/ModImporter
 SGG-Modding/ModUtil
-NaixGames/StyxScribeWithoutREPL
