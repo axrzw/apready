@@ -1,2 +1,6 @@
 # repos whose releases the release-info workflow lists
-SGG-Modding/ModUtil
+tathxo/DSAP
+WildBunnie/DarkSoulsII-Archipelago
+Xtruh/LiesOfAP
+Ixrec/NineSolsArchipelagoRandomizer
+Cousinit117/Deep-Rock-Galactic-AP
