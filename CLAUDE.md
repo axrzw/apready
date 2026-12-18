@@ -192,15 +192,17 @@ open_folder = folder to show instead of printing its path), `copy`, `write_file`
 `save_slot_json` (dir, slots, file / game_file with {n}, values, ints: Cuphead keeps
 Archipelago per save slot; a new YAML marks a new game, so Play enables a slot that has no game
 save and is not enabled yet, and later Plays only update address/port of that slot; never
-touches a played slot; sets {save_slot} for the launch hint), `thunderstore` (packages: ["Namespace-Name"]; installs them and every dependency
-from each package's manifest.json into the game the way r2modman does), `json_list_add` (path, items), `json_list_remove` (path, items), `github_file` (repo, path, branch, to, rename (installed file name; an apworld's name is its module name, so own ports with versioned release names install as `<module>.apworld`: before Dec 2026 p3r/gd/tboir/osu never loaded on a host, "No module named worlds.p3r-0"; test_apworld_names), extract,
+touches a played slot; sets {save_slot} for the launch hint), `thunderstore` (packages: ["Namespace-Name"] or "Namespace-Name-1.2.3" to pin; installs them and every dependency
+from each package's manifest.json into the game the way r2modman does; `loader: "rom"` = Hell2Modding/ReturnOfModding
+layout (Hades II): d3d12.dll in Ship/, mods in Ship/ReturnOfModding/plugins/<Ns-Name> + plugins_data/<Ns-Name>), `json_list_add` (path, items), `json_list_remove` (path, items), `github_file` (repo, path, branch, to, rename (installed file name; an apworld's name is its module name, so own ports with versioned release names install as `<module>.apworld`: before Dec 2026 p3r/gd/tboir/osu never loaded on a host, "No module named worlds.p3r-0"; test_apworld_names), extract,
 check: a raw file the author ships in the repo), `ini_set` (path, section, values, quote: true for
 MelonPreferences TOML, false for BepInEx .cfg), `open_url`, `steam_launch`, `run` (exe may be a glob,
 optional_args only added when the value isn't empty; an .msi runs through `msiexec /i`; `after_process` = exe name: start it in the background once
 that game process runs, for tools that attach to the game (The Witness randomizer); `wait`: block until it exits),
 `apworld_builtin`, `room_file` (to, ext: my own file from the archipelago.gg room page, the row's /dl_patch link found by
 my name, downloaded on every Play with archipelago.json `server` set to {address}, so the relay and a new port work;
-later steps use `{room_file}`; needs the room link, offline = the last copy)), `minecraft_server` (path, name, ip: adds a server to Minecraft's servers.dat once). `copy` takes `missing_ar` (the message when the game's own file, e.g. DOOM.WAD, isn't there).
+later steps use `{room_file}`; needs the room link, offline = the last copy)), `minecraft_server` (path, name, ip: adds a server to Minecraft's servers.dat once), `host_yaml` (path, section, values,
+forward_slashes: keys under one section of Archipelago's host.yaml, rest kept; Hades: hades_options.styx_scribe_path). `copy` takes `missing_ar` (the message when the game's own file, e.g. DOOM.WAD, isn't there).
 Any step can have `skip_if_exists` (path/glob): if it exists the step is skipped (one-time installers).
 Any step can have `when` {option: value}: it runs only if the player's choice matches (Terraria installs
 and enables Calamity only with calamity on; `json_list_remove` turns it off otherwise). Setup uses the
@@ -459,9 +461,20 @@ Death Link percent 50.
   (bump MRAP on every change). CI tboir-port.yml: world + general tests, 4-player generation (~370 locations each),
   the client against a real server with the game folder faked (no prompts, save slot 2).
 
+### Hades / Hades II (Dec 2026)
+- Hades (`hades`): NaixGames/Polycosmos 0.16.3 (apworld + Polycosmos.zip pinned together), installed like the official
+  PolycosmosInstaller: ModImporter 1.6.1 (modimporter.exe in Content), ModUtil 2.10.1 into Content/Mods/ModUtil,
+  StyxScribeWithoutREPL 1.0.0 into the game folder, then modimporter --game Hades --no-input on every Play. The "Hades
+  Client" reads StyxScribe's path from host.yaml hades_options (asks with a file picker when missing; splits at '/'),
+  so connect writes it (`host_yaml`), and the client starts the game itself. The client takes no --name (argparse would
+  stop it): the player types the slot once. Native death_link_amnesty 1-10 (default 3), ignore_greece_deaths.
+- Hades II (`hades2`): BrittisH39/Hades2Archipelago 0.11.0: Thunderstore BrittisH39-Hades2RogueArchipelago pinned to
+  the same version as the apworld (they must match), loader rom. The mod talks to "Hades 2 Rogue Client" on TCP
+  127.0.0.1:43055, so no paths; client takes --connect/--name. Death Link key `deathlink`, amnesty 0-5, percent.
+  include_zagreus_journey off (needs Hades 1 + NikkelM's mod).
+
 ### Games from the Archipelago games sheet still to add
-Hades (Polycosmos needs ModImporter + ModUtil + StyxScribe + Python and a file picker every
-run), ULTRAKILL (Thunderstore packages exist; check them), Supermarket Simulator (BepInEx 6 bleeding-edge build is not on
+ULTRAKILL (Thunderstore packages exist; check them), Supermarket Simulator (BepInEx 6 bleeding-edge build is not on
 GitHub releases), Silksong (.rar release), WEBFISHING (GDWeave, not BepInEx), TF2 MvM (server plugin), Deep Rock Galactic (mod.io).
 
 ## Adding a game
