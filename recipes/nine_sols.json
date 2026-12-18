@@ -1,0 +1,173 @@
+{
+  "id": "nine_sols",
+  "name": "Nine Sols",
+  "name_ar": "ناين سولز",
+  "game": "Nine Sols",
+  "steam_appid": 1809540,
+  "verified": false,
+  "notes_ar": "Ixrec: مود من Thunderstore على BepInEx (مع NineSolsAPI و TeleportFromAnywhere). مستقر وينلعب كثير. المود والـ apworld مثبّتين على 0.7.4. الاتصال تكتبه مرة في نافذة داخل اللعبة لكل حفظة.",
+  "sources": [
+    "https://github.com/Ixrec/NineSolsArchipelagoRandomizer",
+    "https://thunderstore.io/c/nine-sols/p/Ixrec/ArchipelagoRandomizer/"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "Ixrec/NineSolsArchipelagoRandomizer",
+      "tag": "0.7.4",
+      "asset": "nine_sols.apworld",
+      "to": "{custom_worlds}",
+      "label": "Nine Sols apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "thunderstore",
+      "packages": [
+        "Ixrec-ArchipelagoRandomizer-0.7.4"
+      ],
+      "label": "مود Archipelago Randomizer (Thunderstore)"
+    }
+  ],
+  "connect": [
+    {
+      "type": "ini_set",
+      "path": "{game_dir}/BepInEx/config/ArchipelagoRandomizer.cfg",
+      "section": "Death Link",
+      "values": {
+        "Death Link": "{death_link}"
+      },
+      "label": "Death Link في إعدادات المود"
+    }
+  ],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 1809540
+    },
+    {
+      "type": "manual",
+      "id": "connect_nine_sols",
+      "every_time": true,
+      "text_ar": "ابدأ حفظة جديدة: تطلع نافذة الاتصال. اكتب العنوان {address} والاسم {slot} والباسورد لو فيه. بعدها الحفظة تتذكرها."
+    }
+  ],
+  "options": [
+    {
+      "key": "seals_for_eigong",
+      "label_ar": "كم Sol Seal عشان Eigong",
+      "help_ar": "الزعيم الأخير ينفتح بهالعدد. أقل = أقصر.",
+      "default": 8,
+      "min": 0,
+      "max": 8
+    },
+    {
+      "key": "logic_difficulty",
+      "label_ar": "صعوبة الطرق",
+      "help_ar": "«عادي» = الطرق اللي اللعبة تتوقعها. الباقي يحسب حركات متقدمة.",
+      "default": "vanilla",
+      "choices": [
+        {
+          "value": "vanilla",
+          "label_ar": "عادي"
+        },
+        {
+          "value": "medium",
+          "label_ar": "حركات متوسطة"
+        },
+        {
+          "value": "ledge_storage",
+          "label_ar": "حركات صعبة (ledge storage)"
+        }
+      ]
+    },
+    {
+      "key": "prevent_annoying_runbacks",
+      "label_ar": "بدون مشاوير رجوع مزعجة",
+      "help_ar": "يفتح اختصارات عشان ما ترجع مشي طويل.",
+      "default": true
+    },
+    {
+      "key": "skip_soulscape_platforming",
+      "label_ar": "تخطي قفز الـ Soulscape",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "shuffle_grapple",
+      "label_ar": "الـ Grapple في الخلط",
+      "help_ar": "قدرة التعلق تصير غرض. يقفلك أكثر بالبداية.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "shuffle_wall_climb",
+      "label_ar": "تسلق الجدران في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "shuffle_ledge_grab",
+      "label_ar": "مسك الحواف في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "randomize_shops",
+      "label_ar": "المحلات في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "randomize_skill_tree",
+      "label_ar": "شجرة المهارات في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "randomize_entrances",
+      "label_ar": "خلط المداخل",
+      "help_ar": "الأبواب توديك لأماكن ثانية. للمحترفين.",
+      "default": false,
+      "advanced": true
+    }
+  ],
+  "death_link_key": null,
+  "death_link_in_mod": true,
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يركّب BepInEx والمود ومتطلباته.",
+    "اضغط ▶ العب: البرنامج يكتب اختيار Death Link في إعدادات المود.",
+    "ابدأ حفظة جديدة، وفي نافذة الاتصال اكتب العنوان واسمك.",
+    "F1 داخل اللعبة يفتح إعدادات المودات."
+  ],
+  "checks_ar": "الصناديق، ودروب الزعماء، والقدرات، والأغراض في الخريطة، وكلام بعض الشخصيات. ينرسل لحاله أول ما تسويه، ويطلع لك في اللعبة.",
+  "avoid_ar": [
+    "آخر إصدار من اللعبة بس (مو فرع الـ speedrun).",
+    "كل روم بحفظة جديدة.",
+    "لو علقت في مكان مسدود استخدم Teleport من أي مكان (المود يسمح فيه)."
+  ],
+  "checks_count_ar": "العدد بالضبط يعتمد على خياراتك، ويطلع لكل لاعب في صفحة الروم بعد التوليد.",
+  "length": "medium",
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "dl_fit": 2,
+  "dl_fit_ar": "صعبة بس ما تموت كثير لو تعلمت الصد: Death Link مقبول.",
+  "tips_ar": [
+    "الموت من Death Link ما ياخذ منك Jin ولا خبرة (إعداد المود الافتراضي)."
+  ],
+  "pool": {
+    "locations": 318,
+    "start": [["Grapple", 1], ["Ledge Grab", 1], ["Wall Climb", 1]],
+    "progression": [["(Artifact) GM Fertilizer", 2], ["(Artifact) Ancient Sheet Music", 1], ["(Artifact) Kunlun Immortal Portrait", 1], ["(Artifact) Legend of the Porky Heroes", 1], ["(Artifact) Portrait of Yi", 1], ["(Artifact) The Four Treasures of the Study", 1], ["(Artifact) Unknown Seed", 1], ["Abandoned Mines Access Token", 1], ["Air Dash", 1], ["Ancient Penglai Ballad", 1], ["Charged Strike", 1], ["Cloud Leap", 1], ["Elevator Access Token", 1], ["Homing Darts", 1], ["Ji's Hair", 1], ["Mystic Nymph: Scout Mode", 1], ["Seal of Fuxi", 1], ["Seal of Goumang", 1], ["Seal of Ji", 1], ["Seal of Jiequan", 1], ["Seal of Kuafu", 1], ["Seal of Lady Ethereal", 1], ["Seal of Nuwa", 1], ["Seal of Yanlao", 1], ["Super Mutant Buster", 1], ["Tai-Chi Kick", 1], ["Thunderburst Bomb", 1], ["Tianhuo Serum", 1], ["Unbounded Counter", 1]],
+    "useful": [["Tao Fruit", 13], ["Herb Catalyst", 8], ["Dark Steel", 6], ["Computing Unit", 4], ["Greater Tao Fruit", 4], ["Pipe Vial", 2], ["(Artifact) Antique Vinyl Record", 1], ["(Artifact) Fusang Amulet", 1], ["(Artifact) Multi-tool Kit", 1], ["(Artifact) Penglai Recipe Collection", 1], ["(Artifact) Qiankun Board", 1], ["(Artifact) Ready-to-Eat Rations", 1], ["(Artifact) Red Guifang Clay", 1], ["(Artifact) Sword of Jie", 1], ["(Artifact) Tiandao Academy Periodical", 1], ["(Artifact) Virtual Reality Device", 1], ["(Poison) Golden Yinglong Egg", 1], ["(Poison) Medicinal Citrine", 1], ["(Poison) Molted Tianma Hide", 1], ["(Poison) Oriander", 1], ["(Poison) Plantago Frog", 1], ["(Poison) Porcine Gem", 1], ["(Poison) Residual Hair", 1], ["(Poison) Turtle Scorpion", 1], ["(Recyclable) Noble Ring", 1], ["Abandoned Mines Chip", 1], ["Agricultural Zone Chip", 1], ["Arrow: Cloud Piercer", 1], ["Arrow: Shadow Hunter", 1], ["Arrow: Thunder Buster", 1], ["Avarice Jade", 1], ["Bearing Jade", 1], ["Breather Jade", 1], ["Central Core Chip", 1], ["Cultivation Jade", 1], ["Divine Hand Jade", 1], ["Empyrean District Chip", 1], ["Firestorm Ring", 1], ["Focus Jade", 1], ["Gene Eradicator", 1], ["Grotto of Scriptures Chip", 1], ["Harness Force Jade", 1], ["Hedgehog Jade", 1], ["Immovable Jade", 1], ["Iron Skin Jade", 1], ["Mob Quell Jade - Yin", 1], ["Pauper Jade", 1], ["Power Reservoir Chip", 1], ["Qi Blade Jade", 1], ["Qi Swipe Jade", 1], ["Research Center Chip", 1], ["Revival Jade", 1], ["Rhizomatic Bomb", 1], ["Soul Reaper Jade", 1], ["Soul-Severing Blade", 1], ["Stasis Jade", 1], ["Steely Jade", 1], ["Swift Blade Jade", 1], ["Swift Descent Jade", 1], ["Transmutation Zone Chip", 1], ["Twin Tao Fruit", 1], ["Warehouse Zone Chip", 1]],
+    "filler": [["Jin x50", 63], ["(Recyclable) Standard Component", 29], ["Jin x320", 25], ["(Recyclable) Basic Component", 14]],
+    "filler_total": 195
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "id": "liesofp",
+  "name": "Lies of P",
+  "name_ar": "لايز أوف بي",
+  "game": "Lies Of P",
+  "steam_appid": 1627720,
+  "verified": false,
+  "notes_ar": "LiesOfAP (Xtruh): UE4SS ومود داخل اللعبة، فيه شات Archipelago تكتب فيه الاتصال. لسا تحت التطوير (Unstable في قائمة Archipelago). نسخة ستيم بس، والمود والـ apworld مثبّتين على 0.1.7.",
+  "sources": [
+    "https://github.com/Xtruh/LiesOfAP"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "Xtruh/LiesOfAP",
+      "tag": "0.1.7",
+      "asset": "liesofp.apworld",
+      "to": "{custom_worlds}",
+      "label": "Lies of P apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "Xtruh/LiesOfAP",
+      "tag": "0.1.7",
+      "asset": "SteamVersion.zip",
+      "extract": true,
+      "strip_top_folder": true,
+      "to": "{game_dir}",
+      "check": "{game_dir}/LiesofP/Binaries/Win64/ue4ss/Mods/LiesOfAP/dlls/main.dll",
+      "label": "مود LiesOfAP (UE4SS)"
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 1627720
+    },
+    {
+      "type": "manual",
+      "id": "connect_liesofp",
+      "every_time": true,
+      "text_ar": "ابدأ حفظة جديدة، وداخل اللعبة اضغط Enter (أو /) واكتب: /connect {address} \"{slot}\" {password}  تطلع لك رسالة إنك متصل."
+    }
+  ],
+  "options": [
+    {
+      "key": "goal",
+      "label_ar": "متى تخلص",
+      "help_ar": "مين لازم تذبح عشان تفوز. نهايات Arlecchino تبي إضافة Overture.",
+      "default": "king_of_puppets",
+      "choices": [
+        {
+          "value": "king_of_puppets",
+          "label_ar": "Romeo, King of Puppets (أقصر)"
+        },
+        {
+          "value": "simon_manus",
+          "label_ar": "Simon Manus (النهاية العادية)"
+        },
+        {
+          "value": "arlecchino_short",
+          "label_ar": "Arlecchino وأول 5 فصول (Overture)",
+          "sets": {
+            "dlc": "enable"
+          }
+        },
+        {
+          "value": "arlecchino",
+          "label_ar": "Arlecchino واللعبة كاملة (Overture)",
+          "sets": {
+            "dlc": "enable"
+          }
+        },
+        {
+          "value": "simon_manus_and_arlecchino",
+          "label_ar": "Simon Manus و Arlecchino (Overture)",
+          "sets": {
+            "dlc": "enable"
+          }
+        }
+      ]
+    },
+    {
+      "key": "dlc",
+      "label_ar": "عندي إضافة Overture",
+      "help_ar": "شغّله بس لو عندك الإضافة.",
+      "default": "disable",
+      "choices": [
+        {
+          "value": "disable",
+          "label_ar": "لا"
+        },
+        {
+          "value": "enable",
+          "label_ar": "إيه"
+        }
+      ]
+    },
+    {
+      "key": "combat_logic",
+      "label_ar": "قوتك قبل المناطق الصعبة",
+      "help_ar": "كم يتأكد إن عندك تقوية كافية قبل ما يرسلك لمناطق صعبة.",
+      "default": "normal",
+      "choices": [
+        {
+          "value": "off",
+          "label_ar": "ما يهتم"
+        },
+        {
+          "value": "easy",
+          "label_ar": "خفيف"
+        },
+        {
+          "value": "normal",
+          "label_ar": "عادي"
+        },
+        {
+          "value": "hard",
+          "label_ar": "صارم"
+        }
+      ]
+    },
+    {
+      "key": "chapter6_access",
+      "label_ar": "متى ينفتح الفصل 6",
+      "help_ar": "",
+      "default": "early",
+      "choices": [
+        {
+          "value": "early",
+          "label_ar": "بدري"
+        },
+        {
+          "value": "early_porgan",
+          "label_ar": "بدري بعد الـ P-Organ"
+        },
+        {
+          "value": "vanilla",
+          "label_ar": "زي اللعبة"
+        }
+      ],
+      "advanced": true
+    },
+    {
+      "key": "ring_link",
+      "label_ar": "Ring Link (الإرغو مشترك)",
+      "help_ar": "اللي تكسبه أو تخسره من إرغو يوصل للي مشغّلينه.",
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label_ar": "لا"
+        },
+        {
+          "value": "on",
+          "label_ar": "إيه"
+        },
+        {
+          "value": "hard",
+          "label_ar": "إيه، والخسارة أقوى"
+        }
+      ],
+      "advanced": true
+    },
+    {
+      "key": "shop_weapons",
+      "label_ar": "أسلحة المحلات في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "boss_weapons",
+      "label_ar": "أسلحة الزعماء في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "additional_quartz",
+      "label_ar": "Quartz زيادة",
+      "help_ar": "قطع زيادة لترقية الـ P-Organ.",
+      "default": 0,
+      "min": 0,
+      "max": 35,
+      "advanced": true
+    }
+  ],
+  "death_link_key": "death_link",
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يحط المود (UE4SS) في مجلد اللعبة.",
+    "اضغط ▶ العب، وابدأ حفظة جديدة.",
+    "داخل اللعبة اضغط Enter واكتب /connect والعنوان واسمك (مكتوبة لك تحت).",
+    "/deathlink يشغّل ويطفي Death Link من داخل اللعبة لو احتجت."
+  ],
+  "checks_ar": "الأغراض في الخريطة، ودروب الزعماء، والمفاتيح والقطع. ينرسل لحاله أول ما تلقطه، ويطلع في شات المود.",
+  "avoid_ar": [
+    "نسخة ستيم بس (نسخة Xbox لها ملف ثاني).",
+    "لا تلعب بحفظتك العادية: ابدأ حفظة جديدة لكل روم.",
+    "المود لسا تحت التطوير، توقّع مشاكل صغيرة."
+  ],
+  "checks_count_ar": "العدد بالضبط يعتمد على خياراتك، ويطلع لكل لاعب في صفحة الروم بعد التوليد.",
+  "length": "long",
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "dl_fit": 1,
+  "dl_fit_ar": "سولزلايك: الموت كثير، Death Link بدون موتات مجانية قاسي.",
+  "tips_ar": [
+    "تبي ترجع للعب العادي؟ في LiesofP/Binaries/Win64/ue4ss/Mods/mods.txt خل LiesOfAP : 0."
+  ],
+  "pool": {
+    "locations": 355,
+    "progression": [["Hidden Moonstone", 22], ["Quartz", 11], ["Crescent Moonstone", 10], ["Dark Moon Moonstone Of The Covenant", 5], ["Trinity Key", 3], ["Azure Dragon Crescent Glaive", 1], ["Broken Hero's Ergo", 1], ["Burnt-White King's Ergo", 1], ["Cable Railway Key", 1], ["Crafted Cryptic Vessel", 1], ["Fallen One's Ergo", 1], ["Flame Grindstone", 1], ["Grinder Modification Tool", 1], ["Incredible Venigni Collection", 1], ["Jeweled Cryptic Vessel", 1], ["King's Flame Ergo", 1], ["Krat Central Station Main Entrance Key", 1], ["Krat City Hall Courtyard Key", 1], ["Krat City Hall Key", 1], ["Krat Supply Box", 1], ["Nameless Puppet's Ergo", 1], ["Old Cryptic Vessel", 1], ["Parade Leader's Ergo", 1], ["Puppet-Devouring Green Hunter's Ergo", 1], ["Reborn Champion's Ergo", 1], ["Robbers' Shack Key", 1], ["Rosa Isabelle Street Entrance Key", 1], ["Sad Zealot's Ergo", 1], ["Slum Shack Key", 1], ["Twisted Angel's Ergo", 1]],
+    "useful": [["Legion Caliber", 5], ["Advance Crank", 2], ["Legion Plug", 2], ["Motivity Crank", 2], ["Technique Crank", 2], ["Acidic Crystal Spear", 1], ["Acidic Great Curved Sword", 1], ["Arch Break Cartridge", 1], ["Arch Disruption Cartridge", 1], ["Arch Extra Heavyweight Frame", 1], ["Arch Fiber-Reinforced Liner", 1], ["Arch Heavyweight Frame", 1], ["Arch Multi-Layer Liner", 1], ["Arch Shock Cartridge", 1], ["Arch Spaced Armor Liner", 1], ["Assassin's Amulet", 1], ["Balance Crank", 1], ["Belford Break Cartridge", 1], ["Belford Disruption Cartridge", 1], ["Belford Fiber-Reinforced Liner", 1], ["Belford Multi-Layer Liner", 1], ["Belford Shock Cartridge", 1], ["Belford Spaced Armor Liner", 1], ["Belford Superior Corrosion Resistance Converter", 1], ["Belford Superior Insulation Converter", 1], ["Belford Superior Radiation Converter", 1], ["Big Pipe Wrench", 1], ["Black Cat's Amulet", 1], ["Black Steel Cutter", 1], ["Blind Man's Double-Sided Spear", 1], ["Blue Guardianship Amulet", 1], ["Bone-Cutting Saw", 1], ["Booster Glaive", 1], ["Carcass Butcher's Amulet", 1], ["Carrier's Amulet", 1], ["Carrier's Amulet +1", 1], ["City Longspear", 1], ["Clock Sword", 1], ["Coil Mjolnir", 1], ["Cube", 1], ["Cursed Knight's Halberd", 1], ["Dancer's Curved Sword", 1], ["Enigma Assembly Tool", 1], ["Exploding Pickaxe", 1], ["Fire Axe", 1], ["High-Powered Flame Amplifier", 1], ["Hunter's Amulet", 1], ["Indomitable Amulet", 1], ["Iron Wall Amulet", 1], ["Krat Police Baton", 1], ["LADA Break Cartridge", 1], ["LADA Disruption Cartridge", 1], ["LADA F150 Frame", 1], ["LADA F250 Frame", 1], ["LADA F350 Frame", 1], ["LADA Fiber-Reinforced Liner", 1], ["LADA Large Capacity Corrosion Resistance Converter", 1], ["LADA Large Capacity Insulation Converter", 1], ["LADA Large Capacity Radiation Converter", 1], ["LADA Multi-Layer Liner", 1], ["LADA Shock Cartridge", 1], ["LADA Spaced Armor Liner", 1], ["Leaping Amulet", 1], ["Leaping Amulet +1", 1], ["Life Amulet", 1], ["Life Amulet +1", 1], ["Live Puppet's Axe", 1], ["Master Chef's Knife", 1], ["Murderer Puppet's Amulet", 1], ["Overcharged Storage Battery", 1], ["Patience Amulet", 1], ["Puppet Destroyer's Amulet", 1], ["Recharged Amulet", 1], ["Red Fox's Amulet", 1], ["Salamander Dagger", 1], ["Spear of Honor", 1], ["Strength Amulet", 1], ["Swordsmanship Master's Amulet", 1], ["Technique Amulet", 1], ["Transformation Amulet", 1], ["Veteran's Amulet", 1], ["Workshop Union Fiber-Reinforced Liner", 1], ["Workshop Union Lightweight Frame", 1], ["Workshop Union Multi-Layer Liner", 1], ["Workshop Union Spaced Armor Liner", 1], ["Workshop Union Standard Corrosion Resistance Converter", 1], ["Workshop Union Standard Insulation Converter", 1], ["Workshop Union Standard Radiation Converter", 1], ["Workshop Union Strengthening Frame", 1]],
+    "filler": [["Cat Dust", 7], ["Fire Canister", 7], ["Radiant Ergo Crystal", 7], ["Acid Canister", 6]],
+    "filler_total": 182
+  }
+}

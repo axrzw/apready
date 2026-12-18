@@ -1,0 +1,306 @@
+{
+  "id": "drg",
+  "name": "Deep Rock Galactic",
+  "name_ar": "ديب روك قالاكتك",
+  "game": "Deep Rock Galactic",
+  "steam_appid": 548430,
+  "verified": false,
+  "notes_ar": "Cousinit117: المود على mod.io (تشترك فيه من داخل اللعبة) وكلاينت «DRG Client» من الـ apworld يكلّمه عبر ملفات في FSD/Mods. البرنامج يكتب مكان المجلد للكلاينت ويفتحه متصل. نسخة 1.7.0 (pre-release، أحدث شي).",
+  "sources": [
+    "https://github.com/Cousinit117/Deep-Rock-Galactic-AP",
+    "https://mod.io/g/drg/m/test-archipelago-integration"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "Cousinit117/Deep-Rock-Galactic-AP",
+      "tag": "1.7.0",
+      "prerelease": true,
+      "asset": "deep_rock_galactic.apworld",
+      "to": "{custom_worlds}",
+      "label": "Deep Rock Galactic apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "manual",
+      "id": "drg_modio",
+      "url": "https://mod.io/g/drg/m/test-archipelago-integration",
+      "text_ar": "مرة وحدة: اشترك في مود Archipelago على mod.io (الرابط ينفتح لك)، أو من داخل اللعبة: Modding > دوّر Archipelago > Subscribe."
+    }
+  ],
+  "connect": [
+    {
+      "type": "host_yaml",
+      "path": "{ap_dir}/host.yaml",
+      "section": "deep_rock_galactic_options",
+      "values": {
+        "root_directory": "{game_dir}/FSD/Mods"
+      },
+      "label": "مكان FSD/Mods عند DRG Client"
+    }
+  ],
+  "launch": [
+    {
+      "type": "run",
+      "exe": "{ap_dir}/ArchipelagoLauncher.exe",
+      "label": "DRG Client",
+      "args": [
+        "DRG Client",
+        "--",
+        "--connect",
+        "{address}"
+      ],
+      "optional_args": {
+        "--password": "{password}"
+      }
+    },
+    {
+      "type": "manual",
+      "id": "connect_drg_client",
+      "every_time": true,
+      "text_ar": "انفتح DRG Client: لو سألك عن اسمك اكتب {slot}. استنى لين يتصل، وبعدها شغّل اللعبة."
+    },
+    {
+      "type": "steam_launch",
+      "appid": 548430
+    },
+    {
+      "type": "manual",
+      "id": "drg_save",
+      "every_time": true,
+      "text_ar": "أول مرة في الروم: من القائمة > Save Options سوّ حفظة جديدة باسمك {slot} وادخلها. المرات الجاية ادخل نفس الحفظة."
+    }
+  ],
+  "options": [
+    {
+      "key": "goal_mode",
+      "label_ar": "الهدف",
+      "help_ar": "وش لازم تسوي عشان تخلص.",
+      "default": "kill_caretaker",
+      "choices": [
+        {
+          "value": "kill_caretaker",
+          "label_ar": "تذبح الـ Caretaker (طويلة)"
+        },
+        {
+          "value": "goldrush",
+          "label_ar": "تجمع ذهب (متوسطة)"
+        },
+        {
+          "value": "hunter",
+          "label_ar": "صيد وحوش (تجريبي)"
+        },
+        {
+          "value": "gauntlet",
+          "label_ar": "سلسلة مهمات (قصيرة، تجريبي)"
+        }
+      ]
+    },
+    {
+      "key": "progression_diff",
+      "label_ar": "قوة الأقفال",
+      "help_ar": "كم من التشيكات لازم تخلص قبل ما ينفتح اللي بعده.",
+      "default": "normal",
+      "choices": [
+        {
+          "value": "easy",
+          "label_ar": "سهل"
+        },
+        {
+          "value": "normal",
+          "label_ar": "عادي"
+        },
+        {
+          "value": "hard",
+          "label_ar": "صعب"
+        },
+        {
+          "value": "lethal",
+          "label_ar": "Lethal"
+        },
+        {
+          "value": "karl",
+          "label_ar": "Karl"
+        }
+      ]
+    },
+    {
+      "key": "avail_classes",
+      "label_ar": "الكلاس اللي تبدأ فيه",
+      "help_ar": "",
+      "default": "random_class",
+      "choices": [
+        {
+          "value": "random_class",
+          "label_ar": "عشوائي"
+        },
+        {
+          "value": "all",
+          "label_ar": "كلهم مفتوحين"
+        },
+        {
+          "value": "gunner",
+          "label_ar": "Gunner"
+        },
+        {
+          "value": "driller",
+          "label_ar": "Driller"
+        },
+        {
+          "value": "scout",
+          "label_ar": "Scout"
+        },
+        {
+          "value": "engineer",
+          "label_ar": "Engineer"
+        }
+      ]
+    },
+    {
+      "key": "death_link_all",
+      "label_ar": "الموت يذبح كل الفريق",
+      "help_ar": "مطفي = يموت قزم واحد عشوائي بس (لما تلعبون مع بعض).",
+      "default": true,
+      "deathlink": true
+    },
+    {
+      "key": "death_link_failure",
+      "label_ar": "يرسل موت بس لما تفشل المهمة",
+      "help_ar": "بدل كل مرة يطيح فيها قزم.",
+      "default": false,
+      "deathlink": true
+    },
+    {
+      "key": "max_hazard",
+      "label_ar": "أعلى Hazard",
+      "help_ar": "أصعب مستوى تحتاجه المهمات.",
+      "default": "haz5",
+      "choices": [
+        {
+          "value": "haz2",
+          "label_ar": "2"
+        },
+        {
+          "value": "haz3",
+          "label_ar": "3"
+        },
+        {
+          "value": "haz4",
+          "label_ar": "4"
+        },
+        {
+          "value": "haz5",
+          "label_ar": "5"
+        }
+      ],
+      "advanced": true
+    },
+    {
+      "key": "starting_stats",
+      "label_ar": "قوتك بالبداية",
+      "help_ar": "",
+      "default": "normal",
+      "choices": [
+        {
+          "value": "easier_x2",
+          "label_ar": "أسهل (ضعف)"
+        },
+        {
+          "value": "normal",
+          "label_ar": "عادي"
+        },
+        {
+          "value": "harder_half",
+          "label_ar": "أصعب (نص)"
+        }
+      ],
+      "advanced": true
+    },
+    {
+      "key": "wep_rando",
+      "label_ar": "خلط الأسلحة",
+      "help_ar": "",
+      "default": "fully_random",
+      "choices": [
+        {
+          "value": "fully_random",
+          "label_ar": "كامل"
+        },
+        {
+          "value": "choose_starters",
+          "label_ar": "تختار سلاح البداية"
+        },
+        {
+          "value": "off",
+          "label_ar": "لا"
+        }
+      ],
+      "advanced": true
+    },
+    {
+      "key": "traps_on",
+      "label_ar": "أفخاخ",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "minigames_on",
+      "label_ar": "تشيكات الألعاب الصغيرة",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "events_on",
+      "label_ar": "تشيكات الأحداث",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "gold_rush_val",
+      "label_ar": "كم ذهب (هدف الذهب)",
+      "help_ar": "",
+      "default": 15000,
+      "min": 5000,
+      "max": 30000,
+      "advanced": true
+    }
+  ],
+  "death_link_key": "death_link",
+  "guide_ar": [
+    "مرة وحدة: اشترك في مود Archipelago على mod.io.",
+    "اضغط ▶ العب: ينفتح DRG Client متصل بالروم، وبعدها اللعبة.",
+    "أول مرة في الروم سوّ حفظة جديدة باسمك وادخلها.",
+    "تقدرون تلعبون مع بعض في نفس اللوبي، كل واحد بحفظته وكلاينته."
+  ],
+  "checks_ar": "المهمات، والمهام الجانبية، والـ Error Cubes، والألعاب الصغيرة، والمحل. الكلاينت يرسلها لحاله.",
+  "avoid_ar": [
+    "خل DRG Client مفتوح طول ما انت تلعب.",
+    "شغّل الكلاينت ووصّله قبل اللعبة أول مرة.",
+    "لكل روم حفظة باسمك. لا تلعب بحفظتك العادية."
+  ],
+  "checks_count_ar": "العدد بالضبط يعتمد على خياراتك، ويطلع لكل لاعب في صفحة الروم بعد التوليد.",
+  "length": "medium",
+  "genres": [
+    "action",
+    "coop"
+  ],
+  "beginner": true,
+  "dl_fit": 3,
+  "dl_fit_ar": "الموت قليل لو تلعبون مع بعض وتقومون بعض: Death Link ممتع.",
+  "tips_ar": [
+    "لو المهمات صعبة عليكم، نزّل «أعلى Hazard» من الخيارات المتقدمة."
+  ],
+  "pool": {
+    "locations": 682,
+    "start": [["Biome-Azure-Weald", 1], ["Class-Driller", 1], ["Driller-Pistol", 1], ["Driller-SludgePump", 1]],
+    "progression": [["Progressive-Carriable-Throwing", 5], ["Progressive-Carrying-Speed", 5], ["Progressive-Gear-Upgrades", 5], ["Progressive-Gun-Ammo", 5], ["Progressive-Max-Health", 5], ["Progressive-Bosco-Gun", 4], ["Progressive-Bosco-Revive", 4], ["Progressive-Resupply-Start-Cost", 4], ["Progressive-Driller-Drills", 3], ["Progressive-Engineer-Platforms", 3], ["Progressive-Max-Shield", 3], ["Progressive-Morkite-Mining", 3], ["Progressive-Movement-Speed", 3], ["Progressive-Resupply-Incremental-Cost", 3], ["Progressive-Traversal-Tool", 3], ["Progressive-Utility", 3], ["Progressive-Carrying-Capacity", 2], ["Progressive-Driller-C4", 2], ["Progressive-Grenades", 2], ["Progressive-Gunner-Shield", 2], ["Progressive-Melee-Damage", 2], ["Progressive-Melee-Range", 2], ["Progressive-Scout-FlareGun", 2], ["Progressive-Scout-Grapple", 2], ["Progressive-Shield-Regen-Delay", 2], ["Biome-Crystalline-Caverns", 1], ["Biome-Dense-Biozone", 1], ["Biome-Fungus-Bogs", 1], ["Biome-Glacial-Strata", 1], ["Biome-Hollow-Bough", 1], ["Biome-Magma-Core", 1], ["Biome-Ossuary-Depths", 1], ["Biome-Radioactive-Exclusion-Zone", 1], ["Biome-Salt-Pits", 1], ["Biome-Sandblasted-Corridors", 1], ["Class-Engineer", 1], ["Class-Gunner", 1], ["Class-Scout", 1], ["Driller-Cryo", 1], ["Driller-Flamethrower", 1], ["Driller-Plasma-Charger", 1], ["Driller-Wave-Cooker", 1], ["Engineer-Breach-Cutter", 1], ["Engineer-Deepcore-PGL", 1], ["Engineer-LOK1-Rifle", 1], ["Engineer-Shard-Diffractor", 1], ["Engineer-Stubby-SMG", 1], ["Engineer-Warthog-Shotgun", 1], ["Gunner-Autocanon", 1], ["Gunner-Burstfire-Pistol", 1], ["Gunner-Coil-Gun", 1], ["Gunner-Guided-Rocket", 1], ["Gunner-Minigun", 1], ["Gunner-Revolver", 1], ["Open-Bar", 1], ["Overclocks-Unlocked", 1], ["Perk-Field-Medic", 1], ["Perk-Iron-Will", 1], ["Perk-Managements-Favorite", 1], ["Progressive-Engineer-Turrets", 1], ["Progressive-Flare-Count", 1], ["Progressive-Jet-Boots", 1], ["Progressive-Melee-Cooldown", 1], ["Progressive-Melee-Special-Damage", 1], ["Progressive-RedSugar-Healing", 1], ["Progressive-Resupply-Speed", 1], ["Scout-Assault-Rifle", 1], ["Scout-Boomstick-Shotgun", 1], ["Scout-Crossbow", 1], ["Scout-Dual-Pistols", 1], ["Scout-M1000-Sniper", 1], ["Scout-Plasma-Carbine", 1], ["Victory", 1]],
+    "useful": [["Progressive-Max-Health", 20], ["Progressive-Max-Shield-Regen", 18], ["Progressive-Melee-Range", 13], ["Supply-Sentries", 10], ["Perk-Field-Medic", 9], ["Perk-Iron-Will", 9], ["Progressive-Melee-Special-Damage", 9], ["Progressive-Movement-Speed", 9], ["Progressive-Grenades", 8], ["Progressive-Melee-Damage", 8], ["Progressive-Carrying-Speed", 7], ["Progressive-Max-Shield", 7], ["Progressive-Morkite-Mining", 7], ["Progressive-Traversal-Tool", 7], ["Progressive-Utility", 7], ["Perk-Berzerker", 6], ["Perk-Dash", 6], ["Perk-Heightened-Senses", 6], ["Progressive-Carrying-Capacity", 6], ["Progressive-Fall-Resistance", 6], ["Progressive-Flare-Throwing", 6], ["Progressive-Resupply-Speed", 6], ["Progressive-Carriable-Throwing", 5], ["Progressive-Gun-Ammo", 5], ["Progressive-Shield-Regen-Delay", 5], ["Progressive-Sprint-Speed", 5], ["Perk-Hover-Boots", 4], ["Perk-Pet-Steve", 4], ["Perk-See-You-In-Hell", 4], ["Progressive-Bosco-Gun", 4], ["Progressive-Bosco-Revive", 4], ["Progressive-Driller-C4", 4], ["Progressive-Driller-Drills", 4], ["Progressive-Melee-Cooldown", 4], ["Progressive-RedSugar-Healing", 4], ["Progressive-Scout-FlareGun", 4], ["Progressive-Scout-Grapple", 4], ["Progressive-Engineer-Platforms", 3], ["Progressive-Engineer-Turrets", 3], ["Progressive-Gear-Upgrades", 3], ["Progressive-Gunner-Shield", 3], ["Mutator-Critical-Weakness", 2], ["Progressive-Deposit-Speed", 2], ["Progressive-Flare-Recharge", 2], ["Progressive-Rock-Mining", 2], ["Dirt-Mining-Speed", 1], ["Mutator-Low-Gravity", 1], ["Mutator-Rich-Atmosphere", 1], ["Perk-Born-Ready", 1], ["Perk-Clock-Out-Fervor", 1], ["Perk-Fear-The-Beard", 1], ["Perk-Hold-The-Line", 1], ["Perk-Liquid-Courage", 1], ["Perk-Managements-Favorite", 1], ["Perk-Momentum-Strike", 1], ["Perk-Precision-Streak", 1], ["Perk-Pressure-Performer", 1], ["Perk-Second-Chance", 1], ["Perk-Splatter-Shield", 1], ["Perk-Taunt", 1], ["Perk-Thorns", 1], ["Perk-Vampirism", 1], ["Progressive-Flare-Count", 1], ["Progressive-Jet-Boots", 1], ["Progressive-Resupply-Start-Cost", 1]],
+    "trap": [["Trap-Not-The-Bees", 10], ["Trap-Phase-Bomb", 10], ["Trap-Bedrock-Encasing", 5], ["Trap-Cave-Haunting", 5], ["Trap-Extraction-Bulk", 5], ["Trap-Intoxication", 5], ["Trap-Jumpscare-Bulk", 5], ["Trap-MULE-Coolant-Leak", 3]],
+    "filler": [["Progressive-Carriable-Throwing", 20], ["APCoin-1", 17], ["APCoin-5", 12], ["Progressive-Carrying-Capacity", 10]],
+    "filler_total": 213
+  }
+}
