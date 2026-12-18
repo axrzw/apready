@@ -1,2 +1,4 @@
-cjmang/StS-AP-World
-dlueben1/Slay-the-Spire-2-Archipelago
+BepInEx/BepInEx
+spelunky-fyi/Playlunky
+spelunky-fyi/modlunky2
+GreenPower713/KTaNE-Archipelago-Expert-Manuals

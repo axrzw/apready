@@ -1,0 +1,289 @@
+{
+  "id": "oribf",
+  "name": "Ori and the Blind Forest",
+  "name_ar": "أوري والغابة العمياء",
+  "game": "Ori and the Blind Forest",
+  "steam_appid": 387290,
+  "verified": false,
+  "notes_ar": "c-ostic: مود BepInEx (x86 5.4.23.2) للـ Definitive Edition + apworld 0.4.2. البرنامج يركّب BepInEx ويضبط إعداده (Camera) والمود. الاتصال تكتبه في مربعات فوق يسار شاشة اختيار الحفظة.",
+  "sources": [
+    "https://github.com/c-ostic/OriBFArchipelago",
+    "https://github.com/c-ostic/Archipelago",
+    "https://github.com/BepInEx/BepInEx"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "c-ostic/Archipelago",
+      "tag": "v0.4.2",
+      "asset": "oribf.apworld",
+      "to": "{custom_worlds}",
+      "label": "Ori apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "BepInEx/BepInEx",
+      "tag": "v5.4.23.2",
+      "asset": "BepInEx_win_x86_5.4.23.2.zip",
+      "extract": true,
+      "to": "{game_dir}",
+      "check": "{game_dir}/winhttp.dll",
+      "label": "BepInEx (x86)"
+    },
+    {
+      "type": "ini_set",
+      "path": "{game_dir}/BepInEx/config/BepInEx.cfg",
+      "section": "Preloader.Entrypoint",
+      "values": {
+        "Type": "Camera"
+      },
+      "label": "إعداد BepInEx للعبة"
+    },
+    {
+      "type": "github_release",
+      "repo": "c-ostic/OriBFArchipelago",
+      "tag": "v0.4.1",
+      "asset": "OriBFArchipelago.zip",
+      "extract": true,
+      "to": "{game_dir}/BepInEx/plugins",
+      "check": "{game_dir}/BepInEx/plugins/OriBFArchipelago/OriBFArchipelago.dll",
+      "label": "مود Archipelago"
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 387290
+    },
+    {
+      "type": "manual",
+      "id": "connect_oribf",
+      "every_time": true,
+      "text_ar": "في شاشة اختيار الحفظة: حدّد حفظة فاضية، وفوق يسار اكتب السيرفر {host} والبورت {port} والاسم {slot} والباسورد لو فيه، وابدأ."
+    }
+  ],
+  "options": [
+    {
+      "key": "goal",
+      "label_ar": "الهدف",
+      "help_ar": "تقدر تختار أكثر من واحد (لازم كلهم).",
+      "default": [
+        "AllSkillTrees"
+      ],
+      "multi": true,
+      "choices": [
+        {
+          "value": "AllSkillTrees",
+          "label_ar": "كل أشجار المهارات"
+        },
+        {
+          "value": "AllMaps",
+          "label_ar": "كل الـ Mapstones"
+        },
+        {
+          "value": "WarmthFragments",
+          "label_ar": "قطع الدفا"
+        },
+        {
+          "value": "WorldTour",
+          "label_ar": "الآثار (World Tour)"
+        }
+      ]
+    },
+    {
+      "key": "logic_difficulty",
+      "label_ar": "صعوبة الطرق",
+      "help_ar": "",
+      "default": "casual",
+      "choices": [
+        {
+          "value": "casual",
+          "label_ar": "سهلة"
+        },
+        {
+          "value": "standard",
+          "label_ar": "عادية"
+        },
+        {
+          "value": "expert",
+          "label_ar": "صعبة"
+        },
+        {
+          "value": "master",
+          "label_ar": "محترفين"
+        }
+      ]
+    },
+    {
+      "key": "mrap_dl_mode",
+      "app_only": true,
+      "deathlink": true,
+      "label_ar": "أي موت ينرسل",
+      "help_ar": "«بدون القتل الفوري» ما يرسل موت الشوك والسقوط.",
+      "default": "partial",
+      "choices": [
+        {
+          "value": "partial",
+          "label_ar": "بدون القتل الفوري"
+        },
+        {
+          "value": "full",
+          "label_ar": "كل موتة"
+        }
+      ]
+    },
+    {
+      "key": "deathlink_count",
+      "deathlink": true,
+      "label_ar": "كل كم موتة ترسل",
+      "help_ar": "",
+      "default": 1,
+      "min": 1,
+      "max": 30
+    },
+    {
+      "key": "require_final_escape",
+      "label_ar": "لازم الهروب الأخير",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "warmth_fragments_available",
+      "label_ar": "قطع الدفا الموجودة",
+      "help_ar": "",
+      "default": 30,
+      "min": 1,
+      "max": 50,
+      "advanced": true
+    },
+    {
+      "key": "warmth_fragments_required",
+      "label_ar": "قطع الدفا المطلوبة",
+      "help_ar": "",
+      "default": 20,
+      "min": 1,
+      "max": 50,
+      "advanced": true
+    },
+    {
+      "key": "relic_count",
+      "label_ar": "كم أثر (World Tour)",
+      "help_ar": "",
+      "default": 8,
+      "min": 1,
+      "max": 11,
+      "advanced": true
+    },
+    {
+      "key": "keystone_logic",
+      "label_ar": "الـ Keystones",
+      "help_ar": "",
+      "default": "anywhere",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "anywhere",
+          "label_ar": "تنفع بأي مكان"
+        },
+        {
+          "value": "area_specific",
+          "label_ar": "كل منطقة لها مفاتيحها"
+        }
+      ]
+    },
+    {
+      "key": "mapstone_logic",
+      "label_ar": "الـ Mapstones",
+      "help_ar": "",
+      "default": "anywhere",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "anywhere",
+          "label_ar": "تنفع بأي مكان"
+        },
+        {
+          "value": "area_specific",
+          "label_ar": "كل منطقة لها"
+        },
+        {
+          "value": "progressive",
+          "label_ar": "بالترتيب"
+        }
+      ]
+    },
+    {
+      "key": "include_teleporters",
+      "label_ar": "الـ Teleporters في الخلط",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "sein_logic",
+      "label_ar": "Sein",
+      "help_ar": "",
+      "default": "vanilla",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "vanilla",
+          "label_ar": "مكانه الأصلي"
+        },
+        {
+          "value": "start",
+          "label_ar": "معك من البداية"
+        }
+      ]
+    },
+    {
+      "key": "extra_skills",
+      "label_ar": "نسخة زيادة من كل قدرة",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    }
+  ],
+  "death_link_key": "deathlink_logic",
+  "death_link_on_from": "mrap_dl_mode",
+  "death_link_off": "disabled",
+  "min_app": "1.3.1",
+  "free_deaths_native": true,
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يركّب BepInEx (نسخة x86) ويضبطه والمود.",
+    "اضغط ▶ العب.",
+    "في شاشة الحفظات حدّد حفظة فاضية واكتب السيرفر والبورت واسمك فوق يسار، وابدأ.",
+    "Alt+T ينقلك لأي Teleporter فتحته."
+  ],
+  "checks_ar": "قطع الصحة والطاقة، ونقاط الخبرة، والـ Keystones والـ Mapstones، وأشجار المهارات، والأماكن المهمة في القصة. ينرسل لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "لازم Definitive Edition.",
+    "لا تستخدم الراندومايزر القديم (standalone) مع هالمود.",
+    "لا تنتقل بـ Alt+T وسط هروب Horu الأخير (يعلّقك)."
+  ],
+  "length": "medium",
+  "genres": [
+    "action",
+    "puzzle"
+  ],
+  "beginner": true,
+  "dl_fit": 2,
+  "dl_fit_ar": "تموت كثير بالشوك: خليها «بدون القتل الفوري» عشان ما تقتل الشباب كل شوي.",
+  "tips_ar": [
+    "Alt+T = Teleport من أي مكان."
+  ],
+  "exe": "oriDE.exe",
+  "pool": {
+    "locations": 255,
+    "start": [["EnergyCell", 1]],
+    "progression": [["KeyStone", 40], ["AbilityCell", 33], ["EnergyCell", 13], ["HealthCell", 12], ["MapStone", 9], ["Bash", 1], ["ChargeFlame", 1], ["ChargeJump", 1], ["CleanWater", 1], ["Climb", 1], ["Dash", 1], ["DoubleJump", 1], ["ForlornKey", 1], ["GinsoKey", 1], ["Glide", 1], ["Grenade", 1], ["HoruKey", 1], ["SpiritFlame", 1], ["Stomp", 1], ["TPBlackroot", 1], ["TPForlorn", 1], ["TPGinso", 1], ["TPGlades", 1], ["TPGrotto", 1], ["TPGrove", 1], ["TPHoru", 1], ["TPSorrow", 1], ["TPSwamp", 1], ["TPValley", 1], ["WallJump", 1], ["Wind", 1]],
+    "useful": [["EnergyRegen", 3], ["HealthRegen", 3]],
+    "filler": [["EX100", 44], ["EX50", 29], ["EX15", 24], ["EX200", 19]],
+    "filler_total": 116
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "id": "plateup",
+  "name": "PlateUp!",
+  "name_ar": "بليت أب",
+  "game": "PlateUp",
+  "steam_appid": 1599600,
+  "verified": false,
+  "notes_ar": "CazIsABoi: مود PlateupAP من الورشة (يطلب KitchenLib و PreferenceSystem وغيرها) + apworld 0.2.7.3. البرنامج يكتب بيانات الروم في ملف المود. تقدرون تطبخون مع بعض: مطبخ واحد = لاعب واحد في الروم.",
+  "sources": [
+    "https://github.com/CazIsABoi/PlateUpAPMod",
+    "https://github.com/CazIsABoi/Archipelago",
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=3484431423"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "CazIsABoi/Archipelago",
+      "tag": "0.2.7.3",
+      "asset": "plateup.apworld",
+      "to": "{custom_worlds}",
+      "label": "PlateUp apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "workshop",
+      "id": "workshop_plateupap",
+      "workshop_id": "3484431423",
+      "label": "PlateupAP",
+      "text_ar": "انفتحت صفحة PlateupAP في الورشة. اضغط Subscribe، ولو سألك ستيم عن المودات المطلوبة اختار Subscribe لها كلها. استنى ينزلها، وبعدها ارجع واضغط سويتها."
+    }
+  ],
+  "connect": [
+    {
+      "type": "write_file",
+      "path": "{locallow}/It's Happening/PlateUp/PlateUpAPConfig/archipelago_config.json",
+      "merge": true,
+      "ints": [
+        "port"
+      ],
+      "content": {
+        "address": "{host}",
+        "port": "{port}",
+        "playername": "{slot}",
+        "password": "{password}"
+      },
+      "label": "بيانات الاتصال"
+    }
+  ],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 1599600
+    },
+    {
+      "type": "manual",
+      "id": "connect_plateup",
+      "every_time": true,
+      "text_ar": "في الـ HQ (اللوبي): Options ثم PreferenceSystem ثم PlateupAP واضغط Connect. البيانات معبّاة ({address} و {slot})."
+    }
+  ],
+  "options": [
+    {
+      "key": "goal",
+      "label_ar": "الهدف",
+      "help_ar": "",
+      "default": "franchise_x_times",
+      "choices": [
+        {
+          "value": "franchise_x_times",
+          "label_ar": "تسوي Franchise"
+        },
+        {
+          "value": "complete_x_days",
+          "label_ar": "تخلص عدد أيام"
+        },
+        {
+          "value": "reach_day_x_with_dishes",
+          "label_ar": "توصل يوم معيّن بعدة أطباق"
+        }
+      ]
+    },
+    {
+      "key": "franchise_count",
+      "label_ar": "كم Franchise",
+      "help_ar": "كل واحد = جولة كاملة لين اليوم 15.",
+      "default": 1,
+      "min": 1,
+      "max": 50
+    },
+    {
+      "key": "day_count",
+      "label_ar": "كم يوم (لهدف الأيام)",
+      "help_ar": "",
+      "default": 10,
+      "min": 10,
+      "max": 1000
+    },
+    {
+      "key": "dish",
+      "label_ar": "كم طبق في الخلط",
+      "help_ar": "الأطباق تنفتح بالأغراض.",
+      "default": 1,
+      "min": 0,
+      "max": 18
+    },
+    {
+      "key": "death_link_behavior",
+      "deathlink": true,
+      "label_ar": "لما يموت أحد",
+      "help_ar": "",
+      "default": "reset_to_last_star",
+      "choices": [
+        {
+          "value": "reset_to_last_star",
+          "label_ar": "ترجع لآخر نجمة"
+        },
+        {
+          "value": "reset_run",
+          "label_ar": "تخسر الجولة كلها"
+        }
+      ]
+    },
+    {
+      "key": "day_target",
+      "label_ar": "اليوم المطلوب (لهدف الأطباق)",
+      "help_ar": "",
+      "default": 15,
+      "min": 15,
+      "max": 100,
+      "advanced": true
+    },
+    {
+      "key": "dish_goal_count",
+      "label_ar": "كم طبق يوصل (لهدف الأطباق)",
+      "help_ar": "لا يزيد عن عدد الأطباق في الخلط.",
+      "default": 1,
+      "min": 1,
+      "max": 18,
+      "advanced": true
+    },
+    {
+      "key": "free_starter_dishes",
+      "label_ar": "أطباق مفتوحة من البداية",
+      "help_ar": "",
+      "default": 1,
+      "min": 0,
+      "max": 18,
+      "advanced": true
+    },
+    {
+      "key": "appliances_kept",
+      "label_ar": "كم جهاز تحتفظ فيه بعد الـ Franchise",
+      "help_ar": "",
+      "default": 1,
+      "min": 1,
+      "max": 5,
+      "advanced": true
+    },
+    {
+      "key": "day_leases_enabled",
+      "label_ar": "الأيام تنفتح بأغراض (Day Lease)",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "money_cap_enabled",
+      "label_ar": "حد للفلوس يزيد بالأغراض",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "appliance_unlocks",
+      "label_ar": "الأجهزة تنفتح بالأغراض",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "starting_cards",
+      "label_ar": "كروت البداية",
+      "help_ar": "",
+      "default": "easy",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "none",
+          "label_ar": "بدون"
+        },
+        {
+          "value": "easy",
+          "label_ar": "سهلة"
+        },
+        {
+          "value": "hard",
+          "label_ar": "صعبة"
+        },
+        {
+          "value": "both",
+          "label_ar": "الاثنين"
+        }
+      ]
+    }
+  ],
+  "fixed_options": {
+    "allow_save_file_editing": false
+  },
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_chance": 0
+      },
+      "some": {
+        "trap_chance": 10
+      },
+      "lots": {
+        "trap_chance": 30
+      }
+    }
+  },
+  "death_link_key": "death_link",
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: تنفتح صفحة المود في الورشة، اشترك فيه وفي المودات المطلوبة.",
+    "اضغط ▶ العب: يكتب بيانات الروم في ملف المود ويشغّل اللعبة.",
+    "في الـ HQ: Options ثم PreferenceSystem ثم PlateupAP واضغط Connect.",
+    "اطبخ عادي: الأيام والنجوم والـ Franchise ترسل تشيكات."
+  ],
+  "checks_ar": "تخلص أيام، وتاخذ نجوم، وتسوي Franchise، وكل طبق يوصل أيام معيّنة، والإنجازات. ينرسل لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "نسخة وحدة من المود بس (الورشة، مو يدوي).",
+    "كل روم بمطعم جديد.",
+    "لو تطبخون مع بعض: واحد بس يتصل (صاحب المطعم)."
+  ],
+  "length": "medium",
+  "genres": [
+    "chill",
+    "coop"
+  ],
+  "beginner": true,
+  "dl_fit": 2,
+  "dl_fit_ar": "الموت هنا = المطعم يخسر. خلّها «ترجع لآخر نجمة» عشان ما تخسر كل شي.",
+  "tips_ar": [
+    "تلعبونها مع بعض في مطبخ واحد: يكفي واحد منكم في الروم."
+  ],
+  "pool": {
+    "locations": 60,
+    "progression": [["Money Cap Increase", 5], ["Remove Card", 5], ["Speed Upgrade Appliance", 5], ["Speed Upgrade Player", 5], ["Day Lease", 3]],
+    "useful": [["Random Appliance", 1], ["Unlock Auto Plater", 1], ["Unlock Big Cake Tin", 1], ["Unlock Breadsticks", 1], ["Unlock Brownie Tray", 1], ["Unlock Clipboard Stand", 1], ["Unlock Coffee Machine", 1], ["Unlock Compactor Bin", 1], ["Unlock Conveyor Belt", 1], ["Unlock Counter", 1], ["Unlock Discount Desk", 1], ["Unlock Dish Rack", 1], ["Unlock Fancy Cloth Table", 1], ["Unlock Fire Extinguisher Holder", 1], ["Unlock Food Display", 1], ["Unlock Freezer", 1], ["Unlock Frozen Prep Station", 1], ["Unlock Grabber", 1], ["Unlock Hob", 1], ["Unlock Mixing Bowls", 1], ["Unlock Ordering Terminal", 1], ["Unlock Plate Stack", 1], ["Unlock Portioner", 1], ["Unlock Research Desk", 1], ["Unlock Robot Buffer", 1], ["Unlock Rolling Pin", 1], ["Unlock Sharp Knife", 1], ["Unlock Sink", 1], ["Unlock Soaking Sink", 1], ["Unlock Wellies", 1], ["Unlock Wok Stack", 1]],
+    "trap": [["More Customers", 1], ["Random Customer Card", 1], ["Super Slow", 1]],
+    "filler": [["Random Filler Appliance", 2], ["Random Decoration Unlock", 1]],
+    "filler_total": 3
+  }
+}

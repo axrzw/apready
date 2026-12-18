@@ -844,3 +844,22 @@ def test_min_app(monkeypatch):
     rec.validate(r, "x")
     monkeypatch.setattr(_version, "VERSION", "dev")
     rec.validate(r, "x")
+
+
+def test_death_link_from_a_choice_and_yaml_quoting():
+    # Ori: deathlink_logic is a Choice disabled/partial/full, picked by an app_only choice
+    from app import recipes as rec, host
+    R = rec.load_all()
+    ori = R["oribf"]
+    assert "deathlink_logic: partial" in rec.build_yaml(ori, "A", {}, True)
+    assert "deathlink_logic: full" in rec.build_yaml(ori, "A", {"mrap_dl_mode": "full"}, True)
+    assert "deathlink_logic: disabled" in rec.build_yaml(ori, "A", {"mrap_dl_mode": "full"}, False)
+    # the advanced box can't turn it off behind the toggle's back
+    assert "deathlink_logic: partial" in rec.build_yaml(ori, "A", {}, True, extra_text="deathlink_logic: disabled")
+    y = rec.build_yaml(ori, "A", {}, True)
+    assert host._dl_on(y, "deathlink_logic") and not host._dl_on(rec.build_yaml(ori, "A", {}, False), "deathlink_logic")
+    # YAML 1.1 reads 8_4 as 84 and off as false: such strings are quoted
+    assert rec._yaml_value("8_4") == '"8_4"' and rec._yaml_value("off") == '"off"'
+    assert rec._yaml_value("easy") == "easy" and rec._yaml_value("true") == "true"
+    assert "shortcut_mode: \"off\"" in rec.build_yaml(R["spelunky2"], "A", {"shortcut_mode": "off"}, True)
+    assert "goal_level: 33" in rec.build_yaml(R["ultrakill"], "A", {}, True)
