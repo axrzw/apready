@@ -172,6 +172,7 @@
   },
   "death_link_key": "death_link",
   "length": "long",
+  "hours": [12, 20],
   "genres": [
     "puzzle",
     "chill"

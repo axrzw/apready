@@ -500,7 +500,12 @@ Every option of each recipe generated locally with the real release apworld (Arc
 
 ### App ideas added (Dec 2026)
 - «وش نلعب الليلة؟» (library, above the packs): three chip questions (time / mood / who plays), scores every visible
-  recipe by length, genres, beginner, dl_fit and installed; top 6 open the game page. Answers kept in `mrap.tonight`.
+  recipe by genres, beginner, dl_fit and installed; top 6 open the game page. Answers kept in `mrap.tonight`.
+  Owner (Dec 2026): "too static, and it measures nights as short". Now: recipe `hours` [lo, hi] (one player's whole AP
+  run at default options, an estimate; test: every game has one, consistent with `length`), time question in real hours
+  (2-3 h / long night 6 / till dawn 9 / a few nights / weeks); in one night, the more of it a game fills the better.
+  Variety: a seeded jitter per visit (same mix while the page redraws), «غيّرها» = new seed, last shown games -1.5
+  (`mrap.tonight_seen`), one game per series (FAMILY) and a penalty for six of one genre. Each pick shows its hours.
 - «ملخص الليلة» (room page head, also mentioned in the «إنهاء الجلسة» dialog because ending forgets the log): from the
   watcher's events (items sent between players, important ones, deaths by `who`, hints) + progress, drawn on a canvas:
   copy image (ClipboardItem), save PNG, or copy as text.
@@ -562,7 +567,7 @@ Recipe page fields: `pool` («وش يروح منك» card: what the apworld take
 options; filled from CI `item-pools.yml` artifact (`tools/item_pools.py`, ids input), filler trimmed to 4 names +
 `filler_total`; re-run it when a recipe's apworld or defaults change), `library_hidden` (off the main list, still found by search; owner, Dec 2026: A Short Hike, A Hat in
 Time, Brotato, Bomb Rush Cyberfunk, Heretic, Muck, Noita, Muse Dash, Valheim, TUNIC, Timespinner, The Witness; keep them
-out of PACKS too), `length` short|medium|long, `genres` [action horror puzzle chill coop], `beginner`, `dl_fit` 1-3
+out of PACKS too), `length` short|medium|long, `hours` [lo, hi], `genres` [action horror puzzle chill coop], `beginner`, `dl_fit` 1-3
 + `dl_fit_ar`, `tips_ar`, `art_appid`, `art_tile` / `art_hero` (exact image URLs, tall / wide: newer Steam games keep
 their art under hashed paths, find them with IStoreBrowseService/GetItems include_assets; Minecraft and osu! use their
 official sites; the page only loads hosts in ART_HOSTS), `stores` + `exe`. Copy the closest recipe, fill in the fields, run `pytest`, and test it.

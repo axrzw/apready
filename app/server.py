@@ -73,7 +73,7 @@ def game_list():
             # the page's art (official store images) and library filters
             "steam_appid": r.get("steam_appid"), "art_appid": r.get("art_appid"),
             "art_tile": r.get("art_tile", ""), "art_hero": r.get("art_hero", ""),  # exact image URLs (hashed Steam paths, non-Steam games)
-            "length": r.get("length", ""), "genres": r.get("genres", []), "beginner": bool(r.get("beginner")),
+            "length": r.get("length", ""), "hours": r.get("hours") or [], "genres": r.get("genres", []), "beginner": bool(r.get("beginner")),
             "hidden": bool(r.get("library_hidden")),  # owner: off the main list, still found by search
             "no_room": bool(r.get("no_room")),  # a tool (P3R recorder): Play needs no room link
             "tips_ar": r.get("tips_ar", []), "dl_fit": r.get("dl_fit"), "dl_fit_ar": r.get("dl_fit_ar", ""),

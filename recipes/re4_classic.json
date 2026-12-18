@@ -148,6 +148,7 @@
   ],
   "checks_count_ar": "حوالي 750 تشيك، وحوالي 250 لو طفيت الذخيرة والعلاج.",
   "length": "long",
+  "hours": [15, 20],
   "genres": [
     "horror",
     "action"

@@ -131,6 +131,7 @@
   ],
   "death_link_key": "death_link",
   "length": "long",
+  "hours": [15, 25],
   "genres": [
     "chill",
     "horror"

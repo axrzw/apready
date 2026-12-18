@@ -131,6 +131,7 @@
   ],
   "death_link_key": "death_link",
   "length": "long",
+  "hours": [8, 15],
   "genres": [
     "chill",
     "coop"

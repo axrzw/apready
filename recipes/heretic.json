@@ -158,6 +158,7 @@
   ],
   "death_link_key": "death_link",
   "length": "short",
+  "hours": [5, 8],
   "genres": [
     "action"
   ],

@@ -240,6 +240,7 @@
     "لو طلع Socket Error: invalid http status، سكّر اللعبة وشغّلها ثاني."
   ],
   "length": "medium",
+  "hours": [6, 12],
   "genres": [
     "action"
   ],

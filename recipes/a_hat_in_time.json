@@ -189,6 +189,7 @@
   },
   "death_link_key": "death_link",
   "length": "medium",
+  "hours": [6, 10],
   "genres": [
     "action",
     "chill"

@@ -819,18 +819,46 @@ try { if (localStorage.getItem("mrap.introSeen")) $("intro").classList.add("hidd
 
 // ---------- «وش نلعب الليلة؟»: three quick answers -> the games that fit, the ones on this PC first ----------
 const TONIGHT_Q = [
-  ["time", "كم وقتكم؟", [["short", "سهرة وحدة"], ["medium", "كم سهرة"], ["long", "أسابيع"], ["any", "ما يفرق"]]],
+  ["time", "كم بتجلسون؟", [["h3", "ساعتين ثلاث"], ["h6", "سهرة طويلة"], ["dawn", "لين الفجر"], ["nights", "نكملها كم ليلة"], ["weeks", "على راحتنا أسابيع"], ["any", "ما يفرق"]]],
   ["mood", "وش المزاج؟", [["any", "أي شي"], ["action", "أكشن"], ["horror", "رعب"], ["chill", "رايقة"], ["puzzle", "ألغاز"], ["coop", "مع بعض في نفس العالم"]]],
   ["who", "مين بيلعب؟", [["mixed", "مخلوط"], ["new", "فيه أحد أول مرة"], ["pro", "كلنا متعودين"]]],
 ];
 let TONIGHT = {time: "any", mood: "any", who: "mixed"};
 try { Object.assign(TONIGHT, JSON.parse(localStorage.getItem("mrap.tonight") || "{}")); } catch (e) {}
+if (!TONIGHT_Q[0][2].some(([v]) => v === TONIGHT.time)) TONIGHT.time = "any";  // answers saved by the old questions
+// a new mix on every visit and on «غيّرها»; the same mix while the page redraws (typing in the search box)
+let TONIGHT_SEED = Math.floor(Math.random() * 1e9);
+let TONIGHT_SEEN = [];
+try { TONIGHT_SEEN = JSON.parse(localStorage.getItem("mrap.tonight_seen") || "[]"); } catch (e) {}
+// a game's own estimate (recipe "hours": one player's whole Archipelago run at the default options), else from its length
+function gameHours(g) {
+  if (Array.isArray(g.hours) && g.hours.length === 2) return g.hours;
+  return {short: [2, 4], medium: [6, 12], long: [20, 40]}[g.length] || null;
+}
+function hoursLabel(hr) { return `تقريبا ${hr[0] === hr[1] ? "" : hr[0] + " إلى "}${hr[1]} ${hr[1] <= 10 ? "ساعات" : "ساعة"}`; }
+function jitter(id) {  // 0..1, fixed for one seed
+  let x = TONIGHT_SEED ^ 0x9e3779b9;
+  for (const c of id) x = Math.imul(x ^ c.charCodeAt(0), 2654435761) >>> 0;
+  return (x % 10000) / 10000;
+}
+const FAMILY = {re2: "re", re3: "re", re4_classic: "re", re4r: "re", re7: "re", re8: "re", re9: "re", dsr: "souls", ds2: "souls",
+  dark_souls_3: "souls", doom_1993: "doom", doom_ii: "doom", heretic: "doom", hades: "hades", hades2: "hades", p3r: "persona", p5r: "persona"};
 function tonightScore(g) {
   let s = 0; const why = [];
-  if (TONIGHT.time !== "any" && g.length) {
-    if (g.length === TONIGHT.time) { s += 4; why.push(lenLabel(g.length)); }
-    else if ((TONIGHT.time === "short") !== (g.length === "short") && (TONIGHT.time === "long" || g.length === "long")) s -= 4;  // short vs long: far off
-    else s -= 1;
+  const hr = gameHours(g);
+  if (TONIGHT.time !== "any" && hr) {
+    const [lo, hi] = hr;
+    const night = {h3: 3, h6: 6, dawn: 9}[TONIGHT.time];
+    if (night) {
+      // the more of the night it fills the better: a 3-hour game is not the best answer for a night till dawn
+      if (hi <= night) { s += 1 + 4 * hi / night; why.push(hi * 2 <= night ? "تلحقون ثنتين" : "تخلص الليلة"); }
+      else if (lo <= night) { s += 1 + 2 * (night - lo) / (hi - lo); why.push("يمكن تخلص الليلة"); }
+      else s -= lo > night * 2 ? 6 : 3;
+    } else if (TONIGHT.time === "nights") {
+      if (lo >= 6 && hi <= 30) { s += 4; why.push("كم ليلة"); } else if (hi < 6) s -= 2; else s -= 1;
+    } else {  // weeks
+      if (lo >= 15) { s += 4; why.push("طويلة"); } else if (lo >= 10) s += 1; else s -= 3;
+    }
   }
   if (TONIGHT.mood !== "any") {
     if ((g.genres || []).includes(TONIGHT.mood)) { s += 4; why.push(CATS.find(c => c[0] === TONIGHT.mood)[1]); }
@@ -840,21 +868,46 @@ function tonightScore(g) {
   if (TONIGHT.who === "pro" && !g.beginner) s += 1;
   if (g.death_link && g.dl_fit === 3) { s += 1; why.push("Death Link ممتع"); }
   if (g.installed && (g.steam || g.store)) { s += 2; why.unshift("مثبتة عندك"); }
-  return {g, s, why};
+  if (TONIGHT_SEEN.includes(g.id)) s -= 1.5;  // shown last time: give the others a turn
+  s += jitter(g.id) * 3;  // close scores swap places from one mix to the next
+  return {g, s, why, hr};
+}
+function tonightPicks(n) {
+  const all = S.games.filter(g => !g.hidden && !g.no_room).map(tonightScore);
+  const out = [];
+  while (out.length < n && all.length) {
+    // one game per series, and not six of one genre
+    let best = -1, bestS = -Infinity;
+    all.forEach((x, i) => {
+      const fam = FAMILY[x.g.id];
+      let s = x.s;
+      if (fam && out.some(o => FAMILY[o.g.id] === fam)) s -= 6;
+      const g0 = (x.g.genres || [])[0];
+      if (g0) s -= 1.2 * out.filter(o => (o.g.genres || [])[0] === g0).length;
+      if (s > bestS) { bestS = s; best = i; }
+    });
+    out.push(all.splice(best, 1)[0]);
+  }
+  return out;
 }
 function drawTonight() {
   if (!S) return;
   const rows = TONIGHT_Q.map(([k, label, opts]) => h("div", {class: "tq"}, h("b", {}, label),
     h("div", {class: "chips"}, ...opts.map(([v, l]) => h("button", {class: "chip" + (TONIGHT[k] === v ? " on" : ""), onclick: () => {
       TONIGHT[k] = v; try { localStorage.setItem("mrap.tonight", JSON.stringify(TONIGHT)); } catch (e) {} drawTonight(); }}, l)))));
-  const best = S.games.filter(g => !g.hidden && !g.no_room).map(tonightScore).sort((a, b) => b.s - a.s || a.g.name.localeCompare(b.g.name)).slice(0, 6);
-  const picks = h("div", {class: "picks"}, ...best.map(({g, why}) => {
+  const best = tonightPicks(6);
+  try { localStorage.setItem("mrap.tonight_seen", JSON.stringify(best.map(x => x.g.id))); } catch (e) {}
+  const picks = h("div", {class: "picks"}, ...best.map(({g, why, hr}) => {
     const im = artImg(art(g, "tile"), () => {});
     return h("button", {class: "pickg", onclick: () => pick(g.id)}, im || h("div", {class: "ph"}),
-      h("div", {}, h("b", {}, iso(g.name)), h("small", {}, bidi(why.slice(0, 3).join(" · ") || lenLabel(g.length)))));
+      h("div", {}, h("b", {}, iso(g.name)), h("small", {}, bidi(why.slice(0, 2).join(" · ") || lenLabel(g.length))),
+        hr ? h("small", {class: "faint"}, hoursLabel(hr)) : ""));
   }));
+  const again = h("button", {class: "btn", onclick: () => {
+    TONIGHT_SEEN = best.map(x => x.g.id); TONIGHT_SEED = Math.floor(Math.random() * 1e9); drawTonight(); }}, "غيّرها");
   $("tonight").replaceChildren(...rows, picks,
-    h("p", {class: "faint", style: "margin:10px 0 0"}, "كل واحد يقدر يلعب لعبة غير. خذوا اللي يعجبكم وأرسلوه للمستضيف."));
+    h("div", {class: "row", style: "margin-top:10px;align-items:center;gap:10px"}, again,
+      h("p", {class: "faint", style: "margin:0"}, "الساعات تقريبية: كم يحتاج لاعب واحد يخلص لعبته بالخيارات العادية. كل واحد يقدر يلعب لعبة غير.")));
 }
 
 // ---------- library ----------
