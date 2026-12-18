@@ -1,0 +1,7 @@
+name: Ali
+game: CRUEL
+CRUEL:
+  trap_percentage: 100
+  enabled_traps: [Can Thief]
+  death_link: false
+  death_link_mode: die
