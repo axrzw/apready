@@ -817,3 +817,30 @@ def test_thunderstore_rom_layout_and_pin(tmp_path):
     finally:
         runner.thunderstore_latest = monkey
     assert dict((f, v) for f, v, _ in got) == {m: "0.11.0", "A-B": "9.9.9"} and asked == ["A-B"]
+
+
+def test_death_link_value_from_option():
+    # Slay the Spire: death_link is a percent (Range 0-100); `true` would stop the generation
+    from app import recipes as rec, host
+    r = rec.load_all()["slay_the_spire"]
+    on = rec.build_yaml(r, "Me", {}, True)
+    assert "  death_link: 50\n" in on and "death_link: true" not in on
+    assert "  death_link: 80\n" in rec.build_yaml(r, "Me", {"death_link_percent": 80}, True)
+    assert "  death_link: 100\n" in rec.build_yaml(r, "Me", {"death_link_percent": 500}, True)  # clamped
+    off = rec.build_yaml(r, "Me", {"death_link_percent": 80}, False)
+    assert "  death_link: 0\n" in off and "death_link_percent" not in off
+    # the advanced box can't turn it into `true` either
+    assert "  death_link: 50\n" in rec.build_yaml(r, "Me", {}, True, "death_link: true")
+    assert host._dl_on(on, "death_link") and not host._dl_on(off, "death_link")
+
+
+def test_min_app(monkeypatch):
+    from app import recipes as rec, _version
+    r = dict(rec.load_all()["slay_the_spire"])
+    monkeypatch.setattr(_version, "VERSION", "v1.2.9")
+    with pytest.raises(rec.RecipeError):
+        rec.validate(r, "x")
+    monkeypatch.setattr(_version, "VERSION", "v1.3.0")
+    rec.validate(r, "x")
+    monkeypatch.setattr(_version, "VERSION", "dev")
+    rec.validate(r, "x")

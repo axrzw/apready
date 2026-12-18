@@ -219,7 +219,7 @@ Placeholders: `{steam} {sourcemods} {game_dir} {ap_dir} {custom_worlds} {tools} 
 `bools` (keys to write as JSON true/false).
 
 ## Status (Nov 2026)
-60 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
+61 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
 (Minecraft: Java edition, the card says «مو من ستيم»). The Nov 2026
 work (PR #1, branch `claude/claude-md-recipes-review-j78ner`) did:
 - Checked every recipe against its sources and the real release files: repo, asset globs,
@@ -290,9 +290,13 @@ Notes kept from the review:
 - TUNIC: no apworld option, but the mod has `DeathLinkEnabled` in Settings.json; the connect
   step writes it from the toggle. Buckshot Roulette: the mod has a DeathLink checkbox in its
   connect window (not saved anywhere), so the hint tells the player how to set it.
-- Slay the Spire (wanted, not added yet): its `death_link` is a Range 0-100 (% of health lost),
-  default 0, so `death_link: true` makes generation fail. Needs a per-recipe value for "on"
-  (e.g. 100) in `build_yaml`. Ask the owner first.
+- Slay the Spire (`slay_the_spire`, Dec 2026): its `death_link` is a Range 0-100 (% of health lost), so `true` fails.
+  Owner: the player picks, default half. Recipe field `death_link_on_from` names an app_only number option
+  (`death_link_percent`, 1-100, default 50, inside the Death Link box): `recipes.death_link_value` writes it when the
+  toggle is on and 0 when off (the toggle still wins over the advanced box); `host._dl_on` reads a number > 0 as on.
+  The world left core AP: cjmang/StS-AP-World 2.3.5 `spire.apworld` + Workshop ModTheSpire, BaseMod, Archipelago
+  (3488453081); Play With Mods, connect typed in the game's Archipelago menu. Base 4 characters only (Downfall not
+  added). `min_app` "1.3.0": a recipe field `validate` refuses on an older exe (an older app would write `true`).
 
 ### Famous games added (Nov 2026, owner: "famous, longer games, and Minecraft")
 Checked with CI because github.com is closed to this sandbox: `.github/workflows/release-info.yml` lists the

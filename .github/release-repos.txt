@@ -1,6 +1,2 @@
-# repos whose releases the release-info workflow lists
-tathxo/DSAP
-WildBunnie/DarkSoulsII-Archipelago
-Xtruh/LiesOfAP
-Ixrec/NineSolsArchipelagoRandomizer
-Cousinit117/Deep-Rock-Galactic-AP
+cjmang/StS-AP-World
+dlueben1/Slay-the-Spire-2-Archipelago
