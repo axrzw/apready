@@ -1,0 +1,5 @@
+name: Bader
+game: CRUEL
+CRUEL:
+  death_link: true
+  death_link_mode: gentle

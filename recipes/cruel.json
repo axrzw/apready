@@ -1,0 +1,138 @@
+{
+  "id": "cruel",
+  "name": "CRUEL",
+  "name_ar": "كرول",
+  "game": "CRUEL",
+  "steam_appid": 2689470,
+  "verified": false,
+  "art_appid": 2689470,
+  "notes_ar": "من صنعنا (ما فيه دعم Archipelago لها في أي مكان): مود داخل اللعبة نفسها، بدون برنامج ثاني. المبنى مقفول: الأدوار 1 لين 3 مفتوحة، وكل دور فوقها يبي مفتاح دور (Floor Key) زيادة، والشباب هم اللي يلاقون مفاتيحك. انبنى على تسجيل جولة حقيقية في اللعبة، وانجرب على نسخة مقلّدة مع روم حقيقي.",
+  "sources": [
+    "https://github.com/axrzw/apready/tree/main/ports/cruel"
+  ],
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يحط ملف override.cfg ومجلد CruelAP جنب اللعبة (ما يغيّر ملفات اللعبة نفسها).",
+    "اضغط ▶ العب: اللعبة تفتح من ستيم وتتصل بالروم لحالها. فوق يسار الشاشة يطلع «Archipelago: connected».",
+    "ابدأ جولة Murder عادية. كل جولة تبدأ من الدور 1 ومعك كل اللي وصلك.",
+    "في غرفة الاستراحة بين الأدوار: لو الدور الجاي مقفول، زر الطلوع يطفى ويكتب لك كم مفتاح ناقصك. اشترِ Perk، قامر، أكّل الكلب، وكمّل جولة ثانية لين توصلك المفاتيح.",
+    "F9 داخل اللعبة: كم مفتاح معك ووش باقي من التشيكات."
+  ],
+  "checks_ar": "توصل دور جديد (2 لين 10)، تاخذ Perk في غرفة الاستراحة بعد كل دور، وأرقامك على كل جولاتك في هذا السيد: أعلى كومبو، القتلات، الهيدشوت، الرمي من الشباك، الفوز في القمار، تأكيل الكلب، وكم Perk معك في جولة وحدة. المود يرسلها لحاله.",
+  "checks_count_ar": "47 تشيك: 9 أدوار، 9 غرف استراحة، و29 من الأرقام.",
+  "avoid_ar": [
+    "لو اللعبة ما فتحت بعد التركيب، احذف override.cfg من مجلد اللعبة وقل لنا.",
+    "التشيكات تنحسب في كل الأوضاع، بس غرفة الاستراحة (والقفل) في Murder بس. الهدف: تخلص الدور 10 وتطلع من المبنى."
+  ],
+  "tips_ar": [
+    "الموت عادي في CRUEL: جولة جديدة، والقتلات والهيدشوت تتجمّع من كل جولاتك.",
+    "Starting Can: كل جولة تبدأ ومعك علبة زيادة. Can of Soda تجيك فوراً (لو جيبك مليان تنتظر لين يصير فيه مكان)."
+  ],
+  "length": "short",
+  "hours": [
+    3,
+    6
+  ],
+  "genres": [
+    "action"
+  ],
+  "beginner": true,
+  "dl_fit": 2,
+  "dl_fit_ar": "الموت ينهي جولتك بس، والجولة قصيرة. الـ Death Link اللي يجيك خفيف افتراضياً: تروح علبك ونص دمك (تقدر تخليه موت).",
+  "death_link_key": "death_link",
+  "exe": "Cruel.exe",
+  "apworld": [
+    {
+      "type": "github_file",
+      "id": "cruel_apworld",
+      "repo": "axrzw/apready",
+      "branch": "main",
+      "path": "ports/cruel/release/cruel-0.1.0.apworld",
+      "to": "{custom_worlds}",
+      "check": "{custom_worlds}/cruel.apworld",
+      "rename": "cruel.apworld",
+      "label": "cruel.apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_file",
+      "id": "cruel_mod",
+      "repo": "axrzw/apready",
+      "branch": "main",
+      "path": "ports/cruel/release/CruelAP-0.2.0.zip",
+      "extract": true,
+      "to": "{game_dir}",
+      "check": "{game_dir}/CruelAP/ap.gd",
+      "label": "مود CruelAP"
+    }
+  ],
+  "connect": [
+    {
+      "type": "write_file",
+      "label": "بيانات الاتصال",
+      "path": "{game_dir}/CruelAP/connection.json",
+      "bools": [
+        "death_link"
+      ],
+      "content": {
+        "address": "{address}",
+        "slot": "{slot}",
+        "password": "{password}",
+        "death_link": "{death_link}"
+      }
+    }
+  ],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "label": "CRUEL"
+    }
+  ],
+  "options": [
+    {
+      "key": "death_link_mode",
+      "label_ar": "لما يموت واحد من الشباب",
+      "deathlink": true,
+      "default": "gentle",
+      "help_ar": "خفيف: تروح علبك كلها ونص دمك. موت: جولتك تخلص.",
+      "choices": [
+        {
+          "value": "gentle",
+          "label_ar": "خفيف (علبك ونص دمك)"
+        },
+        {
+          "value": "die",
+          "label_ar": "تموت"
+        }
+      ]
+    }
+  ],
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_percentage": 0
+      },
+      "some": {
+        "trap_percentage": 15
+      },
+      "lots": {
+        "trap_percentage": 35
+      }
+    },
+    "types_key": "enabled_traps",
+    "types": [
+      {
+        "value": "Can Thief",
+        "label_ar": "حرامي العلب (تروح علبك)"
+      },
+      {
+        "value": "Combo Breaker",
+        "label_ar": "كومبو صفر"
+      },
+      {
+        "value": "Half Health",
+        "label_ar": "نص دمك (ما يقتل)"
+      }
+    ]
+  }
+}

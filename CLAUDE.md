@@ -219,7 +219,7 @@ Placeholders: `{steam} {sourcemods} {game_dir} {ap_dir} {custom_worlds} {tools} 
 `bools` (keys to write as JSON true/false).
 
 ## Status (Nov 2026)
-76 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
+77 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
 (Minecraft: Java edition, the card says «مو من ستيم»). The Nov 2026
 work (PR #1, branch `claude/claude-md-recipes-review-j78ner`) did:
 - Checked every recipe against its sources and the real release files: repo, asset globs,
@@ -578,8 +578,12 @@ Every recipe option generated locally with the real apworlds (12 cases + one 4-g
   config.json (Server, Slot Name, Password, Deathlink, Auto-Connect; keys from Mod.cs Config.GetEntry; format not tested in game).
   Death Link lives in the mod (`death_link_in_mod`). The goal is sent with the mod's Send Goal button.
 - Looked at, not added yet: Baldur's Gate 3 (Script Extender + load order), Ori WotW (apworld only, client elsewhere), ANIMAL WELL,
-  Oblivion Remastered, Psychonauts, DELTARUNE, SA2B, Skul, Dome Keeper. CRUEL (Steam 2689470, James Dornan): no Archipelago
-  support anywhere (sheet + GitHub, Dec 2026); would be our own port.
+  Oblivion Remastered, Psychonauts, DELTARUNE, SA2B, Skul, Dome Keeper.
+- CRUEL (`cruel`, Steam 2689470, Godot 4.5.1, our own port in `ports/cruel`, README there): no AP support anywhere. Way in:
+  override.cfg next to Cruel.exe adds an autoload; `res://CruelAP/*.gd` falls back to the exe folder. Recon (hidden recipe
+  `cruel_recon`, owner's run) gave the names; the mod is a GDScript AP client + hooks (no game file changed). Floors 1-3
+  open, Floor Key per floor above, 47 checks (floors, break-room perks, lifetime stats), goal = escape after floor 10.
+  connect writes {game_dir}/CruelAP/connection.json. Death Link received: gentle (cans + half health) or die.
 
 ### Games from the Archipelago games sheet still to add
 Supermarket Simulator (BepInEx 6 bleeding-edge build is not on
