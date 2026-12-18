@@ -1,0 +1,185 @@
+{
+  "id": "sts2",
+  "name": "Slay the Spire 2",
+  "name_ar": "سلاي ذا سباير 2",
+  "game": "Slay the Spire II",
+  "steam_appid": 2868840,
+  "verified": false,
+  "notes_ar": "dlueben1 (Slay-the-Spire-2-Archipelago) 2.3.0: المود و RitsuLib من الورشة. فيه لعب جماعي.",
+  "sources": [
+    "https://github.com/dlueben1/Slay-the-Spire-2-Archipelago"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "dlueben1/Slay-the-Spire-2-Archipelago",
+      "tag": "2.3.0",
+      "asset": "spire2.apworld",
+      "to": "{custom_worlds}",
+      "label": "StS2 apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "workshop",
+      "id": "workshop_ritsulib",
+      "workshop_id": "3747602295",
+      "label": "RitsuLib",
+      "text_ar": "انفتحت صفحة RitsuLib في الورشة. اضغط Subscribe واستنى ستيم ينزله، وبعدها ارجع واضغط سويتها."
+    },
+    {
+      "type": "workshop",
+      "id": "workshop_sts2ap",
+      "workshop_id": "3748826296",
+      "label": "Slay the Spire 2 Archipelago",
+      "text_ar": "انفتحت صفحة مود Archipelago في الورشة. اضغط Subscribe واستنى ستيم ينزله، وبعدها ارجع واضغط سويتها."
+    }
+  ],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 2868840
+    },
+    {
+      "type": "manual",
+      "id": "connect_sts2",
+      "every_time": true,
+      "text_ar": "في القائمة الرئيسية اضغط Connect واكتب العنوان {address} والاسم {slot} والباسورد لو فيه."
+    }
+  ],
+  "options": [
+    {
+      "key": "characters",
+      "label_ar": "الشخصيات",
+      "help_ar": "اللي بتلعب فيهم. كل شخصية لها تشيكاتها.",
+      "default": [
+        "Ironclad"
+      ],
+      "multi": true,
+      "choices": [
+        {
+          "value": "Ironclad",
+          "label_ar": "Ironclad"
+        },
+        {
+          "value": "Silent",
+          "label_ar": "Silent"
+        },
+        {
+          "value": "Defect",
+          "label_ar": "Defect"
+        },
+        {
+          "value": "Regent",
+          "label_ar": "Regent"
+        },
+        {
+          "value": "Necrobinder",
+          "label_ar": "Necrobinder"
+        }
+      ]
+    },
+    {
+      "key": "lock_characters",
+      "label_ar": "الشخصيات مقفلة",
+      "help_ar": "مقفلة: تبدأ بوحدة والباقي يوصلك من الشباب.",
+      "default": "locked_random",
+      "choices": [
+        {
+          "value": "unlocked",
+          "label_ar": "كلها مفتوحة"
+        },
+        {
+          "value": "locked_random",
+          "label_ar": "وحدة عشوائية مفتوحة"
+        }
+      ]
+    },
+    {
+      "key": "shop_sanity",
+      "label_ar": "أغراض المتجر تشيكات",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "potion_sanity",
+      "label_ar": "الجرعات تشيكات",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "gold_sanity",
+      "label_ar": "الذهب تشيكات",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "campfire_sanity",
+      "label_ar": "النار (Rest/Smith) تشيكات",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "death_link_damage_percent",
+      "deathlink": true,
+      "label_ar": "كم ينقص من صحتك",
+      "help_ar": "لما يموت أحد، ينقص من صحتك هالنسبة. 100 = تموت معه.",
+      "default": 50,
+      "min": 0,
+      "max": 100
+    }
+  ],
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_chance": 0
+      },
+      "some": {
+        "trap_chance": 15
+      },
+      "lots": {
+        "trap_chance": 35
+      }
+    }
+  },
+  "death_link_key": "death_link",
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: تنفتح صفحتين في الورشة، اشترك فيهم (RitsuLib ومود Archipelago).",
+    "اضغط ▶ العب، وفي القائمة الرئيسية اضغط Connect واكتب العنوان والاسم.",
+    "فك أي مود ثاني غيرهم وأنت تلعب."
+  ],
+  "checks_ar": "جوائز الكروت والـ Relics بعد المعارك، والطوابق، والذهب، والجرعات، والنار، والمتجر. ينرسل لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "المود إنجليزي بس: خل اللعبة إنجليزي.",
+    "شغّل مود Archipelago و RitsuLib بس، فك الباقي."
+  ],
+  "length": "medium",
+  "hours": [
+    5,
+    12
+  ],
+  "genres": [
+    "chill"
+  ],
+  "beginner": true,
+  "dl_fit": 3,
+  "dl_fit_ar": "الموت قليل، والـ Death Link ينقص من صحتك بس (تختار كم).",
+  "tips_ar": [
+    "تقدرون تلعبونها مع بعض بنفس الجولة: كل واحد بسلوته."
+  ],
+  "exe": "SlayTheSpire2.exe",
+  "pool": {
+    "locations": 126,
+    "start": [["Ironclad Unlock", 1]],
+    "progression": [["Ironclad Card Reward", 10], ["Ironclad Relic", 10], ["Ironclad Elite Gold", 9], ["Ironclad Chest Gold", 3], ["Ironclad Progressive Rest", 3], ["Ironclad Progressive Smith", 3], ["Ironclad Boss Gold", 2], ["Ironclad Progressive Ancient", 2], ["Ironclad Rare Card Reward", 2], ["Ironclad Shop Card Slot", 2], ["Ironclad Shop Potion Slot", 2], ["Ironclad Shop Relic Slot", 2], ["Ironclad Shop Colorless Card Slot", 1]],
+    "useful": [["Ironclad Combat Gold", 16], ["Ironclad Potion", 9]],
+    "trap": [["Dazed Trap", 1], ["Frail Trap", 1], ["Vakuu Trap", 1], ["Vulnerable Trap", 1], ["Weak Trap", 1]],
+    "filler": [["Artifact", 6], ["Dexterity", 6], ["Free Skill", 5], ["Thorns", 5]],
+    "filler_total": 45
+  }
+}

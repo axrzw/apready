@@ -1,0 +1,240 @@
+{
+  "id": "outer_wilds",
+  "name": "Outer Wilds",
+  "name_ar": "أوتر وايلدز",
+  "game": "Outer Wilds",
+  "steam_appid": 753640,
+  "verified": false,
+  "notes_ar": "Ixrec (OuterWildsArchipelagoRandomizer) 1.4.3 مع OWML 2.16.3 (اللي يركّبه Mod Manager) و EnableMeditation و CustomShipLogModes. فيه Tracker داخل الـ Ship Log.",
+  "sources": [
+    "https://github.com/Ixrec/OuterWildsArchipelagoRandomizer",
+    "https://github.com/ow-mods/owml"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "Ixrec/OuterWildsArchipelagoRandomizer",
+      "tag": "v1.4.3",
+      "asset": "outer_wilds.apworld",
+      "to": "{custom_worlds}",
+      "label": "Outer Wilds apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "ow-mods/owml",
+      "tag": "2.16.3",
+      "asset": "OWML.zip",
+      "to": "{tools}/owml",
+      "label": "OWML",
+      "extract": true,
+      "check": "{tools}/owml/OWML.Launcher.exe"
+    },
+    {
+      "type": "github_release",
+      "repo": "xen-42/outer-wilds-meditation",
+      "tag": "1.0.0",
+      "asset": "xen.EnableMeditation.zip",
+      "to": "{tools}/owml/Mods/xen.EnableMeditation",
+      "label": "EnableMeditation",
+      "extract": true,
+      "check": "{tools}/owml/Mods/xen.EnableMeditation/manifest.json"
+    },
+    {
+      "type": "github_release",
+      "repo": "dgarroDC/CustomShipLogModes",
+      "tag": "1.2.1",
+      "asset": "dgarro.CustomShipLogModes.zip",
+      "to": "{tools}/owml/Mods/dgarro.CustomShipLogModes",
+      "label": "CustomShipLogModes",
+      "extract": true,
+      "check": "{tools}/owml/Mods/dgarro.CustomShipLogModes/manifest.json"
+    },
+    {
+      "type": "github_release",
+      "repo": "Ixrec/OuterWildsArchipelagoRandomizer",
+      "tag": "v1.4.3",
+      "asset": "Ixrec.ArchipelagoRandomizer.zip",
+      "to": "{tools}/owml/Mods",
+      "label": "مود Archipelago Randomizer",
+      "extract": true,
+      "check": "{tools}/owml/Mods/Ixrec.ArchipelagoRandomizer/manifest.json"
+    }
+  ],
+  "connect": [
+    {
+      "type": "write_file",
+      "label": "مكان اللعبة لـ OWML",
+      "merge": true,
+      "path": "{tools}/owml/OWML.Config.json",
+      "content": {
+        "gamePath": "{game_dir}"
+      }
+    }
+  ],
+  "launch": [
+    {
+      "type": "run",
+      "exe": "{tools}/owml/OWML.Launcher.exe",
+      "cwd": "{tools}/owml"
+    },
+    {
+      "type": "manual",
+      "id": "connect_ow",
+      "every_time": true,
+      "text_ar": "أول مرة: سوّ Profile جديد عشان ما يخرب حفظتك. بعدها New Random Expedition واكتب {address} والاسم {slot} والباسورد لو فيه. المرات الجاية Resume Random Expedition."
+    }
+  ],
+  "options": [
+    {
+      "key": "goal",
+      "label_ar": "الهدف",
+      "help_ar": "",
+      "default": "song_of_five",
+      "choices": [
+        {
+          "value": "song_of_five",
+          "label_ar": "Song of Five (عادي)"
+        },
+        {
+          "value": "song_of_the_nomai",
+          "label_ar": "Song of the Nomai"
+        },
+        {
+          "value": "song_of_six",
+          "label_ar": "Song of Six"
+        },
+        {
+          "value": "song_of_the_stranger",
+          "label_ar": "Song of the Stranger (Echoes of the Eye)",
+          "sets": {
+            "enable_eote_dlc": true
+          }
+        },
+        {
+          "value": "echoes_of_the_eye",
+          "label_ar": "نهاية Echoes of the Eye",
+          "sets": {
+            "enable_eote_dlc": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "enable_eote_dlc",
+      "label_ar": "عندي إضافة Echoes of the Eye",
+      "help_ar": "",
+      "default": false
+    },
+    {
+      "key": "spawn",
+      "label_ar": "وين تبدأ",
+      "help_ar": "",
+      "default": "vanilla",
+      "choices": [
+        {
+          "value": "vanilla",
+          "label_ar": "عادي (Timber Hearth)"
+        },
+        {
+          "value": "random_non_vanilla",
+          "label_ar": "مكان عشوائي"
+        }
+      ]
+    },
+    {
+      "key": "randomize_coordinates",
+      "label_ar": "إحداثيات الـ Eye عشوائية",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "randomize_orbits",
+      "label_ar": "مدارات الكواكب عشوائية",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "logsanity",
+      "label_ar": "كل معلومة في الـ Ship Log تشيك",
+      "help_ar": "أطول بكثير.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "mrap_dl_mode",
+      "app_only": true,
+      "deathlink": true,
+      "label_ar": "أي موت ينحسب",
+      "help_ar": "",
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label_ar": "الموت الحقيقي بس"
+        },
+        {
+          "value": "all_deaths",
+          "label_ar": "كل موت حتى نهاية الدورة"
+        }
+      ]
+    }
+  ],
+  "traps": {
+    "amount": {
+      "none": {
+        "trap_chance": 0
+      },
+      "some": {
+        "trap_chance": 15
+      },
+      "lots": {
+        "trap_chance": 35
+      }
+    }
+  },
+  "death_link_key": "death_link",
+  "death_link_on_from": "mrap_dl_mode",
+  "death_link_off": "off",
+  "min_app": "1.3.1",
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يركّب OWML والمود ومتطلباته في مجلد البرنامج.",
+    "اضغط ▶ العب: اللعبة تشتغل عن طريق OWML (لو شغلتها من ستيم ما يشتغل المود).",
+    "سوّ Profile جديد، وبعدها New Random Expedition واكتب العنوان والاسم.",
+    "الـ Ship Log فيه Tracker يوريك كل التشيكات."
+  ],
+  "checks_ar": "ترجمة نصوص الـ Nomai، والأماكن، والأغراض المهمة، وأشياء الـ Ship Log. ينرسل لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "لا تشغلها من ستيم: لازم ▶ العب من البرنامج.",
+    "لا تلعب على حفظتك الأصلية: سوّ Profile جديد."
+  ],
+  "length": "long",
+  "hours": [
+    10,
+    20
+  ],
+  "genres": [
+    "puzzle",
+    "chill"
+  ],
+  "beginner": false,
+  "dl_fit": 2,
+  "dl_fit_ar": "الموت يرجعك لبداية الدورة (22 دقيقة) بس ما تخسر شي.",
+  "tips_ar": [
+    "الأحسن واحد لعبها قبل: الألغاز تعتمد على إنك تعرف اللعبة."
+  ],
+  "exe": "OuterWilds.exe",
+  "pool": {
+    "locations": 87,
+    "start": [["Distance Indicator", 1], ["Ship Jetpack Refueler", 1], ["Ship Lights", 1], ["Ship Medkit", 1], ["Spacesuit", 1], ["Velocity Indicator", 1]],
+    "progression": [["Coordinates", 1], ["Deep Space Radio Frequency", 1], ["Distress Beacon Frequency", 1], ["Electrical Insulation", 1], ["Entanglement Rule", 1], ["Escape Pod 3 Signal", 1], ["Feldspar's Signal", 1], ["Ghost Matter Wavelength", 1], ["Hide & Seek Frequency", 1], ["Imaging Rule", 1], ["Launch Codes", 1], ["Nomai Warp Codes", 1], ["Quantum Fluctuations Frequency", 1], ["Quantum Moon Signal", 1], ["Scout", 1], ["Shrine Door Codes", 1], ["Signalscope", 1], ["Silent Running Mode", 1], ["Tornado Aerodynamic Adjustments", 1], ["Translator", 1], ["Warp Core Installation Manual", 1]],
+    "useful": [["Boost Duration Upgrade", 3], ["Fuel Capacity Upgrade", 3], ["Oxygen Capacity Upgrade", 3], ["Autopilot", 1], ["Eject Button", 1], ["Landing Camera", 1], ["Surface Integrity Scanner", 1], ["Velocity Matcher", 1]],
+    "trap": [["Ship Damage Trap", 6], ["Nap Trap", 3], ["Suit Puncture Trap", 2]],
+    "filler": [["Oxygen Refill", 13], ["Jetpack Fuel Refill", 10], ["Marshmallow", 5], ["Burnt Marshmallow", 1]],
+    "filler_total": 41
+  }
+}
