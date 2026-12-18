@@ -127,6 +127,19 @@
                         display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--accent2); }
   .intro-s span { color:var(--dim); font-size:13.5px; }
   h2.sec { font-size:17px; margin:6px 0 12px; }
+  /* «وش نلعب الليلة؟» */
+  .tonight { margin-bottom:22px; }
+  .tq { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+  .tq > b { min-width:92px; font-size:14px; color:var(--dim); font-weight:600; }
+  .tq .chips { margin:0; }
+  .picks { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin-top:14px; }
+  .pickg { display:flex; gap:10px; align-items:center; text-align:start; background:var(--surface2); border:1px solid var(--line); border-radius:var(--r-sm);
+           padding:8px; cursor:pointer; color:var(--text); font:inherit; }
+  .pickg:hover { border-color:var(--line2); }
+  .pickg img, .pickg .ph { width:46px; height:68px; object-fit:cover; border-radius:6px; flex:none; background:var(--line); }
+  .pickg small { display:block; color:var(--dim); font-size:12px; }
+  /* ملخص الليلة */
+  .sumimg { width:100%; border-radius:var(--r-sm); border:1px solid var(--line); display:block; margin:6px 0 12px; }
   .packs { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; margin-bottom:28px; }
   .pack { position:relative; text-align:start; cursor:pointer; border-radius:var(--r); overflow:hidden; border:1px solid var(--line); background:var(--surface);
           padding:0; color:var(--text); transition:transform .18s, border-color .18s; }
@@ -391,6 +404,8 @@
           </div>
           <ol class="intro-s"><li><b>المستضيف يختار ألعابكم</b><span>من «أنا المستضيف» ويضغط زر واحد</span></li><li><b>يرسل لكم رابط الروم</b><span>في القروب</span></li><li><b>كل واحد يلصقه ويضغط يلا</b><span>والبرنامج يجهّز ويفتح لعبته</span></li></ol>
         </div>
+        <h2 class="sec">وش نلعب الليلة؟</h2>
+        <div class="card tonight" id="tonight"></div>
         <h2 class="sec">مجموعات جاهزة</h2>
         <div class="packs" id="packs"></div>
         <div id="packBar" class="notice hidden"></div>
@@ -483,6 +498,7 @@
           <div><h1>الروم</h1><p>كل اللي يخصك وأنت تلعب: تلميحاتك، مين مات، وش وصلك، وإذا لعبتك انفصلت.</p></div>
           <div class="row" style="gap:8px;flex-wrap:nowrap">
             <span class="pill" id="roomPill">ما تتابع روم</span>
+            <button class="btn hidden" id="sumBtn" onclick="nightSummary()">ملخص الليلة</button>
             <button class="btn danger hidden" id="endBtn" onclick="endSession()">إنهاء الجلسة</button>
           </div>
         </div>
@@ -774,10 +790,10 @@ const PACKS = [
   {id: "horror", t: "سهرة رعب مع الشباب", s: "تلعبون مع بعض، وDeath Link يخليها فوضى", g: ["lethal_company", "repo", "content_warning", "buckshot"]},
   {id: "night", t: "ليلة وحدة", s: "تخلص في جلسة: أكشن سريع", g: ["doom_1993", "doom_ii", "buckshot", "balatro", "pvz_replanted", "repo"]},
   {id: "re", t: "ماراثون Resident Evil", s: "رعب وأغراض الكل تتحكم فيك", g: ["re2", "re3", "re7", "re8", "re4r"]},
-  {id: "adventure", t: "مغامرة ومنصّات", s: "استكشاف وقدرات تنفتح بأغراض الشباب", g: ["hollow_knight", "celeste", "cuphead", "blasphemous", "portal2"]},
+  {id: "adventure", t: "مغامرة ومنصّات", s: "استكشاف وقدرات تنفتح بأغراض الشباب", g: ["hollow_knight", "nine_sols", "celeste", "cuphead", "blasphemous", "portal2"]},
   {id: "chill", t: "رايقة على جنب", s: "طويلة وهادية، تمشي معكم أسابيع", g: ["stardew", "terraria", "subnautica", "minecraft", "dst"]},
-  {id: "souls", t: "للمحترفين", s: "صعبة: شغّلوا الموتات المجانية", g: ["elden_ring", "nightreign", "dark_souls_3", "sekiro", "hollow_knight"]},
-  {id: "together", t: "نفس العالم مع بعض", s: "تلعبون نفس اللعبة في عالم واحد، كل واحد باسمه", g: ["terraria", "nightreign", "dst", "peak", "risk_of_rain_2", "lethal_company"]},
+  {id: "souls", t: "للمحترفين", s: "صعبة: شغّلوا الموتات المجانية", g: ["elden_ring", "nightreign", "dark_souls_3", "dsr", "ds2", "sekiro", "liesofp"]},
+  {id: "together", t: "نفس العالم مع بعض", s: "تلعبون نفس اللعبة في عالم واحد، كل واحد باسمه", g: ["terraria", "nightreign", "drg", "dst", "peak", "risk_of_rain_2", "lethal_company"]},
 ];
 let PACK = null;
 function drawPacks() {
@@ -801,6 +817,46 @@ function openPack(id) {
 function hideIntro() { $("intro").classList.add("hidden"); try { localStorage.setItem("mrap.introSeen", "1"); } catch (e) {} }
 try { if (localStorage.getItem("mrap.introSeen")) $("intro").classList.add("hidden"); } catch (e) {}
 
+// ---------- «وش نلعب الليلة؟»: three quick answers -> the games that fit, the ones on this PC first ----------
+const TONIGHT_Q = [
+  ["time", "كم وقتكم؟", [["short", "سهرة وحدة"], ["medium", "كم سهرة"], ["long", "أسابيع"], ["any", "ما يفرق"]]],
+  ["mood", "وش المزاج؟", [["any", "أي شي"], ["action", "أكشن"], ["horror", "رعب"], ["chill", "رايقة"], ["puzzle", "ألغاز"], ["coop", "مع بعض في نفس العالم"]]],
+  ["who", "مين بيلعب؟", [["mixed", "مخلوط"], ["new", "فيه أحد أول مرة"], ["pro", "كلنا متعودين"]]],
+];
+let TONIGHT = {time: "any", mood: "any", who: "mixed"};
+try { Object.assign(TONIGHT, JSON.parse(localStorage.getItem("mrap.tonight") || "{}")); } catch (e) {}
+function tonightScore(g) {
+  let s = 0; const why = [];
+  if (TONIGHT.time !== "any" && g.length) {
+    if (g.length === TONIGHT.time) { s += 4; why.push(lenLabel(g.length)); }
+    else if ((TONIGHT.time === "short") !== (g.length === "short") && (TONIGHT.time === "long" || g.length === "long")) s -= 4;  // short vs long: far off
+    else s -= 1;
+  }
+  if (TONIGHT.mood !== "any") {
+    if ((g.genres || []).includes(TONIGHT.mood)) { s += 4; why.push(CATS.find(c => c[0] === TONIGHT.mood)[1]); }
+    else s -= TONIGHT.mood === "coop" ? 5 : 2;
+  }
+  if (TONIGHT.who === "new") { if (g.beginner) { s += 3; why.push("للمبتدئين"); } if (g.dl_fit === 1) s -= 3; }
+  if (TONIGHT.who === "pro" && !g.beginner) s += 1;
+  if (g.death_link && g.dl_fit === 3) { s += 1; why.push("Death Link ممتع"); }
+  if (g.installed && (g.steam || g.store)) { s += 2; why.unshift("مثبتة عندك"); }
+  return {g, s, why};
+}
+function drawTonight() {
+  if (!S) return;
+  const rows = TONIGHT_Q.map(([k, label, opts]) => h("div", {class: "tq"}, h("b", {}, label),
+    h("div", {class: "chips"}, ...opts.map(([v, l]) => h("button", {class: "chip" + (TONIGHT[k] === v ? " on" : ""), onclick: () => {
+      TONIGHT[k] = v; try { localStorage.setItem("mrap.tonight", JSON.stringify(TONIGHT)); } catch (e) {} drawTonight(); }}, l)))));
+  const best = S.games.filter(g => !g.hidden && !g.no_room).map(tonightScore).sort((a, b) => b.s - a.s || a.g.name.localeCompare(b.g.name)).slice(0, 6);
+  const picks = h("div", {class: "picks"}, ...best.map(({g, why}) => {
+    const im = artImg(art(g, "tile"), () => {});
+    return h("button", {class: "pickg", onclick: () => pick(g.id)}, im || h("div", {class: "ph"}),
+      h("div", {}, h("b", {}, iso(g.name)), h("small", {}, bidi(why.slice(0, 3).join(" · ") || lenLabel(g.length)))));
+  }));
+  $("tonight").replaceChildren(...rows, picks,
+    h("p", {class: "faint", style: "margin:10px 0 0"}, "كل واحد يقدر يلعب لعبة غير. خذوا اللي يعجبكم وأرسلوه للمستضيف."));
+}
+
 // ---------- library ----------
 const CATS = [["all", "الكل"], ["new", "للمبتدئين"], ["short", "قصيرة"], ["long", "طويلة"], ["coop", "مع الشباب في نفس العالم"],
               ["action", "أكشن"], ["horror", "رعب"], ["puzzle", "ألغاز"], ["chill", "رايقة"]];
@@ -818,6 +874,7 @@ function drawCats() {
 }
 function drawLibrary() {
   if (!S) return;
+  drawTonight();
   const q = $("q").value.trim().toLowerCase();
   const pack = PACKS.find(x => x.id === PACK);
   // games the owner took off the main list still show when someone searches for them
@@ -1455,10 +1512,77 @@ function drawPool(p) {
   out.push(h("p", {class: "faint", style: "margin:10px 0 0;font-size:12px"}, "حسب الخيارات الافتراضية. خياراتك تغيّرها شوي (مثل الإضافات والأفخاخ)."));
   $("pool").replaceChildren(...out);
 }
+// ---------- ملخص الليلة: what the watcher saw since it started (deaths, items, goals), as a picture for Discord ----------
+function nightStats() {
+  const ev = FEEDEV, prog = LASTF.progress || {};
+  const items = ev.filter(e => e.kind === "item" && e.sender && e.receiver && e.sender !== e.receiver);
+  const deaths = {}; for (const e of ev) if (e.kind === "death" && e.who) deaths[e.who] = (deaths[e.who] || 0) + 1;
+  const sent = {}, got = {}; for (const e of items) { sent[e.sender] = (sent[e.sender] || 0) + 1; got[e.receiver] = (got[e.receiver] || 0) + 1; }
+  const keys = items.filter(e => e.flags & 1).length;
+  const goals = ev.filter(e => e.kind === "goal" && /goal|completed|أكمل|خلّص/i.test(e.text || "")).length;
+  const names = [...new Set([...Object.keys(prog), ...Object.keys(deaths), ...Object.keys(sent), ...Object.keys(got)])];
+  const top = o => { const k = Object.keys(o).sort((a, b) => o[b] - o[a])[0]; return k ? [k, o[k]] : null; };
+  const t0 = ev.length ? ev[0].t : "", t1 = ev.length ? ev[ev.length - 1].t : "";
+  return {names, prog, deaths, sent, got, items: items.length, keys, goals, hints: ev.filter(e => e.kind === "hint").length,
+          mostDeaths: top(deaths), mostSent: top(sent), t0, t1, me: LASTF.me};
+}
+function drawSummary(st) {
+  const W = 1000, rowH = 54, head = 190, foot = 150, c = document.createElement("canvas");
+  const rows = st.names.slice(0, 12); c.width = W; c.height = head + Math.max(1, rows.length) * rowH + foot;
+  const x = c.getContext("2d"), F = 'Segoe UI, Tahoma, sans-serif';
+  x.fillStyle = "#0b0d12"; x.fillRect(0, 0, W, c.height);
+  x.fillStyle = "#e5484d"; x.fillRect(0, 0, W, 6);
+  x.direction = "rtl"; x.textAlign = "right"; x.fillStyle = "#eef1f6";
+  x.font = `700 40px ${F}`; x.fillText("ملخص الليلة", W - 40, 70);
+  x.font = `20px ${F}`; x.fillStyle = "#9aa4b6";
+  x.fillText(`${new Date().toLocaleDateString("ar-SA-u-nu-latn")}${st.t0 ? `  ·  من ${st.t0.slice(0, 5)} إلى ${st.t1.slice(0, 5)}` : ""}`, W - 40, 106);
+  const big = [[String(st.items), "غرض انرسل بينكم"], [String(st.keys), "منها مهمة"], [String(Object.values(st.deaths).reduce((a, b) => a + b, 0)), "موتة"], [String(st.hints), "تلميح"]];
+  big.forEach(([n, l], i) => { const cx = W - 40 - i * 235; x.textAlign = "right"; x.fillStyle = "#eef1f6"; x.font = `700 32px ${F}`; x.fillText(n, cx, 156); const nw = x.measureText(n).width; x.fillStyle = "#9aa4b6"; x.font = `17px ${F}`; x.fillText(l, cx - nw - 10, 156); });
+  let y = head;
+  x.strokeStyle = "#252b3a"; x.beginPath(); x.moveTo(40, y - 10); x.lineTo(W - 40, y - 10); x.stroke();
+  for (const n of rows) {
+    const p = st.prog[n] || {}, pc = p.goal ? 100 : (p.total ? Math.round(100 * p.done / p.total) : 0);
+    x.textAlign = "right"; x.fillStyle = n === st.me ? "#f2c94c" : "#eef1f6"; x.font = `600 22px ${F}`; x.fillText(n, W - 40, y + 26);
+    x.fillStyle = "#1b2030"; x.fillRect(330, y + 10, 330, 16); x.fillStyle = p.goal ? "#3dd68c" : "#6aa8ff"; x.fillRect(660 - 330 * pc / 100, y + 10, 330 * pc / 100, 16);
+    x.textAlign = "left"; x.fillStyle = "#9aa4b6"; x.font = `17px ${F}`;
+    x.fillText(`${p.goal ? "خلّص" : pc + "%"}   أرسل ${st.sent[n] || 0}   مات ${st.deaths[n] || 0}`, 40, y + 26);
+    y += rowH;
+  }
+  if (!rows.length) { x.textAlign = "right"; x.fillStyle = "#9aa4b6"; x.font = `20px ${F}`; x.fillText("ما فيه أرقام لاعبين: تابع الروم برابطه الكامل.", W - 40, y + 26); y += rowH; }
+  x.textAlign = "right"; x.font = `20px ${F}`; x.fillStyle = "#eef1f6"; y += 30;
+  if (st.mostDeaths) { x.fillText(`أكثر واحد مات: ${st.mostDeaths[0]} (${st.mostDeaths[1]})`, W - 40, y); y += 34; }
+  if (st.mostSent) { x.fillText(`أكثر واحد ساعد الشباب: ${st.mostSent[0]} (${st.mostSent[1]} غرض)`, W - 40, y); y += 34; }
+  x.fillStyle = "#6b7486"; x.font = `15px ${F}`; x.fillText("My Ready AP", W - 40, c.height - 22);
+  return c;
+}
+function summaryText(st) {
+  const lines = [`ملخص الليلة (${new Date().toLocaleDateString("ar-SA-u-nu-latn")})`, `انرسل ${st.items} غرض (${st.keys} مهمة)، ${Object.values(st.deaths).reduce((a, b) => a + b, 0)} موتة، ${st.hints} تلميح.`];
+  for (const n of st.names) { const p = st.prog[n] || {}; lines.push(`- ${n}: ${p.goal ? "خلّص" : p.total ? Math.round(100 * p.done / p.total) + "%" : "-"}، أرسل ${st.sent[n] || 0}، مات ${st.deaths[n] || 0}`); }
+  if (st.mostDeaths) lines.push(`أكثر واحد مات: ${st.mostDeaths[0]} (${st.mostDeaths[1]})`);
+  if (st.mostSent) lines.push(`أكثر واحد ساعد الشباب: ${st.mostSent[0]}`);
+  return lines.join("\n");
+}
+async function nightSummary() {
+  const st = nightStats();
+  if (!FEEDEV.length) { toast("لسا ما فيه شي", "الملخص من اللي صار وأنت متابع الروم الليلة"); return; }
+  const c = drawSummary(st), url = c.toDataURL("image/png");
+  $("dlgT").textContent = "ملخص الليلة"; $("dlgP").replaceChildren(h("img", {class: "sumimg", src: url, alt: "ملخص الليلة"}));
+  const close = () => $("dialog").classList.add("hidden");
+  $("dlgB").replaceChildren(
+    h("button", {class: "btn primary", onclick: async () => {
+      try { const b = await new Promise(r => c.toBlob(r, "image/png")); await navigator.clipboard.write([new ClipboardItem({"image/png": b})]); toast("انسخت الصورة", "الصقها في ديسكورد", "ok", 3000); }
+      catch (e) { try { await navigator.clipboard.writeText(summaryText(st)); toast("انسخ الملخص كنص", "الصورة ما انسخت، الصق النص", "ok", 4000); } catch (e2) { toast("ما قدرت أنسخ", e2.message, "bad"); } }
+    }}, "انسخ الصورة"),
+    h("button", {class: "btn", onclick: () => { const a = h("a", {href: url, download: `ملخص-الليلة-${new Date().toISOString().slice(0, 10)}.png`}); document.body.append(a); a.click(); a.remove(); }}, "احفظها"),
+    h("button", {class: "btn", onclick: async () => { try { await navigator.clipboard.writeText(summaryText(st)); toast("انسخ النص", "", "ok", 3000); } catch (e) { toast("ما قدرت أنسخ", e.message, "bad"); } }}, "انسخ كنص"),
+    h("button", {class: "btn ghost", onclick: close}, "سكّر"));
+  $("dialog").classList.remove("hidden"); $("dlgB").firstChild.focus();
+}
 async function endSession() {  // stop watching the room, stop the free-deaths relay, forget the link
   let relay = false; try { const pg = await api("/api/ping"); relay = !!(pg.free && pg.free.connected); } catch (e) {}
   if (!await confirmBox("إنهاء الجلسة", "يوقف متابعة الروم وينسى رابطه، عشان تبدأ روم جديد من الصفر.\nلعبتك ما تتسكر" +
-      (relay ? "، بس اتصالها بالروم بينقطع لأنها متصلة عن طريق الموتات المجانية." : "."), "أنهِها", true)) return;
+      (relay ? "، بس اتصالها بالروم بينقطع لأنها متصلة عن طريق الموتات المجانية." : ".") +
+      (FEEDEV.some(e => e.kind === "item" || e.kind === "death") ? "\nتبي ملخص الليلة؟ خذه قبل (زر «ملخص الليلة»): بعد الإنهاء يروح." : ""), "أنهِها", true)) return;
   try {
     await api("/api/session/end", {});
     for (const id of ["room", "pass", "wroom", "wpass"]) $(id).value = "";
@@ -1554,6 +1678,7 @@ function drawStatus(f) {
   $("roomPill").className = "pill " + wk; $("roomPill").textContent = f.status === "off" ? "ما تتابع روم" : (f.room ? f.room + " · " : "") + wt;
   $("roomPill").classList.add("ltr");
   $("endBtn").classList.toggle("hidden", f.status === "off");
+  $("sumBtn").classList.toggle("hidden", f.status === "off" && !FEEDEV.length);
   const gl = f.game_link || {state: "unknown"};
   const quiet = gl.state === "playing" && gl.checks === 0 && Date.now() / 1000 - gl.since > 480;  // 8 min, no check
   const gs = gl.state === "playing" ? (gl.checks > 0 ? ["متصلة ومخلوطة", "ok"] : quiet ? ["ما أرسلت تشيك للحين", "warn"] : ["متصلة", "ok"])
@@ -1625,8 +1750,18 @@ function openTracker(which) { if (TRACKERS[which]) api("/api/link", {url: TRACKE
 function openMap() { runTask("/api/map", {}, "mapTask"); }
 
 // what pops up while you play: your game dropping, hints about you, items for you, the room's goals
+let AWAY = {n: 0, names: [], at: 0};
+function awayItem(e) {  // an item for me while my game isn't in the room: the server keeps it, say so (one note every 2 min)
+  AWAY.n++; if (AWAY.names.length < 3 && e.item) AWAY.names.push(e.item);
+  if (Date.now() - AWAY.at < 120000) return;
+  const t = AWAY.n === 1 ? "وصلك غرض ولعبتك مو متصلة" : `وصلك ${AWAY.n} أغراض ولعبتك مو متصلة`;
+  const p = (AWAY.names.length ? AWAY.names.join("، ") + ". " : "") + "محفوظة لك في الروم، توصلك أول ما تدخل لعبتك وتتصل.";
+  toast(t, p, "", 8000); notifyDesktop(t, p.replace(/[\u2066-\u2069]/g, ""));
+  AWAY = {n: 0, names: [], at: Date.now()};
+}
 function announce(events) {
   for (const e of events) {
+    if (e.kind === "item" && e.to_me && !e.from_me && LASTF.status === "connected" && (LASTF.game_link || {}).state !== "playing") { awayItem(e); continue; }
     if (e.kind === "conn" && e.state === "lost") { toast("لعبتك انفصلت عن الروم", "ارجع اتصل من داخل اللعبة", "bad", 0); beep("bad"); notifyDesktop("لعبتك انفصلت عن الروم", "ارجع اتصل من داخل اللعبة"); }
     else if (e.kind === "conn" && e.state === "playing") { toast("لعبتك متصلة بالروم", "", "ok", 3000); }
     else if (e.kind === "conn" && e.state === "checked") { toast("أول تشيك وصل", "لعبتك متصلة ومخلوطة، كل شي تمام", "ok", 5000); }

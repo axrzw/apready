@@ -219,7 +219,7 @@ Placeholders: `{steam} {sourcemods} {game_dir} {ap_dir} {custom_worlds} {tools} 
 `bools` (keys to write as JSON true/false).
 
 ## Status (Nov 2026)
-53 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
+60 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
 (Minecraft: Java edition, the card says «مو من ستيم»). The Nov 2026
 work (PR #1, branch `claude/claude-md-recipes-review-j78ner`) did:
 - Checked every recipe against its sources and the real release files: repo, asset globs,
@@ -473,9 +473,39 @@ Death Link percent 50.
   127.0.0.1:43055, so no paths; client takes --connect/--name. Death Link key `deathlink`, amnesty 0-5, percent.
   include_zagreus_journey off (needs Hades 1 + NikkelM's mod).
 
+### Wave 1: souls-likes, Nine Sols, Deep Rock Galactic (Dec 2026, owner: "add the good games")
+Every option of each recipe generated locally with the real release apworld (Archipelago 0.6.8), plus one room with all five.
+- Dark Souls Remastered (`dsr`): tathxo/DSAP v0.3.2 (apworld + `dsr-Windows-x64.zip` -> {tools}/dsap, pinned together).
+  DSAP.Desktop.exe reads the game's memory; connect is typed in its hamburger menu (no CLI args). One-time manual: Start
+  Offline (FromSoft bans online with AP saves). Death Link key `enable_deathlink`. Optional AP icon patch left out.
+- Dark Souls II (`ds2`): WildBunnie v0.5.5-hotfix (last stable; 0.6.0 alphas ship zips), `dinput8_sotfs.dll` renamed
+  dinput8.dll into {game_dir}/Game, `game_version: sotfs` fixed (Scholar only). The mod forces offline and opens a console:
+  `/connect addr slot pw`. DLC toggles off by default.
+- Lies of P (`liesofp`): Xtruh/LiesOfAP 0.1.7 (Unstable on the sheet), SteamVersion.zip strip_top_folder into {game_dir}
+  (UE4SS + LiesOfAP + paks). In game: Enter, `/connect addr "slot" pw`; Death Link from slot_data `death_link`.
+  Arlecchino goals `sets` dlc enable.
+- Nine Sols (`nine_sols`): Ixrec 0.7.4: apworld + Thunderstore Ixrec-ArchipelagoRandomizer-0.7.4 (BepInExPack 5,
+  NineSolsAPI, TeleportFromAnywhere, ConfigurationManager). No apworld Death Link: the mod's BepInEx config
+  `[Death Link] Death Link` in BepInEx/config/ArchipelagoRandomizer.cfg (GUID = AssemblyName), written by connect
+  (`death_link_in_mod`). Connection is a popup per save.
+- Deep Rock Galactic (`drg`): Cousinit117 1.7.0 (prerelease = newest), the mod is on mod.io (manual subscribe once;
+  mint is the non-mod.io route, not used). "DRG Client" (no --name) talks to the mod through files in FSD/Mods; connect
+  writes host.yaml `deep_rock_galactic_options.root_directory` so it never asks. A save named after the slot (manual).
+  Co-op lobbies work (death_link_all: one random dwarf or everyone).
+- Not added: Raft (releases only on Discord).
+
+### App ideas added (Dec 2026)
+- «وش نلعب الليلة؟» (library, above the packs): three chip questions (time / mood / who plays), scores every visible
+  recipe by length, genres, beginner, dl_fit and installed; top 6 open the game page. Answers kept in `mrap.tonight`.
+- «ملخص الليلة» (room page head, also mentioned in the «إنهاء الجلسة» dialog because ending forgets the log): from the
+  watcher's events (items sent between players, important ones, deaths by `who`, hints) + progress, drawn on a canvas:
+  copy image (ClipboardItem), save PNG, or copy as text.
+- Items while your game is off: an item for me while the watcher is connected and `game_link` is not playing -> one
+  toast + Windows notification per 2 minutes («محفوظة لك في الروم»), instead of the usual item toast.
+
 ### Games from the Archipelago games sheet still to add
 ULTRAKILL (Thunderstore packages exist; check them), Supermarket Simulator (BepInEx 6 bleeding-edge build is not on
-GitHub releases), Silksong (.rar release), WEBFISHING (GDWeave, not BepInEx), TF2 MvM (server plugin), Deep Rock Galactic (mod.io).
+GitHub releases), Silksong (.rar release), WEBFISHING (GDWeave, not BepInEx), TF2 MvM (server plugin).
 
 ## Adding a game
 See ADDING_GAMES.md. For a game with NO Archipelago support yet, the project skill
