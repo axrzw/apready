@@ -1,2 +1,5 @@
-# owner/repo tag asset [grep regex inside text files | FILE:<path in zip>]: the release-info workflow lists what is inside
-qixils/NeoForgeAP v2.2.1 minecraft.apworld FILE:minecraft/Options.py
+# owner/repo tag asset [grep regex | FILE:<path>]
+SGG-Modding/ModImporter 1.6.1 modimporter-windows.zip
+SGG-Modding/ModUtil 2.10.1 *
+NaixGames/StyxScribeWithoutREPL 1.0.0 StyxScribeWTREPL.zip
+NaixGames/Polycosmos 0.16.3 Polycosmos.zip
