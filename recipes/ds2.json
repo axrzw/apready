@@ -1,0 +1,200 @@
+{
+  "id": "ds2",
+  "name": "DARK SOULS II: Scholar of the First Sin",
+  "name_ar": "دارك سولز 2",
+  "game": "Dark Souls II",
+  "steam_appid": 335300,
+  "verified": false,
+  "notes_ar": "WildBunnie: ملف dinput8.dll واحد داخل مجلد Game، يفتح كونسول جنب اللعبة وتكتب فيه الاتصال. المود يشغّل اللعبة أوفلاين بنفسه. نسخة Scholar of the First Sin بس، والمود والـ apworld مثبّتين على 0.5.5-hotfix.",
+  "sources": [
+    "https://github.com/WildBunnie/DarkSoulsII-Archipelago"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "WildBunnie/DarkSoulsII-Archipelago",
+      "tag": "v0.5.5-hotfix",
+      "asset": "dark_souls_2.apworld",
+      "to": "{custom_worlds}",
+      "label": "Dark Souls II apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "WildBunnie/DarkSoulsII-Archipelago",
+      "tag": "v0.5.5-hotfix",
+      "asset": "dinput8_sotfs.dll",
+      "to": "{game_dir}/Game",
+      "rename": "dinput8.dll",
+      "label": "مود Dark Souls II (dinput8.dll)"
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 335300
+    },
+    {
+      "type": "manual",
+      "id": "connect_ds2",
+      "every_time": true,
+      "text_ar": "مع اللعبة تنفتح نافذة كونسول سوداء. اكتب فيها: /connect {address} {slot} {password} واضغط Enter، وبعدها ابدأ New Game."
+    }
+  ],
+  "options": [
+    {
+      "key": "combat_logic",
+      "label_ar": "قطع الإستوس بدري",
+      "help_ar": "متى تتوقع تلقى قطع الإستوس وعظام التقوية.",
+      "default": "medium",
+      "choices": [
+        {
+          "value": "easy",
+          "label_ar": "سهل: أغلبها بدري"
+        },
+        {
+          "value": "medium",
+          "label_ar": "عادي"
+        },
+        {
+          "value": "hard",
+          "label_ar": "صعب: بالكاد"
+        },
+        {
+          "value": "disabled",
+          "label_ar": "بدون شرط"
+        }
+      ]
+    },
+    {
+      "key": "old_iron_king_dlc",
+      "label_ar": "إضافة Crown of the Old Iron King",
+      "help_ar": "الإضافات جاية مع Scholar. شغّله عشان تدخل مناطقها في الخلط (أطول).",
+      "default": false
+    },
+    {
+      "key": "ivory_king_dlc",
+      "label_ar": "إضافة Crown of the Ivory King",
+      "help_ar": "نفسها.",
+      "default": false
+    },
+    {
+      "key": "sunken_king_dlc",
+      "label_ar": "إضافة Crown of the Sunken King",
+      "help_ar": "نفسها.",
+      "default": false
+    },
+    {
+      "key": "early_blacksmith",
+      "label_ar": "مفتاح الحداد بدري",
+      "help_ar": "مفتاح Lenigrast عشان تقوي سلاحك بدري.",
+      "default": "early_local",
+      "choices": [
+        {
+          "value": "early_local",
+          "label_ar": "في عالمك وبدري"
+        },
+        {
+          "value": "early_global",
+          "label_ar": "بدري في أي عالم"
+        },
+        {
+          "value": "anywhere",
+          "label_ar": "أي مكان"
+        }
+      ],
+      "advanced": true
+    },
+    {
+      "key": "randomize_starting_loadout",
+      "label_ar": "عدّة البداية عشوائية",
+      "help_ar": "سلاحك أول ما تبدأ يتغير.",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "starting_weapon_requirement",
+      "label_ar": "سلاح البداية",
+      "help_ar": "شروط سلاح البداية العشوائي.",
+      "default": "usable_with_one_hand",
+      "choices": [
+        {
+          "value": "usable_with_one_hand",
+          "label_ar": "تقدر تشيله بيد"
+        },
+        {
+          "value": "usable_with_two_hands",
+          "label_ar": "تقدر تشيله بيدين"
+        },
+        {
+          "value": "no_requirements",
+          "label_ar": "أي شي"
+        }
+      ],
+      "advanced": true
+    },
+    {
+      "key": "no_weapon_req",
+      "label_ar": "الأسلحة بدون شروط",
+      "help_ar": "تقدر تستخدم أي سلاح يجيك.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "no_spell_req",
+      "label_ar": "السحر بدون شروط",
+      "help_ar": "تقدر تستخدم أي سحر يجيك.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "no_equip_load",
+      "label_ar": "بدون وزن",
+      "help_ar": "الوزن ما يبطّيك.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "autoequip",
+      "label_ar": "يلبسك اللي يجيك",
+      "help_ar": "الأسلحة والدروع اللي توصلك تنلبس لحالها.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "infinite_lifegems",
+      "label_ar": "Lifegems ما تخلص عند البياع",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    }
+  ],
+  "fixed_options": {
+    "game_version": "sotfs"
+  },
+  "guide_ar": [
+    "اللعبة لازم تكون Scholar of the First Sin على آخر إصدار في ستيم.",
+    "اضغط «جهّز اللعبة»: يحط ملف المود في مجلد Game.",
+    "اضغط ▶ العب: مع اللعبة تنفتح نافذة كونسول. اكتب /connect والعنوان واسمك.",
+    "ابدأ New Game."
+  ],
+  "checks_ar": "الأغراض في الخريطة، والجثث، ودروب الزعماء، والمحلات. ينرسل لحاله أول ما تلقطه.",
+  "avoid_ar": [
+    "المود يشغّل اللعبة أوفلاين، لا تحاول تطلع أونلاين.",
+    "لو عندك جدار حماية حاجب اللعبة، المود ما يقدر يتصل بالروم.",
+    "مود ثاني يستخدم dinput8.dll ما يمشي معه."
+  ],
+  "checks_count_ar": "العدد بالضبط يعتمد على خياراتك، ويطلع لكل لاعب في صفحة الروم بعد التوليد.",
+  "length": "long",
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "dl_fit": 1,
+  "dl_fit_ar": "سولز: الموت كثير، Death Link بدون موتات مجانية قاسي.",
+  "tips_ar": [
+    "تبي ترجع للعب العادي؟ امسح dinput8.dll من مجلد Game."
+  ]
+}

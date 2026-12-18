@@ -1,0 +1,195 @@
+{
+  "id": "dsr",
+  "name": "DARK SOULS: REMASTERED",
+  "name_ar": "دارك سولز ريماستر",
+  "game": "Dark Souls Remastered",
+  "steam_appid": 570940,
+  "verified": false,
+  "notes_ar": "DSAP (tathxo): برنامج صغير يشتغل جنب اللعبة ويقرا ذاكرتها، ما يغيّر ملفات اللعبة. لازم تلعب أوفلاين: لو دخلت سيرفرات فروم سوفت بحفظة راندومايزر ممكن ينحظر حسابك. البرنامج والـ apworld مثبّتين على نفس النسخة (v0.3.2).",
+  "sources": [
+    "https://github.com/tathxo/DSAP",
+    "https://github.com/tathxo/DSAP/blob/main/apworld/dsr/docs/setup_en.md"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "tathxo/DSAP",
+      "tag": "v0.3.2",
+      "asset": "dsr.apworld",
+      "to": "{custom_worlds}",
+      "label": "Dark Souls Remastered apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "tathxo/DSAP",
+      "tag": "v0.3.2",
+      "asset": "dsr-Windows-x64.zip",
+      "extract": true,
+      "strip_top_folder": true,
+      "to": "{tools}/dsap",
+      "check": "{tools}/dsap/DSAP.Desktop.exe",
+      "label": "DSAP (كلاينت Dark Souls Remastered)"
+    },
+    {
+      "type": "manual",
+      "id": "dsr_offline",
+      "text_ar": "مرة وحدة: شغّل اللعبة، ومن System > Network Settings خل Launch Setting على Start Offline. هذا يحميك من الحظر، ولا ترجع أونلاين بحفظة الراندومايزر أبد."
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 570940
+    },
+    {
+      "type": "run",
+      "exe": "{tools}/dsap/DSAP.Desktop.exe",
+      "label": "DSAP"
+    },
+    {
+      "type": "manual",
+      "id": "connect_dsr",
+      "every_time": true,
+      "text_ar": "في DSAP اضغط زر القائمة (الثلاث خطوط فوق يسار)، اكتب Host: {address} و Slot: {slot} والباسورد لو فيه، واللعبة شغالة اضغط Connect. بعدها ارجع للعبة بالزر اليمين للماوس (مو اليسار) وابدأ شخصية جديدة."
+    }
+  ],
+  "options": [
+    {
+      "key": "goal_condition",
+      "label_ar": "متى تخلص",
+      "help_ar": "مين لازم تذبح عشان تفوز.",
+      "default": "gwyn",
+      "choices": [
+        {
+          "value": "gwyn",
+          "label_ar": "Gwyn (النهاية العادية)"
+        },
+        {
+          "value": "ornstein_and_smough",
+          "label_ar": "Ornstein و Smough (أقصر: كل اللي بعد الـ Lordvessel يطلع من اللعبة)"
+        },
+        {
+          "value": "manus",
+          "label_ar": "Manus (إضافة Artorias)",
+          "sets": {
+            "include_dlc": true
+          }
+        },
+        {
+          "value": "all_bosses",
+          "label_ar": "كل الزعماء (طويلة)"
+        }
+      ]
+    },
+    {
+      "key": "include_dlc",
+      "label_ar": "مناطق Artorias of the Abyss",
+      "help_ar": "الإضافة جاية مع Remastered. شغّله عشان تدخل مناطقها في الخلط.",
+      "default": true
+    },
+    {
+      "key": "can_warp_without_lordvessel",
+      "label_ar": "تقدر تنتقل بين النيران من البداية",
+      "help_ar": "بدون ما تنتظر الـ Lordvessel. يخلي الجولة أسرع وأقل مشي.",
+      "default": true
+    },
+    {
+      "key": "fogwall_sanity",
+      "label_ar": "جدران الضباب تبي مفاتيح",
+      "help_ar": "كل منطقة ينسد جدار ضبابها لين يجيك غرضها. يخلي الخلط أحلى بس يقفلك أكثر.",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "boss_fogwall_sanity",
+      "label_ar": "ضباب الزعماء يبي مفاتيح",
+      "help_ar": "نفس الفكرة لغرف الزعماء.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "randomize_starting_loadouts",
+      "label_ar": "عدّة البداية عشوائية",
+      "help_ar": "سلاحك ودرعك أول ما تبدأ يتغيرون.",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "no_weapon_requirements",
+      "label_ar": "الأسلحة بدون شروط قوة",
+      "help_ar": "تقدر تستخدم أي سلاح يجيك.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "no_spell_stat_requirements",
+      "label_ar": "السحر بدون شروط",
+      "help_ar": "تقدر تستخدم أي سحر يجيك.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "soul_multiplier_base",
+      "label_ar": "مضاعف الأرواح %",
+      "help_ar": "100 = عادي. أكثر = تلفل أسرع.",
+      "default": 100,
+      "min": 20,
+      "max": 500,
+      "advanced": true
+    },
+    {
+      "key": "shop_hints",
+      "label_ar": "تلميحات المحلات",
+      "help_ar": "وش تكشف لك المحلات عن أغراضها.",
+      "default": "progression",
+      "choices": [
+        {
+          "value": "off",
+          "label_ar": "ولا شي"
+        },
+        {
+          "value": "progression",
+          "label_ar": "المهم بس"
+        },
+        {
+          "value": "progression_and_useful",
+          "label_ar": "المهم والمفيد"
+        },
+        {
+          "value": "all",
+          "label_ar": "كل شي"
+        }
+      ],
+      "advanced": true
+    }
+  ],
+  "death_link_key": "enable_deathlink",
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: ينزل DSAP (برنامج صغير يشتغل جنب اللعبة).",
+    "مرة وحدة: خل اللعبة على Start Offline من System > Network Settings.",
+    "اضغط ▶ العب: تنفتح اللعبة و DSAP. في DSAP اكتب العنوان واسمك واضغط Connect.",
+    "ابدأ شخصية جديدة، وخل DSAP مفتوح طول ما انت تلعب."
+  ],
+  "checks_ar": "الأغراض في الخريطة، والجثث، ودروب الزعماء، والمحلات. DSAP يرسلها لحاله أول ما تلقطها، والأغراض اللي تجيك تنزل في شنطتك.",
+  "avoid_ar": [
+    "لا تدخل أونلاين بحفظة راندومايزر أبد: خطر حظر من فروم سوفت.",
+    "لا تسكّر DSAP وانت تلعب.",
+    "اضغط داخل اللعبة بالزر اليمين للماوس بعد ما ترجع لها، اليسار ممكن يختار شي بالغلط.",
+    "مفاتيح وإستوس منطقة البداية (Undead Asylum) مو مخلوطة، عادي."
+  ],
+  "checks_count_ar": "العدد بالضبط يعتمد على خياراتك، ويطلع لكل لاعب في صفحة الروم بعد التوليد.",
+  "length": "long",
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "dl_fit": 1,
+  "dl_fit_ar": "سولز: الموت كثير، Death Link بدون موتات مجانية قاسي.",
+  "tips_ar": [
+    "لو نقلت حفظتك لمكان ثاني قبل الراندومايزر تقدر ترجعها بعدين (Documents/nbgi/DARK SOULS REMASTERED).",
+    "لو تغيّر بورت الروم، اكتب العنوان الجديد في DSAP وبس."
+  ]
+}

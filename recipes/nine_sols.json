@@ -1,0 +1,165 @@
+{
+  "id": "nine_sols",
+  "name": "Nine Sols",
+  "name_ar": "ناين سولز",
+  "game": "Nine Sols",
+  "steam_appid": 1809540,
+  "verified": false,
+  "notes_ar": "Ixrec: مود من Thunderstore على BepInEx (مع NineSolsAPI و TeleportFromAnywhere). مستقر وينلعب كثير. المود والـ apworld مثبّتين على 0.7.4. الاتصال تكتبه مرة في نافذة داخل اللعبة لكل حفظة.",
+  "sources": [
+    "https://github.com/Ixrec/NineSolsArchipelagoRandomizer",
+    "https://thunderstore.io/c/nine-sols/p/Ixrec/ArchipelagoRandomizer/"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "Ixrec/NineSolsArchipelagoRandomizer",
+      "tag": "0.7.4",
+      "asset": "nine_sols.apworld",
+      "to": "{custom_worlds}",
+      "label": "Nine Sols apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "thunderstore",
+      "packages": [
+        "Ixrec-ArchipelagoRandomizer-0.7.4"
+      ],
+      "label": "مود Archipelago Randomizer (Thunderstore)"
+    }
+  ],
+  "connect": [
+    {
+      "type": "ini_set",
+      "path": "{game_dir}/BepInEx/config/ArchipelagoRandomizer.cfg",
+      "section": "Death Link",
+      "values": {
+        "Death Link": "{death_link}"
+      },
+      "label": "Death Link في إعدادات المود"
+    }
+  ],
+  "launch": [
+    {
+      "type": "steam_launch",
+      "appid": 1809540
+    },
+    {
+      "type": "manual",
+      "id": "connect_nine_sols",
+      "every_time": true,
+      "text_ar": "ابدأ حفظة جديدة: تطلع نافذة الاتصال. اكتب العنوان {address} والاسم {slot} والباسورد لو فيه. بعدها الحفظة تتذكرها."
+    }
+  ],
+  "options": [
+    {
+      "key": "seals_for_eigong",
+      "label_ar": "كم Sol Seal عشان Eigong",
+      "help_ar": "الزعيم الأخير ينفتح بهالعدد. أقل = أقصر.",
+      "default": 8,
+      "min": 0,
+      "max": 8
+    },
+    {
+      "key": "logic_difficulty",
+      "label_ar": "صعوبة الطرق",
+      "help_ar": "«عادي» = الطرق اللي اللعبة تتوقعها. الباقي يحسب حركات متقدمة.",
+      "default": "vanilla",
+      "choices": [
+        {
+          "value": "vanilla",
+          "label_ar": "عادي"
+        },
+        {
+          "value": "medium",
+          "label_ar": "حركات متوسطة"
+        },
+        {
+          "value": "ledge_storage",
+          "label_ar": "حركات صعبة (ledge storage)"
+        }
+      ]
+    },
+    {
+      "key": "prevent_annoying_runbacks",
+      "label_ar": "بدون مشاوير رجوع مزعجة",
+      "help_ar": "يفتح اختصارات عشان ما ترجع مشي طويل.",
+      "default": true
+    },
+    {
+      "key": "skip_soulscape_platforming",
+      "label_ar": "تخطي قفز الـ Soulscape",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "shuffle_grapple",
+      "label_ar": "الـ Grapple في الخلط",
+      "help_ar": "قدرة التعلق تصير غرض. يقفلك أكثر بالبداية.",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "shuffle_wall_climb",
+      "label_ar": "تسلق الجدران في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "shuffle_ledge_grab",
+      "label_ar": "مسك الحواف في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "randomize_shops",
+      "label_ar": "المحلات في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "randomize_skill_tree",
+      "label_ar": "شجرة المهارات في الخلط",
+      "help_ar": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "randomize_entrances",
+      "label_ar": "خلط المداخل",
+      "help_ar": "الأبواب توديك لأماكن ثانية. للمحترفين.",
+      "default": false,
+      "advanced": true
+    }
+  ],
+  "death_link_key": null,
+  "death_link_in_mod": true,
+  "guide_ar": [
+    "اضغط «جهّز اللعبة»: يركّب BepInEx والمود ومتطلباته.",
+    "اضغط ▶ العب: البرنامج يكتب اختيار Death Link في إعدادات المود.",
+    "ابدأ حفظة جديدة، وفي نافذة الاتصال اكتب العنوان واسمك.",
+    "F1 داخل اللعبة يفتح إعدادات المودات."
+  ],
+  "checks_ar": "الصناديق، ودروب الزعماء، والقدرات، والأغراض في الخريطة، وكلام بعض الشخصيات. ينرسل لحاله أول ما تسويه، ويطلع لك في اللعبة.",
+  "avoid_ar": [
+    "آخر إصدار من اللعبة بس (مو فرع الـ speedrun).",
+    "كل روم بحفظة جديدة.",
+    "لو علقت في مكان مسدود استخدم Teleport من أي مكان (المود يسمح فيه)."
+  ],
+  "checks_count_ar": "العدد بالضبط يعتمد على خياراتك، ويطلع لكل لاعب في صفحة الروم بعد التوليد.",
+  "length": "medium",
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "dl_fit": 2,
+  "dl_fit_ar": "صعبة بس ما تموت كثير لو تعلمت الصد: Death Link مقبول.",
+  "tips_ar": [
+    "الموت من Death Link ما ياخذ منك Jin ولا خبرة (إعداد المود الافتراضي)."
+  ]
+}

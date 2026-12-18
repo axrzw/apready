@@ -1,2 +1,1 @@
-# recipe ids for the dry-run workflow (empty = every recipe)
-hades2
+dsr ds2 liesofp nine_sols drg

@@ -1,0 +1,297 @@
+{
+  "id": "drg",
+  "name": "Deep Rock Galactic",
+  "name_ar": "ديب روك قالاكتك",
+  "game": "Deep Rock Galactic",
+  "steam_appid": 548430,
+  "verified": false,
+  "notes_ar": "Cousinit117: المود على mod.io (تشترك فيه من داخل اللعبة) وكلاينت «DRG Client» من الـ apworld يكلّمه عبر ملفات في FSD/Mods. البرنامج يكتب مكان المجلد للكلاينت ويفتحه متصل. نسخة 1.7.0 (pre-release، أحدث شي).",
+  "sources": [
+    "https://github.com/Cousinit117/Deep-Rock-Galactic-AP",
+    "https://mod.io/g/drg/m/test-archipelago-integration"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "Cousinit117/Deep-Rock-Galactic-AP",
+      "tag": "1.7.0",
+      "prerelease": true,
+      "asset": "deep_rock_galactic.apworld",
+      "to": "{custom_worlds}",
+      "label": "Deep Rock Galactic apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "manual",
+      "id": "drg_modio",
+      "url": "https://mod.io/g/drg/m/test-archipelago-integration",
+      "text_ar": "مرة وحدة: اشترك في مود Archipelago على mod.io (الرابط ينفتح لك)، أو من داخل اللعبة: Modding > دوّر Archipelago > Subscribe."
+    }
+  ],
+  "connect": [
+    {
+      "type": "host_yaml",
+      "path": "{ap_dir}/host.yaml",
+      "section": "deep_rock_galactic_options",
+      "values": {
+        "root_directory": "{game_dir}/FSD/Mods"
+      },
+      "label": "مكان FSD/Mods عند DRG Client"
+    }
+  ],
+  "launch": [
+    {
+      "type": "run",
+      "exe": "{ap_dir}/ArchipelagoLauncher.exe",
+      "label": "DRG Client",
+      "args": [
+        "DRG Client",
+        "--",
+        "--connect",
+        "{address}"
+      ],
+      "optional_args": {
+        "--password": "{password}"
+      }
+    },
+    {
+      "type": "manual",
+      "id": "connect_drg_client",
+      "every_time": true,
+      "text_ar": "انفتح DRG Client: لو سألك عن اسمك اكتب {slot}. استنى لين يتصل، وبعدها شغّل اللعبة."
+    },
+    {
+      "type": "steam_launch",
+      "appid": 548430
+    },
+    {
+      "type": "manual",
+      "id": "drg_save",
+      "every_time": true,
+      "text_ar": "أول مرة في الروم: من القائمة > Save Options سوّ حفظة جديدة باسمك {slot} وادخلها. المرات الجاية ادخل نفس الحفظة."
+    }
+  ],
+  "options": [
+    {
+      "key": "goal_mode",
+      "label_ar": "الهدف",
+      "help_ar": "وش لازم تسوي عشان تخلص.",
+      "default": "kill_caretaker",
+      "choices": [
+        {
+          "value": "kill_caretaker",
+          "label_ar": "تذبح الـ Caretaker (طويلة)"
+        },
+        {
+          "value": "goldrush",
+          "label_ar": "تجمع ذهب (متوسطة)"
+        },
+        {
+          "value": "hunter",
+          "label_ar": "صيد وحوش (تجريبي)"
+        },
+        {
+          "value": "gauntlet",
+          "label_ar": "سلسلة مهمات (قصيرة، تجريبي)"
+        }
+      ]
+    },
+    {
+      "key": "progression_diff",
+      "label_ar": "قوة الأقفال",
+      "help_ar": "كم من التشيكات لازم تخلص قبل ما ينفتح اللي بعده.",
+      "default": "normal",
+      "choices": [
+        {
+          "value": "easy",
+          "label_ar": "سهل"
+        },
+        {
+          "value": "normal",
+          "label_ar": "عادي"
+        },
+        {
+          "value": "hard",
+          "label_ar": "صعب"
+        },
+        {
+          "value": "lethal",
+          "label_ar": "Lethal"
+        },
+        {
+          "value": "karl",
+          "label_ar": "Karl"
+        }
+      ]
+    },
+    {
+      "key": "avail_classes",
+      "label_ar": "الكلاس اللي تبدأ فيه",
+      "help_ar": "",
+      "default": "random_class",
+      "choices": [
+        {
+          "value": "random_class",
+          "label_ar": "عشوائي"
+        },
+        {
+          "value": "all",
+          "label_ar": "كلهم مفتوحين"
+        },
+        {
+          "value": "gunner",
+          "label_ar": "Gunner"
+        },
+        {
+          "value": "driller",
+          "label_ar": "Driller"
+        },
+        {
+          "value": "scout",
+          "label_ar": "Scout"
+        },
+        {
+          "value": "engineer",
+          "label_ar": "Engineer"
+        }
+      ]
+    },
+    {
+      "key": "death_link_all",
+      "label_ar": "الموت يذبح كل الفريق",
+      "help_ar": "مطفي = يموت قزم واحد عشوائي بس (لما تلعبون مع بعض).",
+      "default": true,
+      "deathlink": true
+    },
+    {
+      "key": "death_link_failure",
+      "label_ar": "يرسل موت بس لما تفشل المهمة",
+      "help_ar": "بدل كل مرة يطيح فيها قزم.",
+      "default": false,
+      "deathlink": true
+    },
+    {
+      "key": "max_hazard",
+      "label_ar": "أعلى Hazard",
+      "help_ar": "أصعب مستوى تحتاجه المهمات.",
+      "default": "haz5",
+      "choices": [
+        {
+          "value": "haz2",
+          "label_ar": "2"
+        },
+        {
+          "value": "haz3",
+          "label_ar": "3"
+        },
+        {
+          "value": "haz4",
+          "label_ar": "4"
+        },
+        {
+          "value": "haz5",
+          "label_ar": "5"
+        }
+      ],
+      "advanced": true
+    },
+    {
+      "key": "starting_stats",
+      "label_ar": "قوتك بالبداية",
+      "help_ar": "",
+      "default": "normal",
+      "choices": [
+        {
+          "value": "easier_x2",
+          "label_ar": "أسهل (ضعف)"
+        },
+        {
+          "value": "normal",
+          "label_ar": "عادي"
+        },
+        {
+          "value": "harder_half",
+          "label_ar": "أصعب (نص)"
+        }
+      ],
+      "advanced": true
+    },
+    {
+      "key": "wep_rando",
+      "label_ar": "خلط الأسلحة",
+      "help_ar": "",
+      "default": "fully_random",
+      "choices": [
+        {
+          "value": "fully_random",
+          "label_ar": "كامل"
+        },
+        {
+          "value": "choose_starters",
+          "label_ar": "تختار سلاح البداية"
+        },
+        {
+          "value": "off",
+          "label_ar": "لا"
+        }
+      ],
+      "advanced": true
+    },
+    {
+      "key": "traps_on",
+      "label_ar": "أفخاخ",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "minigames_on",
+      "label_ar": "تشيكات الألعاب الصغيرة",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "events_on",
+      "label_ar": "تشيكات الأحداث",
+      "help_ar": "",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "gold_rush_val",
+      "label_ar": "كم ذهب (هدف الذهب)",
+      "help_ar": "",
+      "default": 15000,
+      "min": 5000,
+      "max": 30000,
+      "advanced": true
+    }
+  ],
+  "death_link_key": "death_link",
+  "guide_ar": [
+    "مرة وحدة: اشترك في مود Archipelago على mod.io.",
+    "اضغط ▶ العب: ينفتح DRG Client متصل بالروم، وبعدها اللعبة.",
+    "أول مرة في الروم سوّ حفظة جديدة باسمك وادخلها.",
+    "تقدرون تلعبون مع بعض في نفس اللوبي، كل واحد بحفظته وكلاينته."
+  ],
+  "checks_ar": "المهمات، والمهام الجانبية، والـ Error Cubes، والألعاب الصغيرة، والمحل. الكلاينت يرسلها لحاله.",
+  "avoid_ar": [
+    "خل DRG Client مفتوح طول ما انت تلعب.",
+    "شغّل الكلاينت ووصّله قبل اللعبة أول مرة.",
+    "لكل روم حفظة باسمك. لا تلعب بحفظتك العادية."
+  ],
+  "checks_count_ar": "العدد بالضبط يعتمد على خياراتك، ويطلع لكل لاعب في صفحة الروم بعد التوليد.",
+  "length": "medium",
+  "genres": [
+    "action",
+    "coop"
+  ],
+  "beginner": true,
+  "dl_fit": 3,
+  "dl_fit_ar": "الموت قليل لو تلعبون مع بعض وتقومون بعض: Death Link ممتع.",
+  "tips_ar": [
+    "لو المهمات صعبة عليكم، نزّل «أعلى Hazard» من الخيارات المتقدمة."
+  ]
+}
