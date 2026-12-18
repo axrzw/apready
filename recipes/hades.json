@@ -1,0 +1,352 @@
+{
+  "id": "hades",
+  "name": "Hades",
+  "name_ar": "هايدس",
+  "game": "Hades",
+  "steam_appid": 1145360,
+  "verified": false,
+  "notes_ar": "Polycosmos (مود Archipelago لـ Hades). البرنامج يركّب ModImporter و ModUtil و StyxScribe والمود نفسه، ويفتح كلاينت Hades اللي يشغّل اللعبة بنفسه.",
+  "sources": [
+    "https://github.com/NaixGames/Polycosmos",
+    "https://github.com/NaixGames/PolycosmosInstaller",
+    "https://github.com/SGG-Modding/ModImporter",
+    "https://github.com/SGG-Modding/ModUtil",
+    "https://github.com/NaixGames/StyxScribeWithoutREPL"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "NaixGames/Polycosmos",
+      "asset": "hades.apworld",
+      "tag": "0.16.3",
+      "to": "{custom_worlds}",
+      "label": "Hades apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "github_release",
+      "repo": "SGG-Modding/ModImporter",
+      "asset": "modimporter-windows.zip",
+      "tag": "1.6.1",
+      "extract": true,
+      "to": "{game_dir}/Content",
+      "check": "{game_dir}/Content/modimporter.exe",
+      "label": "ModImporter"
+    },
+    {
+      "type": "github_release",
+      "repo": "SGG-Modding/ModUtil",
+      "asset": "SGG_Modding-ModUtil-2.10.1.zip",
+      "tag": "2.10.1",
+      "extract": true,
+      "to": "{game_dir}/Content/Mods/ModUtil",
+      "label": "ModUtil"
+    },
+    {
+      "type": "github_release",
+      "repo": "NaixGames/StyxScribeWithoutREPL",
+      "asset": "StyxScribeWTREPL.zip",
+      "tag": "1.0.0",
+      "extract": true,
+      "to": "{game_dir}",
+      "check": "{game_dir}/StyxScribe.py",
+      "label": "StyxScribe"
+    },
+    {
+      "type": "github_release",
+      "repo": "NaixGames/Polycosmos",
+      "asset": "Polycosmos.zip",
+      "tag": "0.16.3",
+      "extract": true,
+      "to": "{game_dir}/Content/Mods",
+      "check": "{game_dir}/Content/Mods/Polycosmos/modfile.txt",
+      "label": "Polycosmos"
+    },
+    {
+      "type": "run",
+      "exe": "{game_dir}/Content/modimporter.exe",
+      "args": [
+        "--game",
+        "Hades",
+        "--no-input",
+        "--quiet"
+      ],
+      "wait": true,
+      "label": "تركيب المودات في اللعبة (ModImporter)"
+    }
+  ],
+  "connect": [
+    {
+      "type": "host_yaml",
+      "path": "{ap_dir}/host.yaml",
+      "section": "hades_options",
+      "values": {
+        "styx_scribe_path": "{game_dir}/StyxScribe.py"
+      },
+      "forward_slashes": true,
+      "label": "مكان StyxScribe عند كلاينت Hades"
+    }
+  ],
+  "launch": [
+    {
+      "type": "run",
+      "exe": "{ap_dir}/ArchipelagoLauncher.exe",
+      "label": "Hades Client",
+      "args": [
+        "Hades Client",
+        "--",
+        "--connect",
+        "{address}"
+      ],
+      "optional_args": {
+        "--password": "{password}"
+      }
+    },
+    {
+      "type": "manual",
+      "id": "connect_hades",
+      "every_time": true,
+      "text_ar": "انفتح كلاينت Hades، وهو يشغّل اللعبة بنفسه (لا تفتحها من ستيم). لو سألك عن اسمك في الكلاينت اكتب {slot}. ابدأ ملف حفظ جديد بعد ما يتصل."
+    }
+  ],
+  "options": [
+    {
+      "key": "hades_defeats_needed",
+      "label_ar": "كم مرة تذبح Hades عشان تفوز",
+      "help_ar": "1 = أول مرة توصل وتذبحه تفوز. 10 = لين تشوف النهاية الحقيقية (طويلة).",
+      "default": 1,
+      "min": 1,
+      "max": 20
+    },
+    {
+      "key": "heat_system",
+      "label_ar": "نظام الحرارة (Heat)",
+      "help_ar": "المعكوس: تبدأ والـ Pact of Punishment عالي، وكل ما وصلك غرض «Pact Down» تخف اللعبة. العادي: مثل اللعبة الأصلية.",
+      "default": "reverse_heat",
+      "choices": [
+        {
+          "value": "reverse_heat",
+          "label_ar": "معكوس (تبدأ صعبة وتخف)"
+        },
+        {
+          "value": "minimal_heat",
+          "label_ar": "صعب دائماً (للأبطال)"
+        },
+        {
+          "value": "vanilla_heat",
+          "label_ar": "عادي مثل اللعبة"
+        }
+      ]
+    },
+    {
+      "key": "initial_weapon",
+      "label_ar": "سلاحك الأول",
+      "help_ar": "باقي الأسلحة توصلك من الشباب.",
+      "default": "Sword",
+      "choices": [
+        {
+          "value": "Sword",
+          "label_ar": "السيف (Stygius)"
+        },
+        {
+          "value": "Bow",
+          "label_ar": "القوس (Coronacht)"
+        },
+        {
+          "value": "Spear",
+          "label_ar": "الرمح (Varatha)"
+        },
+        {
+          "value": "Shield",
+          "label_ar": "الدرع (Aegis)"
+        },
+        {
+          "value": "Fist",
+          "label_ar": "القبضات (Malphon)"
+        },
+        {
+          "value": "Gun",
+          "label_ar": "المدفع (Exagryph)"
+        }
+      ]
+    },
+    {
+      "key": "death_link_amnesty",
+      "label_ar": "كل كم موتة ترسل وحدة للشباب",
+      "help_ar": "في Hades كل موتة تنهي الجولة. 3 = كل 3 موتات ترسل وحدة.",
+      "default": 3,
+      "min": 1,
+      "max": 10,
+      "deathlink": true
+    },
+    {
+      "key": "ignore_greece_deaths",
+      "label_ar": "موتات اليونان ما تنحسب",
+      "help_ar": "الموت في المنطقة الأخيرة (اليونان) ما يرسل Death Link.",
+      "default": true,
+      "deathlink": true
+    },
+    {
+      "key": "location_system",
+      "label_ar": "وش يعطيك تشيك",
+      "help_ar": "بالغرف: كل غرفة جديدة توصل لها أول مرة = تشيك. بالسلاح: نفس الشي لكل سلاح (أطول بكثير).",
+      "default": "room_based",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "room_based",
+          "label_ar": "بالغرف"
+        },
+        {
+          "value": "score_based",
+          "label_ar": "بالنقاط"
+        },
+        {
+          "value": "room_weapon_based",
+          "label_ar": "بالغرف لكل سلاح (طويلة)"
+        }
+      ]
+    },
+    {
+      "key": "weapons_clears_needed",
+      "label_ar": "كم سلاح لازم تذبح فيه Hades",
+      "default": 1,
+      "min": 1,
+      "max": 6,
+      "advanced": true
+    },
+    {
+      "key": "weaponsanity",
+      "label_ar": "الأسلحة أغراض",
+      "help_ar": "الأسلحة تنخلط وتوصلك من الشباب.",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "keepsakesanity",
+      "label_ar": "الـ Keepsakes أغراض",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "storesanity",
+      "label_ar": "أغراض محل الـ Contractor أغراض",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "hidden_aspectsanity",
+      "label_ar": "الـ Aspects المخفية أغراض",
+      "default": true,
+      "advanced": true
+    },
+    {
+      "key": "abilitysanity",
+      "label_ar": "القدرات (Dash, Cast...) أغراض",
+      "help_ar": "لو شغلته تبدأ بدون Dash و Cast وتوصلك من الشباب.",
+      "default": "vanilla_abilities",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "vanilla_abilities",
+          "label_ar": "لا، مثل اللعبة"
+        },
+        {
+          "value": "random_abilities_default",
+          "label_ar": "إيه"
+        },
+        {
+          "value": "random_abilities_weapon_based",
+          "label_ar": "إيه، لكل سلاح لحاله"
+        }
+      ]
+    },
+    {
+      "key": "mirrorsanity",
+      "label_ar": "ترقيات المراية أغراض",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "fatesanity",
+      "label_ar": "الـ Fated List تشيكات",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "fishsanity",
+      "label_ar": "الصيد تشيكات",
+      "default": "off",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "off",
+          "label_ar": "لا"
+        },
+        {
+          "value": "default",
+          "label_ar": "إيه"
+        },
+        {
+          "value": "full",
+          "label_ar": "كل السمك"
+        }
+      ]
+    },
+    {
+      "key": "trovesanity",
+      "label_ar": "الـ Infernal Troves تشيكات",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "filler_trap_percentage",
+      "label_ar": "نسبة الأفخاخ",
+      "help_ar": "من الأغراض العادية كم بالمية تصير فخ (تنقص صحتك أو فلوسك).",
+      "default": 5,
+      "min": 0,
+      "max": 100,
+      "advanced": true
+    }
+  ],
+  "free_deaths_native": true,
+  "guide_ar": [
+    "اضغط «العب»: البرنامج يركّب المود ويفتح كلاينت Hades، والكلاينت يشغّل اللعبة بنفسه.",
+    "لو سألك الكلاينت عن اسمك اكتب اسمك في الروم.",
+    "ابدأ ملف حفظ جديد (New Game) بعد ما يتصل.",
+    "العب عادي: كل غرفة جديدة توصل لها ترسل تشيك."
+  ],
+  "checks_ar": "كل غرفة تخلّصها لأول مرة على عمق معيّن (الغرفة 1، 2، 3...) تشيك، ويرسلها المود لحاله. ومع الخيارات: شراء الأسلحة والـ Keepsakes وأغراض المحل.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "لا تفتح Hades من ستيم: افتحه من «العب» عشان الكلاينت يشغّله.",
+    "لا تكمل ملف حفظ قديم: ابدأ ملف جديد لكل روم.",
+    "لا تركّب مودات Hades ثانية معه."
+  ],
+  "death_link_key": "death_link",
+  "length": "medium",
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "dl_fit": 2,
+  "dl_fit_ar": "كل موتة تنهي الجولة، فخلّ «كل كم موتة» على 3 أو أكثر.",
+  "tips_ar": [
+    "الحرارة المعكوسة: أول الجولات صعبة، وكل «Pact Down» يوصلك يسهّلها.",
+    "الكلاينت يعطيك تلميحات لحاله للأغراض اللي تشوفها في المحل."
+  ],
+  "stores": [
+    "steam",
+    "epic"
+  ],
+  "exe": "x64/Hades.exe",
+  "pool": {
+    "locations": 122,
+    "start": [["Attack", 1], ["Call", 1], ["Cast", 1], ["Dash", 1], ["Special", 1]],
+    "progression": [["Hard Labor Pact Level", 3], ["Routine Inspection Pact Level", 3], ["Extreme Measures Pact Level", 2], ["Jury Summons Pact Level", 2], ["Lasting Consequences Pact Level", 2], ["Tight Deadline Pact Level", 2], ["Achilles Keepsake", 1], ["Aphrodite Keepsake", 1], ["Approval Process Pact Level", 1], ["Ares Keepsake", 1], ["Artemis Keepsake", 1], ["Athena Keepsake", 1], ["Benefits Package Pact Level", 1], ["Bow Hidden Aspect", 1], ["Bow Weapon Unlock Item", 1], ["Brilliant Gemstones Item", 1], ["Calisthenics Program Pact Level", 1], ["Cerberus Keepsake", 1], ["Chaos Keepsake", 1], ["Charon Keepsake", 1], ["Convenience Fee Pact Level", 1], ["Court Musician Sentence Item", 1], ["Court Musician Stand Item", 1], ["Damage Control Pact Level", 1], ["Darker Thirst Item", 1], ["Deluxe Contractor Desk Item", 1], ["Demeter Keepsake", 1], ["Dionysus Keepsake", 1], ["Dusa Keepsake", 1], ["Eurydice Keepsake", 1], ["Fated Keys Item", 1], ["Fishing Rod Item", 1], ["Fist Hidden Aspect", 1], ["Fist Weapon Unlock Item", 1], ["Forced Overtime Pact Level", 1], ["Fountain Asphodel Item", 1], ["Fountain Elysium Item", 1], ["Fountain Tartarus Item", 1], ["Fountain Upgrade1 Item", 1], ["Fountain Upgrade2 Item", 1], ["Gun Hidden Aspect", 1], ["Gun Weapon Unlock Item", 1], ["Heightened Security Pact Level", 1], ["Hermes Keepsake", 1], ["Hypnos Keepsake", 1], ["Infernal Trove1 Item", 1], ["Infernal Trove2 Item", 1], ["Infernal Trove3 Item", 1], ["Keepsake Collection Item", 1], ["Megaera Keepsake", 1], ["Middle Management Pact Level", 1], ["Nyx Keepsake", 1], ["Orpheus Keepsake", 1], ["Patroclus Keepsake", 1], ["Pitch Black Darkness Item", 1], ["Poseidon Keepsake", 1], ["Shield Hidden Aspect", 1], ["Shield Weapon Unlock Item", 1], ["Sisyphus Keepsake", 1], ["Skelly Keepsake", 1], ["Spear Hidden Aspect", 1], ["Spear Weapon Unlock Item", 1], ["Sword Hidden Aspect", 1], ["Thanatos Keepsake", 1], ["Underworld Customs Pact Level", 1], ["Urns Of Wealth1 Item", 1], ["Urns Of Wealth2 Item", 1], ["Urns Of Wealth3 Item", 1], ["Vanquishers Keep Item", 1], ["Vintage Nectar Item", 1], ["Zeus Keepsake", 1]],
+    "trap": [["Health Punishment", 1], ["Money Punishment", 1]],
+    "filler": [["Darkness", 11], ["Ambrosia", 5], ["Diamonds", 5], ["Gemstones", 5]],
+    "filler_total": 41
+  }
+}

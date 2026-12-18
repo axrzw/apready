@@ -8,7 +8,7 @@ from .paths import base_dir
 STEP_TYPES = {
     "github_release", "workshop", "manual", "copy", "write_file",
     "steam_launch", "run", "open_url", "apworld_builtin", "json_list_add", "json_list_remove", "ini_set", "thunderstore", "github_file",
-    "save_slot_json", "room_file", "minecraft_server",
+    "save_slot_json", "room_file", "minecraft_server", "host_yaml",
 }
 PHASES = ("apworld", "install", "connect", "launch")
 

@@ -50,13 +50,18 @@ def server_options(rules: dict) -> dict:
 def write_server_options(host_yaml, opts: dict) -> None:
     """Set these keys under `server_options:` in Archipelago's host.yaml, keeping everything else (comments too).
     No file yet (Archipelago never ran): a file with just this block; Archipelago fills in the rest."""
+    write_host_options(host_yaml, "server_options", opts)
+
+
+def write_host_options(host_yaml, section: str, opts: dict) -> None:
+    """Set keys under one top-level `section:` of host.yaml (recipe step host_yaml: hades_options.styx_scribe_path)."""
     from pathlib import Path
     host_yaml = Path(host_yaml)
     val = lambda v: str(v).lower() if isinstance(v, bool) else str(v) if isinstance(v, int) else f'"{v}"'
     lines = host_yaml.read_text(encoding="utf-8").splitlines() if host_yaml.exists() else []
-    start = next((i for i, l in enumerate(lines) if re.match(r"^server_options:\s*(#.*)?$", l)), None)
+    start = next((i for i, l in enumerate(lines) if re.match(rf"^{re.escape(section)}:\s*(#.*)?$", l)), None)
     if start is None:
-        lines += ["server_options:"]
+        lines += [f"{section}:"]
         start = len(lines) - 1
     end = start + 1
     while end < len(lines) and (not lines[end].strip() or lines[end].startswith((" ", "\t", "#"))):

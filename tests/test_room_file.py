@@ -107,3 +107,25 @@ def test_minecraft_server_step(tmp_path):
     from app import nbt
     servers = dict(nbt.load(p.read_bytes()).value)["servers"].value[1]
     assert len(servers) == 1
+
+
+def test_host_yaml_step_hades(tmp_path):
+    """Hades: the client reads StyxScribe's path from host.yaml (hades_options) and asks with a file picker when it's
+    missing; Play writes it, with forward slashes (the client splits the path at '/')."""
+    hy = tmp_path / "host.yaml"
+    hy.write_text("general_options:\n  output_path: output\nhades_options:\n  styx_scribe_path: \"C:/old/StyxScribe.py\"\n",
+                  encoding="utf-8")
+    r = recipes.load_all()["hades"]
+    step = dict(r["connect"][0])
+    step = runner.fill(step, {"ap_dir": str(tmp_path), "game_dir": "D:" + chr(92) + "Steam" + chr(92) + "Hades"}) \
+        if hasattr(runner, "fill") else step
+    step["path"] = str(hy)
+    step["values"] = {"styx_scribe_path": "D:" + chr(92) + "Steam" + chr(92) + "Hades/StyxScribe.py"}
+    runner.run_step(step, {}, {"done_steps": {}}, r, T())
+    runner.run_step(step, {}, {"done_steps": {}}, r, T())
+    t = hy.read_text(encoding="utf-8")
+    assert 'styx_scribe_path: "D:/Steam/Hades/StyxScribe.py"' in t and t.count("hades_options:") == 1
+    assert "output_path: output" in t
+    # the client takes no --name (argparse would stop it): only --connect / --password
+    launch = r["launch"][0]
+    assert "--name" not in launch["args"] and launch["args"][:3] == ["Hades Client", "--", "--connect"]

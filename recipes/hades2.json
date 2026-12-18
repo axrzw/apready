@@ -1,0 +1,303 @@
+{
+  "id": "hades2",
+  "name": "Hades II",
+  "name_ar": "هايدس 2",
+  "game": "Hades2Rogue",
+  "steam_appid": 1145350,
+  "verified": false,
+  "notes_ar": "Hades2Archipelago (BrittisH39): مود من Thunderstore على Hell2Modding، وكلاينت يكلّمه من داخل الجهاز. المود والـ apworld لازم نفس النسخة، فالبرنامج مثبّتهم على 0.11.0.",
+  "sources": [
+    "https://github.com/BrittisH39/Hades2Archipelago",
+    "https://thunderstore.io/c/hades-ii/p/BrittisH39/Hades2RogueArchipelago/",
+    "https://thunderstore.io/c/hades-ii/p/Hell2Modding/Hell2Modding/"
+  ],
+  "apworld": [
+    {
+      "type": "github_release",
+      "repo": "BrittisH39/Hades2Archipelago",
+      "asset": "Hades2Rogue.apworld",
+      "tag": "v0.11.0",
+      "to": "{custom_worlds}",
+      "label": "Hades II apworld"
+    }
+  ],
+  "install": [
+    {
+      "type": "thunderstore",
+      "loader": "rom",
+      "packages": [
+        "BrittisH39-Hades2RogueArchipelago-0.11.0"
+      ],
+      "label": "مود Hades II Archipelago"
+    }
+  ],
+  "connect": [],
+  "launch": [
+    {
+      "type": "run",
+      "exe": "{ap_dir}/ArchipelagoLauncher.exe",
+      "label": "Hades 2 Rogue Client",
+      "args": [
+        "Hades 2 Rogue Client",
+        "--",
+        "--connect",
+        "{address}",
+        "--name",
+        "{slot}"
+      ],
+      "optional_args": {
+        "--password": "{password}"
+      }
+    },
+    {
+      "type": "steam_launch",
+      "appid": 1145350
+    },
+    {
+      "type": "manual",
+      "id": "play_hades2",
+      "every_time": true,
+      "text_ar": "خلّ نافذة كلاينت Hades 2 مفتوحة، وابدأ ملف حفظ جديد (New Game). المود يتصل بالكلاينت لحاله."
+    }
+  ],
+  "options": [
+    {
+      "key": "mrap_goal",
+      "app_only": true,
+      "label_ar": "الهدف",
+      "help_ar": "وش لازم تذبح عشان تفوز.",
+      "default": "either",
+      "choices": [
+        {
+          "value": "underworld",
+          "label_ar": "Chronos (طريق تحت الأرض بس)",
+          "yaml": {
+            "goals_required": [
+              "Underworld"
+            ],
+            "include_regions": [
+              "Underworld"
+            ],
+            "starting_route": "underworld",
+            "goal_mode": "all_selected"
+          }
+        },
+        {
+          "value": "either",
+          "label_ar": "Chronos أو Typhon (أي واحد)",
+          "yaml": {
+            "goals_required": [
+              "Underworld",
+              "Surface"
+            ],
+            "include_regions": [
+              "Underworld",
+              "Surface"
+            ],
+            "goal_mode": "any_selected"
+          }
+        },
+        {
+          "value": "both",
+          "label_ar": "Chronos و Typhon الاثنين (طويلة)",
+          "yaml": {
+            "goals_required": [
+              "Underworld",
+              "Surface"
+            ],
+            "include_regions": [
+              "Underworld",
+              "Surface"
+            ],
+            "goal_mode": "all_selected"
+          }
+        }
+      ]
+    },
+    {
+      "key": "initial_weapon",
+      "label_ar": "سلاحك الأول",
+      "help_ar": "باقي الأسلحة توصلك من الشباب.",
+      "default": "random",
+      "choices": [
+        {
+          "value": "random",
+          "label_ar": "عشوائي"
+        },
+        {
+          "value": "Staff",
+          "label_ar": "العصا (Staff)"
+        },
+        {
+          "value": "Blades",
+          "label_ar": "الشفرات (Blades)"
+        },
+        {
+          "value": "Flames",
+          "label_ar": "اللهب (Flames)"
+        },
+        {
+          "value": "Axe",
+          "label_ar": "الفأس (Axe)"
+        },
+        {
+          "value": "Skull",
+          "label_ar": "الجمجمة (Skull)"
+        },
+        {
+          "value": "Coat",
+          "label_ar": "المعطف (Coat)"
+        }
+      ]
+    },
+    {
+      "key": "reverse_vow",
+      "label_ar": "تبدأ صعبة وتخف",
+      "help_ar": "تبدأ الجولات وفيها Vows (صعوبة زيادة)، وكل غرض يوصلك يشيل وحدة.",
+      "default": true
+    },
+    {
+      "key": "deathlink_amnesty",
+      "label_ar": "كل كم موتة ترسل وحدة للشباب",
+      "help_ar": "كل موتة تنهي الجولة. 2 = كل موتتين ترسل وحدة.",
+      "default": 2,
+      "min": 1,
+      "max": 5,
+      "deathlink": true
+    },
+    {
+      "key": "deathlink_percent",
+      "label_ar": "لما يجيك Death Link كم ينقص من صحتك",
+      "help_ar": "100 = تموت. أقل = ينقص هالنسبة من صحتك بس.",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "deathlink": true
+    },
+    {
+      "key": "weapons_clears_needed",
+      "label_ar": "كم سلاح لازم تفوز فيه",
+      "default": 1,
+      "min": 1,
+      "max": 6,
+      "advanced": true
+    },
+    {
+      "key": "enemysanity",
+      "label_ar": "الأعداء",
+      "help_ar": "عادي + كل نوع عدو تذبحه أول مرة تشيك (الافتراضي).",
+      "default": "vanilla_plus_locations",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "vanilla",
+          "label_ar": "عادي"
+        },
+        {
+          "value": "vanilla_plus_locations",
+          "label_ar": "عادي + تشيكات"
+        },
+        {
+          "value": "shuffled",
+          "label_ar": "مخلوطين"
+        },
+        {
+          "value": "shuffled_plus_locations",
+          "label_ar": "مخلوطين + تشيكات"
+        }
+      ]
+    },
+    {
+      "key": "aspectsanity",
+      "label_ar": "الـ Aspects",
+      "default": "progressive",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "unlocked",
+          "label_ar": "مفتوحة من البداية"
+        },
+        {
+          "value": "randomized",
+          "label_ar": "أغراض"
+        },
+        {
+          "value": "progressive",
+          "label_ar": "أغراض تتطور"
+        },
+        {
+          "value": "per_aspect",
+          "label_ar": "لكل Aspect لحاله"
+        }
+      ]
+    },
+    {
+      "key": "godsanity",
+      "label_ar": "الآلهة أغراض",
+      "help_ar": "لو شغلته ما يطلع لك إله لين يوصلك غرضه.",
+      "default": "unlocked",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "unlocked",
+          "label_ar": "لا"
+        },
+        {
+          "value": "no_waste_same_odds",
+          "label_ar": "إيه"
+        }
+      ]
+    },
+    {
+      "key": "trap_percentage",
+      "label_ar": "نسبة الأفخاخ",
+      "help_ar": "تجريبي.",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "advanced": true
+    }
+  ],
+  "fixed_options": {
+    "include_zagreus_journey": false
+  },
+  "free_deaths_native": true,
+  "guide_ar": [
+    "اضغط «العب»: ينفتح كلاينت Hades 2 ويتصل بالروم، وبعدها تنفتح اللعبة من ستيم.",
+    "خلّ نافذة الكلاينت مفتوحة طول اللعب.",
+    "ابدأ ملف حفظ جديد (New Game).",
+    "كل غرفة جديدة تخلّصها ترسل تشيك."
+  ],
+  "checks_ar": "أول مرة تخلّص عدد معيّن من الغرف في جولة (1، 2، 3...) تشيك، وأول مرة تذبح كل نوع عدو، وأول كلام مع كل شخصية. المود يرسلها للكلاينت لحاله.",
+  "checks_count_ar": "يعتمد على الخيارات، ويطلع العدد بالضبط في صفحة الروم بعد التوليد.",
+  "avoid_ar": [
+    "لا تسكّر نافذة الكلاينت وأنت تلعب: المود يرسل كل شي عن طريقها.",
+    "لا تكمل ملف حفظ قديم: ابدأ ملف جديد لكل روم.",
+    "لا تركّب نسخة ثانية من المود من r2modman: البرنامج ركّبه في مجلد اللعبة."
+  ],
+  "death_link_key": "deathlink",
+  "length": "medium",
+  "genres": [
+    "action"
+  ],
+  "beginner": false,
+  "dl_fit": 2,
+  "dl_fit_ar": "كل موتة تنهي الجولة، فخلّ «كل كم موتة» على 2 أو أكثر، أو خلّ الـ Death Link ينقص صحة بدل ما يقتل.",
+  "tips_ar": [
+    "«تبدأ صعبة وتخف»: أول الجولات صعبة، وكل غرض يوصلك يسهّلها.",
+    "لو تأخرت التشيكات، شيك إن نافذة الكلاينت مفتوحة ومتصلة."
+  ],
+  "stores": [
+    "steam",
+    "epic"
+  ],
+  "exe": "Ship/Hades2.exe",
+  "pool": {
+    "locations": 309,
+    "start": [["Surface Access", 1], ["Surface Penalty Cure", 1]],
+    "progression": [["Progressive Grasp", 6], ["Progressive Axe", 5], ["Progressive Blades", 5], ["Progressive Coat", 5], ["Progressive Flames", 5], ["Progressive Skull", 5], ["Progressive Staff", 5], ["Progressive Underworld", 4], ["Progressive Artificer Arcana", 3], ["Progressive Boatman Arcana", 3], ["Progressive Centaur Arcana", 3], ["Progressive Champions Arcana", 3], ["Progressive Death Arcana", 3], ["Progressive Divinity Arcana", 3], ["Progressive Eternity Arcana", 3], ["Progressive Excellence Arcana", 3], ["Progressive Furies Arcana", 3], ["Progressive Huntress Arcana", 3], ["Progressive Judgment Arcana", 3], ["Progressive Lovers Arcana", 3], ["Progressive Messenger Arcana", 3], ["Progressive Moon Arcana", 3], ["Progressive Night Arcana", 3], ["Progressive Origination Arcana", 3], ["Progressive Persistence Arcana", 3], ["Progressive Queen Arcana", 3], ["Progressive Strength Arcana", 3], ["Progressive Surface", 3], ["Progressive Swift Runner Arcana", 3], ["Progressive The Enchantress Arcana", 3], ["Progressive The Fates Arcana", 3], ["Progressive The Sorceress Arcana", 3], ["Progressive Unseen Arcana", 3], ["Progressive Wayward Son Arcana", 3], ["Rivals Vow Removal", 2], ["Void Vow Removal", 2], ["Adamant Shard", 1], ["Aromatic Phial", 1], ["Barley Sheaf", 1], ["Beautiful Mirror", 1], ["Blackened Fleece", 1], ["Calling Card", 1], ["Cloud Bangle", 1], ["Concave Stone", 1], ["Crystal Figurine", 1], ["Debt Vow Removal", 1], ["Discordant Bell", 1], ["Doomed Beckoning", 1], ["Engraved Pin", 1], ["Everlasting Ember", 1], ["Evil Eye", 1], ["Experimental Hammer", 1], ["Fangs Vow Removal", 1], ["Fig Leaf", 1], ["Frenzy Vow Removal", 1], ["Ghost Onion", 1], ["Gold Purse", 1], ["Gorgon Amulet", 1], ["Grit Vow Removal", 1], ["Harmonic Photon", 1], ["Hordes Vow Removal", 1], ["Hubris Vow Removal", 1], ["Iridescent Fan", 1], ["Jeweled Pom", 1], ["Knuckle Bones", 1], ["Lion Fang", 1], ["Luckier Tooth", 1], ["Menace Vow Removal", 1], ["Metallic Droplet", 1], ["Moon Beam", 1], ["Pain Vow Removal", 1], ["Return Vow Removal", 1], ["Scars Vow Removal", 1], ["Silken Sash", 1], ["Silver Wheel", 1], ["Sword Hilt", 1], ["Time Piece", 1], ["Time Vow Removal", 1], ["Transcendent Embryo", 1], ["Vivid Sea", 1], ["Wards Vow Removal", 1], ["White Antler", 1]],
+    "useful": [["Daedalus Upgrade", 3], ["Progressive Boon Level", 3], ["Ashen Memories of Life", 1], ["Bones of Arcane Wisdom", 1], ["Circles of Protection", 1], ["Circles of the Moon", 1], ["Cleansing of Fountain-Waters", 1], ["Desecrating Pools", 1], ["Eyes of Night and Darkness", 1], ["Frinos", 1], ["Gale", 1], ["Hecuba", 1], ["Keepsake Rack", 1], ["Lifespring/Fountain Rooms", 1], ["Necromantic Influence", 1], ["Nectar of Godly Savor", 1], ["Purification of Fountain-Waters", 1], ["Raki", 1], ["Shrine of Hermes", 1], ["Starting Arachne Armor", 1], ["Starting Artemis Boon", 1], ["Starting Athena Boon", 1], ["Starting Circe Blessing", 1], ["Starting Dionysus Boon", 1], ["Starting Hades Boon", 1], ["Starting Icarus Invention", 1], ["Stygian Wells", 1], ["Toula", 1], ["Troves", 1]],
+    "filler": [["Rarity Increase", 18], ["Starting Armor", 18], ["Starting Gold", 18], ["Starting Max Health", 18]],
+    "filler_total": 108
+  }
+}

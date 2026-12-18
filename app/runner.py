@@ -265,11 +265,15 @@ def thunderstore_latest(full: str) -> str:
 
 
 def thunderstore_resolve(packages: list, fetch) -> list:
-    """The packages (newest version) plus every dependency, read from each package's own
-    manifest.json the way r2modman does; when two packages need different versions of the same
+    """The packages (newest version, or the one pinned as "Ns-Name-1.2.3") plus every dependency, read from each
+    package's own manifest.json the way r2modman does; when two packages need different versions of the same
     dependency, the newest one wins. fetch(full, version) -> path of the downloaded zip.
     Returns [(full_name, version, zip_path)]."""
-    wanted = {full: thunderstore_latest(full) for full in packages}
+    wanted = {}
+    for p in packages:  # names have no "-" (Thunderstore), so a third part is a version
+        parts = p.split("-")
+        full = "-".join(parts[:2])
+        wanted[full] = parts[2] if len(parts) == 3 else thunderstore_latest(full)
     done = {}
     while True:
         todo = [(f, v) for f, v in wanted.items() if done.get(f, (None,))[0] != v]
@@ -308,14 +312,33 @@ def thunderstore_target(full: str, member: str) -> str:
     return f"BepInEx/plugins/{full}/" + member
 
 
-def thunderstore_install(zip_path: Path, full: str, game_dir: Path) -> int:
+ROM_ROOT = "Ship/ReturnOfModding"  # Hell2Modding (Hades II) without a mod manager: next to Ship/Hades2.exe
+
+
+def thunderstore_target_rom(full: str, member: str) -> str:
+    """Where a ReturnOfModding package goes, relative to the game folder ('' = skip). The loader (Hell2Modding's
+    ReturnOfModdingPack/d3d12.dll) sits next to the exe; each mod is a folder named after it (its GUID, as
+    r2modman names it) in plugins/, with its plugins_data/ and config/ beside; manifest.json stays (RoM reads it)."""
+    if full == "Hell2Modding-Hell2Modding":
+        top, _, rest = member.partition("/")
+        return "Ship/" + rest if top == "ReturnOfModdingPack" and rest else ""
+    for folder in ("plugins_data", "config"):
+        if member.startswith(folder + "/"):
+            return f"{ROM_ROOT}/{folder}/{full}/" + member[len(folder) + 1:]
+    if member.startswith("plugins/"):
+        member = member[len("plugins/"):]
+    return f"{ROM_ROOT}/plugins/{full}/" + member
+
+
+def thunderstore_install(zip_path: Path, full: str, game_dir: Path, loader: str = "bepinex") -> int:
+    where = thunderstore_target_rom if loader == "rom" else thunderstore_target
     n = 0
     with zipfile.ZipFile(zip_path) as z:
         for m in z.infolist():
             name = m.filename.replace("\\", "/").lstrip("/")
             if name.endswith("/") or ".." in name.split("/") or ":" in name:
                 continue
-            rel = thunderstore_target(full, name)
+            rel = where(full, name)
             if not rel:
                 continue
             target = game_dir / rel
@@ -429,11 +452,15 @@ def run_step(step: dict, ctx: dict, settings: dict, recipe: dict, task: Task):
         for full, version, zp in thunderstore_resolve(s["packages"], fetch):
             key = f"{recipe['id']}:ts:{full}"
             # BepInExPack lands in the game root; if Steam "verify files" removed it, install again
-            present = (game / "winhttp.dll").exists() if "-BepInExPack" in full else (game / "BepInEx").exists()
+            if s.get("loader") == "rom":
+                present = (game / "Ship" / "d3d12.dll").exists() if full == "Hell2Modding-Hell2Modding" \
+                    else (game / ROM_ROOT / "plugins" / full).exists()
+            else:
+                present = (game / "winhttp.dll").exists() if "-BepInExPack" in full else (game / "BepInEx").exists()
             if settings["installed"].get(key) == version and present:
                 task.say(f"✔ {full} محدث ({version})")
                 continue
-            thunderstore_install(zp, full, game)
+            thunderstore_install(zp, full, game, s.get("loader", "bepinex"))
             settings["installed"][key] = version
             save_settings(settings)
             task.say(f"✔ {full} جاهز ({version})")
@@ -608,6 +635,13 @@ def run_step(step: dict, ctx: dict, settings: dict, recipe: dict, task: Task):
             task.say(f"✔ {s.get('label', 'السيرفر في قائمة Multiplayer')}")
         except (OSError, ValueError, IndexError, struct.error) as e:
             task.say(f"👉 ما قدرت أضيف السيرفر لقائمة ماين كرافت ({e}). أضفه بنفسك: Add Server > {s['ip']}")
+
+    elif t == "host_yaml":  # one section of Archipelago's host.yaml (Hades: hades_options.styx_scribe_path)
+        from . import host
+        vals = {k: (v.replace(chr(92), "/") if s.get("forward_slashes") and isinstance(v, str) else v)
+                for k, v in s["values"].items()}
+        host.write_host_options(resolve_path(s["path"]), s["section"], vals)
+        task.say(f"✔ {s.get('label', 'إعدادات Archipelago')}")
 
     elif t == "room_file":  # my own file from the room page (Minecraft's .apmc): later steps use {room_file}
         path = room_file(s, ctx, task)

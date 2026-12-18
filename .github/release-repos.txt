@@ -1,2 +1,2 @@
 # repos whose releases the release-info workflow lists
-LechapelierHD/Re9-archipelago
+SGG-Modding/ModUtil
