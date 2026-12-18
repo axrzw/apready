@@ -296,5 +296,12 @@
   "tips_ar": [
     "F8 يفتح كونسول المود: say !hint اسم الغرض."
   ],
-  "exe": "ULTRAKILL.exe"
+  "exe": "ULTRAKILL.exe",
+  "pool": {
+    "locations": 140,
+    "progression": [["0-2: THE MEATGRINDER", 1], ["0-3: DOUBLE DOWN", 1], ["0-4: A ONE-MACHINE ARMY", 1], ["0-5: CERBERUS", 1], ["0-E: THIS HEAT, AN EVIL HEAT", 1], ["1-1: HEART OF THE SUNRISE", 1], ["1-2: THE BURNING WORLD", 1], ["1-3: HALLS OF SACRED REMAINS", 1], ["1-4: CLAIR DE LUNE", 1], ["1-E: ...THEN FELL THE ASHES", 1], ["2-1: BRIDGEBURNER", 1], ["2-2: DEATH AT 20,000 VOLTS", 1], ["2-3: SHEER HEART ATTACK", 1], ["2-4: COURT OF THE CORPSE KING", 1], ["3-1: BELLY OF THE BEAST", 1], ["3-2: IN THE FLESH", 1], ["4-1: SLAVES TO POWER", 1], ["4-2: GOD DAMN THE SUN", 1], ["4-3: A SHOT IN THE DARK", 1], ["4-4: CLAIR DE SOLEIL", 1], ["5-1: IN THE WAKE OF POSEIDON", 1], ["5-2: WAVES OF THE STARLESS SEA", 1], ["5-3: SHIP OF FOOLS", 1], ["5-4: LEVIATHAN", 1], ["6-1: CRY FOR THE WEEPER", 1], ["6-2: AESTHETICS OF HATE", 1], ["7-1: GARDEN OF FORKING PATHS", 1], ["7-2: LIGHT UP THE NIGHT", 1], ["7-3: NO SOUND, NO MEMORY", 1], ["7-4: ...LIKE ANTENNAS TO HEAVEN", 1], ["8-1: HURTBREAK WONDERLAND", 1], ["8-2: THROUGH THE MIRROR", 1], ["8-3: DISINTEGRATION LOOP", 1], ["Knuckleblaster", 1], ["Nailgun - Alternate", 1], ["Nailgun - Attractor", 1], ["Nailgun - JumpStart", 1], ["Nailgun - Overheat", 1], ["P-1: SOUL SURVIVOR", 1], ["P-2: WAIT OF THE WORLD", 1], ["Railcannon - Electric", 1], ["Railcannon - Malicious", 1], ["Railcannon - Screwdriver", 1], ["Revolver - Alternate", 1], ["Revolver - Marksman", 1], ["Revolver - Piercer", 1], ["Revolver - Sharpshooter", 1], ["Rocket Launcher - Firestarter", 1], ["Rocket Launcher - Freezeframe", 1], ["Rocket Launcher - S.R.S. Cannon", 1], ["Shotgun - Alternate", 1], ["Shotgun - Core Eject", 1], ["Shotgun - Pump Charge", 1], ["Shotgun - Sawed-On", 1], ["Whiplash", 1]],
+    "trap": [["Hard Damage", 4], ["Stamina Limiter", 4], ["Wall Jump Limiter", 4], ["Weapon Malfunction", 4], ["Hands-Free Mode", 3], ["Radiant Aura", 2]],
+    "filler": [["Dual Wield", 16], ["Infinite Stamina", 9], ["Quick Charge", 9], ["Overheal", 8]],
+    "filler_total": 64
+  }
 }

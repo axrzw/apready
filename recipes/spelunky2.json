@@ -249,5 +249,13 @@
   "tips_ar": [
     "العوالم المقفولة ترجعك لأول عالم وتبقى أغراضك معك."
   ],
-  "exe": "Spel2.exe"
+  "exe": "Spel2.exe",
+  "pool": {
+    "locations": 173,
+    "progression": [["Progressive World Unlock", 5], ["Alien Compass", 1], ["Crown", 1], ["Excalibur", 1], ["Hedjet", 1], ["Scepter", 1], ["Udjat Eye", 1]],
+    "useful": [["Health Upgrade", 10], ["Bomb Upgrade", 6], ["Rope Upgrade", 6], ["Progressive Shortcut", 4], ["Ankh Upgrade", 1], ["Camera Upgrade", 1], ["Cape Upgrade", 1], ["Climbing Gloves Upgrade", 1], ["Clone Gun Upgrade", 1], ["Compass Upgrade", 1], ["Eggplant Upgrade", 1], ["Elixir Upgrade", 1], ["Four-Leaf Clover Upgrade", 1], ["Freeze Ray Upgrade", 1], ["Hoverpack Upgrade", 1], ["Jetpack Upgrade", 1], ["Kapala Upgrade", 1], ["Machete Upgrade", 1], ["Mattock Upgrade", 1], ["Paste Upgrade", 1], ["Plasma Cannon Upgrade", 1], ["Powerpack Upgrade", 1], ["Skeleton Key Upgrade", 1], ["Spectacles Upgrade", 1], ["Spike Shoes Upgrade", 1], ["Spring Shoes Upgrade", 1], ["Telepack Upgrade", 1], ["Teleporter Upgrade", 1], ["Vlad's Cape Upgrade", 1], ["Webgun Upgrade", 1]],
+    "trap": [["Poison Trap", 4], ["Loose Bombs Trap", 3], ["Blindness Trap", 2], ["Ghost Trap", 2], ["Stun Trap", 2], ["Amnesia Trap", 1]],
+    "filler": [["Gold Bar", 16], ["Sapphire Gem", 11], ["Bomb Bag", 9], ["Cooked Turkey", 9]],
+    "filler_total": 96
+  }
 }

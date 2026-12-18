@@ -277,5 +277,13 @@
   "tips_ar": [
     "Alt+T = Teleport من أي مكان."
   ],
-  "exe": "oriDE.exe"
+  "exe": "oriDE.exe",
+  "pool": {
+    "locations": 255,
+    "start": [["EnergyCell", 1]],
+    "progression": [["KeyStone", 40], ["AbilityCell", 33], ["EnergyCell", 13], ["HealthCell", 12], ["MapStone", 9], ["Bash", 1], ["ChargeFlame", 1], ["ChargeJump", 1], ["CleanWater", 1], ["Climb", 1], ["Dash", 1], ["DoubleJump", 1], ["ForlornKey", 1], ["GinsoKey", 1], ["Glide", 1], ["Grenade", 1], ["HoruKey", 1], ["SpiritFlame", 1], ["Stomp", 1], ["TPBlackroot", 1], ["TPForlorn", 1], ["TPGinso", 1], ["TPGlades", 1], ["TPGrotto", 1], ["TPGrove", 1], ["TPHoru", 1], ["TPSorrow", 1], ["TPSwamp", 1], ["TPValley", 1], ["WallJump", 1], ["Wind", 1]],
+    "useful": [["EnergyRegen", 3], ["HealthRegen", 3]],
+    "filler": [["EX100", 44], ["EX50", 29], ["EX15", 24], ["EX200", 19]],
+    "filler_total": 116
+  }
 }

@@ -244,5 +244,13 @@
   "dl_fit_ar": "الموت هنا = المطعم يخسر. خلّها «ترجع لآخر نجمة» عشان ما تخسر كل شي.",
   "tips_ar": [
     "تلعبونها مع بعض في مطبخ واحد: يكفي واحد منكم في الروم."
-  ]
+  ],
+  "pool": {
+    "locations": 60,
+    "progression": [["Money Cap Increase", 5], ["Remove Card", 5], ["Speed Upgrade Appliance", 5], ["Speed Upgrade Player", 5], ["Day Lease", 3]],
+    "useful": [["Random Appliance", 1], ["Unlock Auto Plater", 1], ["Unlock Big Cake Tin", 1], ["Unlock Breadsticks", 1], ["Unlock Brownie Tray", 1], ["Unlock Clipboard Stand", 1], ["Unlock Coffee Machine", 1], ["Unlock Compactor Bin", 1], ["Unlock Conveyor Belt", 1], ["Unlock Counter", 1], ["Unlock Discount Desk", 1], ["Unlock Dish Rack", 1], ["Unlock Fancy Cloth Table", 1], ["Unlock Fire Extinguisher Holder", 1], ["Unlock Food Display", 1], ["Unlock Freezer", 1], ["Unlock Frozen Prep Station", 1], ["Unlock Grabber", 1], ["Unlock Hob", 1], ["Unlock Mixing Bowls", 1], ["Unlock Ordering Terminal", 1], ["Unlock Plate Stack", 1], ["Unlock Portioner", 1], ["Unlock Research Desk", 1], ["Unlock Robot Buffer", 1], ["Unlock Rolling Pin", 1], ["Unlock Sharp Knife", 1], ["Unlock Sink", 1], ["Unlock Soaking Sink", 1], ["Unlock Wellies", 1], ["Unlock Wok Stack", 1]],
+    "trap": [["More Customers", 1], ["Random Customer Card", 1], ["Super Slow", 1]],
+    "filler": [["Random Filler Appliance", 2], ["Random Decoration Unlock", 1]],
+    "filler_total": 3
+  }
 }

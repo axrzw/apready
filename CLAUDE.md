@@ -219,7 +219,7 @@ Placeholders: `{steam} {sourcemods} {game_dir} {ap_dir} {custom_worlds} {tools} 
 `bools` (keys to write as JSON true/false).
 
 ## Status (Nov 2026)
-61 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
+65 recipes, all `"verified": false`: nobody has played them on a real PC yet. `steam_appid` may be null
 (Minecraft: Java edition, the card says «مو من ستيم»). The Nov 2026
 work (PR #1, branch `claude/claude-md-recipes-review-j78ner`) did:
 - Checked every recipe against its sources and the real release files: repo, asset globs,
@@ -507,8 +507,33 @@ Every option of each recipe generated locally with the real release apworld (Arc
 - Items while your game is off: an item for me while the watcher is connected and `game_link` is not playing -> one
   toast + Windows notification per 2 minutes («محفوظة لك في الروم»), instead of the usual item toast.
 
+### Wave 2: ULTRAKILL, PlateUp!, Spelunky 2, Ori (Dec 2026)
+Every recipe option generated locally with the real apworlds (12 cases + one 4-game room); dry-run and item-pools CI pass.
+- ULTRAKILL (`ultrakill`): TRPG0 3.5.7 apworld + Thunderstore TRPG-Archipelago-3.5.7 and TRPG-NoTutorial (no tutorial on a new
+  save: it blocks connecting). Connect typed in PLUGIN CONFIG or F8 `connect`. Level choices (goal_level/start_level) are
+  written as their NUMBERS (33 = 8-4): YAML 1.1 reads `8_4` as 84, so an older app's plain write broke generation.
+  Native death_link_amnesty 1-10 (default 3).
+- PlateUp! (`plateup`): CazIsABoi/Archipelago 0.2.7.3 plateup.apworld + Workshop 3484431423 (Steam asks for KitchenLib,
+  PreferenceSystem, PlatePatch, HarmonyX). Connect merges LocalLow/It's Happening/PlateUp/PlateUpAPConfig/
+  archipelago_config.json (address, port int, playername, password); Connect in Options > PreferenceSystem > PlateupAP.
+  One slot per kitchen. death_link_behavior default reset_to_last_star.
+- Spelunky 2 (`spelunky2`): DDR-Khat 0.5.1 apworld + Spelunky2-Archipelago.zip into Mods/Packs/Archipelago; Playlunky
+  v0.19.1 zip into the game folder (what Modlunky does), playlunky.ini use_playlunky_save=true (the mod overwrites saves).
+  Connect writes Mods/Data/Archipelago/login.json (Overlunky io.open_data = Mods/Data/<pack folder>; port is a string);
+  the player enables the mod (unsafe) in Playlunky's menu and presses Connect. Launch = playlunky_launcher.exe.
+  Cross-Progress AutoSync must be off. Native amnesty + grace + bypass_ankh.
+- Ori and the Blind Forest DE (`oribf`): c-ostic/Archipelago v0.4.2 oribf.apworld + c-ostic/OriBFArchipelago v0.4.1 into
+  BepInEx/plugins; BepInEx win_x86 5.4.23.2 (x86 even on x64) with BepInEx.cfg [Preloader.Entrypoint] Type = Camera
+  written before the first start. Connect typed in boxes on the save select screen. Death Link is the Choice
+  `deathlink_logic` disabled/partial/full: `death_link_on_from` now also takes an app_only CHOICE (`mrap_dl_mode`,
+  partial default) and `death_link_off` ("disabled") is written when the toggle is off; `min_app` 1.3.1.
+- `_yaml_value` quotes strings YAML 1.1 would not read back as the same string (leading digit, on/off/yes/no/null);
+  every existing recipe value affected ("off", TUNIC yes/no) is a Choice/TextChoice name, checked in each apworld.
+- Not added yet: Pizza Tower (GameBanana + data.win xdelta patch), Keep Talking and Nobody Explodes (two-person
+  defuser/expert with a web client).
+
 ### Games from the Archipelago games sheet still to add
-ULTRAKILL (Thunderstore packages exist; check them), Supermarket Simulator (BepInEx 6 bleeding-edge build is not on
+Supermarket Simulator (BepInEx 6 bleeding-edge build is not on
 GitHub releases), Silksong (.rar release), WEBFISHING (GDWeave, not BepInEx), TF2 MvM (server plugin).
 
 ## Adding a game
