@@ -609,6 +609,13 @@ def run_step(step: dict, ctx: dict, settings: dict, recipe: dict, task: Task):
         except (OSError, ValueError, IndexError, struct.error) as e:
             task.say(f"👉 ما قدرت أضيف السيرفر لقائمة ماين كرافت ({e}). أضفه بنفسك: Add Server > {s['ip']}")
 
+    elif t == "host_yaml":  # one section of Archipelago's host.yaml (Hades: hades_options.styx_scribe_path)
+        from . import host
+        vals = {k: (v.replace(chr(92), "/") if s.get("forward_slashes") and isinstance(v, str) else v)
+                for k, v in s["values"].items()}
+        host.write_host_options(resolve_path(s["path"]), s["section"], vals)
+        task.say(f"✔ {s.get('label', 'إعدادات Archipelago')}")
+
     elif t == "room_file":  # my own file from the room page (Minecraft's .apmc): later steps use {room_file}
         path = room_file(s, ctx, task)
         ctx["room_file"] = str(path) if path else ""
