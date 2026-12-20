@@ -11,3 +11,7 @@ ports/**/*.h text eol=lf
 ports/**/*.md text eol=lf
 ports/**/*.yaml text eol=lf
 ports/**/LICENSE text eol=lf
+ports/**/*.gd text eol=lf
+ports/**/*.cfg text eol=lf
+ports/**/*.cs text eol=lf
+ports/**/*.xml text eol=lf
