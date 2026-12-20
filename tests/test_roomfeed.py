@@ -252,7 +252,8 @@ def test_hints_from_the_rooms_data_storage():
     assert [p["keys"] for p in asked] == [["_read_hints_0_1"], ["_read_hints_0_1"]]
     h = f.snapshot()["hints"]
     assert h["mine"] == [{"item": "Button Activation", "location": "The Big Red Button", "found": False, "finder": "Fahad",
-                          "receiver": "Mishal", "entrance": "", "important": True}]
+                          "receiver": "Mishal", "entrance": "", "important": True, "game": "Clique",
+                          "place": {"area": "", "place": "The Big Red Button", "means": ""}}]
     assert h["theirs"][0]["item"] == "Feeling of Satisfaction" and h["theirs"][0]["receiver"] == "Fahad" and h["theirs"][0]["found"]
     assert h["points"] == 4 and h["cost"] == 1   # 50% of my 2 locations
     assert f.hint_items() == ["Button Activation", "Feeling of Satisfaction"]

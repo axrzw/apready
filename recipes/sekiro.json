@@ -215,5 +215,6 @@
     "trap": [["Poison Trap", 39], ["Burn Trap", 26], ["Woooooooooooo Trap", 8], ["Lightning Trap", 7], ["Anti-heal Trap", 5], ["Frailty Trap", 4]],
     "filler": [["Light Coin Purse", 34], ["Heavy Coin Purse", 24], ["Pellet x2", 23], ["Pellet", 19]],
     "filler_total": 506
-  }
+  },
+  "places": {"areas": {"T": "Tutorial", "DT": "Dilapidated Temple", "AO": "Ashina Outskirts", "HE1": "Hirata Estate (Young Lord's Bell Charm)", "AC": "Ashina Castle", "AR": "Ashina Reservoir", "AD": "Abandoned Dungeon", "ST": "Senpou Temple, Mt. Kongo", "SV": "Sunken Valley", "SVP": "Sunken Valley Passage", "PP": "Poison Pool", "HF": "Hidden Forest", "MV": "Mibu Village", "AC/I": "Ashina Castle (Interior Ministry)", "HE2": "Hirata Estate (Father's Bell Charm)", "FP1": "Fountainhead Palace (before underwater progression)", "FP2": "Fountainhead Palace (underwater progression)", "AC/C": "Ashina Castle (Central Forces)", "AO/C": "Ashina Outskirts (Central Forces)", "AR/C": "Ashina Reservoir (Central Forces)"}}
 }
