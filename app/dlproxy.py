@@ -9,7 +9,9 @@ never touched. With 0 free deaths none of this runs and the game connects straig
 import base64
 import hashlib
 import json
+import os
 import socket
+import subprocess
 import ssl
 import threading
 import time
@@ -17,6 +19,7 @@ import time
 from . import roomfeed
 
 PREFERRED_PORT = 47281  # a fixed port, so a game that remembers the last address keeps working
+WAIT_FOR_GAME = 30 * 60  # after Play (or a game leaving), keep the relay up this long for the game to (re)connect
 _GUID = b"258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 
 
@@ -58,6 +61,9 @@ class DeathLinkProxy:
         self.last_death_at = 0.0 # when the relay last saw one (to tell if a death came another way)
         self.sent = 0
         self.clients = 0         # games connected right now (keeps the app alive while > 0)
+        self.armed_at = time.time()  # last Play: the game may connect only later (Terraria: when a world loads)
+        self.last_seen = 0.0     # a game last connected or left
+        self.game_exe = ""       # the game's process name, when the recipe knows it
         self.lock = threading.Lock()
         self.stopped = threading.Event()
         self.srv = socket.socket()
@@ -132,6 +138,7 @@ class DeathLinkProxy:
             return
         with self.lock:
             self.clients += 1
+            self.last_seen = time.time()
         done = threading.Event()
 
         def down():  # server -> game, untouched
@@ -157,6 +164,7 @@ class DeathLinkProxy:
             game.close()
             with self.lock:
                 self.clients -= 1
+                self.last_seen = time.time()
 
     def filter(self, text: str):
         """game -> server: hold back free deaths; everything else goes on as it came."""
@@ -194,16 +202,18 @@ class DeathLinkProxy:
 ACTIVE = {"proxy": None}
 
 
-def start(host: str, port: int, free: int, on_death=None) -> DeathLinkProxy:
+def start(host: str, port: int, free: int, on_death=None, game_exe: str = "") -> DeathLinkProxy:
     """One relay at a time (one game per player). The same room and setting keep the running one."""
     old = ACTIVE["proxy"]
     if old and (old.host, old.port, old.free) == (host, int(port), int(free)) and not old.stopped.is_set():
         old.on_death = on_death or old.on_death
+        old.armed_at, old.game_exe = time.time(), game_exe or old.game_exe
         return old
     if old:
         old.stop()
-    ACTIVE["proxy"] = DeathLinkProxy(host, port, free, on_death).start()
-    return ACTIVE["proxy"]
+    p = ACTIVE["proxy"] = DeathLinkProxy(host, port, free, on_death).start()
+    p.game_exe = game_exe
+    return p
 
 
 def stop():
@@ -224,7 +234,27 @@ def status(my_death_heard_at: float = 0.0):
             "connected": p.clients > 0, "bypass": bypass}
 
 
-def busy() -> bool:
-    """A game is connected through the relay right now (closing the window must not cut it off)."""
+def process_running(name: str) -> bool:
+    """Windows: is a process with this exe name running? (tasklist; False anywhere else or on any error)"""
+    if not name or os.name != "nt":
+        return False
+    try:
+        out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {name}", "/NH", "/FO", "CSV"],
+                             capture_output=True, text=True, timeout=15,
+                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return f'"{name.lower()}"' in out.lower()
+
+
+def busy(now: float = 0.0) -> bool:
+    """Closing the window must not cut the game off, so the app stays in the background while:
+    a game is connected through the relay; or Play (or a game leaving) was less than WAIT_FOR_GAME ago, since
+    many games connect only later (Terraria when a world loads, before v1.3.5 the app had quit by then and the
+    game found nothing on 127.0.0.1); or the game's own process is still running."""
     p = ACTIVE["proxy"]
-    return bool(p and p.clients > 0)
+    if not p or p.stopped.is_set():
+        return False
+    if p.clients > 0 or (now or time.time()) - max(p.armed_at, p.last_seen) < WAIT_FOR_GAME:
+        return True
+    return process_running(p.game_exe)

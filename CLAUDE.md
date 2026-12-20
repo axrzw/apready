@@ -87,7 +87,9 @@ app reads room_status players, finds their slot by name or asks once, opens thei
   room's ({host}/{port}/{address}). It passes everything through byte for byte except the game's own
   DeathLink Bounces: with N free deaths only every (N+1)th is sent. Deaths sent to the player are never
   touched. 0 = no relay, the game connects straight to the room. TLS attempts are closed so clients fall
-  back to ws. The app stays alive after the window closes while a game is connected through the relay.
+  back to ws. The app stays alive (no window) after the window closes while a game is connected through the relay, for
+  30 min after Play or after the game left (Terraria connects only when a world loads; v1.3.4 quit before that), and while
+  the recipe's `exe` process runs (`dlproxy.busy`).
   The bar under the tabs shows the address to type (games where the player types it: Brotato, Buckshot,
   Content Warning, Cult of the Lamb, Elden Ring, Lethal Company, R.E.P.O., Sekiro, Stardew; Stardew and
   Sekiro also remember it), whether a game is connected through the relay, and a warning when a death
