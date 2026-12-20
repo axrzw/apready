@@ -273,5 +273,6 @@
     "trap": [["Gray Scale Trap", 2], ["Bad Apple Trap", 1], ["Focus Line Trap", 1], ["Ripple Trap", 1], ["Vignette Trap", 1]],
     "filler": [["Great To Perfect (10 Pack)", 13], ["Miss To Great (5 Pack)", 3], ["Extra Life", 1]],
     "filler_total": 17
-  }
+  },
+  "levels": {"relaxed": {"song_difficulty_mode": "Easy", "starting_song_count": 8}, "comfy": {"song_difficulty_mode": "Any", "starting_song_count": 5}, "challenge": {"song_difficulty_mode": "Hard", "starting_song_count": 3}}
 }

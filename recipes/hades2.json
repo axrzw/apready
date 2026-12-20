@@ -300,5 +300,6 @@
     "useful": [["Daedalus Upgrade", 3], ["Progressive Boon Level", 3], ["Ashen Memories of Life", 1], ["Bones of Arcane Wisdom", 1], ["Circles of Protection", 1], ["Circles of the Moon", 1], ["Cleansing of Fountain-Waters", 1], ["Desecrating Pools", 1], ["Eyes of Night and Darkness", 1], ["Frinos", 1], ["Gale", 1], ["Hecuba", 1], ["Keepsake Rack", 1], ["Lifespring/Fountain Rooms", 1], ["Necromantic Influence", 1], ["Nectar of Godly Savor", 1], ["Purification of Fountain-Waters", 1], ["Raki", 1], ["Shrine of Hermes", 1], ["Starting Arachne Armor", 1], ["Starting Artemis Boon", 1], ["Starting Athena Boon", 1], ["Starting Circe Blessing", 1], ["Starting Dionysus Boon", 1], ["Starting Hades Boon", 1], ["Starting Icarus Invention", 1], ["Stygian Wells", 1], ["Toula", 1], ["Troves", 1]],
     "filler": [["Rarity Increase", 18], ["Starting Armor", 18], ["Starting Gold", 18], ["Starting Max Health", 18]],
     "filler_total": 108
-  }
+  },
+  "levels": {"relaxed": {"deathlink_amnesty": 4, "deathlink_percent": 50}, "comfy": {"deathlink_amnesty": 2, "deathlink_percent": 100}, "challenge": {"deathlink_amnesty": 1, "deathlink_percent": 100}}
 }

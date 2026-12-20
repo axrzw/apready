@@ -249,5 +249,6 @@
     "trap": [["Poison Trap", 5]],
     "filler": [["Lab Digital Video Cassette", 1], ["USS Digital Video Cassette", 1]],
     "filler_total": 2
-  }
+  },
+  "levels": {"relaxed": {"difficulty": "assisted"}, "comfy": {"difficulty": "standard"}, "challenge": {"difficulty": "hardcore"}}
 }

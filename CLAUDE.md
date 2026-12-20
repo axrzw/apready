@@ -139,6 +139,8 @@ app reads room_status players, finds their slot by name or asks once, opens thei
   «خلها في عالمك» local_items, «خلها عند الشباب» non_local_items (max 15 from the level), «أبي أعرف مكانها» start_hints.
   `recipes.apply_challenge`: relaxed/comfy hint 3/1 key items, relaxed starts with the first curated `key_items` (Sekiro,
   ER, DS3, HK, Celeste, Cuphead); lists add up with the game's own (ER own_keys, start_mode easy), local wins over non-local.
+  `levels` exist for 41 games (difficulty / amnesty / logic knobs, every value checked with clean_value; relaxed and
+  challenge generated with the real apworlds). The host's «جولة سريعة» has a level per player (`level_choices`).
 - Hint cards (Dec 2026, owner): rows «عند / المنطقة / المكان / يعني» instead of one mixed Arabic+English sentence;
   «انسخ المكان» copies only the English place text, «وينه؟» searches it with the game's name. `app/places.py`: recipe
   `places` {areas: {abbr: area}, spots: {"AREA/X": landmark}} (Sekiro, DS3, Elden Ring from its en_region_guide, DSR)

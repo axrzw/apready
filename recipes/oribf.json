@@ -286,5 +286,6 @@
     "useful": [["EnergyRegen", 3], ["HealthRegen", 3]],
     "filler": [["EX100", 44], ["EX50", 29], ["EX15", 24], ["EX200", 19]],
     "filler_total": 116
-  }
+  },
+  "levels": {"relaxed": {"deathlink_count": 3}, "comfy": {"deathlink_count": 1}, "challenge": {"deathlink_count": 1, "mrap_dl_mode": "full"}}
 }

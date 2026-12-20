@@ -181,5 +181,6 @@
     "trap": [["Dazed Trap", 1], ["Frail Trap", 1], ["Vakuu Trap", 1], ["Vulnerable Trap", 1], ["Weak Trap", 1]],
     "filler": [["Artifact", 6], ["Dexterity", 6], ["Free Skill", 5], ["Thorns", 5]],
     "filler_total": 45
-  }
+  },
+  "levels": {"relaxed": {"death_link_damage_percent": 25}, "comfy": {"death_link_damage_percent": 50}, "challenge": {"death_link_damage_percent": 100}}
 }

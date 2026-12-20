@@ -113,7 +113,7 @@
              background:linear-gradient(90deg,rgba(229,72,77,.14),rgba(229,72,77,.03)),var(--surface); }
   .joinbar h2 { margin:0; font-size:19px; } .joinbar p { margin:2px 0 0; font-size:14px; }
   .qrows { display:grid; gap:8px; }
-  .qrow { display:grid; grid-template-columns:1fr 1.4fr auto auto; gap:8px; align-items:center; }
+  .qrow { display:grid; grid-template-columns:1fr 1.4fr minmax(110px,auto) auto auto; gap:8px; align-items:center; }
   .qrow input, .qrow select { width:100%; }
   .qrow .dl { display:flex; gap:6px; align-items:center; font-size:13px; color:var(--dim); white-space:nowrap; }
   .roomlink { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
@@ -1287,9 +1287,12 @@ function drawQuick() {
     name.oninput = () => { q.name = name.value; saveQuick(); };
     const sel = h("select", {}, h("option", {value: ""}, "اختار لعبته"), ...games.map(g => { const o = h("option", {value: g.id}, g.name); if (g.id === q.game) o.selected = true; return o; }));
     sel.onchange = () => { q.game = sel.value; saveQuick(); };
+    const lv = h("select", {title: "مستوى التحدي"}, ...[["relaxed", "مرتاح"], ["normal", "عادي"], ["comfy", "تحدي مريح"], ["challenge", "تحدي"]]
+      .map(([v, l]) => { const o = h("option", {value: v}, l); if (v === (q.level || "normal")) o.selected = true; return o; }));
+    lv.onchange = () => { q.level = lv.value; saveQuick(); };
     const cb = h("input", {type: "checkbox"}); cb.checked = q.dl !== false; cb.onchange = () => { q.dl = cb.checked; saveQuick(); };
     const del = h("button", {class: "btn ghost small", title: "احذف", onclick: () => { QUICK.splice(i, 1); saveQuick(); drawQuick(); }}, svg("x", "sm"));
-    return h("div", {class: "qrow"}, name, sel, h("label", {class: "dl"}, cb, "Death Link"), del);
+    return h("div", {class: "qrow"}, name, sel, lv, h("label", {class: "dl"}, cb, "Death Link"), del);
   }));
 }
 function addQuick() { QUICK.push({name: "", game: "", dl: true}); saveQuick(); drawQuick(); }
@@ -1297,7 +1300,7 @@ async function quickGo() {
   const rows = QUICK.filter(q => q.name.trim() && q.game);
   if (!rows.length) return toast("اكتب الأسماء واختار الألعاب", "كل سطر: اسم ولعبة", "bad");
   if (rows.length < QUICK.filter(q => q.name.trim() || q.game).length) return toast("فيه سطر ناقص", "كل واحد يحتاج اسم ولعبة", "bad");
-  try { await api("/api/host/quick", {players: rows.map(q => ({name: q.name.trim(), game: q.game, death_link: q.dl !== false}))}); }
+  try { await api("/api/host/quick", {players: rows.map(q => ({name: q.name.trim(), game: q.game, level: q.level || "normal", death_link: q.dl !== false}))}); }
   catch (e) { return toast("ما قدرت أجهّز الملفات", e.message, "bad"); }
   await refresh();
   const bad = (S.group || []).filter(a => a.level === "bad");

@@ -142,5 +142,6 @@
     "trap": [["Can Thief", 3], ["Half Health", 2]],
     "filler": [["Can of Soda", 18], ["Full Heal", 14]],
     "filler_total": 32
-  }
+  },
+  "levels": {"relaxed": {"death_link_mode": "gentle"}, "comfy": {"death_link_mode": "gentle"}, "challenge": {"death_link_mode": "die"}}
 }

@@ -157,5 +157,6 @@
     "useful": [["Herb", 43], ["Chem Fluid", 29], ["Handgun Ammo", 21], ["Gunpowder", 19], ["Shotgun Ammo", 19], ["Remote Bomb", 17], ["First Aid Med", 14], ["Burner Fuel", 13], ["Strong Chem Fluid", 13], ["Machine Gun Ammo", 11], ["44 Mag Ammo", 9], ["Solid Fuel", 9], ["Psychostimulants", 8], ["Flame Rounds", 7], ["Steroids", 4], ["Enhanced Handgun Ammo", 3], ["Neuro Rounds", 3], ["Separating Agent", 3], ["Supplement", 3], ["Stabilizer", 2], ["44 MAG", 1], ["Axe", 1], ["Broken Handgun", 1], ["Broken Shotgun", 1], ["Chain Saw", 1], ["G17 Handgun", 1], ["Grenade Launcher", 1], ["M19 Handgun", 1], ["MPM Handgun", 1], ["P19 Machine Gun", 1], ["Repair Kit", 1], ["Survival Knife", 1]],
     "filler": [["Ethan's Hand", 1], ["Ethan's Leg", 1], ["Mia Driving License", 1]],
     "filler_total": 3
-  }
+  },
+  "levels": {"relaxed": {"difficulty": "assisted"}, "comfy": {"difficulty": "standard"}, "challenge": {"difficulty": "hardcore"}}
 }

@@ -199,5 +199,6 @@
     "useful": [["Backpack", 1]],
     "filler": [["Armor", 39], ["Box of rockets", 39], ["Box of bullets", 35], ["Box of shotgun shells", 34]],
     "filler_total": 330
-  }
+  },
+  "levels": {"relaxed": {"difficulty": "easy"}, "comfy": {"difficulty": "hard"}, "challenge": {"difficulty": "hard"}}
 }

@@ -185,5 +185,6 @@
     "trap": [["Yen Loss Trap", 2]],
     "filler": [["Yen x5000", 6], ["Medicine Bundle", 3], ["SP Bundle", 1]],
     "filler_total": 10
-  }
+  },
+  "levels": {"relaxed": {"death_link_amnesty": 3}, "comfy": {"death_link_amnesty": 1}, "challenge": {"death_link_amnesty": 0}}
 }

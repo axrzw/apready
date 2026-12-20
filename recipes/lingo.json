@@ -270,5 +270,6 @@
     "trap": [["Iceland Trap", 10], ["Slowness Trap", 10], ["Atbash Trap", 9]],
     "filler": [["Wanderlust", 25], ["Empty White Hallways", 24], [":)", 23], ["The Feeling of Being Lost", 21]],
     "filler_total": 93
-  }
+  },
+  "levels": {"relaxed": {"puzzle_skip_percentage": 40}, "comfy": {"puzzle_skip_percentage": 20}, "challenge": {"puzzle_skip_percentage": 10}}
 }

@@ -220,5 +220,6 @@
     "useful": [["Backpack", 1]],
     "filler": [["Armor", 41], ["Supercharge", 28], ["Mega Armor", 25], ["Box of bullets", 21]],
     "filler_total": 244
-  }
+  },
+  "levels": {"relaxed": {"difficulty": "easy"}, "comfy": {"difficulty": "hard"}, "challenge": {"difficulty": "hard"}}
 }
