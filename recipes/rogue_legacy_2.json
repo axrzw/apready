@@ -191,5 +191,6 @@
     "trap": [["Trap: Dragon Lancers", 1], ["Trap: Giant Snowflakes", 1], ["Trap: Void Waves", 1]],
     "filler": [["Gold Coins", 25]],
     "filler_total": 25
-  }
+  },
+  "key_items": ["Ananke's Shawl", "Echo's Boots", "Aether's Wings", "Theia's Sun Lantern", "Pallas' Void Bell", "Aesop's Tome", "Upgrade: Blacksmith Unlock", "Upgrade: Enchantress Unlock", "Upgrade: Architect Unlock"]
 }

@@ -234,5 +234,6 @@
     "filler": [["Murk Bundle", 24], ["Murk Purse", 24], ["Murk Chest", 23], ["Murk Coffer", 23]],
     "filler_total": 117
   },
-  "levels": {"relaxed": {"death_link_percent": 25}, "comfy": {"death_link_percent": 50}, "challenge": {"death_link_percent": 100}}
+  "levels": {"relaxed": {"death_link_percent": 25}, "comfy": {"death_link_percent": 50}, "challenge": {"death_link_percent": 100}},
+  "key_items": ["Expedition Unlock - Gnoster", "Expedition Unlock - Maris", "Expedition Unlock - Libra", "Expedition Unlock - Fulghor", "Expedition Unlock - Caligo", "Expedition Unlock - Tricephalos", "Nightfarer - Guardian", "Nightfarer - Ironeye", "Nightfarer - Duchess", "Nightfarer - Recluse", "Nightfarer - Executor", "Nightfarer - Revenant"]
 }

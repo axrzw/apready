@@ -212,5 +212,6 @@
     "trap": [["Debuff Trap", 1]],
     "filler": [["Full Heal", 1]],
     "filler_total": 1
-  }
+  },
+  "key_items": ["Arzuros License", "Royal Ludroth License", "Bishaten License", "Goss Harag License", "Rathian License", "Tigrex License", "Zinogre License", "Rathalos License", "Rajang License", "Kushala Daora License", "Teostra License", "Chameleos License", "Wind Serpent Ibushi License", "Thunder Serpent Narwa License"]
 }

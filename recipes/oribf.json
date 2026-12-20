@@ -287,5 +287,6 @@
     "filler": [["EX100", 44], ["EX50", 29], ["EX15", 24], ["EX200", 19]],
     "filler_total": 116
   },
-  "levels": {"relaxed": {"deathlink_count": 3}, "comfy": {"deathlink_count": 1}, "challenge": {"deathlink_count": 1, "mrap_dl_mode": "full"}}
+  "levels": {"relaxed": {"deathlink_count": 3}, "comfy": {"deathlink_count": 1}, "challenge": {"deathlink_count": 1, "mrap_dl_mode": "full"}},
+  "key_items": ["WallJump", "Climb", "DoubleJump", "Bash", "ChargeJump", "Dash", "Stomp", "Glide", "GinsoKey", "CleanWater", "ForlornKey", "HoruKey", "Wind", "ChargeFlame", "Grenade", "SpiritFlame"]
 }

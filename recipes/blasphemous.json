@@ -272,5 +272,6 @@
     "filler": [["Tears of Atonement (18000)", 5], ["Tears of Atonement (1000)", 4], ["Tears of Atonement (5000)", 4], ["Tears of Atonement (2000)", 2]],
     "filler_total": 33
   },
-  "levels": {"relaxed": {"difficulty": "easy"}, "comfy": {"difficulty": "normal"}, "challenge": {"difficulty": "hard"}}
+  "levels": {"relaxed": {"difficulty": "easy"}, "comfy": {"difficulty": "normal"}, "challenge": {"difficulty": "hard"}},
+  "key_items": ["Blood Perpetuated in Sand", "Three Gnarled Tongues", "Linen of Golden Thread", "Nail Uprooted from Dirt", "Shroud of Dreamt Sins", "Incorrupt Hand of the Fraternal Master", "Key of the Secular", "Key of the Scribe", "Key of the Inquisitor", "Key of the High Peaks", "Key Grown from Twisted Wood", "Key to the Chamber of the Eldest Brother", "Dried Flowers bathed in Tears", "Holy Wound of Abnegation", "Holy Wound of Attrition", "Holy Wound of Compunction", "Holy Wound of Contrition"]
 }

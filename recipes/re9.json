@@ -173,5 +173,6 @@
     "filler": [["Green Herb", 55], ["Handgun Ammo", 49], ["Med Injector", 41], ["Scrap", 38]],
     "filler_total": 385
   },
-  "levels": {"relaxed": {"game_difficulty": "casual"}, "comfy": {"game_difficulty": "modern"}, "challenge": {"game_difficulty": "classic"}}
+  "levels": {"relaxed": {"game_difficulty": "casual"}, "comfy": {"game_difficulty": "modern"}, "challenge": {"game_difficulty": "classic"}},
+  "key_items": ["Tactical Tracker"]
 }

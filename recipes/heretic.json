@@ -177,5 +177,6 @@
     "filler": [["Timebomb of the Ancients", 48], ["Tome of Power", 48], ["Pile of Mace Spheres", 31], ["Quartz Flask", 31]],
     "filler_total": 382
   },
-  "levels": {"relaxed": {"difficulty": "easy"}, "comfy": {"difficulty": "hard"}, "challenge": {"difficulty": "hard"}}
+  "levels": {"relaxed": {"difficulty": "easy"}, "comfy": {"difficulty": "hard"}, "challenge": {"difficulty": "hard"}},
+  "key_items": ["Hell's Maw (E1M8)", "The Cathedral (E1M6)", "The Cathedral (E1M6) - Green key", "The Cathedral (E1M6) - Yellow key", "The Citadel (E1M5)", "The Citadel (E1M5) - Blue key", "The Citadel (E1M5) - Green key", "The Citadel (E1M5) - Yellow key", "The Crypts (E1M7)", "The Crypts (E1M7) - Blue key", "The Crypts (E1M7) - Green key", "The Crypts (E1M7) - Yellow key", "The Docks (E1M1) - Yellow key", "The Dungeons (E1M2)", "The Dungeons (E1M2) - Blue key", "The Dungeons (E1M2) - Green key", "The Dungeons (E1M2) - Yellow key", "The Gatehouse (E1M3)", "The Gatehouse (E1M3) - Green key", "The Gatehouse (E1M3) - Yellow key"]
 }

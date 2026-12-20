@@ -167,5 +167,6 @@
     "trap": [["Cube Confetti Trap", 2], ["Motion Blur Trap", 1], ["Slippery Floor Trap", 1]],
     "filler": [["Lemon", 15], ["Moon Dust", 11], ["Slice of Cake", 9], ["Spherical Cubes", 1]],
     "filler_total": 36
-  }
+  },
+  "key_items": ["Weighted Cubes", "Buttons", "Floor Buttons", "Upgraded Portal Gun", "Aerial Faith Plates", "Lasers", "Laser Catchers", "Laser Relays", "Redirection Cubes", "Hard Light Bridges", "Excursion Funnels", "Blue Gel", "Orange Gel", "White Gel", "PotatOS"]
 }

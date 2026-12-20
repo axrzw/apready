@@ -250,5 +250,6 @@
     "filler": [["Lab Digital Video Cassette", 1], ["USS Digital Video Cassette", 1]],
     "filler_total": 2
   },
-  "levels": {"relaxed": {"difficulty": "assisted"}, "comfy": {"difficulty": "standard"}, "challenge": {"difficulty": "hardcore"}}
+  "levels": {"relaxed": {"difficulty": "assisted"}, "comfy": {"difficulty": "standard"}, "challenge": {"difficulty": "hardcore"}},
+  "key_items": ["Spade Key", "Square Crank", "Parking Garage Key Card", "Weapons Locker Key Card", "Diamond Key", "Club Key", "Bolt Cutters", "Red Book", "Statue Left Arm", "Maiden Medallion", "Sewers Key", "Valve Handle", "T-Bar Handle", "Battery", "Car Key", "Electronic Gadget", "ID Wristband - Visitor", "ID Wristband - General Staff", "ID Wristband - Senior Staff", "Signal Modulator"]
 }

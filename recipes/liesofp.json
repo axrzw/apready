@@ -221,5 +221,6 @@
     "filler": [["Cat Dust", 7], ["Fire Canister", 7], ["Radiant Ergo Crystal", 7], ["Acid Canister", 6]],
     "filler_total": 182
   },
-  "levels": {"relaxed": {"combat_logic": "easy"}, "comfy": {"combat_logic": "normal"}, "challenge": {"combat_logic": "hard"}}
+  "levels": {"relaxed": {"combat_logic": "easy"}, "comfy": {"combat_logic": "normal"}, "challenge": {"combat_logic": "hard"}},
+  "key_items": ["Krat Central Station Main Entrance Key", "Krat City Hall Courtyard Key", "Krat City Hall Key", "Cable Railway Key", "Rosa Isabelle Street Entrance Key", "Slum Shack Key", "Robbers' Shack Key", "Grinder Modification Tool", "Flame Grindstone", "Krat Supply Box"]
 }

@@ -283,5 +283,6 @@
     "useful": [["Shop - Mega Gobblegum Token", 3], ["Shop - Rare Mega Gobblegum Token", 2], ["Shop - Checkpoint Token", 1], ["Shop - Legendary Mega Gobblegum Token", 1]],
     "filler": [["1500 Points", 2]],
     "filler_total": 2
-  }
+  },
+  "key_items": ["(Shadows of Evil) Juggernog", "(Shadows of Evil) Quick Revive", "(Shadows of Evil) Speed Cola", "(Shadows of Evil) Civil Protector Part - Canals Fuse", "(Shadows of Evil) Civil Protector Part - Footlight Fuse", "(Shadows of Evil) Civil Protector Part - Waterfront Fuse", "(Shadows of Evil) Apothicon Servant Part - Margwa Heart", "(Shadows of Evil) Apothicon Servant Part - Margwa Tentacle", "(Shadows of Evil) Apothicon Servant Part - Xenomatter"]
 }

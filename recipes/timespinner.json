@@ -193,5 +193,6 @@
     "filler": [["Max Sand", 14], ["Max Aura", 13], ["Max HP", 12], ["Sand Bottle", 5]],
     "filler_total": 140
   },
-  "levels": {"relaxed": {"start_with_jewelry_box": true}, "comfy": {"start_with_jewelry_box": false}, "challenge": {"start_with_jewelry_box": false}}
+  "levels": {"relaxed": {"start_with_jewelry_box": true}, "comfy": {"start_with_jewelry_box": false}, "challenge": {"start_with_jewelry_box": false}},
+  "key_items": ["Timespinner Wheel", "Celestial Sash", "Succubus Hairpin", "Talaria Attachment", "Lightwall", "Water Mask", "Gas Mask", "Elevator Keycard", "Security Keycard A", "Security Keycard B", "Security Keycard C", "Security Keycard D", "Library Keycard V", "Tablet", "Timespinner Spindle", "Timespinner Gear 1", "Timespinner Gear 2", "Timespinner Gear 3", "Twin Pyramid Key"]
 }

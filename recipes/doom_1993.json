@@ -221,5 +221,6 @@
     "filler": [["Armor", 41], ["Supercharge", 28], ["Mega Armor", 25], ["Box of bullets", 21]],
     "filler_total": 244
   },
-  "levels": {"relaxed": {"difficulty": "easy"}, "comfy": {"difficulty": "hard"}, "challenge": {"difficulty": "hard"}}
+  "levels": {"relaxed": {"difficulty": "easy"}, "comfy": {"difficulty": "hard"}, "challenge": {"difficulty": "hard"}},
+  "key_items": ["Central Processing (E1M6)", "Central Processing (E1M6) - Blue keycard", "Central Processing (E1M6) - Red keycard", "Central Processing (E1M6) - Yellow keycard", "Command Control (E1M4)", "Command Control (E1M4) - Blue keycard", "Command Control (E1M4) - Yellow keycard", "Computer Station (E1M7)", "Computer Station (E1M7) - Blue keycard", "Computer Station (E1M7) - Red keycard", "Computer Station (E1M7) - Yellow keycard", "Military Base (E1M9)", "Military Base (E1M9) - Blue keycard", "Military Base (E1M9) - Red keycard", "Military Base (E1M9) - Yellow keycard", "Nuclear Plant (E1M2)", "Nuclear Plant (E1M2) - Red keycard", "Phobos Anomaly (E1M8)", "Phobos Lab (E1M5)", "Phobos Lab (E1M5) - Blue keycard"]
 }

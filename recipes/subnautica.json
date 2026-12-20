@@ -154,5 +154,6 @@
     "useful": [["Nuclear Reactor Fragment", 3], ["Scanner Room Fragment", 3], ["Battery Charger fragment", 2], ["Bioreactor Fragment", 2], ["Power Cell Charger Fragment", 2], ["Prawn Suit Drill Arm Fragment", 2], ["Prawn Suit Grappling Arm Fragment", 2], ["Prawn Suit Propulsion Cannon Fragment", 2], ["Prawn Suit Torpedo Arm Fragment", 2], ["Thermal Plant Fragment", 2], ["Bulkhead", 1], ["Compass", 1], ["Creature Decoy", 1], ["Cyclops Decoy Tube Upgrade", 1], ["Cyclops Docking Bay Repair Module", 1], ["Cyclops Fire Suppression System", 1], ["Cyclops Sonar Upgrade", 1], ["Cyclops Thermal Reactor Module", 1], ["Reinforced Dive Suit", 1], ["Repulsion Cannon", 1], ["Swim Charge Fins", 1]],
     "filler": [["Lead", 3], ["Beacon Fragment", 2], ["Exterior Growbed", 2], ["Farming", 2]],
     "filler_total": 28
-  }
+  },
+  "key_items": ["Radiation Suit", "Vehicle Upgrade Console", "Multipurpose Room", "Ultra High Capacity Tank", "Lightweight High Capacity Tank", "Cyclops Depth Module MK1", "Ion Battery", "Ion Power Cell", "Alien Containment", "Cyclops Shield Generator", "Neptune Launch Platform"]
 }

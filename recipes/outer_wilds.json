@@ -236,5 +236,6 @@
     "trap": [["Ship Damage Trap", 6], ["Nap Trap", 3], ["Suit Puncture Trap", 2]],
     "filler": [["Oxygen Refill", 13], ["Jetpack Fuel Refill", 10], ["Marshmallow", 5], ["Burnt Marshmallow", 1]],
     "filler_total": 41
-  }
+  },
+  "key_items": ["Translator", "Signalscope", "Scout", "Nomai Warp Codes", "Electrical Insulation", "Tornado Aerodynamic Adjustments", "Silent Running Mode", "Ghost Matter Wavelength", "Entanglement Rule", "Imaging Rule", "Quantum Moon Signal", "Coordinates"]
 }

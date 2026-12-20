@@ -83,5 +83,6 @@
     "trap": [["Monster Lure Trap", 11], ["Audit Trap", 5], ["Extra Monster Trap", 5]],
     "filler": [["Stamina Upgrade", 37], ["Range Upgrade", 32], ["Crouch Rest Upgrade", 21], ["Health Upgrade", 20]],
     "filler_total": 199
-  }
+  },
+  "key_items": ["Swiftbroom Academy Level", "Headman Manor Level", "Museum of Human Art Level", "Sunstone Valley Resort"]
 }

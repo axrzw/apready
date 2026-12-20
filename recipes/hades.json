@@ -350,5 +350,6 @@
     "filler": [["Darkness", 11], ["Ambrosia", 5], ["Diamonds", 5], ["Gemstones", 5]],
     "filler_total": 41
   },
-  "levels": {"relaxed": {"death_link_amnesty": 6}, "comfy": {"death_link_amnesty": 3}, "challenge": {"death_link_amnesty": 1}}
+  "levels": {"relaxed": {"death_link_amnesty": 6}, "comfy": {"death_link_amnesty": 3}, "challenge": {"death_link_amnesty": 1}},
+  "key_items": ["Bow Weapon Unlock Item", "Shield Weapon Unlock Item", "Spear Weapon Unlock Item", "Fist Weapon Unlock Item", "Gun Weapon Unlock Item", "Fountain Tartarus Item", "Fountain Asphodel Item", "Fountain Elysium Item"]
 }

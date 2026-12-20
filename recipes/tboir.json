@@ -363,5 +363,6 @@
     "filler": [["Random Coin", 43], ["Random Bomb", 36], ["Random Heart", 36], ["Random Key", 36]],
     "filler_total": 282
   },
-  "levels": {"relaxed": {"death_link_severity": "mild"}, "comfy": {"death_link_severity": "normal"}, "challenge": {"death_link_severity": "severe"}}
+  "levels": {"relaxed": {"death_link_severity": "mild"}, "comfy": {"death_link_severity": "normal"}, "challenge": {"death_link_severity": "severe"}},
+  "key_items": ["Cellar Unlock", "Burning Basement Unlock", "Catacombs Unlock", "Flooded Caves Unlock", "Necropolis Unlock", "Dank Depths Unlock", "Womb Unlock", "Utero Unlock", "Scarred Womb Unlock", "Cathedral Unlock", "Sheol Unlock", "The Polaroid Unlock", "The Negative Unlock", "Downpour Unlock", "Dross Unlock", "Mines Unlock", "Ashpit Unlock", "Mausoleum Unlock", "Gehenna Unlock", "Boss Rush Unlock"]
 }

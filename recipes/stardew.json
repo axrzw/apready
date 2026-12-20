@@ -150,5 +150,6 @@
     "trap": [["Jinxed Trap", 2], ["Taxes Trap", 2], ["Babies Trap", 1], ["Bark Trap", 1], ["Benjamin Budton Trap", 1], ["Bomb Trap", 1], ["Burnt Trap", 1], ["Darkness Trap", 1], ["Debris Trap", 1], ["Drought Trap", 1], ["Frozen Trap", 1], ["Inflation Trap", 1], ["Meow Trap", 1], ["Monsters Trap", 1], ["Nauseated Trap", 1], ["Nudge Trap", 1], ["Pariah Trap", 1], ["Random Teleport Trap", 1], ["Shuffle Trap", 1], ["Slimed Trap", 1], ["The Crows Trap", 1], ["Time Flies Trap", 1], ["Weakness Trap", 1]],
     "filler": [["Bookseller Stock: Progressive Experience Books", 2], ["Prize Ticket", 2], ["Bite Rate Bonus", 1], ["Calico Statue", 1]],
     "filler_total": 26
-  }
+  },
+  "key_items": ["Beach Bridge", "Bridge Repair", "Minecarts Repair", "Bus Repair", "Boat Repair", "Rusty Key", "Skull Key", "Dwarvish Translation Guide", "Club Card", "Dark Talisman", "Magnifying Glass", "Greenhouse", "Desert Obelisk", "Island Obelisk", "Volcano Bridge", "Dig Site Bridge"]
 }

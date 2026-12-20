@@ -158,5 +158,6 @@
     "filler": [["Ethan's Hand", 1], ["Ethan's Leg", 1], ["Mia Driving License", 1]],
     "filler_total": 3
   },
-  "levels": {"relaxed": {"difficulty": "assisted"}, "comfy": {"difficulty": "standard"}, "challenge": {"difficulty": "hardcore"}}
+  "levels": {"relaxed": {"difficulty": "assisted"}, "comfy": {"difficulty": "standard"}, "challenge": {"difficulty": "hardcore"}},
+  "key_items": ["Lockpick", "Scorpion Key", "Snake Key", "Crow Key", "Bolt Cutters", "Dissection Room Key", "Clock Pendulum", "Ox Statuette", "Battery", "Fuse", "Hatch Key", "Car Key", "Keycard (Red)", "Keycard (Blue)", "Captain's Cabin Locker Key", "Burner Grip", "Burner Nozzle"]
 }

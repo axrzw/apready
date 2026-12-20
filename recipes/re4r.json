@@ -131,5 +131,6 @@
     "useful": [["Kitchen Knife x1", 5], ["Boot Knife x1", 4], ["Progressive Attache Case x1", 4], ["Progressive Knife x1", 2], ["Blacktail x1", 1], ["Body Armor x1", 1], ["Bolt Thrower x1", 1], ["Broken Butterfly x1", 1], ["Charm: Ada Wong x1", 1], ["Charm: Iluminados Emblem x1", 1], ["Chicago Sweeper x1", 1], ["Exclusive Upgrade Ticket x1", 1], ["Flamethrower x1", 1], ["Handcannon x1", 1], ["High-power Scope x1", 1], ["Killer7 x1", 1], ["LE 5 x60", 1], ["Laser Sight x1", 1], ["Matilda Stock x1", 1], ["Matilda x1", 1], ["Punisher x1", 1], ["Recipe: Attachable Mines x1", 1], ["Recipe: Bolts x1", 1], ["Recipe: Flash Grenade x1", 1], ["Recipe: Heavy Grenade x1", 1], ["Recipe: Magnum Ammo x1", 1], ["Red9 Stock x1", 1], ["Red9 x1", 1], ["Riot Gun x1", 1], ["Rocket Launcher x1", 1], ["SR M1903 x1", 1], ["SW - Blast Crossbow x1", 1], ["SW - Sawed-off W-870 x1", 1], ["Sentinel Nine x1", 1], ["Skull Shaker x1", 1], ["Stingray x1", 1], ["Striker x1", 1], ["TMP Stock x1", 1], ["TMP x1", 1], ["W-870 x5", 1]],
     "filler": [["Green Herb x1", 36], ["Gunpowder x5", 21], ["Red Herb x1", 21], ["Handgun Ammo x10", 18]],
     "filler_total": 438
-  }
+  },
+  "key_items": ["Old Wayshrine Key x1", "Insignia Key x1", "Crystal Marble x1", "Wooden Planks x1", "Boat Fuel x1", "Dynamite x1", "Hexagonal Emblem x1", "Bunch of Keys x1", "Dungeon Key x1", "Lion Head x1", "Goat Head x1", "Serpent Head x1", "Salazar Family Insignia x1", "Level 1 Keycard x1", "Level 2 Keycard x1", "Level 3 Keycard x1"]
 }

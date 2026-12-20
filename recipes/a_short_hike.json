@@ -161,5 +161,6 @@
     "useful": [["33 Coins", 6], ["Pickaxe", 3], ["Silver Feather", 2], ["32 Coins", 1], ["50 Coins", 1], ["Compass", 1], ["Fishing Journal", 1], ["Running Shoes", 1], ["Walkie Talkie", 1]],
     "filler": [["13 Coins", 21], ["25 Coins", 7], ["7 Coins", 3], ["Medal", 3]],
     "filler_total": 48
-  }
+  },
+  "key_items": ["Shovel", "Camping Permit", "Motorboat Key", "Headband", "Wristwatch", "Shell Necklace"]
 }

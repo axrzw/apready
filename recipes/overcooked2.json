@@ -224,5 +224,6 @@
     "filler": [["Emote Wheel", 1]],
     "filler_total": 1
   },
-  "levels": {"relaxed": {"star_threshold_scale": 20}, "comfy": {"star_threshold_scale": 35}, "challenge": {"star_threshold_scale": 60}}
+  "levels": {"relaxed": {"star_threshold_scale": 20}, "comfy": {"star_threshold_scale": 35}, "challenge": {"star_threshold_scale": 60}},
+  "key_items": ["Progressive Dash", "Progressive Throw/Catch", "Fire Extinguisher", "Coin Purse", "Larger Tip Jar", "Dish Scrubber", "Clean Dishes", "Spare Plate", "Sharp Knife", "Kevin-1", "Kevin-2", "Kevin-3"]
 }

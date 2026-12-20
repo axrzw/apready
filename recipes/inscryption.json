@@ -139,5 +139,6 @@
     "useful": [["Angler Hook", 1], ["Ant Cards", 1], ["Bee Figurine", 1], ["Bone Lord Femur", 1], ["Bone Lord Horn", 1], ["Dock's Clover Plant", 1], ["Drowned Soul Card", 1], ["Extra Battery", 1], ["Extra Candle", 1], ["Fishbot Card", 1], ["Great Kraken Card", 1], ["Greater Smoke", 1], ["Lonely Wizbot Card", 1], ["Mrs. Bomb's Remote", 1], ["Nano Armor Generator", 1], ["Ourobot Card", 1], ["Ring", 1], ["Salmon Card", 1], ["Skink Card", 1], ["Stinkbug Card", 1], ["Stunted Wolf Card", 1]],
     "filler": [["Currency", 25], ["Card Pack", 24]],
     "filler_total": 49
-  }
+  },
+  "key_items": ["Film Roll", "Camera Replica", "Wardrobe Key", "Dagger", "Pile Of Meat", "Squirrel Totem Head", "Inspectometer Battery", "Gems Module", "Bone Lord Holo Key", "Mycologists Holo Key", "Quill", "Magnificus Eye", "Monocle"]
 }

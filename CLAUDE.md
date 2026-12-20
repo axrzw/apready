@@ -137,8 +137,9 @@ app reads room_status players, finds their slot by name or asks once, opens thei
   {level: {option: value}}: the game's own knobs); the player can change anything after. Advanced: «وين أغراضك المهمة»
   random / local / friends and four item pickers from the pool (`pick`: datalist + chips): «تبدأ فيها» start_inventory,
   «خلها في عالمك» local_items, «خلها عند الشباب» non_local_items (max 15 from the level), «أبي أعرف مكانها» start_hints.
-  `recipes.apply_challenge`: relaxed/comfy hint 3/1 key items, relaxed starts with the first curated `key_items` (Sekiro,
-  ER, DS3, HK, Celeste, Cuphead); lists add up with the game's own (ER own_keys, start_mode easy), local wins over non-local.
+  `recipes.apply_challenge`: relaxed/comfy hint 3/1 key items, relaxed starts with the first curated `key_items` (every
+  game with real gates, Dec 2026: region keys, level unlocks, movement first; key_items[0] must be a safe first key, never a
+  goal or count item; none for card/song/roguelite-stat games like Balatro, osu!, StS, PlateUp); lists add up with the game's own (ER own_keys, start_mode easy), local wins over non-local.
   `levels` exist for 41 games (difficulty / amnesty / logic knobs, every value checked with clean_value; relaxed and
   challenge generated with the real apworlds). The host's «جولة سريعة» has a level per player (`level_choices`).
   «فحص المجموعة» names a player whose key items wait at the others (`friends_items` = non_local_items count), warns in a
