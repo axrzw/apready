@@ -24,7 +24,8 @@ interesting nodes (player, game, shop, dog, floor...) with its arguments, scene 
   headshots, windowKills, times_won_gamble, fedDog/dog_fatness, playerHealth, getDrinkLimit/getMaxHealth),
   PlayerStats.currentCombo/clearCombo, /root/Level/Player (isDead, onDeath, checkDeath/hitPlayer),
   /root/BreakRoom (progress_button disabled + progressLabel while the next floor is locked), SceneLoader final
-  scenes. Stats are per run in the game, so the mod adds them up per seed in user://cruelap/<seed>_<slot>.json
+  scenes. Stats are per run in the game, so the mod adds them up per seed in CruelAP/saves/<seed>_<slot>.json in the game folder (0.2.1;
+  0.2.0 used user://cruelap, which Steam Cloud syncs: Steam asked about a cloud conflict, owner Dec 2026; an old save is moved once)
   (with the last applied item index). Methods are called only after checking their argument count at runtime.
   In game: the top-left log, F9 = keys and what's left. recon.gd only loads with CruelAP/recon.on.
 - `python ports/cruel/build_release.py` -> release/cruel-<v>.apworld + CruelAP-<v>.zip (tests/test_cruel_release.py;
