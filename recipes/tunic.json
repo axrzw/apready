@@ -156,5 +156,6 @@
     "trap": [["Fool Trap", 15]],
     "filler": [["Money x20", 17], ["Money x25", 14], ["MP Berry x3", 7], ["Money x50", 7]],
     "filler_total": 108
-  }
+  },
+  "key_items": ["Lantern", "Hero's Laurels", "Magic Orb", "Magic Dagger", "Magic Wand", "Scavenger Mask", "Pages 42-43 (Holy Cross)", "Old House Key", "Fortress Vault Key", "Pages 24-25 (Prayer)", "Gun", "Pages 52-53 (Icebolt)"]
 }

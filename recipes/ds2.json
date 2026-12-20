@@ -205,5 +205,6 @@
     "filler": [["Human Effigy", 23], ["Lifegem", 21], ["Titanite Shard", 17], ["Radiant Lifegem", 16]],
     "filler_total": 859
   },
-  "levels": {"relaxed": {"combat_logic": "easy"}, "comfy": {"combat_logic": "medium"}, "challenge": {"combat_logic": "hard"}}
+  "levels": {"relaxed": {"combat_logic": "easy"}, "comfy": {"combat_logic": "medium"}, "challenge": {"combat_logic": "hard"}},
+  "key_items": ["Soldier Key", "Key to King's Passage", "House Key", "Bastille Key", "Antiquated Key", "Ashen Mist Heart", "King's Ring", "Rotunda Lockstone", "Dull Ember", "Forgotten Key", "Brightstone Key", "Fang Key", "Iron Key", "Tseldora Den Key", "Undead Lockaway Key", "Aldia Key", "Frozen Flower", "Ladder Miniature", "Master Lockstone", "Giant's Kinship"]
 }

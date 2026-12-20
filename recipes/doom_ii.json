@@ -200,5 +200,6 @@
     "filler": [["Armor", 39], ["Box of rockets", 39], ["Box of bullets", 35], ["Box of shotgun shells", 34]],
     "filler_total": 330
   },
-  "levels": {"relaxed": {"difficulty": "easy"}, "comfy": {"difficulty": "hard"}, "challenge": {"difficulty": "hard"}}
+  "levels": {"relaxed": {"difficulty": "easy"}, "comfy": {"difficulty": "hard"}, "challenge": {"difficulty": "hard"}},
+  "key_items": ["Dead Simple (MAP07)", "The Crusher (MAP06)", "The Crusher (MAP06) - Blue keycard", "The Crusher (MAP06) - Red keycard", "The Crusher (MAP06) - Yellow keycard", "The Focus (MAP04)", "The Focus (MAP04) - Blue keycard", "The Focus (MAP04) - Red keycard", "The Focus (MAP04) - Yellow keycard", "The Gantlet (MAP03)", "The Gantlet (MAP03) - Blue keycard", "The Gantlet (MAP03) - Red keycard", "The Pit (MAP09)", "The Pit (MAP09) - Blue keycard", "The Pit (MAP09) - Yellow keycard", "The Waste Tunnels (MAP05)", "The Waste Tunnels (MAP05) - Blue keycard", "The Waste Tunnels (MAP05) - Red keycard", "The Waste Tunnels (MAP05) - Yellow keycard", "Tricks and Traps (MAP08)"]
 }

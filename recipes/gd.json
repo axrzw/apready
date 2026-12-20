@@ -166,5 +166,6 @@
     "filler": [["Mana Orbs", 52]],
     "filler_total": 52
   },
-  "levels": {"relaxed": {"death_link_amnesty": 40, "start_levels": 5}, "comfy": {"death_link_amnesty": 20, "start_levels": 3}, "challenge": {"death_link_amnesty": 10, "start_levels": 2}}
+  "levels": {"relaxed": {"death_link_amnesty": 40, "start_levels": 5}, "comfy": {"death_link_amnesty": 20, "start_levels": 3}, "challenge": {"death_link_amnesty": 10, "start_levels": 2}},
+  "key_items": ["Back On Track Unlock", "Polargeist Unlock", "Dry Out Unlock", "Can't Let Go Unlock", "Jumper Unlock", "Cycles Unlock", "xStep Unlock", "Clutterfunk Unlock", "UFO Gamemode", "Ball Gamemode", "Wave Gamemode", "Robot Gamemode", "Spider Gamemode", "Swing Gamemode"]
 }

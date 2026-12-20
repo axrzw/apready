@@ -369,5 +369,6 @@
     "trap": [["Seed Bank Randomiser Trap", 3], ["Lawn Flip Trap", 2], ["Mower Deploy Trap", 2], ["Paranoia Trap", 2], ["RV Trap", 2], ["Zombie Growth Serum Trap", 2], ["Crater Trap", 1], ["Invisighoul Trap", 1], ["Ladder Trap", 1]],
     "filler": [["Silver Coin", 56], ["Gold Coin", 38], ["Diamond", 14], ["Fertilizer", 13]],
     "filler_total": 152
-  }
+  },
+  "key_items": ["Night Access", "Pool Access", "Fog Access", "Roof Access", "Lily Pad", "Flower Pot", "Sunflower", "Peashooter", "Wall-nut", "Cherry Bomb", "Puff-shroom", "Sun-shroom", "Repeater", "Crazy Dave's Car Keys"]
 }

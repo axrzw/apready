@@ -156,5 +156,6 @@
     "trap": [["Slow Trap", 7], ["Special Forces Trap", 7], ["Zombait Trap", 7], ["Damage Player Trap", 6], ["Hostile NPC Trap", 6], ["Stomach Ache Trap", 6]],
     "filler": [["Cabbage", 2], ["Energizer Effect", 2], ["Orange", 2], ["Pie", 2]],
     "filler_total": 205
-  }
+  },
+  "key_items": ["Entrance Plaza key", "Paradise Plaza key", "North Plaza key", "Wonderland Plaza key", "Food Court key", "Al Fresca Plaza key", "Leisure Park key", "Maintenance Tunnel key", "Maintenance Tunnel Access Key", "Rooftop key", "Warehouse key", "Colby's Movieland key", "Seon's Food and Stuff key", "Crislip's Home Saloon key", "Carlito's Hideout key"]
 }

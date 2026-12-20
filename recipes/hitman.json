@@ -489,5 +489,6 @@
     "useful": [["Distraction - Coin", 1], ["Explosive - ICA Remote Explosive", 1], ["Pistol - ICA19", 1], ["Pistol - Kalmer 1 - Tranquilizer", 1], ["Poison - Emetic Poison Vial", 1], ["Poison - Lethal Poison Vial", 1], ["Poison - Modern Emetic Syringe", 1], ["Poison - Modern Lethal Syringe", 1], ["Poison - Modern Sedative Syringe", 1], ["Poison - Sedative Poison Vial", 1], ["SMG - TAC-SMG", 1], ["Sniper - Sieger 300 Ghost", 1], ["Starting Location - Berlin - Club Entrance", 1], ["Starting Location - Carpathian Mountains - Laboratory", 1], ["Starting Location - Chongqing - River-side Walkway", 1], ["Starting Location - Dubai - Atrium Lobby", 1], ["Suitcase - ICA Briefcase", 1], ["Tool - Electronic Key Hacker", 1], ["Tool - Emetic Gas Grenade", 1], ["Tool - Lockpick", 1]],
     "filler": [["Agency Pickup - Isle of Sgail - Kitchen", 1], ["Agency Pickup - Mumbai - Train yard", 1], ["Agency Pickup - Santa Fortuna - Construction Site", 1], ["Agency Pickup - Whittleton Creek - Cassidys Attic", 1]],
     "filler_total": 29
-  }
+  },
+  "key_items": ["Level - Paris", "Level - Sapienza", "Level - Marrakesh", "Level - Bangkok", "Level - Colorado", "Level - Hokkaido", "Level - Miami", "Level - Santa Fortuna", "Level - Mumbai", "Level - Whittleton Creek", "Level - Isle of Sgail", "Level - Hawkes Bay", "Level - Dubai", "Level - Dartmoor", "Level - Berlin", "Level - Chongqing", "Level - Mendoza", "Level - Carpathian Mountains", "Level - Ambrose Island"]
 }

@@ -231,5 +231,6 @@
     "trap": [["Trap Slime", 15]],
     "filler": [["81x Newbucks", 26], ["75x Newbucks", 23], ["99x Newbucks", 22], ["100x Newbucks", 20]],
     "filler_total": 91
-  }
+  },
+  "key_items": ["Region Unlock: Moss Blanket", "Region Unlock: Indigo Quarry", "Region Unlock: Ancient Ruins Transition", "Region Unlock: Ancient Ruins", "Region Unlock: Glass Desert", "Region Unlock: The Lab", "Region Unlock: The Overgrowth", "Region Unlock: The Grotto", "Region Unlock: The Docks"]
 }

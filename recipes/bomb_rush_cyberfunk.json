@@ -143,5 +143,6 @@
     "filler": [["BMX (Ceremony)", 1], ["BMX (Dedication)", 1], ["BMX (Gum)", 1], ["BMX (Mr. Taupe)", 1]],
     "filler_total": 67
   },
-  "levels": {"relaxed": {"score_difficulty": "normal"}, "comfy": {"score_difficulty": "medium"}, "challenge": {"score_difficulty": "hard"}}
+  "levels": {"relaxed": {"score_difficulty": "normal"}, "comfy": {"score_difficulty": "medium"}, "challenge": {"score_difficulty": "hard"}},
+  "key_items": ["Camera App"]
 }

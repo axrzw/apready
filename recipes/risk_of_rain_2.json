@@ -255,5 +255,6 @@
     "trap": [["Lunar Item", 10], ["Teleport Trap", 9], ["Time Warp Trap", 7], ["Combat Trap", 4], ["Mountain Trap", 4]],
     "filler": [["Money", 29], ["Common Item", 23], ["1000 Exp", 18], ["Uncommon Item", 16]],
     "filler_total": 121
-  }
+  },
+  "key_items": ["Titanic Plains", "Verdant Falls", "Abandoned Aqueduct", "Wetland Aspect", "Rallypoint Delta", "Scorched Acres", "Siren's Call", "Sundered Grove", "Abyssal Depths", "Sky Meadow"]
 }

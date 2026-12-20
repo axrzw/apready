@@ -202,5 +202,6 @@
     "trap": [["Mob Trap", 2], ["Feed Villagers Trap", 1], ["Sell Cards Trap", 1], ["Strange Portal Trap", 1]],
     "filler": [["Mainland Resource Booster Pack", 22], ["Idea: Bone Spear", 1], ["Idea: Boomerang", 1], ["Idea: Breeding Pen", 1]],
     "filler_total": 37
-  }
+  },
+  "key_items": ["Humble Beginnings Booster Pack", "Seeking Wisdom Booster Pack", "Reap & Sow Booster Pack", "Curious Cuisine Booster Pack", "Logic and Reason Booster Pack", "The Armory Booster Pack", "Explorers Booster Pack", "Order and Structure Booster Pack", "Idea: House", "Idea: Smelter", "Idea: Temple"]
 }

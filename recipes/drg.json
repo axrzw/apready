@@ -304,5 +304,6 @@
     "filler": [["Progressive-Carriable-Throwing", 20], ["APCoin-1", 17], ["APCoin-5", 12], ["Progressive-Carrying-Capacity", 10]],
     "filler_total": 213
   },
-  "levels": {"relaxed": {"starting_stats": "easier_x2"}, "comfy": {"starting_stats": "normal"}, "challenge": {"starting_stats": "harder_half"}}
+  "levels": {"relaxed": {"starting_stats": "easier_x2"}, "comfy": {"starting_stats": "normal"}, "challenge": {"starting_stats": "harder_half"}},
+  "key_items": ["Biome-Crystalline-Caverns", "Biome-Glacial-Strata", "Biome-Fungus-Bogs", "Biome-Salt-Pits", "Biome-Radioactive-Exclusion-Zone", "Biome-Dense-Biozone", "Biome-Sandblasted-Corridors", "Biome-Magma-Core", "Biome-Hollow-Bough", "Biome-Ossuary-Depths", "Class-Scout", "Class-Engineer", "Class-Gunner"]
 }

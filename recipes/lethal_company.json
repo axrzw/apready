@@ -199,5 +199,6 @@
     "filler": [["Money", 26], ["More Time", 11], ["Birthday Gift", 9], ["Clone Scrap", 3]],
     "filler_total": 50
   },
-  "levels": {"relaxed": {"death_link_percent_scrap_lost": 25}, "comfy": {"death_link_percent_scrap_lost": 50}, "challenge": {"death_link_percent_scrap_lost": 100}}
+  "levels": {"relaxed": {"death_link_percent_scrap_lost": 25}, "comfy": {"death_link_percent_scrap_lost": 50}, "challenge": {"death_link_percent_scrap_lost": 100}},
+  "key_items": ["Shovel", "Extension ladder", "Assurance", "Vow", "March", "Adamance", "Rend", "Dine", "Titan", "Artifice", "Embrion", "Jetpack"]
 }

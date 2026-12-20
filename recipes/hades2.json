@@ -301,5 +301,6 @@
     "filler": [["Rarity Increase", 18], ["Starting Armor", 18], ["Starting Gold", 18], ["Starting Max Health", 18]],
     "filler_total": 108
   },
-  "levels": {"relaxed": {"deathlink_amnesty": 4, "deathlink_percent": 50}, "comfy": {"deathlink_amnesty": 2, "deathlink_percent": 100}, "challenge": {"deathlink_amnesty": 1, "deathlink_percent": 100}}
+  "levels": {"relaxed": {"deathlink_amnesty": 4, "deathlink_percent": 50}, "comfy": {"deathlink_amnesty": 2, "deathlink_percent": 100}, "challenge": {"deathlink_amnesty": 1, "deathlink_percent": 100}},
+  "key_items": ["Starting Hades Boon", "Daedalus Upgrade", "Stygian Wells", "Shrine of Hermes", "Keepsake Rack", "Troves"]
 }

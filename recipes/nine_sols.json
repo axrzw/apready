@@ -171,5 +171,6 @@
     "filler": [["Jin x50", 63], ["(Recyclable) Standard Component", 29], ["Jin x320", 25], ["(Recyclable) Basic Component", 14]],
     "filler_total": 195
   },
-  "levels": {"relaxed": {"skip_soulscape_platforming": true}, "comfy": {"skip_soulscape_platforming": false}, "challenge": {"skip_soulscape_platforming": false}}
+  "levels": {"relaxed": {"skip_soulscape_platforming": true}, "comfy": {"skip_soulscape_platforming": false}, "challenge": {"skip_soulscape_platforming": false}},
+  "key_items": ["Air Dash", "Tai-Chi Kick", "Charged Strike", "Cloud Leap", "Super Mutant Buster", "Mystic Nymph: Scout Mode", "Unbounded Counter", "Abandoned Mines Access Token", "Elevator Access Token", "Seal of Kuafu", "Seal of Goumang", "Seal of Yanlao", "Seal of Jiequan", "Seal of Lady Ethereal", "Seal of Ji", "Seal of Fuxi", "Seal of Nuwa"]
 }

@@ -241,5 +241,6 @@
     "filler": [["Speed Boost", 84], ["Functioning Brain", 1]],
     "filler_total": 85
   },
-  "levels": {"relaxed": {"puzzle_skip_amount": 20, "death_link_amnesty": 3}, "comfy": {"puzzle_skip_amount": 10, "death_link_amnesty": 1}, "challenge": {"puzzle_skip_amount": 5, "death_link_amnesty": 0}}
+  "levels": {"relaxed": {"puzzle_skip_amount": 20, "death_link_amnesty": 3}, "comfy": {"puzzle_skip_amount": 10, "death_link_amnesty": 1}, "challenge": {"puzzle_skip_amount": 5, "death_link_amnesty": 0}},
+  "key_items": ["Black/White Squares", "Shapers", "Colored Squares", "Triangles", "Eraser", "Boat", "Sound Dots", "Rotated Shapers", "Negative Shapers"]
 }

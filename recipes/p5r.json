@@ -229,5 +229,6 @@
     "filler": [["5,000 Yen", 2]],
     "filler_total": 2
   },
-  "levels": {"relaxed": {"death_link_damage_percent": 15}, "comfy": {"death_link_damage_percent": 30}, "challenge": {"death_link_damage_percent": 60}}
+  "levels": {"relaxed": {"death_link_damage_percent": 15}, "comfy": {"death_link_damage_percent": 30}, "challenge": {"death_link_damage_percent": 60}},
+  "key_items": ["Recruit Makoto", "Recruit Yusuke", "Recruit Futaba", "Recruit Haru", "Recruit Akechi", "Recruit Sumire"]
 }

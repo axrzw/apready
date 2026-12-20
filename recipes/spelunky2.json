@@ -259,5 +259,6 @@
     "filler": [["Gold Bar", 16], ["Sapphire Gem", 11], ["Bomb Bag", 9], ["Cooked Turkey", 9]],
     "filler_total": 96
   },
-  "levels": {"relaxed": {"starting_health": 6, "death_link_amnesty_count": 4}, "comfy": {"starting_health": 4, "death_link_amnesty_count": 2}, "challenge": {"starting_health": 4, "death_link_amnesty_count": 1}}
+  "levels": {"relaxed": {"starting_health": 6, "death_link_amnesty_count": 4}, "comfy": {"starting_health": 4, "death_link_amnesty_count": 2}, "challenge": {"starting_health": 4, "death_link_amnesty_count": 1}},
+  "key_items": ["Udjat Eye", "Alien Compass", "Hedjet", "Scepter", "Crown", "Excalibur"]
 }

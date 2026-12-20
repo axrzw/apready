@@ -269,5 +269,6 @@
     "filler": [["25 Pons", 34], ["Random Cosmetic", 23], ["Health Pon", 18], ["50 Pons", 11]],
     "filler_total": 89
   },
-  "levels": {"relaxed": {"LogicDifficulty": "normal", "death_link_amnesty": 5}, "comfy": {"LogicDifficulty": "moderate", "death_link_amnesty": 2}, "challenge": {"LogicDifficulty": "hard", "death_link_amnesty": 0}}
+  "levels": {"relaxed": {"LogicDifficulty": "normal", "death_link_amnesty": 5}, "comfy": {"LogicDifficulty": "moderate", "death_link_amnesty": 2}, "challenge": {"LogicDifficulty": "hard", "death_link_amnesty": 0}},
+  "key_items": ["Umbrella", "Hookshot Badge", "Snatcher's Contract - The Subcon Well", "Snatcher's Contract - Toilet of Doom", "Snatcher's Contract - Queen Vanessa's Manor", "Snatcher's Contract - Mail Delivery Service"]
 }
