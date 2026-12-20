@@ -233,5 +233,7 @@
     "useful": [["Vessel_Fragment", 9], ["Pale_Ore", 6]],
     "filler": [["Hallownest_Seal", 17], ["Wanderer's_Journal", 14], ["King's_Idol", 8], ["Lifeblood_Cocoon_Small", 5]],
     "filler_total": 53
-  }
+  },
+  "key_items": ["Mothwing_Cloak", "Mantis_Claw", "Crystal_Heart", "Monarch_Wings", "Isma's_Tear", "Shade_Cloak", "Lumafly_Lantern", "Desolate_Dive", "Vengeful_Spirit", "City_Crest", "Tram_Pass", "Elegant_Key", "Dream_Nail"],
+  "levels": {"relaxed": {"DeathLinkShade": "shadeless"}, "comfy": {"DeathLinkShade": "shadeless"}, "challenge": {"DeathLinkShade": "shade"}}
 }

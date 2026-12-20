@@ -344,5 +344,7 @@
     "trap": [["Slow Trap", 4], ["Zoom Trap", 3], ["Hiccup Trap", 2], ["Literature Trap", 2], ["Ice Trap", 1], ["Laughter Trap", 1], ["Reverse Trap", 1], ["Screen Flip Trap", 1], ["Stun Trap", 1]],
     "filler": [["Raspberry", 89], ["Crystal Heart 1", 1], ["Crystal Heart 10", 1], ["Crystal Heart 11", 1]],
     "filler_total": 105
-  }
+  },
+  "key_items": ["Dash Refills", "Springs", "Traffic Blocks", "Dream Blocks", "Feathers", "Moving Platforms", "Bumpers", "Blue Cassette Blocks", "Pink Cassette Blocks", "Swap Blocks"],
+  "levels": {"relaxed": {"death_link_amnesty": 20, "strawberries_required_percentage": 50}, "comfy": {"death_link_amnesty": 10, "strawberries_required_percentage": 80}, "challenge": {"death_link_amnesty": 5, "strawberries_required_percentage": 100}}
 }

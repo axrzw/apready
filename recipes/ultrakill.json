@@ -304,5 +304,6 @@
     "trap": [["Hard Damage", 4], ["Stamina Limiter", 4], ["Wall Jump Limiter", 4], ["Weapon Malfunction", 4], ["Hands-Free Mode", 3], ["Radiant Aura", 2]],
     "filler": [["Dual Wield", 16], ["Infinite Stamina", 9], ["Quick Charge", 9], ["Overheal", 8]],
     "filler_total": 64
-  }
+  },
+  "levels": {"relaxed": {"death_link_amnesty": 6, "start_with_slide": true, "start_with_slam": true}, "comfy": {"death_link_amnesty": 3, "start_with_slide": true, "start_with_slam": true}, "challenge": {"death_link_amnesty": 2, "start_with_slide": false, "start_with_slam": false}}
 }

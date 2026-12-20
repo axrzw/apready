@@ -251,5 +251,7 @@
     "useful": [["Charge", 1], ["Chaser", 1], ["Coffee", 1], ["Heart", 1], ["Lobber", 1], ["Peashooter", 1], ["Plane Shrink", 1], ["Plane Super", 1], ["Smoke Bomb", 1], ["Spread", 1], ["Super Art I", 1], ["Super Art II", 1], ["Super Art III", 1], ["Twin Heart", 1], ["Whetstone", 1]],
     "filler": [["+1 Health", 13], ["Super Charge", 13]],
     "filler_total": 26
-  }
+  },
+  "key_items": ["Dash", "Parry", "Plane Parry", "Plane Bombs", "Crouch"],
+  "levels": {"relaxed": {"deathlink_grace_count": 3}, "comfy": {"deathlink_grace_count": 1}, "challenge": {"deathlink_grace_count": 0}}
 }

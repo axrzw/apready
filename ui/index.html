@@ -215,6 +215,12 @@
   .multi-opt { flex-direction:column; align-items:stretch; }
   .multi { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:6px 14px; margin-top:8px; }
   .multi label { display:flex; gap:8px; align-items:center; cursor:pointer; }
+  .picker { flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; margin-top:6px; }
+  .picker input { width:100%; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; padding:3px 6px 3px 10px; border-radius:99px; background:var(--bg2); border:1px solid var(--line); font-size:13px; }
+  .chip .x { background:none; border:0; color:var(--dim); cursor:pointer; font-size:15px; line-height:1; padding:0 2px; }
+  .chip .x:hover { color:var(--text); }
   details.more { margin-top:12px; border-top:1px solid var(--line); padding-top:6px; }
   details.more > summary { cursor:pointer; color:var(--dim); padding:8px 0; list-style:none; display:flex; align-items:center; gap:8px; font-weight:600; }
   details.more > summary::-webkit-details-marker { display:none; }
@@ -970,6 +976,24 @@ function optLabel(title, help) {
 }
 function optRow(o, val) {
   const label = optLabel(o.label_ar || o.key, o.help_ar);
+  if (o.multi && o.pick) {  // a game's item list (up to a few hundred names): type, pick, and the picks show as chips
+    const names = o.choices.map(c => typeof c === "object" ? c.value : c), ok = new Set(names);
+    const dl = h("datalist", {id: "dl-" + o.key}, ...names.map(n => h("option", {value: n})));
+    const chips = h("div", {class: "chips"});
+    const add = v => {
+      if (!ok.has(v) || [...chips.querySelectorAll("input")].some(i => i.value === v)) return false;
+      const cb = h("input", {type: "checkbox", "data-multi": o.key, value: v, hidden: true}); cb.checked = true;
+      chips.append(h("span", {class: "chip"}, cb, h("span", {dir: "ltr"}, v),
+        h("button", {type: "button", class: "x", title: "شيله", onclick: e => e.target.closest(".chip").remove()}, "×")));
+      return true;
+    };
+    (Array.isArray(val) ? val : []).forEach(add);
+    const inp = h("input", {list: "dl-" + o.key, dir: "auto", placeholder: "اكتب اسم الغرض...", autocomplete: "off"});
+    const take = () => { const v = inp.value.trim(); if (!v) return; if (add(v)) inp.value = ""; else if (!ok.has(v)) toast("مو من أغراض اللعبة", v, "bad", 2500); };
+    inp.addEventListener("change", take);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); take(); } });
+    return h("div", {class: "opt multi-opt"}, label, h("div", {class: "picker"}, inp, dl, chips));
+  }
   if (o.multi) {
     const picked = new Set(Array.isArray(val) ? val : []);
     const box = h("div", {class: "multi"}, ...o.choices.map(c => {
@@ -1006,6 +1030,7 @@ function optRow(o, val) {
       const op = h("option", {value: v}, bidi(l));
       if (String(v) === String(val)) op.selected = true;
       if (typeof c === "object" && c.sets) op.dataset.sets = JSON.stringify(c.sets);
+      if (typeof c === "object" && c.preset) op.dataset.preset = JSON.stringify(c.preset);
       return op;
     }));
   } else if (typeof o.default === "boolean") {
@@ -1093,6 +1118,15 @@ document.addEventListener("change", e => {
   if (o && o.dataset.sets) for (const [k, v] of Object.entries(JSON.parse(o.dataset.sets))) {
     const el = document.querySelector(`#v-game [data-key="${k}"]`);
     if (el && el.type === "checkbox") el.checked = !!v; else if (el) el.value = v;
+  }
+  // «مستوى التحدي»: a level fills in the other options once; the player can still change them afterwards
+  if (o && o.dataset.preset) {
+    const p = JSON.parse(o.dataset.preset);
+    for (const [k, v] of Object.entries(p)) {
+      const el = document.querySelector(`#v-game [data-key="${k}"]`);
+      if (el && el.type === "checkbox") el.checked = !!v; else if (el) el.value = v;
+    }
+    if (Object.keys(p).length) toast("تغيّرت الإعدادات على المستوى", "تقدر تعدّلها من الخيارات المتقدمة", "ok", 3000);
   }
 });
 function collect() {
