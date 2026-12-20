@@ -4,7 +4,7 @@ extends Node
 # read and written from outside; no game file is changed. Connection: CruelAP/connection.json (My Ready AP writes it).
 # Everything about the seed (locations, items) comes from slot_data, so this file has no ids.
 
-const VERSION := "0.2.0"
+const VERSION := "0.2.1"
 const GAME := "CRUEL"
 const OPEN_FLOORS := 3
 const LAST_FLOOR := 10
@@ -54,6 +54,7 @@ var player_ref: WeakRef
 var was_dead := false
 var goal_sent := false
 var save_dirty := false
+var _moved_old := ""
 var save_at := 0.0
 
 var layer: CanvasLayer
@@ -302,14 +303,24 @@ func _item_name(game: String, id: int) -> String:
 	return "an item"
 
 
-# ---------------------------------------------------------------- save (per seed + slot, in user://)
+# ---------------------------------------------------------------- save (per seed + slot, next to the mod)
+# Kept in the game folder (CruelAP/saves), NOT in user://: Steam Cloud syncs the game's user folder, and files we
+# added there made Steam ask about a cloud conflict before the game started (owner, Dec 2026). 0.2.0 wrote to
+# user://cruelap: such a save is read once, moved here and deleted.
+func _save_name() -> String:
+	return "%s_%s.json" % [seed_name.validate_filename(), my_name.validate_filename()]
+
+
 func _save_path() -> String:
-	return "user://cruelap/%s_%s.json" % [seed_name.validate_filename(), my_name.validate_filename()]
+	return dir.path_join("saves").path_join(_save_name())
 
 
 func _load_save() -> void:
-	DirAccess.make_dir_recursive_absolute("user://cruelap")
+	DirAccess.make_dir_recursive_absolute(dir.path_join("saves"))
 	var p := _save_path()
+	var old := "user://cruelap/" + _save_name()
+	if not FileAccess.file_exists(p) and FileAccess.file_exists(old):
+		p = old
 	if FileAccess.file_exists(p):
 		var d = JSON.parse_string(FileAccess.get_file_as_string(p))
 		if typeof(d) == TYPE_DICTIONARY:
@@ -317,6 +328,9 @@ func _load_save() -> void:
 				if d.has(k):
 					save[k] = d[k]
 	save["applied"] = int(save["applied"])
+	if p == old:
+		save_dirty = true
+		_moved_old = old
 
 
 func _write_save() -> void:
@@ -329,6 +343,11 @@ func _write_save() -> void:
 	var f := FileAccess.open(_save_path(), FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(save))
+		f.close()
+		if _moved_old != "":
+			DirAccess.remove_absolute(_moved_old)
+			DirAccess.remove_absolute("user://cruelap")  # only goes if it is empty now
+			_moved_old = ""
 	save_dirty = false
 
 

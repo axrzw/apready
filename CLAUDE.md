@@ -603,6 +603,8 @@ Every recipe option generated locally with the real apworlds (12 cases + one 4-g
   `cruel_recon`, owner's run) gave the names; the mod is a GDScript AP client + hooks (no game file changed). Floors 1-3
   open, Floor Key per floor above, 47 checks (floors, break-room perks, lifetime stats), goal = escape after floor 10.
   connect writes {game_dir}/CruelAP/connection.json. Death Link received: gentle (cans + half health) or die.
+  Mod 0.2.1 keeps its save in {game_dir}/CruelAP/saves, never in user:// (Steam Cloud syncs that folder: a cloud
+  conflict prompt blocked the game; 0.2.0's user://cruelap save is moved once and deleted).
 
 ### Games from the Archipelago games sheet still to add
 Supermarket Simulator (BepInEx 6 bleeding-edge build is not on
