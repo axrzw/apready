@@ -176,5 +176,6 @@
     "useful": [["Bag of Holding", 1]],
     "filler": [["Timebomb of the Ancients", 48], ["Tome of Power", 48], ["Pile of Mace Spheres", 31], ["Quartz Flask", 31]],
     "filler_total": 382
-  }
+  },
+  "levels": {"relaxed": {"difficulty": "easy"}, "comfy": {"difficulty": "hard"}, "challenge": {"difficulty": "hard"}}
 }

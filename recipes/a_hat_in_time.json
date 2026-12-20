@@ -268,5 +268,6 @@
     "trap": [["Baby Trap", 7], ["Laser Trap", 6], ["Parade Trap", 5]],
     "filler": [["25 Pons", 34], ["Random Cosmetic", 23], ["Health Pon", 18], ["50 Pons", 11]],
     "filler_total": 89
-  }
+  },
+  "levels": {"relaxed": {"LogicDifficulty": "normal", "death_link_amnesty": 5}, "comfy": {"LogicDifficulty": "moderate", "death_link_amnesty": 2}, "challenge": {"LogicDifficulty": "hard", "death_link_amnesty": 0}}
 }

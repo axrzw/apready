@@ -157,5 +157,6 @@
     "trap": [["Dissent Trap", 6]],
     "filler": [["Larder Bundle", 16], ["Ritual Bundle", 12], ["Treasury Bundle", 12], ["Follower Level Up", 9]],
     "filler_total": 75
-  }
+  },
+  "levels": {"relaxed": {"death_link_faith_loss": 5, "death_link_cooldown": 120}, "comfy": {"death_link_faith_loss": 10, "death_link_cooldown": 60}, "challenge": {"death_link_faith_loss": 20, "death_link_cooldown": 30}}
 }

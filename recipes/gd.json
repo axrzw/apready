@@ -165,5 +165,6 @@
     "trap": [["No Practice Trap", 11]],
     "filler": [["Mana Orbs", 52]],
     "filler_total": 52
-  }
+  },
+  "levels": {"relaxed": {"death_link_amnesty": 40, "start_levels": 5}, "comfy": {"death_link_amnesty": 20, "start_levels": 3}, "challenge": {"death_link_amnesty": 10, "start_levels": 2}}
 }

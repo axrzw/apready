@@ -192,5 +192,6 @@
     "trap": [["Chaos Trap", 1]],
     "filler": [["Max Sand", 14], ["Max Aura", 13], ["Max HP", 12], ["Sand Bottle", 5]],
     "filler_total": 140
-  }
+  },
+  "levels": {"relaxed": {"start_with_jewelry_box": true}, "comfy": {"start_with_jewelry_box": false}, "challenge": {"start_with_jewelry_box": false}}
 }

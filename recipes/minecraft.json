@@ -164,5 +164,6 @@
     "trap": [["Bee Trap", 9]],
     "filler": [["50 XP", 32], ["4 Emeralds", 17], ["16 Iron Ore", 6], ["16 Porkchops", 5]],
     "filler_total": 77
-  }
+  },
+  "levels": {"relaxed": {"combat_difficulty": "easy"}, "comfy": {"combat_difficulty": "normal"}, "challenge": {"combat_difficulty": "hard"}}
 }

@@ -59,3 +59,13 @@ def test_pickers_add_up_with_the_games_own_choices():
     inv = re.search(r"start_inventory: (.*)", y).group(1)
     assert '"Weeping Lock": 1' in inv and '"Rusty Key": 1' in inv and "nonsense" not in inv
     assert 'non_local_items: ["Rold Medallion"]' in y                       # Caelid Lock stays home (own_keys)
+
+
+def test_quick_round_writes_the_level_the_host_picked(tmp_path, monkeypatch):
+    from app import server
+    r = _r("sekiro")
+    ch = rec.level_choices(r, "relaxed")
+    assert ch["mrap_level"] == "relaxed" and ch["enemy_mode"] == "off" and ch["free_deaths"] == 3
+    assert rec.level_choices(r, "nonsense") == {} and rec.level_choices(_r("p3r_recon"), "relaxed") == {}
+    y = rec.build_yaml(r, "Me", ch, True)
+    assert 'start_inventory: {"Shinobi Prosthetic": 1}' in y and "progression_balancing: 99" in y

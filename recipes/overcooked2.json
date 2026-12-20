@@ -223,5 +223,6 @@
     "useful": [["Bonus Star", 6], ["Order Lookahead", 2], ["Burn Leniency", 1], ["Faster Respawn Time", 1], ["Guest Patience", 1], ["Larger Tip Jar", 1], ["Progressive Dash", 1], ["Progressive Throw/Catch", 1]],
     "filler": [["Emote Wheel", 1]],
     "filler_total": 1
-  }
+  },
+  "levels": {"relaxed": {"star_threshold_scale": 20}, "comfy": {"star_threshold_scale": 35}, "challenge": {"star_threshold_scale": 60}}
 }

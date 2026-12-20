@@ -199,5 +199,6 @@
     "progression": [["Defect Card Reward", 13], ["Silent Card Reward", 13], ["Defect Relic", 10], ["Silent Relic", 10], ["Defect Boss Relic", 2], ["Defect Rare Card Reward", 2], ["Silent Boss Relic", 2], ["Silent Rare Card Reward", 2], ["Silent Unlock", 1]],
     "filler": [["Defect Five Gold", 36], ["Silent Five Gold", 33], ["Silent One Gold", 18], ["Defect One Gold", 15]],
     "filler_total": 102
-  }
+  },
+  "levels": {"relaxed": {"death_link_percent": 25}, "comfy": {"death_link_percent": 50}, "challenge": {"death_link_percent": 100}}
 }

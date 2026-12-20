@@ -362,5 +362,6 @@
     "trap": [["Curse Trap", 4], ["Paralysis Trap", 4], ["Retro Vision Trap", 4], ["Teleport Trap", 4], ["Troll Bomb Trap", 4], ["Wavy Cap Trap", 4]],
     "filler": [["Random Coin", 43], ["Random Bomb", 36], ["Random Heart", 36], ["Random Key", 36]],
     "filler_total": 282
-  }
+  },
+  "levels": {"relaxed": {"death_link_severity": "mild"}, "comfy": {"death_link_severity": "normal"}, "challenge": {"death_link_severity": "severe"}}
 }

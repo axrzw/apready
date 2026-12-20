@@ -248,7 +248,9 @@ class Handler(BaseHTTPRequestHandler):
                         old.unlink()
                 for x in rows:
                     name = rec.safe_slot(x["name"])
-                    text = rec.build_yaml(RECIPES[x["game"]], name, {}, bool(x.get("death_link", True)))
+                    r = RECIPES[x["game"]]
+                    text = rec.build_yaml(r, name, rec.level_choices(r, str(x.get("level") or "normal")),
+                                          bool(x.get("death_link", True)))
                     (pdir / f"{name}.yaml").write_text(text, encoding="utf-8")
                 return self.send(200, {"ok": True, "count": len(rows)})
             if p == "/api/watch":

@@ -234,6 +234,13 @@ def challenge_options(r: dict, keys: set) -> list:
     ]
 
 
+def level_choices(r: dict, level: str) -> dict:
+    """The options a level sets on the page, for YAMLs written without the page (the host's quick round)."""
+    lv = next((o for o in r.get("options", []) if o["key"] == "mrap_level"), None)
+    c = next((c for c in (lv or {}).get("choices", []) if c["value"] == level), None)
+    return dict(c["preset"], mrap_level=level) if c else {}
+
+
 def apply_challenge(r: dict, chosen: dict) -> dict:
     """start_inventory / local_items / non_local_items / start_hints for the level and the item pickers."""
     if not item_names(r):

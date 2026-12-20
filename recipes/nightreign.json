@@ -233,5 +233,6 @@
     "useful": [["Starting Runes + 1000", 20], ["Starting Runes + 5000", 10], ["Starting Runes + 10000", 5]],
     "filler": [["Murk Bundle", 24], ["Murk Purse", 24], ["Murk Chest", 23], ["Murk Coffer", 23]],
     "filler_total": 117
-  }
+  },
+  "levels": {"relaxed": {"death_link_percent": 25}, "comfy": {"death_link_percent": 50}, "challenge": {"death_link_percent": 100}}
 }
