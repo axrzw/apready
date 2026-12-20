@@ -161,6 +161,122 @@ def apply_traps(r: dict, chosen: dict) -> dict:
     return out
 
 
+# «مستوى التحدي» (owner, Dec 2026: "pick the difficulty quickly, or set it yourself in the advanced part; for people who
+# like a challenge without wearing themselves out"). One basic question for every game with an item pool; each level is
+# a preset of other options on the page (`preset`: applied by the page when the level changes, the player can still
+# change them after) plus hints at start written by apply_challenge. Per game: recipe `levels` {level: {option: value}}
+# (its own difficulty knobs) and `key_items` (the items that open the game; else its single progression items).
+LEVELS = [
+    {"value": "relaxed", "label_ar": "مرتاح"},
+    {"value": "normal", "label_ar": "عادي"},
+    {"value": "comfy", "label_ar": "تحدي مريح"},
+    {"value": "challenge", "label_ar": "تحدي"},
+]
+LEVEL_PRESETS = {
+    "relaxed": {"progression_balancing": 99, "mrap_traps": "none", "free_deaths": 3, "mrap_key_where": "local"},
+    "normal": {},
+    "comfy": {"progression_balancing": 70, "free_deaths": 1, "mrap_key_where": "local"},
+    "challenge": {"progression_balancing": 50, "mrap_traps": "lots", "free_deaths": 0, "mrap_key_where": "friends"},
+}
+LEVEL_HINTS = {"relaxed": 3, "comfy": 1}       # key items whose place you know from the start
+KEY_WHERE = [
+    {"value": "random", "label_ar": "عشوائي"},
+    {"value": "local", "label_ar": "في عالمك"},
+    {"value": "friends", "label_ar": "عند الشباب"},
+]
+MAX_LOCAL, MAX_FRIENDS = 40, 15                # more than this can make the generation fail in small rooms
+
+
+def item_names(r: dict) -> list:
+    pool = r.get("pool") or {}
+    names = [n for kind in ("progression", "useful") for n, _ in (pool.get(kind) or [])]
+    return list(dict.fromkeys(names))
+
+
+def key_items(r: dict) -> list:
+    if r.get("key_items"):
+        return list(r["key_items"])
+    return [n for n, c in ((r.get("pool") or {}).get("progression") or []) if c == 1][:20]
+
+
+def challenge_options(r: dict, keys: set) -> list:
+    names = item_names(r)
+    if not names:
+        return []
+    per_game = r.get("levels") or {}
+    touched = {k for lv in LEVEL_PRESETS.values() for k in lv} | {k for lv in per_game.values() for k in lv}
+    defaults = {o["key"]: o["default"] for o in r.get("options", [])}
+    defaults["mrap_key_where"] = "random"
+    defaults.update({o["key"]: o["default"] for o in (FREE_DEATHS, *COMMON_OPTIONS)})
+    for o in trap_options(r):
+        defaults[o["key"]] = o["default"]
+    have = keys | {"mrap_key_where"}
+    choices = []
+    for lv in LEVELS:
+        want = {k: defaults[k] for k in touched if k in defaults}   # every level starts from the defaults
+        want.update(LEVEL_PRESETS[lv["value"]])
+        want.update(per_game.get(lv["value"]) or {})
+        choices.append(dict(lv, preset={k: v for k, v in want.items() if k in have}))
+    pick = lambda key, label, help_: {"key": key, "app_only": True, "multi": True, "pick": True, "advanced": True,
+                                      "label_ar": label, "help_ar": help_, "default": [], "choices": names}
+    return [
+        {"key": "mrap_level", "app_only": True, "label_ar": "مستوى التحدي", "default": "normal", "choices": choices,
+         "help_ar": "مرتاح: أغراضك المهمة تجيك بدري وفي عالمك، تعرف مكان 3 منها من البداية، بدون أفخاخ و3 موتات مجانية. "
+                    "عادي: مثل ما هي. تحدي مريح: اللعبة أصعب بس أغراضك المهمة في عالمك (ما تنتظر أحد)، تعرف مكان واحد، "
+                    "وموتة مجانية. تحدي: أغراضك المهمة عند الشباب وأفخاخ كثير. تقدر تغيّر أي شي بعدها من الخيارات المتقدمة."},
+        {"key": "mrap_key_where", "app_only": True, "advanced": True, "label_ar": "وين أغراضك المهمة",
+         "help_ar": "في عالمك: تلقاها بنفسك وما تنتظر أحد. عند الشباب: تجيك من عوالمهم. عشوائي: مثل العادة.",
+         "default": "random", "choices": [dict(c) for c in KEY_WHERE]},
+        pick("mrap_start_items", "تبدأ فيها", "أغراض تكون معك من أول اللعبة (مثلاً مراحل أو أدوات). اكتب اسمها واختر."),
+        pick("mrap_local_items", "خلها في عالمك", "ما تطلع لأحد: تلقاها أنت في لعبتك."),
+        pick("mrap_friend_items", "خلها عند الشباب", "تجيك من عوالم الشباب، فلازم يلعبون عشان توصلك."),
+        pick("mrap_hint_items", "أبي أعرف مكانها من البداية", "تلميح مجاني لها أول ما تبدأ."),
+    ]
+
+
+def apply_challenge(r: dict, chosen: dict) -> dict:
+    """start_inventory / local_items / non_local_items / start_hints for the level and the item pickers."""
+    if not item_names(r):
+        return {}
+    known = set(item_names(r))
+    lst = lambda k: [x for x in (chosen.get(k) or []) if x in known] if isinstance(chosen.get(k), list) else []
+    level = chosen.get("mrap_level", "normal")
+    where = chosen.get("mrap_key_where", "random")
+    keys = key_items(r)
+    start = lst("mrap_start_items")
+    if level == "relaxed" and r.get("key_items") and r["key_items"][0] in known:
+        start = start + [r["key_items"][0]]      # a hand-picked first key: the world opens up from the start
+    start = list(dict.fromkeys(start))
+    local = lst("mrap_local_items") + (keys[:MAX_LOCAL] if where == "local" else [])
+    friends = lst("mrap_friend_items") + (keys[:MAX_FRIENDS] if where == "friends" else [])
+    local = [x for x in dict.fromkeys(local) if x not in start]
+    friends = [x for x in dict.fromkeys(friends) if x not in local and x not in start]
+    hints = lst("mrap_hint_items") + [k for k in keys if k not in start][:LEVEL_HINTS.get(level, 0)]
+    out = {}
+    if start:
+        out["start_inventory"] = {x: 1 for x in start}
+    if local:
+        out["local_items"] = local
+    if friends:
+        out["non_local_items"] = friends
+    hints = [x for x in dict.fromkeys(hints) if x not in start]
+    if hints:
+        out["start_hints"] = hints
+    return out
+
+
+def merge_options(into: dict, more: dict):
+    """Lists add up, dicts merge (start_inventory from a choice and from the pickers), the rest replaces."""
+    for k, v in more.items():
+        old = into.get(k)
+        if isinstance(old, list) and isinstance(v, list):
+            into[k] = list(dict.fromkeys(old + v))
+        elif isinstance(old, dict) and isinstance(v, dict):
+            into[k] = {**old, **v}
+        else:
+            into[k] = v
+
+
 def death_link_live(r: dict) -> bool:
     return bool(r.get("death_link_key", "death_link")) or bool(r.get("death_link_in_mod"))
 
@@ -173,6 +289,11 @@ def _prepare(r: dict) -> dict:
     if r.get("traps") and "mrap_traps" not in keys:
         extra += trap_options(r)
     r["options"] = r.get("options", []) + extra + [dict(o) for o in COMMON_OPTIONS if o["key"] not in keys]
+    if "mrap_level" not in keys:
+        more = challenge_options(r, {o["key"] for o in r["options"]})
+        level = [o for o in more if o["key"] == "mrap_level"]
+        rest = [o for o in more if o["key"] != "mrap_level"]
+        r["options"] = level + r["options"] + rest   # the level is the first question on the page
     return r
 
 
@@ -376,6 +497,11 @@ def build_yaml(recipe: dict, player_name: str, chosen: dict, death_link: bool,
         values[dl_key] = dl_value
     values.update(recipe.get("fixed_options", {}))
     values.update(apply_traps(recipe, chosen))
+    merge_options(added, apply_challenge(recipe, chosen))
+    if isinstance(added.get("non_local_items"), list) and isinstance(added.get("local_items"), list):
+        added["non_local_items"] = [x for x in added["non_local_items"] if x not in added["local_items"]]  # local wins
+        if not added["non_local_items"]:
+            del added["non_local_items"]
     values.update(added)
     extra = parse_extra(extra_text)
     for k, x in added.items():  # a list typed in the advanced box adds to ours, never drops it

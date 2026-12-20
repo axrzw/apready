@@ -131,6 +131,14 @@ app reads room_status players, finds their slot by name or asks once, opens thei
   «أغراضك وين» and «لازم تجيبها للشباب», found ones struck through; `/api/hint` sends `!hint <item>`
   (suggestions from `/api/hint_items`, my game's item names); points from Connected/RoomUpdate, cost =
   hint_cost % of my locations.
+- «مستوى التحدي» (Dec 2026, owner): first question of every game with a `pool`: relaxed / normal / comfy («تحدي مريح»:
+  harder game, key items in your own world) / challenge (key items at the friends', lots of traps). A level is a
+  `preset` the page applies once (progression_balancing, mrap_traps, free_deaths, mrap_key_where + recipe `levels`
+  {level: {option: value}}: the game's own knobs); the player can change anything after. Advanced: «وين أغراضك المهمة»
+  random / local / friends and four item pickers from the pool (`pick`: datalist + chips): «تبدأ فيها» start_inventory,
+  «خلها في عالمك» local_items, «خلها عند الشباب» non_local_items (max 15 from the level), «أبي أعرف مكانها» start_hints.
+  `recipes.apply_challenge`: relaxed/comfy hint 3/1 key items, relaxed starts with the first curated `key_items` (Sekiro,
+  ER, DS3, HK, Celeste, Cuphead); lists add up with the game's own (ER own_keys, start_mode easy), local wins over non-local.
 - Hint cards (Dec 2026, owner): rows «عند / المنطقة / المكان / يعني» instead of one mixed Arabic+English sentence;
   «انسخ المكان» copies only the English place text, «وينه؟» searches it with the game's name. `app/places.py`: recipe
   `places` {areas: {abbr: area}, spots: {"AREA/X": landmark}} (Sekiro, DS3, Elden Ring from its en_region_guide, DSR)
