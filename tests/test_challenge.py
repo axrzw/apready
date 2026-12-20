@@ -69,3 +69,24 @@ def test_quick_round_writes_the_level_the_host_picked(tmp_path, monkeypatch):
     assert rec.level_choices(r, "nonsense") == {} and rec.level_choices(_r("p3r_recon"), "relaxed") == {}
     y = rec.build_yaml(r, "Me", ch, True)
     assert 'start_inventory: {"Shinobi Prosthetic": 1}' in y and "progression_balancing: 99" in y
+
+
+def test_a_fill_error_names_the_challenge_settings():
+    from app import host
+    out = "Traceback...\nFillError: No more spots to place 3 items. Remaining locations: 0 (Fahad)"
+    msg = host.explain_failure(out, [{"name": "Fahad", "file": "Fahad.yaml", "game": "Sekiro"}])
+    assert "Fahad" in msg and "مستوى التحدي" in msg
+
+
+def test_group_check_says_whose_items_wait_at_the_others(tmp_path, monkeypatch):
+    from app import groupcheck, host
+    R = rec.load_all()
+    monkeypatch.setattr(host, "players_dir", lambda: tmp_path)
+    ch = rec.level_choices(R["hollow_knight"], "challenge")
+    (tmp_path / "a.yaml").write_text(rec.build_yaml(R["hollow_knight"], "Fahad", ch, True), encoding="utf-8")
+    (tmp_path / "b.yaml").write_text(rec.build_yaml(R["a_short_hike"], "Mishal", {}, True), encoding="utf-8")
+    players = host.scan_players(R)
+    assert [p["friends_items"] for p in players] == [13, 0]
+    notes = groupcheck.check(players, R)
+    n = next(x for x in notes if x["title"] == "Fahad على التحدي")
+    assert n["level"] == "warn" and "Mishal" in n["text"] and "!release" in n["text"]
