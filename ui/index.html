@@ -267,6 +267,11 @@
   .hint .item { font-weight:700; direction:ltr; text-align:right; }
   .hint .item.imp { color:var(--gold); }
   .hint .where { grid-column:1 / -1; color:var(--dim); font-size:14px; }
+  .hint .hrows { grid-column:1 / -1; display:grid; grid-template-columns:auto 1fr; gap:3px 10px; margin:2px 0 0; font-size:14px; }
+  .hint .hrows dt { color:var(--dim); white-space:nowrap; }
+  .hint .hrows dd { margin:0; min-width:0; overflow-wrap:anywhere; }
+  .hint .hrows dd.en span, .hint .hrows dd.who b { display:block; direction:ltr; text-align:right; unicode-bidi:isolate; }
+  .hint .hacts { grid-column:1 / -1; display:flex; gap:6px; justify-content:flex-start; }
   .hint .where b { color:var(--text); font-weight:600; }
   .hint.found { opacity:.45; }
   .hint.found .item { text-decoration:line-through; }
@@ -1431,7 +1436,7 @@ function cmdAr(t) {
 function say(e) {
   if (e.kind === "cmd") { const ar = cmdAr(e.text); if (ar) return ar; }
   if (!e.item) return clean(e.text);
-  const I = iso(e.item), L = iso(e.location), S = iso(e.sender), R = iso(e.receiver);
+  const I = iso(e.item), L = iso((e.place && e.place.area) || e.location), S = iso(e.sender), R = iso(e.receiver);
   if (e.kind === "hint") return e.to_me ? `${I} حقك عند ${S} في ${L}` + (e.found ? " (انلقى)" : "")
                                : `${R} يحتاج ${I} من عالمك، في ${L}` + (e.found ? " (انلقى)" : "");
   if (e.to_me && e.from_me) return `لقيت ${I} حقك في ${L}`;
@@ -1680,13 +1685,21 @@ function drawHints(hh) {
   } else {
     $("hintList").replaceChildren(...rows.map(r => {
       const isNew = !r.found && !SEEN.has(hkey(r));
-      const who = HINTTAB === "mine" ? ["عند ", h("b", {class: "ltr"}, r.finder)] : ["لـ ", h("b", {class: "ltr"}, r.receiver)];
-      const where = r.location + (r.entrance && r.entrance !== "Vanilla" ? ` (${r.entrance})` : "");
-      const copy = h("button", {class: "btn ghost small", title: "انسخ اسم المكان", onclick: () => navigator.clipboard.writeText(r.location).then(() => toast("انسخ", r.location, "ok", 1800))}, svg("copy", "sm"));
+      const pl = r.place || {place: r.location, area: "", means: ""};
+      const place = (pl.place || r.location) + (r.entrance && r.entrance !== "Vanilla" ? ` (${r.entrance})` : "");
+      const row = (k, v, cls) => [h("dt", {}, k), h("dd", {class: cls || ""}, v)];
+      const copy = h("button", {class: "btn ghost small", title: "انسخ وصف المكان", onclick: () => navigator.clipboard.writeText(place).then(() => toast("انسخ", place, "ok", 1800))}, svg("copy", "sm"), "انسخ المكان");
+      const find = h("button", {class: "btn ghost small", title: "دوّر على المكان في النت",
+        onclick: () => api("/api/link", {url: "https://www.google.com/search?q=" + encodeURIComponent([r.game, pl.area.split(" · ")[0], pl.place || r.location].filter(Boolean).join(" "))}).catch(() => {})}, "وينه؟");
       return h("div", {class: "hint" + (r.found ? " found" : "") + (isNew ? " fresh" : "")},
         h("div", {class: "item" + (r.important ? " imp" : "")}, iso(r.item)),
-        isNew ? h("span", {class: "badge"}, "جديد") : r.found ? h("span", {class: "pill ok"}, "انلقى") : copy,
-        h("div", {class: "where"}, ...who, " في ", h("b", {class: "ltr"}, where)));
+        isNew ? h("span", {class: "badge"}, "جديد") : r.found ? h("span", {class: "pill ok"}, "انلقى") : h("span", {}),
+        h("dl", {class: "hrows"},
+          ...row(HINTTAB === "mine" ? "عند" : "لـ", h("b", {dir: "ltr"}, HINTTAB === "mine" ? r.finder : r.receiver), "who"),
+          ...(pl.area ? row("المنطقة", h("span", {dir: "ltr"}, pl.area), "en") : []),
+          ...row("المكان", h("span", {dir: "ltr"}, place), "en"),
+          ...(pl.means ? row("يعني", pl.means) : [])),
+        r.found ? null : h("div", {class: "hacts"}, copy, find));
     }));
   }
   if (VIEW === "room" && document.hasFocus()) setTimeout(() => { markSeen(HINTS[HINTTAB] || []); }, 4000);

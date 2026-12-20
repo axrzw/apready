@@ -193,5 +193,6 @@
     "useful": [["Estus Shard", 11], ["Undead Bone Shard", 10], ["Titanite Slab", 8], ["Carthus Bloodring", 1], ["Chloranthy Ring", 1], ["Covetous Silver Serpent Ring", 1], ["Excrement-covered Ashes", 1], ["Eyes of a Fire Keeper", 1], ["Farron Coal", 1], ["Giant's Coal", 1], ["Grass Crest Shield", 1], ["Havel's Ring", 1], ["Hidden Body", 1], ["Homeward", 1], ["Lloyd's Sword Ring", 1], ["Med Heal", 1], ["Pestilent Mist", 1], ["Power Within", 1], ["Prisoner's Chain", 1], ["Profaned Coal", 1], ["Rapport", 1], ["Ring of Favor", 1], ["Ring of Steel Protection", 1], ["Sage Ring", 1], ["Sage's Coal", 1], ["Spook", 1], ["Tears of Denial", 1]],
     "filler": [["Ember", 55], ["Large Titanite Shard", 34], ["Titanite Chunk", 30], ["Titanite Shard", 27]],
     "filler_total": 1058
-  }
+  },
+  "places": {"areas": {"CA": "Cemetery of Ash", "FS": "Firelink Shrine", "FSBT": "Firelink Shrine Bell Tower", "HWL": "High Wall of Lothric", "US": "Undead Settlement", "RS": "Road of Sacrifices", "CD": "Cathedral of the Deep", "FK": "Farron Keep", "CC": "Catacombs of Carthus", "SL": "Smouldering Lake", "IBV": "Irithyll of the Boreal Valley", "ID": "Irithyll Dungeon", "PC": "Profaned Capital", "AL": "Anor Londo", "LC": "Lothric Castle", "CKG": "Consumed King's Garden", "GA": "Grand Archives", "UG": "Untended Graves", "AP": "Archdragon Peak", "KFF": "Kiln of the First Flame", "PW1": "Painted World of Ariandel (Before Contraption)", "PW2": "Painted World of Ariandel (After Contraption)", "DH": "Dreg Heap", "RC": "Ringed City"}}
 }

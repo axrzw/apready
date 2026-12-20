@@ -20,7 +20,7 @@ import time
 import urllib.request
 import uuid
 from pathlib import Path
-from app import tls
+from app import places, tls
 
 AP_VERSION = {"major": 0, "minor": 6, "build": 0, "class": "Version"}
 FLAG_PROGRESSION, FLAG_USEFUL, FLAG_TRAP = 1, 2, 4
@@ -591,6 +591,7 @@ class RoomFeed:
                      "flags": p["item"].get("flags", 0),
                      "item": self._item_name(p["item"].get("item"), receiver),
                      "location": self._location_name(p["item"].get("location"), finder)}
+            extra["place"] = places.describe(self.games.get(finder, ""), extra["location"])
         if p.get("type") in ("ItemSend", "ItemCheat") and isinstance(p.get("item"), dict):
             it = p["item"]
             sender, receiver = it.get("player"), p.get("receiving")
@@ -599,6 +600,7 @@ class RoomFeed:
                      "to_me": receiver == self.my_slot, "from_me": sender == self.my_slot,
                      # the parts on their own, so the page can say it in Arabic
                      "item": self._item_name(it.get("item"), receiver), "location": self._location_name(it.get("location"), sender)}
+            extra["place"] = places.describe(self.games.get(sender, ""), extra["location"])
         self._add(kind, text, **extra)
 
     def _add(self, kind: str, text: str, **extra):
@@ -711,6 +713,8 @@ class RoomFeed:
             row = {"item": item_name(h), "location": loc_name(h), "found": bool(h.get("found")),
                    "finder": self._name(h.get("finding_player")), "receiver": self._name(h.get("receiving_player")),
                    "entrance": h.get("entrance") or "", "important": bool((h.get("item_flags") or 0) & 1)}
+            row["game"] = self.games.get(h.get("finding_player"), "")
+            row["place"] = places.describe(row["game"], row["location"])
             if h.get("receiving_player") == self.my_slot:
                 mine.append(row)
             if h.get("finding_player") == self.my_slot and h.get("receiving_player") != self.my_slot:

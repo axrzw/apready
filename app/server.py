@@ -12,7 +12,7 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from ._version import VERSION
-from . import groupcheck, stores, dlproxy, host, install, maptracker, recipes as rec, roomfeed, runner, steam, tls, updates, window
+from . import groupcheck, places, stores, dlproxy, host, install, maptracker, recipes as rec, roomfeed, runner, steam, tls, updates, window
 from .paths import base_dir, data_dir, load_settings, players_dir, save_settings
 
 TASKS = {}
@@ -377,6 +377,7 @@ def reload_recipes():
     changed = fresh != RECIPES
     RECIPES.clear()
     RECIPES.update(fresh)
+    places.load(RECIPES)  # hint locations made readable (app/places.py)
     if changed:
         RECIPES_REV["n"] += 1
 

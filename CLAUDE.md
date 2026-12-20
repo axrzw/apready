@@ -131,6 +131,11 @@ app reads room_status players, finds their slot by name or asks once, opens thei
   «أغراضك وين» and «لازم تجيبها للشباب», found ones struck through; `/api/hint` sends `!hint <item>`
   (suggestions from `/api/hint_items`, my game's item names); points from Connected/RoomUpdate, cost =
   hint_cost % of my locations.
+- Hint cards (Dec 2026, owner): rows «عند / المنطقة / المكان / يعني» instead of one mixed Arabic+English sentence;
+  «انسخ المكان» copies only the English place text, «وينه؟» searches it with the game's name. `app/places.py`: recipe
+  `places` {areas: {abbr: area}, spots: {"AREA/X": landmark}} (Sekiro, DS3, Elden Ring from its en_region_guide, DSR)
+  spells out "AC: ..." prefixes and inner landmark abbreviations; `gloss` gives a short Arabic meaning of the usual words
+  (boss drop, chest, scarab, illusory wall, directions). Hint rows and log events carry `place`; the log names the area.
 - Trackers (📡 tab): archipelago.gg's pages (`/tracker/<id>/<team>/<slot>` and `/tracker/<id>`; needs the
   room link so the tracker id is known) for every game, and `app/maptracker.py` for recipes with
   `map_tracker` {uid, variant, variant_if?, download}: PopTracker (black-sliver, portable, in
