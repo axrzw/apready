@@ -98,3 +98,26 @@ def test_a_quiet_room_does_not_drop_the_game(monkeypatch):
         game.close()
     finally:
         p.stop()
+
+
+def test_busy_waits_for_a_game_that_connects_later(monkeypatch):
+    """Terraria connects only when a world loads: closing the window right after Play must not quit the app."""
+    import time
+    from app import dlproxy
+    p = dlproxy.DeathLinkProxy("example.invalid", 1, 2)
+    monkeypatch.setitem(dlproxy.ACTIVE, "proxy", p)
+    try:
+        assert dlproxy.busy()                                              # just pressed Play, nothing connected yet
+        later = time.time() + dlproxy.WAIT_FOR_GAME + 1
+        assert not dlproxy.busy(now=later)                                 # nobody came: the app may quit
+        p.game_exe = "Game.exe"
+        monkeypatch.setattr(dlproxy, "process_running", lambda n: n == "Game.exe")
+        assert dlproxy.busy(now=later)                                     # the game still runs: stay
+        p.game_exe = ""
+        p.clients = 1
+        assert dlproxy.busy(now=later)                                     # connected: stay
+        p.clients = 0
+        p.stop()
+        assert not dlproxy.busy()                                          # session ended: quit
+    finally:
+        p.stop()

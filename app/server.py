@@ -198,7 +198,8 @@ class Handler(BaseHTTPRequestHandler):
                 watch_room(room, session["slot"], session["password"])  # the 📡 tab follows the same room
                 free = _free_deaths(r, b, session["death_link"])
                 if free:  # the game talks to our relay, which holds back the free deaths (app/dlproxy.py)
-                    relay = dlproxy.start(room["host"], room["port"], free, on_death=_my_death)
+                    relay = dlproxy.start(room["host"], room["port"], free, on_death=_my_death,
+                                          game_exe=Path(r.get("exe") or "").name)
                     session = {**session, "host": "127.0.0.1", "port": str(relay.local_port)}
                 else:
                     dlproxy.stop()
@@ -515,7 +516,7 @@ def main(open_browser=True, port=0):
             threading.Thread(target=install.ensure_shortcuts, args=(sys.executable,), daemon=True).start()
         proc = SERVER["window"] = window.open_window(url)
         def quit_when_free():
-            while dlproxy.busy():  # a game still plays through the relay: closing the window must not cut it off
+            while dlproxy.busy():  # a game plays (or is about to) through the relay: stay in the background
                 time.sleep(10)
             srv.shutdown()
         threading.Thread(target=window.wait_until_closed, args=(proc, quit_when_free), daemon=True).start()

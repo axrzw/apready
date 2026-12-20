@@ -125,7 +125,9 @@ def test_play_with_free_deaths(tmp_path, monkeypatch):
         assert shared and shared[-1]["data"]["deaths"] == 6                 # the others' apps learn the real number
         assert dlproxy.busy()                                               # closing the window waits for the game
         game.close()
-        assert _wait(lambda: not dlproxy.busy())
+        far = time.time() + dlproxy.WAIT_FOR_GAME + 1
+        assert _wait(lambda: not dlproxy.busy(now=far))                     # once the game left and the wait is over
+        assert dlproxy.busy()                                               # (right after leaving: it may come back)
         assert ping()["free"]["connected"] is False
         # the player typed the room's own address in the game: deaths reach the room without the relay
         direct = roomfeed.WebSocket("127.0.0.1", room.port, secure=False)
