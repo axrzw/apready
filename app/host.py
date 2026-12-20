@@ -1,4 +1,5 @@
 """Host side: install every needed apworld, generate the seed, open the upload page."""
+import json
 import re
 import shutil
 import subprocess
@@ -89,8 +90,21 @@ def scan_players(all_recipes: dict) -> list:
                     "name": _yaml_field(text, "name"),
                     # Death Link as written for this game (our files say `true`/`false`; weights count as on if `true` is there)
                     "death_link": _dl_on(text, (r or {}).get("death_link_key", "death_link")),
-                    "calamity": bool(re.search(r"^\s+calamity:\s*['\"]?(true|on)\b", text, re.M))})
+                    "calamity": bool(re.search(r"^\s+calamity:\s*['\"]?(true|on)\b", text, re.M)),
+                    # «خلها عند الشباب» / the challenge level: how many of this player's items must come from the others
+                    "friends_items": _list_len(text, "non_local_items")})
     return out
+
+
+def _list_len(text: str, key: str) -> int:
+    m = re.search(rf"^\s+{re.escape(key)}:\s*(\[.*\])\s*$", text, re.M)
+    if not m:
+        return 0
+    try:
+        v = json.loads(m.group(1))
+    except ValueError:
+        return m.group(1).count(",") + 1
+    return len(v) if isinstance(v, list) else 0
 
 
 def _yaml_field(text: str, key: str):
@@ -127,6 +141,11 @@ def explain_failure(output: str, players: list) -> str:
         hint = "لعبة مركّب لها ملف apworld مرتين (في custom_worlds وفي worlds). احذف النسخة القديمة من custom_worlds."
     elif "no world found" in text or "game" in text and "not found" in text:
         hint = "لعبة في ملفات الشباب ما لها apworld عندك. اضغط ولّد مرة ثانية (البرنامج يركّبه) أو شيك اسم اللعبة."
+    elif "fillerror" in text or "no more spots to place" in text or "not enough locations" in text:
+        # the place for every item could not be found: usually many items forced «عند الشباب» / «في عالمك»
+        # (non_local_items / local_items) in a small room, or start_inventory/plando that cut a game's sphere 1
+        hint = ("ما لقى مكان لكل الأغراض. غالباً واحد حاط «مستوى التحدي» على تحدي أو حاط أغراض كثير في «خلها عند الشباب» "
+                "أو «خلها في عالمك»، والروم صغير. رجّع المستوى «عادي» لصاحب الملف وولّد مرة ثانية.")
     elif "version" in text and ("requires" in text or "newer" in text):
         hint = "نسخة Archipelago أو apworld مختلفة عن اللي سوّى الملف. خل الكل يحدّث البرنامج."
     who = ""

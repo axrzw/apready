@@ -40,6 +40,19 @@ def check(players: list, recipes: dict) -> list:
                     "text": f"{who(short)} بيخلصون بدري. اللي يخلص يقدر يسوي Release عشان أغراض الشباب توصلهم، "
                             "أو يحط لعبة ثانية معه (ملفين لنفس الشخص)."})
 
+    # «مستوى التحدي» تحدي / «خلها عند الشباب»: someone's key items wait in the others' worlds
+    dep = [p for p in known if p.get("friends_items")]
+    for p in dep:
+        others = [q for q in known if q is not p]
+        if not others:
+            continue
+        short = [q for q in others if r_of(q).get("length") == "short"]
+        text = (f"أغراضه المهمة ({p['friends_items']}) في عوالم {who(others)}، فلازم يلعبون عشان يتقدم. "
+                + (f"و{who(short)} لعبته قصيرة: لما يخلص يسوي !release عشان ما يعلق. " if short else "")
+                + "لو تبونه يلعب براحته، يرجّع مستوى التحدي «عادي».")
+        out.append({"level": "warn" if len(others) == 1 or short else "ok",
+                    "title": f"{p.get('name') or '؟'} على التحدي", "text": text})
+
     # Minecraft: one slot per Minecraft world
     mc = [p for p in known if r_of(p)["id"] == "minecraft"]
     if len(mc) > 1:
