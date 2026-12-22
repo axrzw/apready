@@ -318,6 +318,23 @@
   .prog-row { margin:10px 0; }
   .prog-row .lab { display:flex; justify-content:space-between; gap:8px; font-size:14px; margin-bottom:4px; }
   .prog-row .lab b { direction:ltr; }
+  .prog-row .lab .who { display:flex; align-items:center; gap:8px; }
+  .pv-btn { background:var(--surface2, rgba(255,255,255,.06)); border:1px solid var(--line2); color:var(--dim); border-radius:999px;
+            font:inherit; font-size:11px; padding:1px 9px; cursor:pointer; }
+  .pv-btn:hover { color:var(--text); border-color:var(--text); }
+  .pview { max-width:720px; max-height:86vh; overflow:auto; }
+  .pview .pv-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .pview .pv-head b { direction:ltr; font-size:18px; }
+  .pv-items { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 4px; }
+  .pv-items .it { direction:ltr; font-size:13px; padding:3px 9px; border-radius:999px; border:1px solid var(--line2);
+                  color:var(--dim); filter:blur(2.5px); opacity:.55; transition:filter .2s, opacity .2s; }
+  .pv-items .it:hover { filter:none; opacity:.8; }
+  .pv-items .it.got { filter:none; opacity:1; color:#fff; font-weight:700; border-color:rgba(255,255,255,.55); background:rgba(255,255,255,.08); }
+  .pv-items .it.part { filter:none; opacity:.85; color:var(--text); }
+  .pv-items .it small { font-weight:500; opacity:.8; }
+  .pv-checks { columns:2 220px; column-gap:18px; font-size:13px; margin:6px 0; }
+  .pv-checks div { break-inside:avoid; direction:ltr; text-align:left; color:var(--text); padding:1px 0; }
+  .pv-checks .area { direction:rtl; text-align:right; color:var(--dim); font-weight:700; margin-top:6px; }
   .prog-row.me .lab b { color:var(--accent2); }
   .dchips { display:flex; flex-wrap:wrap; gap:6px; }
   .dchip { display:inline-flex; gap:6px; align-items:center; padding:4px 10px; border-radius:99px; background:var(--bad-bg); color:#ffb3b6; font-size:13px; direction:ltr; }
@@ -622,6 +639,8 @@
   </main>
 </div>
 <div id="toasts"></div>
+<div id="pview" class="scrim hidden" onclick="if (event.target === this) closePlayer()"><div class="dialog pview" role="dialog" aria-modal="true"><div id="pvBody"></div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" onclick="closePlayer()">سكّر</button></div></div></div>
 <div id="dialog" class="scrim hidden"><div class="dialog" role="dialog" aria-modal="true"><h3 id="dlgT"></h3><p id="dlgP"></p><div class="row" id="dlgB"></div></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1831,10 +1850,75 @@ function drawProgress(prog, me, why) {
     const p = prog[n], v = pct(p);
     const num = p.goal ? "خلّص" : p.total ? `${p.done} / ${p.total}` : `${p.done} تشيك`;
     return h("div", {class: "prog-row" + (n === me ? " me" : "")},
-      h("div", {class: "lab"}, h("b", {}, n), h("span", {class: "muted"}, num)),
+      h("div", {class: "lab"}, h("span", {class: "who"}, h("b", {}, n),
+        h("button", {class: "pv-btn", onclick: () => openPlayer(n)}, n === me ? "تشيكاتك" : "تشيكاته")), h("span", {class: "muted"}, num)),
       h("div", {class: "bar"}, h("i", {style: `width:${p.goal ? 100 : v}%` + (p.goal ? ";background:var(--ok)" : "")})));
   }), note);
 }
+// «تشيكاتك»: one player's checks, and their game's important items: blurred while they are still out in the world,
+// clear white once they reached the player (sent by a friend or found in their own world).
+let PVIEW = null;
+async function openPlayer(name) {
+  PVIEW = name;
+  $("pvBody").replaceChildren(h("p", {class: "muted"}, "يجيب..."));
+  $("pview").classList.remove("hidden");
+  await drawPlayer();
+}
+function closePlayer() { PVIEW = null; $("pview").classList.add("hidden"); }
+async function drawPlayer() {
+  if (!PVIEW) return;
+  let v;
+  try { v = await (await fetch("/api/player?name=" + encodeURIComponent(PVIEW))).json(); } catch (e) { return; }
+  if (!PVIEW || v.name !== PVIEW) return;
+  const g = (S && S.games || []).find(x => x.game === v.game);
+  const out = [h("div", {class: "pv-head"}, h("b", {}, v.name),
+    h("span", {class: "muted"}, (g ? g.name : v.game || "") + " · " + (v.goal ? "خلّص" : v.total ? `${v.done} / ${v.total} تشيك` : `${v.done} تشيك`)))];
+  const got = v.received || {};
+  const pool = g && g.pool || {};
+  const lists = [["المهمة", [...(pool.progression || [])].sort((a, b) => a[1] - b[1])], ["تساعدك", pool.useful || []]];
+  let inPool = 0;
+  for (const [title, items] of lists) {
+    if (!items.length) continue;
+    const have = items.filter(([n]) => got[n]).length;
+    out.push(h("div", {class: "pool-sec"}, title, h("span", {class: "faint"}, `وصله ${have} من ${items.length}`)));
+    out.push(h("div", {class: "pv-items"}, ...items.map(([n, c]) => {
+      const k = got[n] || 0; if (k) inPool += k;
+      const cls = k >= c ? "it got" : k ? "it part" : "it";
+      return h("span", {class: cls, title: k ? `وصله ${k}` : "لسا عند أحد"}, n, c > 1 ? h("small", {}, ` ${k}/${c}`) : "");
+    })));
+  }
+  if (lists.every(([, l]) => !l.length)) {
+    const names = Object.keys(got).sort();
+    out.push(h("div", {class: "pool-sec"}, "اللي وصله", h("span", {class: "faint"}, String(names.length))));
+    out.push(names.length ? h("div", {class: "pv-items"}, ...names.map(n => h("span", {class: "it got"}, n, got[n] > 1 ? h("small", {}, " x" + got[n]) : "")))
+                          : h("p", {class: "muted"}, "لسا ما وصله شي."));
+  } else {
+    const other = Object.values(got).reduce((a, x) => a + x, 0) - inPool;
+    out.push(h("p", {class: "faint", style: "margin:4px 0 0"}, "الواضح الأبيض وصله (من الشباب أو لقاه بنفسه)، والمغبّش لسا عند أحد." + (other > 0 ? ` ووصله فوقها ${other} غرض عادي.` : "")));
+  }
+  const ch = v.checked || [];
+  out.push(h("div", {class: "pool-sec"}, v.me ? "تشيكاتك" : "تشيكاته", h("span", {class: "faint"}, String(ch.length))));
+  if (!ch.length) out.push(h("p", {class: "muted"}, "ما سوّى تشيك لسا."));
+  else {
+    const box = h("div", {class: "pv-checks"});
+    let area = null, shown = 0;
+    const add = list => { for (const c of list) {
+      if (c.area !== area) { area = c.area; if (area) box.append(h("div", {class: "area"}, area)); }
+      box.append(h("div", {}, c.name)); } };
+    add(ch.slice(0, 80)); shown = 80;
+    out.push(box);
+    if (ch.length > shown) {
+      const more = h("button", {class: "pool-more", onclick: () => { add(ch.slice(shown)); more.remove(); }}, "+ " + (ch.length - shown) + " ثانية");
+      out.push(more);
+    }
+  }
+  if (!v.full) out.push(h("p", {class: "faint", style: "margin:10px 0 0"}, "هذا اللي سمعه البرنامج في الروم بس. تابع الروم برابطه الكامل من archipelago.gg عشان تشوف كل شي."));
+  const sc = $("pvBody").parentNode.scrollTop;
+  $("pvBody").replaceChildren(...out);
+  $("pvBody").parentNode.scrollTop = sc;
+}
+setInterval(() => { if (PVIEW) drawPlayer(); }, 10000);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && PVIEW) closePlayer(); });
 function drawDeaths(d, me) {
   const names = Object.keys(d || {});
   if (!names.length) { $("deaths").textContent = "ما مات أحد لسا."; $("deaths").className = "muted"; return; }

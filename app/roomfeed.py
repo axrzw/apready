@@ -173,6 +173,14 @@ def death_text(who: str, cause: str = "", free: bool = False) -> str:
 
 # ---------- the room feed ----------
 
+def _item_id(it):
+    """A received item from the tracker API: [item, location, player, flags] or {"item": ...}."""
+    try:
+        return int(it["item"] if isinstance(it, dict) else it[0])
+    except (KeyError, IndexError, TypeError, ValueError):
+        return None
+
+
 class RoomFeed:
     """One watched room. Thread-safe; the UI reads snapshot(since)."""
 
@@ -184,6 +192,8 @@ class RoomFeed:
         self.tracker, self._get_json = tracker, get_json
         self.id = uuid.uuid4().hex[:8]  # a new feed (new room / Play again) restarts its event numbers: the page resets on a new id
         self.progress = {}        # player name -> {"done", "total", "goal"}
+        self.detail = {}          # player name -> {"slot", "received": [item ids], "checked": [location ids]} (tracker)
+        self.seen_items = {}      # player name -> {item name: times} from the room's item lines (works without the link)
         self.progress_error = ""
         self.my_checked = self.my_missing = None
         self._connect = connect or self._open
@@ -240,16 +250,22 @@ class RoomFeed:
                 tr = self._get_json(f"{WEBHOST}/api/tracker/{self.tracker}")
                 names = {(a["team"], a["player"]): a.get("alias") for a in tr.get("aliases", [])}
                 goal = {(x["team"], x["player"]): x.get("status") == 30 for x in tr.get("player_status", [])}  # 30 = goal done
-                done = {(c["team"], c["player"]): len(c.get("locations") or []) for c in tr.get("player_checks_done", [])}
-                prog = {}
+                checked = {(c["team"], c["player"]): list(c.get("locations") or []) for c in tr.get("player_checks_done", [])}
+                done = {k: len(v) for k, v in checked.items()}
+                got = {(x["team"], x["player"]): [_item_id(i) for i in (x.get("items") or [])]
+                       for x in tr.get("player_items_received", [])}
+                prog, detail = {}, {}
                 # every slot the room knows (a player with no checks yet may be missing from player_checks_done)
                 for k in sorted(set(totals) | set(done)):
                     if k[0] != self.team:
                         continue
                     name = names.get(k) or self.players.get(k[1]) or f"Player {k[1]}"
                     prog[name] = {"done": done.get(k, 0), "total": totals.get(k, 0), "goal": goal.get(k, False)}
+                    detail[name] = {"slot": k[1], "received": [i for i in got.get(k, []) if i is not None],
+                                    "checked": checked.get(k, [])}
                 with self.lock:
                     self.progress = prog
+                    self.detail = detail
                     self.progress_error = ""
             except Exception as e:
                 self.progress_error = str(e)[:200]  # tracker hiccup: keep the last numbers, say why if there are none
@@ -601,6 +617,9 @@ class RoomFeed:
                      # the parts on their own, so the page can say it in Arabic
                      "item": self._item_name(it.get("item"), receiver), "location": self._location_name(it.get("location"), sender)}
             extra["place"] = places.describe(self.games.get(sender, ""), extra["location"])
+            with self.lock:
+                seen = self.seen_items.setdefault(extra["receiver"], {})
+                seen[extra["item"]] = seen.get(extra["item"], 0) + 1
         self._add(kind, text, **extra)
 
     def _add(self, kind: str, text: str, **extra):
@@ -725,6 +744,42 @@ class RoomFeed:
         free = dict(self.free_earned(), given=self.free_given or 0, rules=self.rules or FREE_RULES)
         return {"mine": sorted(mine, key=order), "theirs": sorted(theirs, key=order),
                 "points": self.hint_points, "cost": cost, "free": free}
+
+    def player_view(self, name: str) -> dict:
+        """«وش تشيكاته»: one player's checks and the items that reached them (sent by anyone or found themselves).
+        From the archipelago.gg tracker when the room link is known, else what this watcher heard in the room."""
+        with self.lock:
+            d = dict(self.detail.get(name) or {})
+            seen = dict(self.seen_items.get(name) or {})
+            prog = dict(self.progress.get(name) or {})
+        slot = d.get("slot")
+        if slot is None:
+            slot = next((s for s, n in self.players.items() if n == name), None)
+        game = self.games.get(slot, "") if slot is not None else ""
+        received = {}
+        for i in d.get("received", []):
+            n = self.items.get(game, {}).get(int(i))
+            if n:
+                received[n] = received.get(n, 0) + 1
+        for n, c in seen.items():  # the room's lines can be newer than the website's numbers
+            received[n] = max(received.get(n, 0), c)
+        locs = set(d.get("checked", []))
+        if slot is not None and slot == self.my_slot and self.my_checked:
+            locs |= set(self.my_checked)
+        names = self.locations.get(game, {})
+        checked = []
+        for loc in locs:
+            n = names.get(int(loc))
+            if n:
+                pl = places.describe(game, n)
+                checked.append({"name": n, "area": (pl or {}).get("area", "")})
+        checked.sort(key=lambda c: (c["area"], c["name"]))
+        total = prog.get("total") or 0
+        if slot is not None and slot == self.my_slot and self.my_checked is not None:
+            total = total or len(self.my_checked) + len(self.my_missing or ())
+        return {"name": name, "game": game, "me": slot is not None and slot == self.my_slot,
+                "done": max(len(locs), prog.get("done", 0)), "total": total, "goal": prog.get("goal", False),
+                "received": received, "checked": checked, "full": bool(d)}
 
     def trackers(self) -> dict:
         """archipelago.gg's own tracker pages for this room: mine and everyone's."""
