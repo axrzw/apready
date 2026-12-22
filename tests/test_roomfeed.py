@@ -166,6 +166,36 @@ def test_progress_for_everyone_from_the_archipelago_tracker():
                                         "Fahad": {"done": 10, "total": 10, "goal": True}}
 
 
+def test_player_view_shows_checks_and_items_that_came_back():
+    api = {
+        "https://archipelago.gg/api/static_tracker/TRK": {"player_locations_total": [
+            {"team": 0, "player": 1, "total_locations": 20}, {"team": 0, "player": 2, "total_locations": 10}]},
+        "https://archipelago.gg/api/tracker/TRK": {
+            "aliases": [{"team": 0, "player": 1, "alias": "Mishal"}, {"team": 0, "player": 2, "alias": "Fahad"}],
+            "player_checks_done": [{"team": 0, "player": 2, "locations": [101, 102]}],
+            "player_items_received": [{"team": 0, "player": 2, "items": [[7, 5, 1, 1], [8, 101, 2, 0], [7, 9, 1, 1]]}],
+            "player_status": []},
+    }
+    f = roomfeed.RoomFeed("archipelago.gg", 1, "Mishal", tracker="TRK", get_json=api.__getitem__)
+    f.players = {1: "Mishal", 2: "Fahad"}
+    f.games = {1: "Clique", 2: "Sekiro"}
+    f.items = {"Sekiro": {7: "Prosthetic Tool", 8: "Gatehouse Key"}}
+    f.locations = {"Sekiro": {101: "AR: Gatehouse Key", 102: "HE: Chest"}}
+    f.stop_flag.wait = lambda t: True
+    f._track()
+    v = f.player_view("Fahad")
+    assert v["game"] == "Sekiro" and v["done"] == 2 and v["total"] == 10 and v["full"] and not v["me"]
+    assert v["received"] == {"Prosthetic Tool": 2, "Gatehouse Key": 1}
+    assert sorted(c["name"] for c in v["checked"]) == ["AR: Gatehouse Key", "HE: Chest"]
+    # an item line heard in the room counts even before the website catches up
+    f._print({"type": "ItemSend", "receiving": 2, "item": {"item": 8, "location": 5, "player": 1, "flags": 1},
+              "data": [{"text": "x"}]})
+    assert f.player_view("Fahad")["received"]["Gatehouse Key"] == 1
+    f._print({"type": "ItemSend", "receiving": 2, "item": {"item": 8, "location": 6, "player": 1, "flags": 1},
+              "data": [{"text": "x"}]})
+    assert f.player_view("Fahad")["received"]["Gatehouse Key"] == 2
+
+
 def test_room_link_finds_the_port_and_wakes_the_room():
     woke = []
     api = {"https://archipelago.gg/api/room_status/AbC-123": {"last_port": 51234, "tracker": "/tracker/TrK9",

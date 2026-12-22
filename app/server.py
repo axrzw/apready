@@ -130,6 +130,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, f.snapshot(since) if f else {"status": "off", "events": [], "progress": {}, "deaths": {}})
         if self.path == "/api/report":  # «وش خرب؟»: one text to paste in Discord (never passwords)
             return self.send(200, {"text": problem_report()})
+        if self.path.startswith("/api/player?"):  # «وش تشيكاته»: one player's checks and received items
+            from urllib.parse import parse_qs, urlsplit
+            name = (parse_qs(urlsplit(self.path).query).get("name") or [""])[0][:64]
+            f = FEED["feed"]
+            return self.send(200 if f else 404, f.player_view(name) if f else {"error": "no room"})
         if self.path == "/api/hint_items":  # my game's item names, for the hint box's suggestions
             f = FEED["feed"]
             return self.send(200, {"items": f.hint_items() if f else []})

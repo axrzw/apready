@@ -149,6 +149,11 @@ app reads room_status players, finds their slot by name or asks once, opens thei
   `places` {areas: {abbr: area}, spots: {"AREA/X": landmark}} (Sekiro, DS3, Elden Ring from its en_region_guide, DSR)
   spells out "AC: ..." prefixes and inner landmark abbreviations; `gloss` gives a short Arabic meaning of the usual words
   (boss drop, chest, scarab, illusory wall, directions). Hint rows and log events carry `place`; the log names the area.
+- «تشيكاتك / تشيكاته» (Dec 2026, owner): a small button on every player's progress row opens a panel (`/api/player?name=`,
+  `roomfeed.player_view`): their game's pool items (progression + useful from the recipe) blurred while still out in the
+  world and clear white once received (sent by anyone or found by themselves; counted items show k/c), plus their checked
+  locations by area. Data: archipelago.gg tracker API (`player_items_received`, `player_checks_done`, needs the room link)
+  merged with the ItemSend lines this watcher heard (`seen_items`), so it works a bit without the link too.
 - Trackers (📡 tab): archipelago.gg's pages (`/tracker/<id>/<team>/<slot>` and `/tracker/<id>`; needs the
   room link so the tracker id is known) for every game, and `app/maptracker.py` for recipes with
   `map_tracker` {uid, variant, variant_if?, download}: PopTracker (black-sliver, portable, in
