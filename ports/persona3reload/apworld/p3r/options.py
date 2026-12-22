@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 from Options import Choice, DeathLink, OptionSet, PerGameCommonOptions, Range, Toggle, DefaultOnToggle
 
-from .data_tables import TRAPS
+from .data_tables import TRAPS, WORKING_TRAPS
 
 
 class Goal(Choice):
@@ -85,10 +85,16 @@ class TrapPercentage(Range):
 
 
 class EnabledTraps(OptionSet):
-    """Which traps can appear. Mini-game traps open a short game you must clear (math, arrows, memory, reaction)."""
+    """Which traps can appear.
+    Yen Loss / Heavy Yen Loss: lose 10% / 25% of your money.
+    Fear / Poison / Panic / Charm: the whole party gets that ailment when the next battle starts.
+    HP Drain / SP Drain: at the next battle the party loses 40% of max HP (never lethal) / half its SP.
+    Missing Member: a random teammate leaves the party for 5 minutes (in Tartarus).
+    Not done by the mod yet (they arrive and do nothing): Fatigue and the mini-game traps (math, arrows, memory,
+    reaction)."""
     display_name = "Enabled Traps"
     valid_keys = frozenset(TRAPS)
-    default = frozenset({"Yen Loss Trap"})  # the only trap mod P3RAP 0.1 can do
+    default = frozenset(WORKING_TRAPS)
 
 
 class DeathLinkMode(Choice):

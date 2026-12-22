@@ -14,6 +14,15 @@ ACTIONS = {
     "Medicine Bundle": ("heal", 0),
     "SP Bundle": ("heal", 0),
     "Yen Loss Trap": ("yenloss", 10),
+    "Heavy Yen Loss Trap": ("yenloss", 25),
+    # battle traps: the mod keeps them until the next battle starts (value = the game's bad status number)
+    "Fear Trap": ("status", 4),
+    "Poison Trap": ("status", 8),
+    "Panic Trap": ("status", 3),
+    "Charm Trap": ("status", 1),
+    "HP Drain Trap": ("hpdrain", 40),   # the party loses 40% of max HP, never below 1
+    "SP Drain Trap": ("spdrain", 50),   # the party loses half its SP
+    "Missing Member Trap": ("partyout", 5),  # a random teammate leaves for 5 minutes (only in Tartarus)
 }
 
 
