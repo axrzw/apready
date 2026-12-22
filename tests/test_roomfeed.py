@@ -473,3 +473,70 @@ def test_a_stuck_player_gets_a_free_hint():
     f.game_state = "lost"  # the game is off: no clock
     f._stuck_tick(now=1000 + 60 * 60)
     assert f.stuck_bonus == 1
+
+
+# ---------- «ليش أنا عالق؟» and «وزّع أغراضه» ----------
+
+def _stuck_feed():
+    f = roomfeed.RoomFeed("h", 1, "Mishal")
+    f.status, f.my_slot, f.team = "connected", 1, 0
+    f.players = {1: "Mishal", 2: "Fahad"}
+    f.games = {1: "Sekiro", 2: "Cuphead"}
+    f.items = {"Sekiro": {7: "Gatehouse Key", 8: "Mortal Blade"}}
+    f.locations = {"Cuphead": {50: "Isle 1: Coin"}, "Sekiro": {60: "AR: Chest"}}
+    f.my_checked, f.my_missing = {60}, {61, 62, 63}
+    f.hint_cost, f.hint_points = 10, 5
+    f.said = []
+    f.say = f.said.append
+    return f
+
+
+def test_stuck_says_who_has_my_hinted_item():
+    f = _stuck_feed()
+    f.hints = [{"receiving_player": 1, "finding_player": 2, "item": 7, "location": 50, "found": False, "item_flags": 1}]
+    r = f.stuck_help(["Gatehouse Key"])
+    assert r["who"] == "Fahad" and r["item"] == "Gatehouse Key" and r["place"] == "Isle 1: Coin" and not f.said
+    assert "Fahad" not in r["text"]  # the sentence stays Arabic; names go in their own rows
+
+
+def test_stuck_asks_a_hint_for_the_next_missing_key_item():
+    f = _stuck_feed()
+    f.seen_items = {"Mishal": {"Gatehouse Key": 1}}  # already got this one
+    r = f.stuck_help(["Gatehouse Key", "Mortal Blade"])
+    assert r["asked"] and f.said == ["!hint Mortal Blade"]
+    f.hint_points = 0
+    r = f.stuck_help(["Mortal Blade"])
+    assert not r.get("asked") and "نقاط" in r["text"]
+    f.game_state = "lost"
+    assert f.stuck_help(["Mortal Blade"])["kind"] == "bad"
+
+
+def test_other_players_leaving_is_followed():
+    f = _stuck_feed()
+    f._print({"type": "Join", "slot": 2, "tags": ["AP"], "data": [{"text": "Fahad (Team #1) playing Cuphead has joined."}]})
+    assert f.player_view("Fahad")["link"]["state"] == "playing"
+    f._print({"type": "Part", "slot": 2, "data": [{"text": "Fahad (Team #1) has left the game."}]})
+    assert f.player_view("Fahad")["link"]["state"] == "lost"
+    f._print({"type": "Release", "slot": 2, "data": [{"text": "Fahad has released all remaining items."}]})
+    assert f.player_view("Fahad")["released"]
+
+
+def test_release_for_signs_in_as_the_friend_and_says_release():
+    sent = []
+
+    def script(conn):
+        conn.sendall(_frame(0x1, json.dumps([{"cmd": "RoomInfo", "games": []}]).encode()))
+        sent.append(json.loads(_read_client_frame(conn)[1]))
+        conn.sendall(_frame(0x1, json.dumps([{"cmd": "Connected", "slot": 2, "team": 0, "players": []}]).encode()))
+        sent.append(json.loads(_read_client_frame(conn)[1]))
+        conn.sendall(_frame(0x1, json.dumps([{"cmd": "PrintJSON", "type": "Release", "slot": 2,
+                                              "data": [{"text": "Fahad released"}]}]).encode()))
+    host, port = _ws_server(script)
+    f = _stuck_feed()
+    f._connect = lambda: roomfeed.WebSocket(host, port, False)
+    r = f.release_for("Fahad")
+    assert r["ok"] and sent[0][0]["name"] == "Fahad" and sent[0][0]["tags"] == ["TextOnly"]
+    assert sent[1] == [{"cmd": "Say", "text": "!release"}]
+    import pytest
+    with pytest.raises(ValueError):
+        f.release_for("Mishal")

@@ -273,10 +273,11 @@
   .hint .item { font-weight:700; direction:ltr; text-align:right; }
   .hint .item.imp { color:var(--gold); }
   .hint .where { grid-column:1 / -1; color:var(--dim); font-size:14px; }
-  .hint .hrows { grid-column:1 / -1; display:grid; grid-template-columns:auto 1fr; gap:3px 10px; margin:2px 0 0; font-size:14px; }
-  .hint .hrows dt { color:var(--dim); white-space:nowrap; }
-  .hint .hrows dd { margin:0; min-width:0; overflow-wrap:anywhere; }
-  .hint .hrows dd.en span, .hint .hrows dd.who b { display:block; direction:ltr; text-align:right; unicode-bidi:isolate; }
+  .hint .hrows, .stuck .hrows { grid-column:1 / -1; display:grid; grid-template-columns:auto 1fr; gap:3px 10px; margin:2px 0 0; font-size:14px; }
+  .hint .hrows dt, .stuck .hrows dt { color:var(--dim); white-space:nowrap; }
+  .hint .hrows dd, .stuck .hrows dd { margin:0; min-width:0; overflow-wrap:anywhere; }
+  .hint .hrows dd.en span, .hint .hrows dd.who b, .stuck .hrows dd.en span, .stuck .hrows dd.en b, .stuck .hrows dd.who b { display:block; direction:ltr; text-align:right; unicode-bidi:isolate; }
+  .stuck .hacts { display:flex; gap:6px; margin-top:6px; }
   .hint .hacts { grid-column:1 / -1; display:flex; gap:6px; justify-content:flex-start; }
   .hint .where b { color:var(--text); font-weight:600; }
   .hint.found { opacity:.45; }
@@ -342,6 +343,14 @@
   .tools { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .tools .btn { width:100%; }
   .tools .btn.wide { grid-column:1 / -1; }
+  .stuck { margin-top:10px; padding:10px 12px; border-radius:10px; font-size:14px; line-height:1.7;
+           background:rgba(255,255,255,.04); border:1px solid var(--line2); }
+  .stuck.gold { border-color:var(--gold); }
+  .stuck.bad { border-color:var(--bad); }
+  .team { margin:2px 0 14px; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); background:rgba(255,255,255,.03); }
+  .team .lab { display:flex; justify-content:space-between; gap:8px; font-size:14px; margin-bottom:6px; }
+  .team .bar i { background:var(--gold); }
+  .pv-rescue { margin-top:12px; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); font-size:13px; }
   .relay { margin-top:10px; padding:10px 12px; border-radius:10px; font-size:14px; }
   .relay.ok { background:var(--ok-bg); color:#c4f5dc; } .relay.wait { background:var(--warn-bg); color:#ffe2a8; } .relay.bad { background:var(--bad-bg); color:#ffc9cb; }
   .relay code { background:var(--bg); padding:2px 8px; border-radius:6px; direction:ltr; display:inline-block; }
@@ -551,6 +560,8 @@
                 <datalist id="hintItems"></datalist>
                 <button class="btn primary" onclick="askHint()">اطلب تلميح</button>
               </div>
+              <div class="row" style="margin:8px 0 0"><button class="btn" id="btnStuck" onclick="whyStuck()"><svg class="i sm"><use href="#i-alert"/></svg>ليش أنا عالق؟</button></div>
+              <div id="stuckBox"></div>
               <div class="tabs">
                 <button class="on" id="ht-mine" onclick="hintTab('mine')">أغراضي وين <span class="count" id="hc-mine">0</span></button>
                 <button id="ht-theirs" onclick="hintTab('theirs')">لازم أجيبها للشباب <span class="count" id="hc-theirs">0</span></button>
@@ -1496,8 +1507,11 @@ function say(e) {
   if (e.kind === "hint") return e.to_me ? `${I} حقك عند ${S} في ${L}` + (e.found ? " (انلقى)" : "")
                                : `${R} يحتاج ${I} من عالمك، في ${L}` + (e.found ? " (انلقى)" : "");
   if (e.to_me && e.from_me) return `لقيت ${I} حقك في ${L}`;
+  if (e.to_me && (e.flags & 1)) return `${S} أنقذك، عطاك ${I}`;
   if (e.to_me) return `وصلك ${I} من ${S}`;
+  if (e.from_me && (e.flags & 1)) return `أنقذت ${R}، عطيته ${I}`;
   if (e.from_me) return `أرسلت ${I} لـ ${R} (من ${L})`;
+  if (e.flags & 1) return `${S} أنقذ ${R}، عطاه ${I}`;
   return `${S} أرسل ${I} لـ ${R}`;
 }
 function evRow(e) {
@@ -1775,6 +1789,32 @@ function drawHints(hh) {
     api("/api/hint_items").then(j => $("hintItems").replaceChildren(...j.items.map(n => h("option", {value: n})))).catch(() => { HINTITEMS_LOADED = false; });
   }
 }
+async function whyStuck() {
+  const b = $("btnStuck"); b.disabled = true;
+  try {
+    const r = await api("/api/stuck", {});
+    // Arabic sentence on its own line, the English names in rows (like the hint cards), so the two never mix
+    const box = h("div", {class: "stuck " + (r.kind || "")}, h("div", {}, bidi(r.text)));
+    const row = (k, v, cls) => [h("dt", {}, k), h("dd", {class: cls || ""}, v)];
+    const rows = [...(r.item ? row("الغرض", h("b", {dir: "ltr"}, r.item), "en") : []),
+                  ...(r.who ? row("عند", h("b", {dir: "ltr"}, r.who), "who") : []),
+                  ...(r.area ? row("المنطقة", h("span", {dir: "ltr"}, r.area), "en") : []),
+                  ...(r.place ? row("المكان", h("span", {dir: "ltr"}, r.place), "en") : []),
+                  ...(r.means ? row("يعني", r.means) : [])];
+    if (rows.length) box.append(h("dl", {class: "hrows", style: "margin:8px 0 0"}, ...rows));
+    if (r.place) box.append(h("div", {class: "hacts"}, h("button", {class: "btn ghost small", onclick: () => navigator.clipboard.writeText(r.place).then(() => toast("انسخ", r.place, "ok", 1800))}, svg("copy", "sm"), "انسخ المكان")));
+    $("stuckBox").replaceChildren(box);
+    if (r.asked) setTimeout(pollFeed, 2500);
+  } catch (e) { $("stuckBox").replaceChildren(h("div", {class: "stuck bad"}, e.message)); }
+  finally { setTimeout(() => { b.disabled = false; }, 3000); }
+}
+async function releaseFor(name) {
+  const ok = await confirmBox(`توزّع أغراض عالم ${name}؟`,
+    `كل الأغراض اللي باقية في عالم ${name} تروح لأصحابها الحين. سوها بس لو ${name} طلع وما بيكمل الليلة، لأنها ما ترجع.`, "وزّعها", true);
+  if (!ok) return;
+  try { const r = await api("/api/release_for", {name}); toast(r.ok ? "تم" : "ما صار", cmdAr(r.text) || r.text, r.ok ? "ok" : "bad", 8000); drawPlayer(); }
+  catch (e) { toast("ما صار", e.message, "bad"); }
+}
 async function askHint() {
   const item = $("hintItem").value.trim();
   if (!item) { $("hintItem").focus(); return toast("اكتب اسم الغرض", "يكمّل لك من أغراض لعبتك وأنت تكتب", "bad"); }
@@ -1846,7 +1886,17 @@ function drawProgress(prog, me, why) {
   const note = WHY[why] ? h("p", {class: "faint", style: "margin:8px 0 0"}, bidi(WHY[why])) : "";
   if (!names.length) { $("progress").replaceChildren(LASTF.status === "connected" ? "لسا ما فيه أرقام." : "تابع روم عشان تشوف التقدّم.", note); return; }
   names.sort((a, b) => (b === me) - (a === me) || pct(prog[b]) - pct(prog[a]));
-  $("progress").replaceChildren(...names.map(n => {
+  // one goal for the whole group: the night ends when the last one finishes
+  const fin = names.filter(n => prog[n].goal).length;
+  const tdone = names.reduce((a, n) => a + (prog[n].goal ? prog[n].total || prog[n].done : prog[n].done), 0);
+  const ttot = names.reduce((a, n) => a + (prog[n].total || 0), 0);
+  const tv = fin === names.length ? 100 : ttot ? Math.floor(tdone * 100 / ttot) : 0;
+  const team = names.length > 1 ? h("div", {class: "team"},
+    h("div", {class: "lab"}, h("b", {}, fin === names.length ? "خلّصتوا كلكم" : "الفريق"),
+      h("span", {class: "muted"}, `خلّص ${fin} من ${names.length}` + (ttot ? ` · ${tv}%` : ""))),
+    h("div", {class: "bar"}, h("i", {style: `width:${tv}%`})),
+    fin === names.length ? "" : h("div", {class: "faint", style: "font-size:12px;margin-top:5px"}, "نخلص لما يخلص آخر واحد")) : "";
+  $("progress").replaceChildren(team, ...names.map(n => {
     const p = prog[n], v = pct(p);
     const num = p.goal ? "خلّص" : p.total ? `${p.done} / ${p.total}` : `${p.done} تشيك`;
     return h("div", {class: "prog-row" + (n === me ? " me" : "")},
@@ -1912,6 +1962,13 @@ async function drawPlayer() {
       out.push(more);
     }
   }
+  if (!v.me && v.name && !v.goal) {
+    const left = (v.link || {}).state === "lost";
+    out.push(v.released ? h("div", {class: "pv-rescue"}, `أغراض عالم ${v.name} توزّعت: اللي كان عنده لكم وصلكم.`)
+      : h("div", {class: "pv-rescue"}, left ? `${v.name} طلع من الروم. لو ما بيكمل الليلة، وزّع أغراض عالمه عشان اللي عنده لكم يوصلكم.`
+                                            : `لو ${v.name} طلع وما بيكمل، تقدر توزّع أغراض عالمه عشان اللي عنده لكم يوصلكم.`,
+          " ", h("button", {class: "btn" + (left ? " primary" : ""), style: "margin-top:6px", onclick: () => releaseFor(v.name)}, "وزّع أغراضه")));
+  }
   if (!v.full) out.push(h("p", {class: "faint", style: "margin:10px 0 0"}, "هذا اللي سمعه البرنامج في الروم بس. تابع الروم برابطه الكامل من archipelago.gg عشان تشوف كل شي."));
   const sc = $("pvBody").parentNode.scrollTop;
   $("pvBody").replaceChildren(...out);
@@ -1956,7 +2013,11 @@ function announce(events) {
     else if (e.kind === "hint" && (e.to_me || e.from_me) && !e.found) {
       const t = e.to_me ? "تلميح جديد عن غرضك" : "أحد يحتاج غرض من عالمك";
       toast(t, say(e), "gold", 10000); beep("gold"); notifyDesktop(t, say(e).replace(/[\u2066-\u2069]/g, ""));
-    } else if (e.kind === "item" && e.to_me && (e.flags & 1) && !e.from_me) toast("وصلك غرض مهم", say(e), "", 5000);
+    } else if (e.kind === "item" && e.to_me && (e.flags & 1) && !e.from_me) {
+      toast(`${iso(e.sender)} أنقذك`, `عطاك ${iso(e.item)}`, "gold", 7000); beep("gold");
+    } else if (e.kind === "item" && e.from_me && !e.to_me && (e.flags & 1)) {
+      toast(`أنقذت ${iso(e.receiver)}`, `عطيته ${iso(e.item)}`, "ok", 6000);
+    }
     else if (e.kind === "cmd") { /* shown in the feed */ }
   }
 }

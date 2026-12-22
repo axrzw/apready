@@ -154,6 +154,15 @@ app reads room_status players, finds their slot by name or asks once, opens thei
   world and clear white once received (sent by anyone or found by themselves; counted items show k/c), plus their checked
   locations by area. Data: archipelago.gg tracker API (`player_items_received`, `player_checks_done`, needs the room link)
   merged with the ItemSend lines this watcher heard (`seen_items`), so it works a bit without the link too.
+- Council ideas the owner picked (Dec 2026): «ليش أنا عالق؟» (hints card, `/api/stuck`, `roomfeed.stuck_help`): game not
+  connected -> say so; an open hint for my important item -> who/area/place rows; else `!hint` the first recipe key item /
+  one-of-a-kind progression item I don't have (when points allow), else how many points are missing. The sentence is Arabic
+  only; English names go in rows like the hint cards (owner: never mix them in one line). «وزّع أغراضه» (player panel,
+  `/api/release_for`, `roomfeed.release_for`): signs in for a moment as that friend's slot (TextOnly) and says `!release`, so
+  a friend who left for the night doesn't keep everyone's keys; the room's release mode from «إعدادات الروم» must allow it.
+  Every slot's Join/Part is followed (`links`) so the panel says when he left; Release lines mark `released`. Team bar on top
+  of التقدّم («الفريق: نخلص لما يخلص آخر واحد»). Important items read «فلان أنقذك، عطاك …» / «أنقذت فلان، عطيته …» (toast
+  + log; owner's wording, not «فكك»).
 - Trackers (📡 tab): archipelago.gg's pages (`/tracker/<id>/<team>/<slot>` and `/tracker/<id>`; needs the
   room link so the tracker id is known) for every game, and `app/maptracker.py` for recipes with
   `map_tracker` {uid, variant, variant_if?, download}: PopTracker (black-sliver, portable, in
