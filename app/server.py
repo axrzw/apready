@@ -272,6 +272,28 @@ class Handler(BaseHTTPRequestHandler):
                 t = runner.start(maptracker.open_map, r, _options(r, {}, yaml_first=True),
                                  f.host, f.port, f.slot, f.password)
                 return self.send(200, {"task": self._keep(t)})
+            if p == "/api/stuck":  # «ليش أنا عالق؟»: one plain sentence, and a hint when that is what helps
+                f = FEED["feed"]
+                if not f:
+                    return self.send(400, {"error": "تابع الروم أول"})
+                game = f.games.get(f.my_slot, "")
+                r = next((x for x in RECIPES.values() if x.get("game") == game), None)
+                cands = []
+                if r:
+                    cands = rec.key_items(r) + [n for n, c in sorted((r.get("pool") or {}).get("progression") or [],
+                                                                    key=lambda x: x[1]) if c == 1]
+                try:
+                    return self.send(200, f.stuck_help(cands))
+                except ConnectionError as e:
+                    return self.send(400, {"error": str(e)})
+            if p == "/api/release_for":  # «وزّع أغراضه»: a friend left; his world's items go out to their owners
+                f = FEED["feed"]
+                if not f:
+                    return self.send(400, {"error": "تابع الروم أول"})
+                try:
+                    return self.send(200, f.release_for(str(b.get("name", ""))[:64]))
+                except (ValueError, ConnectionError, OSError) as e:
+                    return self.send(400, {"error": str(e)})
             if p == "/api/hint":  # ask the room where one of my items is (costs hint points)
                 item = " ".join(str(b.get("item", "")).split())[:100]
                 if not item:

@@ -223,6 +223,8 @@ class RoomFeed:
         self.game_state = "unknown"
         self.game_since = 0.0
         self.game_checks0 = None  # my checks when my game joined: more than that = the game really sends checks
+        self.links = {}           # every slot's game (Join/Part): slot -> {"n": game clients, "state", "since"}
+        self.released = set()     # slots whose world was released (their items went out to everyone)
         self.my_slot = None
         self.players = {}         # slot number -> name
         self.games = {}           # slot number -> game
@@ -571,9 +573,10 @@ class RoomFeed:
     def _game_link(self, p: dict):
         """Join/Part for my slot: is my game connected? Part carries no tags, but its text says
         "has left the game" for a game and "has stopped viewing/tracking/hinting" for the rest."""
+        text = "".join(str(x.get("text", "")) for x in p.get("data", []) if isinstance(x, dict))
+        self._other_link(p, text)
         if p.get("slot") != self.my_slot or self.my_slot is None:
             return
-        text = "".join(str(x.get("text", "")) for x in p.get("data", []) if isinstance(x, dict))
         if p.get("type") == "Join":
             tags = set(p.get("tags") or [])
             if tags & self.NOT_GAME or " playing " not in f" {text} ":
@@ -589,7 +592,27 @@ class RoomFeed:
                 self.game_state, self.game_since = "lost", time.time()
                 self._add("conn", "لعبتك انفصلت عن الروم", state="lost")
 
+    def _other_link(self, p: dict, text: str):
+        """The same for every slot: is that friend's game still in the room? (for «وزّع أغراضه»)"""
+        slot = p.get("slot")
+        if not isinstance(slot, int):
+            return
+        with self.lock:
+            link = self.links.setdefault(slot, {"n": 0, "state": "unknown", "since": 0.0})
+            if p.get("type") == "Join":
+                if set(p.get("tags") or []) & self.NOT_GAME or " playing " not in f" {text} ":
+                    return
+                link["n"] += 1
+                if link["state"] != "playing":
+                    link["state"], link["since"] = "playing", time.time()
+            elif p.get("type") == "Part" and "has left the game" in text:
+                link["n"] = max(0, link["n"] - 1)
+                if link["n"] == 0:
+                    link["state"], link["since"] = "lost", time.time()
+
     def _print(self, p: dict):
+        if p.get("type") == "Release" and isinstance(p.get("slot"), int):
+            self.released.add(p["slot"])
         if p.get("type") in ("Join", "Part"):
             self._game_link(p)
         if p.get("type") in self.NOISE:
@@ -779,7 +802,80 @@ class RoomFeed:
             total = total or len(self.my_checked) + len(self.my_missing or ())
         return {"name": name, "game": game, "me": slot is not None and slot == self.my_slot,
                 "done": max(len(locs), prog.get("done", 0)), "total": total, "goal": prog.get("goal", False),
-                "received": received, "checked": checked, "full": bool(d)}
+                "received": received, "checked": checked, "full": bool(d),
+                "link": dict(self.links.get(slot) or {"state": "unknown", "since": 0.0}) if slot is not None else {},
+                "released": slot in self.released}
+
+    # -- «ليش أنا عالق؟» --
+    def stuck_help(self, candidates: list) -> dict:
+        """One plain sentence about what to do now. candidates: my game's important items, most useful first (recipe
+        key_items, then one-of-a-kind progression). Spends hint points on one of them when that is all that helps."""
+        if self.status != "connected" or self.my_slot is None:
+            return {"text": "البرنامج مو متصل بالروم للحين. تابع الروم أول.", "kind": "bad"}
+        if self.game_state == "lost":
+            return {"text": "لعبتك مو متصلة بالروم، فأغراضك ما توصلك. ادخل لعبتك واتصل من جديد.", "kind": "bad"}
+        hv = self.hint_view()
+        open_hints = [h for h in hv["mine"] if not h["found"] and h["important"]]
+        if open_hints:
+            h = open_hints[0]
+            pl = h.get("place") or {}
+            spot = {"item": h["item"], "who": h["finder"], "area": pl.get("area", ""), "place": pl.get("place") or h["location"],
+                    "means": pl.get("means", ""), "game": h.get("game", "")}
+            if h["finder"] == self.slot:
+                return dict(spot, text="غرضك المهم في عالمك أنت. روح جيبه.", kind="gold")
+            return dict(spot, text="غرضك المهم عند واحد من الشباب. قل له يروح يجيبه لك.", kind="gold")
+        got = self.player_view(self.slot)["received"]
+        hinted = {h["item"] for h in hv["mine"]}
+        need = [c for c in dict.fromkeys(candidates) if c and c not in got and c not in hinted]
+        if not need:
+            return {"text": "كل أغراضك المهمة المعروفة وصلتك أو تعرف مكانها. كمّل تشيكات في المناطق اللي تقدر توصلها.",
+                    "kind": "ok"}
+        points, cost = hv["points"], hv["cost"]
+        if points is not None and cost is not None and points < cost:
+            return {"text": f"تحتاج هالغرض وما تعرف مكانه، ونقاط التلميح ما تكفي (عندك {points} والتلميح بـ {cost}). "
+                            "كل تشيك يعطيك نقاط، ولو قعدت شوي بدون تشيك يجيك تلميح مجاني.", "kind": "info", "item": need[0]}
+        self.say("!hint " + need[0])
+        return {"text": "طلبت لك تلميح على هالغرض. بعد ثواني يطلع تحت في «أغراضي وين»: مين عنده ووين.",
+                "kind": "gold", "item": need[0], "asked": True}
+
+    # -- «وزّع أغراضه»: a friend left for the night and his world holds the others' items --
+    def release_for(self, name: str, wait: float = 8.0) -> dict:
+        """Sign in as that friend's slot for a moment (TextOnly, like the Text Client) and say !release: every item
+        still in his world goes to its owner. The room allows it with the release mode the host page sets."""
+        if name == self.slot:
+            raise ValueError("هذا أنت")
+        if name not in self.players.values():
+            raise ValueError("ما لقيت هالاسم في الروم")
+        ws = self._connect()
+        try:
+            result, connected, sent, end = "", False, False, time.time() + 20
+            ws.sock.settimeout(wait)
+            while time.time() < end:
+                try:
+                    packets = json.loads(ws.recv_text())
+                except (socket.timeout, TimeoutError):
+                    break
+                for p in packets:
+                    cmd = p.get("cmd")
+                    if cmd == "RoomInfo":
+                        ws.send_text(json.dumps([{"cmd": "Connect", "password": self.password, "game": "", "name": name,
+                                                  "uuid": uuid.uuid4().hex, "version": AP_VERSION, "items_handling": 0,
+                                                  "tags": ["TextOnly"], "slot_data": False}]))
+                    elif cmd == "ConnectionRefused":
+                        raise ConnectionError("الروم رفض: " + ", ".join(p.get("errors") or []))
+                    elif cmd == "Connected" and not sent:
+                        connected, sent = True, True
+                        ws.send_text(json.dumps([{"cmd": "Say", "text": "!release"}]))
+                    elif cmd == "PrintJSON" and sent:
+                        if p.get("type") == "Release":
+                            return {"ok": True, "text": f"توزّعت أغراض عالم {name}: كل اللي فيه راح لأصحابه."}
+                        if p.get("type") in ("CommandResult", "AdminCommandResult"):
+                            result = self._text(p.get("data", []))
+            if not connected:
+                raise ConnectionError("ما قدرت أدخل باسمه")
+            return {"ok": False, "text": result or "الروم ما رد. يمكن يبي الـ release بعد الهدف بس: غيّرها من «إعدادات الروم» عند المستضيف."}
+        finally:
+            ws.close()
 
     def trackers(self) -> dict:
         """archipelago.gg's own tracker pages for this room: mine and everyone's."""
