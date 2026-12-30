@@ -1049,6 +1049,11 @@ function optRow1(o, val) {
       const v = typeof c === "object" ? c.value : c, l = typeof c === "object" ? (c.label_ar || c.value) : c;
       const cb = h("input", {type: "checkbox", "data-multi": o.key, value: v});
       cb.checked = picked.has(v);
+      if (o.max_picks) cb.addEventListener("change", e => {
+        if (cb.checked && document.querySelectorAll('input[data-multi="' + o.key + '"]:checked').length > o.max_picks) {
+          cb.checked = false; e.stopImmediatePropagation(); toast("وصلت الحد", "أكثر شي " + o.max_picks, "bad", 2500);
+        }
+      });
       if (typeof c === "object" && c.sets) cb.dataset.sets = JSON.stringify(c.sets);
       return h("label", {dir: "auto"}, cb, bidi(l));
     };

@@ -73,30 +73,7 @@
     }
   ],
   "options": [
-    {
-      "key": "goal_type",
-      "label_ar": "الهدف",
-      "help_ar": "",
-      "default": "notes",
-      "choices": [
-        {
-          "value": "notes",
-          "label_ar": "تقرا كل ملاحظات Hobson"
-        },
-        {
-          "value": "7Zee",
-          "label_ar": "تشتري كل رتب 7Zee"
-        },
-        {
-          "value": "credits",
-          "label_ar": "توصل للنهاية"
-        },
-        {
-          "value": "mail",
-          "label_ar": "تجمع رسائل Casey"
-        }
-      ]
-    },
+    {"key": "goal_type", "label_ar": "الهدف", "help_ar": "", "default": "notes", "choices": [{"value": "notes", "label_ar": "تقرا كل ملاحظات Hobson"}, {"value": "7Zee", "label_ar": "تشتري كل رتب 7Zee", "sets": {"include_7z": true}}, {"value": "credits", "label_ar": "توصل للنهاية"}, {"value": "mail", "label_ar": "تجمع رسائل Casey"}]},
     {
       "key": "mail_count",
       "label_ar": "كم رسالة (لهدف الرسائل)",
@@ -241,5 +218,6 @@
     "filler": [["81x Newbucks", 26], ["75x Newbucks", 23], ["99x Newbucks", 22], ["100x Newbucks", 20]],
     "filler_total": 91
   },
-  "key_items": ["Region Unlock: Moss Blanket", "Region Unlock: Indigo Quarry", "Region Unlock: Ancient Ruins Transition", "Region Unlock: Ancient Ruins", "Region Unlock: Glass Desert", "Region Unlock: The Lab", "Region Unlock: The Overgrowth", "Region Unlock: The Grotto", "Region Unlock: The Docks"]
+  "key_items": ["Region Unlock: Moss Blanket", "Region Unlock: Indigo Quarry", "Region Unlock: Ancient Ruins Transition", "Region Unlock: Ancient Ruins", "Region Unlock: Glass Desert", "Region Unlock: The Lab", "Region Unlock: The Overgrowth", "Region Unlock: The Grotto", "Region Unlock: The Docks"],
+  "fix_if": [{"if": {"goal_type": ["7Zee"]}, "set": {"include_7z": true}}]
 }

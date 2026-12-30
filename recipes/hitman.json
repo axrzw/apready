@@ -445,9 +445,8 @@
         }
       ]
     },
-    {"key": "game_version", "label_ar": "أي HITMAN عندك", "default": "hitman_world_of_assassination", "choices": [{"value": "hitman_world_of_assassination", "label_ar": "World of Assassination"}, {"value": "hitman_2", "label_ar": "HITMAN 2"}, {"value": "hitman_1", "label_ar": "HITMAN 1"}], "advanced": true, "group_ar": "لعبتك"},
     {"key": "game_difficulty", "label_ar": "الصعوبة", "default": "professional", "choices": [{"value": "casual", "label_ar": "Casual"}, {"value": "professional", "label_ar": "Professional"}, {"value": "master", "label_ar": "Master"}], "advanced": true, "group_ar": "لعبتك"},
-    {"key": "goal_rating", "label_ar": "التقييم المطلوب في آخر مهمة", "default": "any", "choices": [{"value": "any", "label_ar": "أي تقييم"}, {"value": "silent_assassin", "label_ar": "Silent Assassin"}, {"value": "suit_only", "label_ar": "Suit Only"}, {"value": "silent_assassin_suit_only", "label_ar": "SA + Suit Only"}, {"value": "sniper_assassin", "label_ar": "Sniper Assassin"}], "advanced": true, "group_ar": "الهدف"},
+    {"key": "goal_rating", "label_ar": "التقييم المطلوب في آخر مهمة", "default": "any", "choices": [{"value": "any", "label_ar": "أي تقييم"}, {"value": "silent_assassin", "label_ar": "Silent Assassin"}, {"value": "suit_only", "label_ar": "Suit Only"}, {"value": "silent_assassin_suit_only", "label_ar": "SA + Suit Only"}], "advanced": true, "group_ar": "الهدف"},
     {"key": "goal_required_contract_pieces", "label_ar": "كم قطعة عقد تحتاج", "help_ar": "لو الهدف تجميع العقود.", "default": 5, "min": 1, "max": 100, "advanced": true, "group_ar": "الهدف"},
     {"key": "goal_additional_contract_pieces", "label_ar": "كم قطعة زيادة", "default": 5, "min": 0, "max": 100, "advanced": true, "group_ar": "الهدف"},
     {"key": "remove_goal_level_locations", "label_ar": "تشيكات المهمة الأخيرة", "default": "keep", "choices": [{"value": "keep", "label_ar": "عادي"}, {"value": "exclude", "label_ar": "ما فيها شي مهم"}, {"value": "remove", "label_ar": "تنشال"}], "advanced": true, "group_ar": "الهدف"},

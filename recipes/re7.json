@@ -169,5 +169,6 @@
     "filler_total": 3
   },
   "levels": {"relaxed": {"difficulty": "assisted"}, "comfy": {"difficulty": "standard"}, "challenge": {"difficulty": "hardcore"}},
-  "key_items": ["Lockpick", "Scorpion Key", "Snake Key", "Crow Key", "Bolt Cutters", "Dissection Room Key", "Clock Pendulum", "Ox Statuette", "Battery", "Fuse", "Hatch Key", "Car Key", "Keycard (Red)", "Keycard (Blue)", "Captain's Cabin Locker Key", "Burner Grip", "Burner Nozzle"]
+  "key_items": ["Lockpick", "Scorpion Key", "Snake Key", "Crow Key", "Bolt Cutters", "Dissection Room Key", "Clock Pendulum", "Ox Statuette", "Battery", "Fuse", "Hatch Key", "Car Key", "Keycard (Red)", "Keycard (Blue)", "Captain's Cabin Locker Key", "Burner Grip", "Burner Nozzle"],
+  "fix_if": [{"if": {"oops_all_chainsaw": [true]}, "set": {"oops_all_handgun": false, "oops_all_grenade_launcher": false, "oops_all_knives": false}}, {"if": {"oops_all_handgun": [true]}, "set": {"oops_all_grenade_launcher": false, "oops_all_knives": false}}, {"if": {"oops_all_grenade_launcher": [true]}, "set": {"oops_all_knives": false}}]
 }

@@ -186,43 +186,7 @@
         }
       ]
     },
-    {
-      "key": "starting_location",
-      "label_ar": "وين تبدأ",
-      "help_ar": "من وين تبدأ اللعبة. Brotherhood هي البداية الأصلية.",
-      "default": "brotherhood",
-      "advanced": true,
-      "choices": [
-        {
-          "value": "brotherhood",
-          "label_ar": "Brotherhood"
-        },
-        {
-          "value": "albero",
-          "label_ar": "Albero"
-        },
-        {
-          "value": "convent",
-          "label_ar": "Convent"
-        },
-        {
-          "value": "grievance",
-          "label_ar": "Grievance"
-        },
-        {
-          "value": "knot_of_words",
-          "label_ar": "Knot of Words"
-        },
-        {
-          "value": "rooftops",
-          "label_ar": "Rooftops"
-        },
-        {
-          "value": "mourning_havoc",
-          "label_ar": "Mourning and Havoc"
-        }
-      ]
-    },
+    {"key": "starting_location", "label_ar": "وين تبدأ", "help_ar": "من وين تبدأ اللعبة. Brotherhood هي البداية الأصلية. آخر ثلاثة تخلي الصعوبة «صعبة»، ولو خلطت الـ Dash أو تسلق الجدار ممكن البداية تنتقل لـ Albero.", "default": "brotherhood", "advanced": true, "choices": [{"value": "brotherhood", "label_ar": "Brotherhood"}, {"value": "albero", "label_ar": "Albero"}, {"value": "convent", "label_ar": "Convent"}, {"value": "grievance", "label_ar": "Grievance"}, {"value": "knot_of_words", "label_ar": "Knot of Words", "sets": {"difficulty": "hard"}}, {"value": "rooftops", "label_ar": "Rooftops", "sets": {"difficulty": "hard"}}, {"value": "mourning_havoc", "label_ar": "Mourning and Havoc", "sets": {"difficulty": "hard"}}]},
     {
       "key": "boots_of_pleading",
       "label_ar": "Boots of Pleading",
@@ -287,5 +251,6 @@
     "filler_total": 33
   },
   "levels": {"relaxed": {"difficulty": "easy"}, "comfy": {"difficulty": "normal"}, "challenge": {"difficulty": "hard"}},
-  "key_items": ["Blood Perpetuated in Sand", "Three Gnarled Tongues", "Linen of Golden Thread", "Nail Uprooted from Dirt", "Shroud of Dreamt Sins", "Incorrupt Hand of the Fraternal Master", "Key of the Secular", "Key of the Scribe", "Key of the Inquisitor", "Key of the High Peaks", "Key Grown from Twisted Wood", "Key to the Chamber of the Eldest Brother", "Dried Flowers bathed in Tears", "Holy Wound of Abnegation", "Holy Wound of Attrition", "Holy Wound of Compunction", "Holy Wound of Contrition"]
+  "key_items": ["Blood Perpetuated in Sand", "Three Gnarled Tongues", "Linen of Golden Thread", "Nail Uprooted from Dirt", "Shroud of Dreamt Sins", "Incorrupt Hand of the Fraternal Master", "Key of the Secular", "Key of the Scribe", "Key of the Inquisitor", "Key of the High Peaks", "Key Grown from Twisted Wood", "Key to the Chamber of the Eldest Brother", "Dried Flowers bathed in Tears", "Holy Wound of Abnegation", "Holy Wound of Attrition", "Holy Wound of Compunction", "Holy Wound of Contrition"],
+  "fix_if": [{"if": {"starting_location": ["knot_of_words", "rooftops", "mourning_havoc"], "difficulty": ["easy", "normal"]}, "set": {"starting_location": "albero"}}, {"if": {"starting_location": ["brotherhood", "mourning_havoc"], "dash_shuffle": [true]}, "set": {"starting_location": "albero"}}, {"if": {"starting_location": ["grievance"], "wall_climb_shuffle": [true]}, "set": {"starting_location": "albero"}}]
 }

@@ -87,40 +87,7 @@
     }
   ],
   "options": [
-    {
-      "key": "goal",
-      "label_ar": "الهدف",
-      "help_ar": "",
-      "default": "song_of_five",
-      "choices": [
-        {
-          "value": "song_of_five",
-          "label_ar": "Song of Five (عادي)"
-        },
-        {
-          "value": "song_of_the_nomai",
-          "label_ar": "Song of the Nomai"
-        },
-        {
-          "value": "song_of_six",
-          "label_ar": "Song of Six"
-        },
-        {
-          "value": "song_of_the_stranger",
-          "label_ar": "Song of the Stranger (Echoes of the Eye)",
-          "sets": {
-            "enable_eote_dlc": true
-          }
-        },
-        {
-          "value": "echoes_of_the_eye",
-          "label_ar": "نهاية Echoes of the Eye",
-          "sets": {
-            "enable_eote_dlc": true
-          }
-        }
-      ]
-    },
+    {"key": "goal", "label_ar": "الهدف", "help_ar": "", "default": "song_of_five", "choices": [{"value": "song_of_five", "label_ar": "Song of Five (عادي)"}, {"value": "song_of_the_nomai", "label_ar": "Song of the Nomai"}, {"value": "song_of_six", "label_ar": "Song of Six", "sets": {"enable_eote_dlc": true}}, {"value": "song_of_the_stranger", "label_ar": "Song of the Stranger (Echoes of the Eye)", "sets": {"enable_eote_dlc": true}}, {"value": "echoes_of_the_eye", "label_ar": "نهاية Echoes of the Eye", "sets": {"enable_eote_dlc": true}}]},
     {
       "key": "enable_eote_dlc",
       "label_ar": "عندي إضافة Echoes of the Eye",
@@ -264,5 +231,6 @@
     "filler": [["Oxygen Refill", 13], ["Jetpack Fuel Refill", 10], ["Marshmallow", 5], ["Burnt Marshmallow", 1]],
     "filler_total": 41
   },
-  "key_items": ["Translator", "Signalscope", "Scout", "Nomai Warp Codes", "Electrical Insulation", "Tornado Aerodynamic Adjustments", "Silent Running Mode", "Ghost Matter Wavelength", "Entanglement Rule", "Imaging Rule", "Quantum Moon Signal", "Coordinates"]
+  "key_items": ["Translator", "Signalscope", "Scout", "Nomai Warp Codes", "Electrical Insulation", "Tornado Aerodynamic Adjustments", "Silent Running Mode", "Ghost Matter Wavelength", "Entanglement Rule", "Imaging Rule", "Quantum Moon Signal", "Coordinates"],
+  "fix_if": [{"if": {"dlc_only": [true], "enable_eote_dlc": [false]}, "set": {"dlc_only": false}}, {"if": {"dlc_only": [true]}, "set": {"enable_hn1_mod": false, "enable_fc_mod": false, "enable_hn2_mod": false, "enable_outsider_mod": false, "enable_ac_mod": false, "enable_hs_mod": false, "enable_eh_mod": false, "enable_fq_mod": false}}, {"if": {"shuffle_spacesuit": [true], "spawn": ["random_non_vanilla"]}, "set": {"shuffle_spacesuit": false}}]
 }

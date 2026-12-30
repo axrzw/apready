@@ -167,6 +167,7 @@
       "advanced": true
     },
     {"key": "lock_characters", "label_ar": "لو تلعب أكثر من شخصية", "default": "locked_random", "choices": [{"value": "unlocked", "label_ar": "كلها مفتوحة"}, {"value": "locked_random", "label_ar": "وحدة عشوائية وتفتح الباقي"}, {"value": "locked_fixed", "label_ar": "أختار الأولى"}], "advanced": true, "group_ar": "الشخصيات"},
+    {"key": "unlocked_character", "label_ar": "شخصيتك الأولى", "help_ar": "لو اخترت فوق «أختار الأولى».", "default": "Ironclad", "choices": ["Ironclad", "Silent", "Defect", "Watcher"], "advanced": true, "group_ar": "الشخصيات"},
     {"key": "include_floor_checks", "label_ar": "كل دور جديد تشيك", "default": true, "advanced": true, "group_ar": "التشيكات"},
     {"key": "key_sanity", "label_ar": "مفاتيح آخر Act أغراض", "default": false, "advanced": true, "group_ar": "التشيكات"},
     {"key": "shop_card_slots", "label_ar": "كروت ملونة", "default": 2, "min": 0, "max": 5, "advanced": true, "group_ar": "المحل (لو تشيكات المحل شغالة)"},

@@ -5,6 +5,7 @@ on:
     inputs:
       ids: {description: "recipe ids (space separated, empty = all)", default: ""}
       mix: {description: "random mixes per game", default: "12"}
+      seed: {description: "first random seed of the mixes", default: "500"}
   push:
     paths: ["tools/option_gen.py", ".github/workflows/option-gen.yml"]
 permissions: {contents: read}
@@ -29,6 +30,7 @@ jobs:
           GITHUB_TOKEN: "${{ github.token }}"
           IDS: "${{ inputs.ids }}"
           MIX: "${{ inputs.mix || '12' }}"
+          MRAP_MIX_SEED: "${{ inputs.seed || '500' }}"
         run: python tools/option_gen.py ap gen.json --shard ${{ matrix.shard }}/12 --mix "$MIX" $IDS
       - uses: actions/upload-artifact@v4
         if: always()

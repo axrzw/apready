@@ -399,6 +399,8 @@ def clean_value(o: dict, v):
         kept = [x for x in v if x in allowed] if isinstance(v, list) else []
         if v == [] and o.get("empty_ok"):  # the player unticked everything and the apworld accepts an empty list
             return []
+        if o.get("max_picks"):
+            kept = kept[:o["max_picks"]]
         return kept if kept or not d else list(d)  # nothing valid left (a removed choice): the default
     if isinstance(d, bool):
         return v if isinstance(v, bool) else d
@@ -521,7 +523,9 @@ def build_yaml(recipe: dict, player_name: str, chosen: dict, death_link: bool,
     # caves off fails because the bosses live in the caves)
     for rule in recipe.get("fix_if", []):
         if all(values.get(k) in v for k, v in rule["if"].items()):
-            values.update(rule["set"])
+            values.update(rule.get("set") or {})
+            for k, out in (rule.get("drop") or {}).items():  # ULTRAKILL: the goal level can't be a skipped one
+                values[k] = [x for x in values.get(k) or [] if x not in out]
     dl_key = recipe.get("death_link_key", "death_link")
     dl_value = death_link_value(recipe, chosen, death_link)
     if dl_key:

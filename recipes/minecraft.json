@@ -55,30 +55,7 @@
     }
   ],
   "options": [
-    {
-      "key": "required_bosses",
-      "label_ar": "متى تخلص (الزعماء)",
-      "help_ar": "أي زعيم لازم تذبحه عشان تخلص. يطلع لك بعد ما تجمع الإنجازات المطلوبة.",
-      "default": "ender_dragon",
-      "choices": [
-        {
-          "value": "ender_dragon",
-          "label_ar": "تذبح Ender Dragon"
-        },
-        {
-          "value": "wither",
-          "label_ar": "تذبح Wither"
-        },
-        {
-          "value": "both",
-          "label_ar": "تذبح الاثنين"
-        },
-        {
-          "value": "none",
-          "label_ar": "بدون زعيم: الإنجازات تكفي"
-        }
-      ]
-    },
+    {"key": "required_bosses", "label_ar": "متى تخلص (الزعماء)", "help_ar": "علّم اللي لازم تذبحهم عشان تخلص. يطلعون لك بعد ما تجمع الإنجازات المطلوبة. ولا واحد = الإنجازات تكفي.", "default": ["Ender Dragon"], "multi": true, "empty_ok": true, "choices": ["Ender Dragon", "Wither", "Elder Guardian", "Warden"]},
     {
       "key": "advancement_goal",
       "label_ar": "كم إنجاز (Advancement) تحتاج",
@@ -87,27 +64,7 @@
       "min": 0,
       "max": 138
     },
-    {
-      "key": "combat_difficulty",
-      "label_ar": "صعوبة القتال",
-      "help_ar": "كم عدة (سلاح ودرع) تحسب اللعبة إنك تحتاج قبل ما يطلب منك تروح أماكن خطيرة أو تذبح الزعماء. «سهل» يعطيك عدة أكثر قبلها.",
-      "default": "normal",
-      "advanced": true,
-      "choices": [
-        {
-          "value": "easy",
-          "label_ar": "سهلة"
-        },
-        {
-          "value": "normal",
-          "label_ar": "عادية"
-        },
-        {
-          "value": "hard",
-          "label_ar": "صعبة"
-        }
-      ]
-    },
+    {"key": "combat_logic", "label_ar": "كم عدة تحتاج للقتال", "help_ar": "كم عدة (سلاح ودرع) تحسب اللعبة إنك تحتاج قبل ما يطلب منك تروح أماكن خطيرة أو تذبح الزعماء. «سهل» يعطيك عدة أكثر قبلها.", "default": "regular_gear", "advanced": true, "choices": [{"value": "prepared_gear", "label_ar": "عدة كاملة (أسهل)"}, {"value": "regular_gear", "label_ar": "عادية"}, {"value": "minimal_gear", "label_ar": "أقل شي (أصعب)"}]},
     {
       "key": "include_hard_advancements",
       "label_ar": "إنجازات صعبة/طويلة",
@@ -120,7 +77,6 @@
     {"key": "shuffle_structures", "label_ar": "أماكن المباني مخلوطة", "help_ar": "القرى والقلاع وEnd City.", "default": true, "advanced": true, "group_ar": "العالم"},
     {"key": "structure_compasses", "label_ar": "بوصلات للمباني توصلك", "default": true, "advanced": true, "group_ar": "العالم"},
     {"key": "world_difficulty", "label_ar": "صعوبة العالم", "default": "normal", "choices": [{"value": "easy", "label_ar": "سهل"}, {"value": "normal", "label_ar": "عادي"}, {"value": "hard", "label_ar": "صعب"}], "advanced": true, "group_ar": "العالم"},
-    {"key": "combat_logic", "label_ar": "كم عدة يضمن لك قبل القتال", "default": "regular_gear", "choices": [{"value": "prepared_gear", "label_ar": "عدة قوية"}, {"value": "regular_gear", "label_ar": "عادي"}, {"value": "minimal_gear", "label_ar": "أقل شي"}], "advanced": true, "group_ar": "العالم"},
     {"key": "immediate_respawn", "label_ar": "ترجع على طول لما تموت", "default": true, "advanced": true, "group_ar": "العالم"},
     {"key": "set_seed", "label_ar": "عالم بـ Seed محدد", "default": false, "advanced": true, "group_ar": "العالم"},
     {"key": "include_unreasonable_advancements", "label_ar": "الإنجازات المستحيلة", "help_ar": "How Did We Get Here و Adventuring Time.", "default": false, "advanced": true, "group_ar": "التشيكات"},
@@ -178,6 +134,6 @@
     "filler": [["50 XP", 32], ["4 Emeralds", 17], ["16 Iron Ore", 6], ["16 Porkchops", 5]],
     "filler_total": 77
   },
-  "levels": {"relaxed": {"combat_difficulty": "easy"}, "comfy": {"combat_difficulty": "normal"}, "challenge": {"combat_difficulty": "hard"}},
+  "levels": {"relaxed": {"combat_logic": "prepared_gear"}, "comfy": {"combat_logic": "regular_gear"}, "challenge": {"combat_logic": "minimal_gear"}},
   "key_items": ["Bucket", "Flint and Steel", "Bed", "Archery", "Shield", "Enchanting", "Brewing", "Bottles", "Structure Compass (Nether Fortress)", "Structure Compass (End City)"]
 }

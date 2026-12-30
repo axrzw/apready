@@ -16,6 +16,7 @@ sys.path.insert(0, str(REPO))
 SKIP = {"free_deaths", "mrap_start_items", "mrap_local_items", "mrap_friend_items", "mrap_hint_items", "progression_balancing",
         "accessibility", "mrap_key_where"}
 LIMIT = 150  # seconds for one room
+SEED = int(os.environ.get("MRAP_MIX_SEED") or 500)
 
 
 def vals(o):
@@ -59,7 +60,7 @@ def cases(r, rec, mix, old):
             continue
         out += [(f"{o['key']}={json.dumps(v, ensure_ascii=False)[:120]}", {o["key"]: v}) for v in values(o, q)]
     for i in range(mix):
-        q, ch = random.Random(500 + i), {}
+        q, ch = random.Random(SEED + i), {}
         for o in opts:
             if q.random() < .75 or o["key"] == "mrap_level":
                 continue

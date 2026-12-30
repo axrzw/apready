@@ -80,14 +80,7 @@
         }
       ]
     },
-    {
-      "key": "goal_requirement",
-      "label_ar": "كم مرحلة قبل الأخيرة",
-      "help_ar": "أقل = أقصر.",
-      "default": 15,
-      "min": 5,
-      "max": 42
-    },
+    {"key": "goal_requirement", "label_ar": "كم مرحلة قبل الأخيرة", "help_ar": "أقل = أقصر.", "default": 15, "min": 5, "max": 34},
     {
       "key": "unlock_type",
       "label_ar": "وش ينفتح",
@@ -257,13 +250,12 @@
       "default": false,
       "advanced": true
     },
-    {"key": "skipped_levels", "label_ar": "مراحل ما تلزمك للفوز", "default": ["0-E", "1-E", "P-1", "P-2"], "multi": true, "choices": ["0-1", "0-2", "0-3", "0-4", "0-5", "0-E", "0-S", "1-1", "1-2", "1-3", "1-4", "1-E", "1-S", "2-1", "2-2", "2-3", "2-4", "2-S", "3-1", "3-2", "4-1", "4-2", "4-3", "4-4", "4-S", "5-1", "5-2", "5-3", "5-4", "5-S", "6-1", "6-2", "7-1", "7-2", "7-3", "7-4", "7-S", "8-1", "8-2", "8-3", "8-4", "P-1", "P-2"], "empty_ok": true, "advanced": true, "group_ar": "الهدف والمراحل"},
+    {"key": "skipped_levels", "label_ar": "مراحل ما تلزمك للفوز", "default": ["0-E", "1-E", "P-1", "P-2"], "multi": true, "choices": ["0-1", "0-2", "0-3", "0-4", "0-5", "0-E", "0-S", "1-1", "1-2", "1-3", "1-4", "1-E", "1-S", "2-1", "2-2", "2-3", "2-4", "2-S", "3-1", "3-2", "4-1", "4-2", "4-3", "4-4", "4-S", "5-1", "5-2", "5-3", "5-4", "5-S", "6-1", "6-2", "7-1", "7-2", "7-3", "7-4", "7-S", "8-1", "8-2", "8-3", "8-4", "P-1", "P-2"], "empty_ok": true, "advanced": true, "group_ar": "الهدف والمراحل", "max_picks": 8},
     {"key": "auto_exclude_skipped_locations", "label_ar": "وما يكون فيها شي مهم", "default": true, "advanced": true, "group_ar": "الهدف والمراحل"},
     {"key": "auto_exclude_goal_locations", "label_ar": "المرحلة الأخيرة ما فيها شي مهم", "default": true, "advanced": true, "group_ar": "الهدف والمراحل"},
     {"key": "secret_mission_unlock_type", "label_ar": "المهمات السرية تنفتح", "default": "secret_exits", "choices": [{"value": "secret_exits", "label_ar": "من مخرجها السري"}, {"value": "items", "label_ar": "بأغراض"}], "advanced": true, "group_ar": "الهدف والمراحل"},
     {"key": "secret_exit_behavior", "label_ar": "المخرج السري", "default": "standard", "choices": [{"value": "standard", "label_ar": "ينحسب خلصت المرحلة"}, {"value": "add_rewards", "label_ar": "تشيك زيادة بس"}], "advanced": true, "group_ar": "الهدف والمراحل"},
     {"key": "start_with_arm", "label_ar": "تبدأ بـ Feedbacker", "default": true, "advanced": true, "group_ar": "البداية"},
-    {"key": "mrap_starting_weapon_pool", "label_ar": "سلاحك الأول واحد من", "help_ar": "البرنامج يتجاهل اللي ما يناسب أول مرحلة.", "default": ["Railcannon - Electric", "Revolver - Marksman", "Railcannon - Screwdriver", "Railcannon - Malicious", "Knuckleblaster", "Nailgun - Attractor", "Feedbacker", "Rocket Launcher - Freezeframe", "Shotgun - Pump Charge", "Nailgun - Overheat", "Rocket Launcher - Firestarter", "Nailgun - JumpStart", "Whiplash", "Shotgun - Core Eject", "Shotgun - Sawed-On", "Rocket Launcher - S.R.S. Cannon", "Revolver - Sharpshooter", "Revolver - Piercer"], "multi": true, "choices": ["Feedbacker", "Knuckleblaster", "Nailgun - Attractor", "Nailgun - JumpStart", "Nailgun - Overheat", "Railcannon - Electric", "Railcannon - Malicious", "Railcannon - Screwdriver", "Revolver - Marksman", "Revolver - Piercer", "Revolver - Sharpshooter", "Rocket Launcher - Firestarter", "Rocket Launcher - Freezeframe", "Rocket Launcher - S.R.S. Cannon", "Shotgun - Core Eject", "Shotgun - Pump Charge", "Shotgun - Sawed-On", "Whiplash"], "app_only": true, "into": "starting_weapon_pool", "counts": {"Railcannon - Electric": 50, "Revolver - Marksman": 50, "Railcannon - Screwdriver": 50, "Railcannon - Malicious": 50, "Knuckleblaster": 50, "Nailgun - Attractor": 50, "Feedbacker": 50, "Rocket Launcher - Freezeframe": 50, "Shotgun - Pump Charge": 50, "Nailgun - Overheat": 50, "Rocket Launcher - Firestarter": 50, "Nailgun - JumpStart": 50, "Whiplash": 50, "Shotgun - Core Eject": 50, "Shotgun - Sawed-On": 50, "Rocket Launcher - S.R.S. Cannon": 50, "Revolver - Sharpshooter": 50, "Revolver - Piercer": 50}, "zeros": true, "advanced": true, "group_ar": "البداية"},
     {"key": "starting_stamina", "label_ar": "كم Stamina", "default": 3, "min": 0, "max": 3, "advanced": true, "group_ar": "البداية"},
     {"key": "starting_walljumps", "label_ar": "كم Wall Jump", "default": 3, "min": 0, "max": 3, "advanced": true, "group_ar": "البداية"},
     {"key": "revolver_form", "label_ar": "Revolver", "default": "standard", "choices": [{"value": "standard", "label_ar": "عادي"}, {"value": "alternate", "label_ar": "البديل"}], "advanced": true, "group_ar": "البداية"},
@@ -341,5 +333,7 @@
     "filler_total": 64
   },
   "levels": {"relaxed": {"death_link_amnesty": 6, "start_with_slide": true, "start_with_slam": true}, "comfy": {"death_link_amnesty": 3, "start_with_slide": true, "start_with_slam": true}, "challenge": {"death_link_amnesty": 2, "start_with_slide": false, "start_with_slam": false}},
-  "key_items": ["Whiplash", "0-2: THE MEATGRINDER", "0-3: DOUBLE DOWN", "0-4: A ONE-MACHINE ARMY", "0-5: CERBERUS", "1-1: HEART OF THE SUNRISE", "1-2: THE BURNING WORLD", "1-3: HALLS OF SACRED REMAINS", "1-4: CLAIR DE LUNE", "2-1: BRIDGEBURNER", "2-2: DEATH AT 20,000 VOLTS", "2-3: SHEER HEART ATTACK", "2-4: COURT OF THE CORPSE KING", "3-1: BELLY OF THE BEAST", "3-2: IN THE FLESH", "4-1: SLAVES TO POWER", "4-2: GOD DAMN THE SUN", "4-3: A SHOT IN THE DARK", "4-4: CLAIR DE SOLEIL", "Knuckleblaster"]
+  "key_items": ["Whiplash", "0-2: THE MEATGRINDER", "0-3: DOUBLE DOWN", "0-4: A ONE-MACHINE ARMY", "0-5: CERBERUS", "1-1: HEART OF THE SUNRISE", "1-2: THE BURNING WORLD", "1-3: HALLS OF SACRED REMAINS", "1-4: CLAIR DE LUNE", "2-1: BRIDGEBURNER", "2-2: DEATH AT 20,000 VOLTS", "2-3: SHEER HEART ATTACK", "2-4: COURT OF THE CORPSE KING", "3-1: BELLY OF THE BEAST", "3-2: IN THE FLESH", "4-1: SLAVES TO POWER", "4-2: GOD DAMN THE SUN", "4-3: A SHOT IN THE DARK", "4-4: CLAIR DE SOLEIL", "Knuckleblaster"],
+  "fix_if": [{"if": {"goal_level": [5]}, "drop": {"skipped_levels": ["0-5"]}}, {"if": {"goal_level": [9]}, "drop": {"skipped_levels": ["1-4"]}}, {"if": {"goal_level": [15]}, "drop": {"skipped_levels": ["3-2"]}}, {"if": {"goal_level": [23]}, "drop": {"skipped_levels": ["5-4"]}}, {"if": {"goal_level": [25]}, "drop": {"skipped_levels": ["6-2"]}}, {"if": {"goal_level": [29]}, "drop": {"skipped_levels": ["7-4"]}}, {"if": {"goal_level": [33]}, "drop": {"skipped_levels": ["8-4"]}}, {"if": {"start_level": [1]}, "drop": {"skipped_levels": ["0-1"]}}, {"if": {"start_level": [2]}, "drop": {"skipped_levels": ["0-2"]}}, {"if": {"start_level": [6]}, "drop": {"skipped_levels": ["1-1"]}}, {"if": {"start_level": [7]}, "drop": {"skipped_levels": ["1-2"]}}, {"if": {"start_level": [8]}, "drop": {"skipped_levels": ["1-3"]}}, {"if": {"start_level": [12]}, "drop": {"skipped_levels": ["2-3"]}}, {"if": {"start_level": [14]}, "drop": {"skipped_levels": ["3-1"]}}, {"if": {"start_level": [17]}, "drop": {"skipped_levels": ["4-2"]}}, {"if": {"start_level": [31]}, "drop": {"skipped_levels": ["8-2"]}}, {"if": {"start_level": [32]}, "drop": {"skipped_levels": ["8-3"]}}],
+  "min_app": "1.3.9"
 }

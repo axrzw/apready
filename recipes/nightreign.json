@@ -156,15 +156,7 @@
       "max": 10,
       "advanced": true
     },
-    {
-      "key": "invader_count",
-      "label_ar": "تشيكات الغزاة",
-      "help_ar": "كم تشيك من ذبح الغزاة (Invaders). بعد أول 5، تحتاج رحلة Deep of Night مفتوحة.",
-      "default": 10,
-      "min": 0,
-      "max": 70,
-      "advanced": true
-    },
+    {"key": "invader_count", "label_ar": "تشيكات الغزاة", "help_ar": "كم تشيك من ذبح الغزاة (Invaders). بعد أول 5، تحتاج رحلة Deep of Night مفتوحة.", "default": 10, "min": 0, "max": 50, "advanced": true},
     {
       "key": "death_link_mode",
       "label_ar": "وش يسوي Death Link فيك",
@@ -203,11 +195,10 @@
     {"key": "starting_shop_max", "label_ar": "أكثر أغراض محل مفتوحة", "default": 6, "min": 0, "max": 40, "advanced": true, "group_ar": "البداية"},
     {"key": "always_wylder_in_tutorial", "label_ar": "التدريب بـ Wylder دايم", "default": true, "advanced": true, "group_ar": "البداية"},
     {"key": "tutorial_margit", "label_ar": "ذبح Margit في التدريب", "default": true, "advanced": true, "group_ar": "التشيكات"},
-    {"key": "shop_checks", "label_ar": "المحل", "default": "unique_only", "choices": [{"value": "none", "label_ar": "بدون"}, {"value": "unique_only", "label_ar": "الأغراض الفريدة"}], "advanced": true, "group_ar": "التشيكات"},
-    {"key": "day1_boss_count", "label_ar": "كم بوس ليلة أولى", "default": 10, "min": 1, "max": 50, "advanced": true, "group_ar": "التشيكات"},
-    {"key": "day2_boss_count", "label_ar": "كم بوس ليلة ثانية", "default": 10, "min": 1, "max": 50, "advanced": true, "group_ar": "التشيكات"},
-    {"key": "evergaol_count", "label_ar": "كم Evergaol", "default": 20, "min": 1, "max": 60, "advanced": true, "group_ar": "التشيكات"},
-    {"key": "tower_count", "label_ar": "كم برج ساحر", "default": 30, "min": 1, "max": 100, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "day1_boss_count", "label_ar": "كم بوس ليلة أولى", "default": 10, "min": 1, "max": 30, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "day2_boss_count", "label_ar": "كم بوس ليلة ثانية", "default": 10, "min": 1, "max": 30, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "evergaol_count", "label_ar": "كم Evergaol", "default": 20, "min": 1, "max": 40, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "tower_count", "label_ar": "كم برج ساحر", "default": 30, "min": 1, "max": 50, "advanced": true, "group_ar": "التشيكات"},
     {"key": "buried_treasure_count", "label_ar": "كم كنز مدفون", "default": 40, "min": 0, "max": 100, "advanced": true, "group_ar": "التشيكات"},
     {"key": "flask_count", "label_ar": "كم زيادة Flask", "default": 30, "min": 0, "max": 60, "advanced": true, "group_ar": "التشيكات"},
     {"key": "starting_runes_1000_count", "label_ar": "كم «بداية بـ 1000 Runes»", "default": 20, "min": 0, "max": 100, "advanced": true, "group_ar": "الأغراض"},
