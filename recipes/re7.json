@@ -125,7 +125,17 @@
       "help_ar": "تبدأ مع علاج وذخيرة زيادة",
       "default": false,
       "advanced": true
-    }
+    },
+    {"key": "randomize_coins", "label_ar": "العملات تنخلط", "default": "none", "choices": [{"value": "none", "label_ar": "مطفي"}, {"value": "no_progression", "label_ar": "بدون شي مهم فيها"}, {"value": "all", "label_ar": "كامل"}], "advanced": true, "group_ar": "العملات"},
+    {"key": "randomize_coins_cages", "label_ar": "أقفاص العملات تنخلط", "default": "none", "choices": [{"value": "none", "label_ar": "مطفي"}, {"value": "no_progression", "label_ar": "بدون شي مهم فيها"}, {"value": "all", "label_ar": "كامل"}], "advanced": true, "group_ar": "العملات"},
+    {"key": "ammo_pack_modifier", "label_ar": "كم في علبة الذخيرة", "default": "none", "choices": [{"value": "none", "label_ar": "مثل اللعبة"}, {"value": "max", "label_ar": "أكثر شي"}, {"value": "double", "label_ar": "الضعف"}, {"value": "half", "label_ar": "النص"}, {"value": "only_three", "label_ar": "3 بس"}, {"value": "only_two", "label_ar": "2 بس"}, {"value": "only_one", "label_ar": "1 بس"}, {"value": "random_by_type", "label_ar": "عشوائي لكل نوع"}, {"value": "random_always", "label_ar": "عشوائي دايم"}], "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "no_first_aid_med", "label_ar": "بدون First Aid Med", "default": false, "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "no_herb", "label_ar": "بدون Herbs", "default": false, "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "no_gunpowder", "label_ar": "بدون Gunpowder", "default": false, "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "oops_all_chainsaw", "label_ar": "كل الأسلحة منشار", "help_ar": "اختر وحدة بس.", "default": false, "advanced": true, "group_ar": "سلاح واحد بس"},
+    {"key": "oops_all_handgun", "label_ar": "كل الأسلحة مسدس", "default": false, "advanced": true, "group_ar": "سلاح واحد بس"},
+    {"key": "oops_all_grenade_launcher", "label_ar": "كل الأسلحة Grenade Launcher", "default": false, "advanced": true, "group_ar": "سلاح واحد بس"},
+    {"key": "oops_all_knives", "label_ar": "كل الأسلحة سكاكين", "default": false, "advanced": true, "group_ar": "سلاح واحد بس"}
   ],
   "guide_ar": [
     "أول مرة: في ستيم كلك يمين على اللعبة > Properties > Betas واختر النسخة اللي بدون Ray Tracing (dx11_non-rt).",

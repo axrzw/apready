@@ -112,7 +112,15 @@
           "label_ar": "Dimitrescu بس (قصيرة)"
         }
       ]
-    }
+    },
+    {"key": "key_items", "label_ar": "الأغراض المهمة", "default": "vanilla", "choices": [{"value": "vanilla", "label_ar": "مكانها"}, {"value": "own_zone", "label_ar": "في نفس منطقتها"}, {"value": "zone_or_multiworld", "label_ar": "منطقتها أو عند الشباب"}], "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "missable_checks", "label_ar": "الأماكن اللي ما ترجع لها", "default": "auto_send", "choices": [{"value": "excluded", "label_ar": "خردة بس"}, {"value": "auto_send", "label_ar": "ترسل لحالها لو فاتتك"}, {"value": "hundred_percent", "label_ar": "لازم تجيبها"}], "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "duke_shop", "label_ar": "محل Duke", "default": "unique_items_and_cases", "choices": [{"value": "vanilla", "label_ar": "مثل اللعبة"}, {"value": "unique_items", "label_ar": "الأغراض الفريدة"}, {"value": "unique_items_and_cases", "label_ar": "الفريدة والشنط"}], "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "boss_rewards", "label_ar": "كنوز البوسات", "default": true, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "hunting", "label_ar": "كم % من الصيد", "default": 100, "min": 0, "max": 100, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "duke_dishes", "label_ar": "طبخات Duke", "default": true, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "boss_weapons", "label_ar": "أسلحة كافية قبل البوسات", "default": true, "advanced": true, "group_ar": "تسهيل"},
+    {"key": "unlimited_lockpick", "label_ar": "Lockpick ما يخلص", "default": true, "advanced": true, "group_ar": "تسهيل"}
   ],
   "guide_ar": [
     "أول مرة: اضغط «جهّز اللعبة»، وينفتح لانشر RE Village. في تبويب Setup اختر English واضغط Install / update (واللعبة مقفلة).",

@@ -150,7 +150,15 @@
       "help_ar": "",
       "default": false,
       "advanced": true
-    }
+    },
+    {"key": "board_expansion_mode", "label_ar": "توسيع اللوحة", "default": "vanilla", "choices": [{"value": "vanilla", "label_ar": "مثل اللعبة"}, {"value": "items", "label_ar": "أغراض توصلك"}], "advanced": true, "group_ar": "اللوحة"},
+    {"key": "board_expansion_amount", "label_ar": "كم كرت كل توسعة", "default": 10, "min": 4, "max": 14, "advanced": true, "group_ar": "اللوحة"},
+    {"key": "board_expansion_count", "label_ar": "كم توسعة", "default": 8, "min": 4, "max": 10, "advanced": true, "group_ar": "اللوحة"},
+    {"key": "red_structure_spawn", "label_ar": "وين تطلع البوابات الحمراء", "default": "vanilla", "choices": [{"value": "vanilla", "label_ar": "مثل اللعبة"}, {"value": "top_left", "label_ar": "فوق يسار"}, {"value": "top_right", "label_ar": "فوق يمين"}, {"value": "bottom_left", "label_ar": "تحت يسار"}, {"value": "bottom_right", "label_ar": "تحت يمين"}, {"value": "middle", "label_ar": "النص"}], "advanced": true, "group_ar": "اللوحة"},
+    {"key": "locationsanity", "label_ar": "كل مكان تستكشفه", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "mobsanity", "label_ar": "كل نوع عدو", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "mobsanity_balancing", "label_ar": "الأعداء الناقصين يطلعون أكثر", "default": true, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "sell_cards_trap_amount", "label_ar": "كم كرت ياخذ فخ البيع", "default": 3, "min": 1, "max": 10, "advanced": true, "group_ar": "التشيكات"}
   ],
   "traps": {
     "amount": {
@@ -163,7 +171,13 @@
       "lots": {
         "trap_fill": 45
       }
-    }
+    },
+    "types": [
+      {"value": "feed_villagers_trap_weight", "label_ar": "أهل القرية يجوعون", "set": {"feed_villagers_trap_weight": 50}, "off": {"feed_villagers_trap_weight": 0}},
+      {"value": "mob_trap_weight", "label_ar": "وحوش", "set": {"mob_trap_weight": 50}, "off": {"mob_trap_weight": 0}},
+      {"value": "sell_cards_trap_weight", "label_ar": "تبيع كروت غصب", "set": {"sell_cards_trap_weight": 50}, "off": {"sell_cards_trap_weight": 0}},
+      {"value": "strange_portal_trap_weight", "label_ar": "بوابة غريبة", "set": {"strange_portal_trap_weight": 50}, "off": {"strange_portal_trap_weight": 0}}
+    ]
   },
   "death_link_key": null,
   "death_link_in_mod": true,

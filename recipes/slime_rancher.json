@@ -181,7 +181,16 @@
       "help_ar": "",
       "default": false,
       "advanced": true
-    }
+    },
+    {"key": "treasure_cracker_checks", "label_ar": "لين أي مستوى Treasure Cracker", "default": 1, "min": 0, "max": 3, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "fix_market_rates", "label_ar": "سوق أريح", "default": true, "advanced": true, "group_ar": "السوق"},
+    {"key": "market_logic", "label_ar": "البيع بدري ينحسب", "default": false, "advanced": true, "group_ar": "السوق"},
+    {"key": "easy_skips", "label_ar": "حركات سهلة", "default": false, "advanced": true, "group_ar": "حركات ممكن تنطلب منك"},
+    {"key": "precise_movement", "label_ar": "حركات دقيقة", "default": false, "advanced": true, "group_ar": "حركات ممكن تنطلب منك"},
+    {"key": "dangerous_skips", "label_ar": "حركات خطيرة", "default": false, "advanced": true, "group_ar": "حركات ممكن تنطلب منك"},
+    {"key": "obscure_locations", "label_ar": "أماكن مو واضحة", "default": false, "advanced": true, "group_ar": "حركات ممكن تنطلب منك"},
+    {"key": "largo_jumps", "label_ar": "تنط من على Largo", "default": false, "advanced": true, "group_ar": "حركات ممكن تنطلب منك"},
+    {"key": "jetpack_boosts", "label_ar": "دفعات Jetpack", "default": false, "advanced": true, "group_ar": "حركات ممكن تنطلب منك"}
   ],
   "traps": {
     "amount": {

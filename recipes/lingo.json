@@ -194,7 +194,16 @@
       "min": 0,
       "max": 100,
       "advanced": true
-    }
+    },
+    {"key": "progressive_orange_tower", "label_ar": "Orange Tower ينفتح دور دور", "default": true, "advanced": true, "group_ar": "الأبواب"},
+    {"key": "progressive_colorful", "label_ar": "The Colorful ينفتح جزء جزء", "default": true, "advanced": true, "group_ar": "الأبواب"},
+    {"key": "shuffle_sunwarps", "label_ar": "خلط الـ Sunwarps", "default": false, "advanced": true, "group_ar": "الأبواب"},
+    {"key": "early_color_hallways", "label_ar": "لوحة توديك للألوان من البداية", "help_ar": "عشان ما تنحبس بالبداية.", "default": false, "advanced": true, "group_ar": "الأبواب"},
+    {"key": "enable_pilgrimage", "label_ar": "الـ Pilgrimage مطلوب", "help_ar": "مطفي = بابه غرض.", "default": false, "advanced": true, "group_ar": "الأبواب"},
+    {"key": "pilgrimage_allows_roof_access", "label_ar": "السطح مسموح في الـ Pilgrimage", "default": true, "advanced": true, "group_ar": "الأبواب"},
+    {"key": "pilgrimage_allows_paintings", "label_ar": "اللوحات مسموحة في الـ Pilgrimage", "default": true, "advanced": true, "group_ar": "الأبواب"},
+    {"key": "shuffle_postgame", "label_ar": "تشيكات بعد الهدف داخلة", "default": false, "advanced": true, "group_ar": "غيرها"},
+    {"key": "speed_boost_mode", "label_ar": "تمشي نص السرعة والسرعة تصير غرض", "default": false, "advanced": true, "group_ar": "غيرها"}
   ],
   "traps": {
     "amount": {
@@ -207,7 +216,12 @@
       "lots": {
         "trap_percentage": 40
       }
-    }
+    },
+    "types": [
+      {"value": "Slowness Trap", "label_ar": "بطء", "set": {"trap_weights.Slowness Trap": 1}, "off": {"trap_weights.Slowness Trap": 0}},
+      {"value": "Iceland Trap", "label_ar": "تروح Iceland", "set": {"trap_weights.Iceland Trap": 1}, "off": {"trap_weights.Iceland Trap": 0}},
+      {"value": "Atbash Trap", "label_ar": "الحروف تنقلب", "set": {"trap_weights.Atbash Trap": 1}, "off": {"trap_weights.Atbash Trap": 0}}
+    ]
   },
   "death_link_key": "death_link",
   "guide_ar": [

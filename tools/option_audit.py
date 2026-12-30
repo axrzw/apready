@@ -43,7 +43,7 @@ def dump(out, games):
                 e["aliases"] = {k: plain(v) for k, v in getattr(c, "aliases", {}).items()}
             vk = getattr(c, "valid_keys", None)
             if vk:
-                e["valid"] = plain(vk)[:400] if not isinstance(vk, dict) else list(vk)[:400]
+                e["valid"] = sorted(map(str, vk))
                 e["valid_n"] = len(vk)
             opts[key] = e
         res[game] = {"options": opts, "module": w.__module__, "version": str(getattr(w, "world_version", "")),

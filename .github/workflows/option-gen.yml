@@ -1,0 +1,35 @@
+name: option-gen
+# A real room for every value of every option (tools/option_gen.py), with each game's own released apworld.
+on:
+  workflow_dispatch:
+    inputs:
+      ids: {description: "recipe ids (space separated, empty = all)", default: ""}
+      mix: {description: "random mixes per game", default: "12"}
+  push:
+    paths: ["tools/option_gen.py", ".github/workflows/option-gen.yml"]
+permissions: {contents: read}
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Archipelago (latest release)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          tag=$(gh api repos/ArchipelagoMW/Archipelago/releases/latest --jq .tag_name)
+          git clone -q --depth 1 --branch "$tag" https://github.com/ArchipelagoMW/Archipelago ap
+          cd ap && python ModuleUpdate.py --yes --force > /dev/null
+      - env:
+          GITHUB_TOKEN: "${{ github.token }}"
+          IDS: "${{ inputs.ids }}"
+          MIX: "${{ inputs.mix || '12' }}"
+        run: python tools/option_gen.py ap gen.json --shard ${{ matrix.shard }}/12 --mix "$MIX" $IDS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "gen-${{ matrix.shard }}", path: gen.json}

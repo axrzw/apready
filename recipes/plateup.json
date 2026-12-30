@@ -202,7 +202,41 @@
           "label_ar": "الاثنين"
         }
       ]
-    }
+    },
+    {"key": "day_lease_interval", "label_ar": "كل كم يوم تحتاج عقد", "default": 5, "min": 1, "max": 30, "advanced": true, "group_ar": "الأيام"},
+    {"key": "day_lease_mode", "label_ar": "عقود الأيام", "default": "global", "choices": [{"value": "global", "label_ar": "للكل"}, {"value": "dish_specific", "label_ar": "لكل طبخة"}], "advanced": true, "group_ar": "الأيام"},
+    {"key": "dish_lease_scope", "label_ar": "أي طبخات لها عقد", "default": "all_dishes", "choices": [{"value": "all_dishes", "label_ar": "كلها"}, {"value": "goal_count_only", "label_ar": "على قد الهدف"}], "advanced": true, "group_ar": "الأيام"},
+    {"key": "day_leases_progressive", "label_ar": "العقد من أول يوم", "default": false, "advanced": true, "group_ar": "الأيام"},
+    {"key": "player_speed_upgrade_count", "label_ar": "كم تسريع للشيف", "default": 5, "min": 0, "max": 10, "advanced": true, "group_ar": "السرعة والفلوس"},
+    {"key": "appliance_speed_upgrade_count", "label_ar": "كم تسريع للأجهزة", "default": 5, "min": 0, "max": 10, "advanced": true, "group_ar": "السرعة والفلوس"},
+    {"key": "appliance_speed_mode", "label_ar": "تسريع الأجهزة", "default": "grouped", "choices": [{"value": "grouped", "label_ar": "كلها مع بعض"}, {"value": "separate", "label_ar": "كل نوع لحاله"}], "advanced": true, "group_ar": "السرعة والفلوس"},
+    {"key": "starting_money_cap", "label_ar": "حد الفلوس بالبداية", "default": 20, "min": 10, "max": 40, "advanced": true, "group_ar": "السرعة والفلوس"},
+    {"key": "money_cap_increase_amount", "label_ar": "كم يزيد الحد", "default": 20, "min": 5, "max": 100, "advanced": true, "group_ar": "السرعة والفلوس"},
+    {"key": "money_cap_increase_count", "label_ar": "كم مرة يزيد", "default": 5, "min": 1, "max": 20, "advanced": true, "group_ar": "السرعة والفلوس"},
+    {"key": "money_cap_activation", "label_ar": "متى يزيد", "default": "instant", "choices": [{"value": "instant", "label_ar": "على طول"}, {"value": "start_of_day", "label_ar": "أول اليوم"}], "advanced": true, "group_ar": "السرعة والفلوس"},
+    {"key": "appliance_unlock_pool_size", "label_ar": "كم جهاز مقفل", "default": 30, "min": 10, "max": 89, "advanced": true, "group_ar": "الأجهزة"},
+    {"key": "appliance_unlock_grants_appliance", "label_ar": "الجهاز يوصلك جاهز", "default": true, "advanced": true, "group_ar": "الأجهزة"},
+    {"key": "unlocked_appliances_in_shop", "label_ar": "الأجهزة غير المقفلة في المحل", "default": true, "advanced": true, "group_ar": "الأجهزة"},
+    {"key": "decoration_unlocks", "label_ar": "الديكورات أغراض", "default": true, "advanced": true, "group_ar": "الأجهزة"},
+    {"key": "random_research", "label_ar": "البحث يعطيك جهاز عشوائي", "default": false, "advanced": true, "group_ar": "الأجهزة"},
+    {"key": "starting_cards_amount", "label_ar": "كم كرت زباين تبدأ فيه", "default": 4, "min": 1, "max": 8, "advanced": true, "group_ar": "الزباين والكروت"},
+    {"key": "extra_starting_cards", "label_ar": "كروت تبدأ فيها دايم", "help_ar": "تصعيب.", "default": [], "multi": true, "choices": [{"value": "individual_dining", "label_ar": "Individual Dining"}, {"value": "medium_groups", "label_ar": "Medium Groups"}, {"value": "large_groups", "label_ar": "Large Groups"}, {"value": "flexible_dining", "label_ar": "Flexible Dining"}, {"value": "morning_rush", "label_ar": "Morning Rush"}, {"value": "lunch_rush", "label_ar": "Lunch Rush"}, {"value": "dinner_rush", "label_ar": "Dinner Rush"}, {"value": "herd_mentality", "label_ar": "Herd Mentality"}, {"value": "advertising", "label_ar": "Advertising"}, {"value": "advertising_2", "label_ar": "Advertising 2"}, {"value": "all_you_can_eat", "label_ar": "All You Can Eat"}, {"value": "double_helpings", "label_ar": "Double Helpings"}, {"value": "blindfolded_chefs", "label_ar": "Blindfolded Chefs"}, {"value": "closing_time", "label_ar": "Closing Time"}, {"value": "discounts", "label_ar": "Discounts"}, {"value": "empathy", "label_ar": "Empathy"}, {"value": "health_and_safety", "label_ar": "Health And Safety"}, {"value": "high_expectations", "label_ar": "High Expectations"}, {"value": "high_quality", "label_ar": "High Quality"}, {"value": "high_standards", "label_ar": "High Standards"}, {"value": "instant_service", "label_ar": "Instant Service"}, {"value": "leisurely_eating", "label_ar": "Leisurely Eating"}, {"value": "personalized_waiting", "label_ar": "Personalized Waiting"}, {"value": "picky_eaters", "label_ar": "Picky Eaters"}, {"value": "relaxed_atmosphere", "label_ar": "Relaxed Atmosphere"}, {"value": "sedate_atmosphere", "label_ar": "Sedate Atmosphere"}, {"value": "simplicity", "label_ar": "Simplicity"}, {"value": "splash_zone", "label_ar": "Splash Zone"}, {"value": "victorian_standards", "label_ar": "Victorian Standards"}], "advanced": true, "group_ar": "الزباين والكروت"},
+    {"key": "starting_group_size", "label_ar": "حجم مجموعة الزباين بالبداية", "default": 0, "min": 0, "max": 8, "advanced": true, "group_ar": "الزباين والكروت"},
+    {"key": "global_patience_enabled", "label_ar": "صبر الزباين ناقص ويزيد بالأغراض", "default": false, "advanced": true, "group_ar": "الزباين والكروت"},
+    {"key": "global_patience_upgrade_count", "label_ar": "كم زيادة صبر", "default": 5, "min": 1, "max": 10, "advanced": true, "group_ar": "الزباين والكروت"},
+    {"key": "global_patience_starting_debuff", "label_ar": "كم ينقص الصبر بالبداية", "default": -20, "min": -100, "max": 0, "advanced": true, "group_ar": "الزباين والكروت"},
+    {"key": "setting_checks", "label_ar": "أماكن المطعم تشيكات", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "setting_check_mode", "label_ar": "أي أماكن", "default": "base_only", "choices": [{"value": "base_only", "label_ar": "الثلاثة الأساسية"}, {"value": "base_and_extras", "label_ar": "الأساسية وزيادة"}, {"value": "extras_only", "label_ar": "الزيادة بس"}], "advanced": true, "group_ar": "التشيكات"},
+    {"key": "achievement_check_mode", "label_ar": "الإنجازات", "default": "all", "choices": [{"value": "all", "label_ar": "كلها"}, {"value": "earned_only", "label_ar": "اللي تجي مع الهدف"}, {"value": "none", "label_ar": "بدون"}], "advanced": true, "group_ar": "التشيكات"},
+    {"key": "blueprint_check_count", "label_ar": "كم مخطط Archipelago تشتري", "default": 10, "min": 0, "max": 100, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "blueprint_base_price", "label_ar": "سعر أول مخطط", "default": 10, "min": 0, "max": 200, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "blueprint_price_increase", "label_ar": "كم يزيد السعر", "default": 10, "min": 0, "max": 100, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "reroll_check_count", "label_ar": "كم تشيك من الـ Reroll", "default": 0, "min": 0, "max": 100, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "patience_filler_percent", "label_ar": "كم % زيادة صبر", "default": 0, "min": 0, "max": 100, "advanced": true, "group_ar": "الأغراض العادية"},
+    {"key": "customer_filler_percent", "label_ar": "كم % زباين أقل", "default": 0, "min": 0, "max": 100, "advanced": true, "group_ar": "الأغراض العادية"},
+    {"key": "group_size_filler_percent", "label_ar": "كم % مجموعات أصغر", "default": 0, "min": 0, "max": 100, "advanced": true, "group_ar": "الأغراض العادية"},
+    {"key": "mess_reduction_percent", "label_ar": "كم % وصاخة أقل", "default": 0, "min": 0, "max": 100, "advanced": true, "group_ar": "الأغراض العادية"},
+    {"key": "coin_filler_percent", "label_ar": "كم % فلوس", "default": 0, "min": 0, "max": 100, "advanced": true, "group_ar": "الأغراض العادية"}
   ],
   "fixed_options": {
     "allow_save_file_editing": false
@@ -218,7 +252,21 @@
       "lots": {
         "trap_chance": 30
       }
-    }
+    },
+    "types": [
+      {"value": "everything_is_on_fire", "label_ar": "كل شي يحترق", "set": {"trap_weights.everything_is_on_fire": 1}, "off": {"trap_weights.everything_is_on_fire": 0}},
+      {"value": "super_slow", "label_ar": "تمشي ببطء", "set": {"trap_weights.super_slow": 1}, "off": {"trap_weights.super_slow": 0}},
+      {"value": "random_customer_card", "label_ar": "كرت زباين عشوائي", "set": {"trap_weights.random_customer_card": 1}, "off": {"trap_weights.random_customer_card": 0}},
+      {"value": "patience_decrease", "label_ar": "صبر أقل", "set": {"trap_weights.patience_decrease": 1}, "off": {"trap_weights.patience_decrease": 0}},
+      {"value": "more_customers", "label_ar": "زباين أكثر", "set": {"trap_weights.more_customers": 1}, "off": {"trap_weights.more_customers": 0}},
+      {"value": "min_group_size_increase", "label_ar": "أصغر مجموعة تكبر", "set": {"trap_weights.min_group_size_increase": 1}, "off": {"trap_weights.min_group_size_increase": 0}},
+      {"value": "max_group_size_increase", "label_ar": "أكبر مجموعة تكبر", "set": {"trap_weights.max_group_size_increase": 1}, "off": {"trap_weights.max_group_size_increase": 0}},
+      {"value": "random_dish_extra", "label_ar": "إضافة عشوائية للطبخة", "set": {"trap_weights.random_dish_extra": 1}, "off": {"trap_weights.random_dish_extra": 0}},
+      {"value": "random_side_dish", "label_ar": "طبق جانبي عشوائي", "set": {"trap_weights.random_side_dish": 1}, "off": {"trap_weights.random_side_dish": 0}},
+      {"value": "tip_jar_drain", "label_ar": "البقشيش يطير", "set": {"trap_weights.tip_jar_drain": 1}, "off": {"trap_weights.tip_jar_drain": 0}},
+      {"value": "good_advertisement", "label_ar": "دعاية تجيب زحمة", "set": {"trap_weights.good_advertisement": 1}, "off": {"trap_weights.good_advertisement": 0}},
+      {"value": "card_swap", "label_ar": "كروتك تتبدل", "set": {"trap_weights.card_swap": 1}, "off": {"trap_weights.card_swap": 0}}
+    ]
   },
   "death_link_key": "death_link",
   "guide_ar": [

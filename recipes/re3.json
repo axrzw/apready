@@ -92,7 +92,27 @@
       "help_ar": "لو مطفي: ما ينحط أي غرض مهم في NEST، آخر منطقة في اللعبة. كذا الشباب ما ينتظرونك لين الآخر.",
       "default": false,
       "advanced": true
-    }
+    },
+    {"key": "starting_hip_pouches", "label_ar": "كم Hip Pouch تبدأ فيه", "default": "pockets", "choices": [{"value": "pockets", "label_ar": "بدون"}, {"value": "fanny_pack", "label_ar": "1"}, {"value": "purse", "label_ar": "2"}, {"value": "backpack", "label_ar": "3"}], "advanced": true, "group_ar": "البداية"},
+    {"key": "early_fire_hose", "label_ar": "Fire Hose بدري", "default": false, "advanced": true, "group_ar": "عشان ما تعلق"},
+    {"key": "extra_sewer_items", "label_ar": "أغراض المجاري مرتين", "default": false, "advanced": true, "group_ar": "عشان ما تعلق"},
+    {"key": "local_weapons", "label_ar": "أسلحتك في عالمك", "default": false, "advanced": true, "group_ar": "عشان ما تعلق"},
+    {"key": "double_weapons", "label_ar": "كل سلاح مرتين", "default": false, "advanced": true, "group_ar": "عشان ما تعلق"},
+    {"key": "add_files_as_locations", "label_ar": "الملفات تشيكات", "help_ar": "52 تشيك.", "default": "none", "choices": [{"value": "none", "label_ar": "مطفي"}, {"value": "all", "label_ar": "كلها"}], "advanced": true, "group_ar": "التشيكات"},
+    {"key": "add_enemy_kills_as_locations", "label_ar": "كل عدو تشيك", "default": "none", "choices": [{"value": "none", "label_ar": "مطفي"}, {"value": "all", "label_ar": "كلهم"}], "advanced": true, "group_ar": "التشيكات"},
+    {"key": "enemy_kill_items", "label_ar": "وش يزيد معه", "default": "ammo", "choices": [{"value": "mixed", "label_ar": "منوع"}, {"value": "all_weapon_related", "label_ar": "كل شي للأسلحة"}, {"value": "ammo_related", "label_ar": "ذخيرة وبارود"}, {"value": "ammo", "label_ar": "ذخيرة"}, {"value": "gunpowder", "label_ar": "بارود"}, {"value": "healing", "label_ar": "علاج"}], "advanced": true, "group_ar": "التشيكات"},
+    {"key": "enemy_behavior", "label_ar": "تصرف الأعداء", "default": "off", "choices": [{"value": "off", "label_ar": "مثل اللعبة"}, {"value": "doors", "label_ar": "يفتحون الأبواب"}, {"value": "unsafe_rooms", "label_ar": "يدخلون غرف الأمان"}, {"value": "full", "label_ar": "كل شي"}], "advanced": true, "group_ar": "الأعداء"},
+    {"key": "speedy_enemy_mode", "label_ar": "أعداء سريعين", "default": "off", "choices": [{"value": "off", "label_ar": "مطفي"}, {"value": "enemies_only", "label_ar": "الأعداء بس"}, {"value": "including_nemesis", "label_ar": "مع Nemesis"}], "advanced": true, "group_ar": "الأعداء"},
+    {"key": "speedy_enemy_multiplier", "label_ar": "كم سرعتهم", "default": "normal", "choices": [{"value": "slow", "label_ar": "بطيء"}, {"value": "normal", "label_ar": "عادي"}, {"value": "fast", "label_ar": "سريع"}, {"value": "very_fast", "label_ar": "سريع مرة"}, {"value": "extreme", "label_ar": "مستحيل"}], "advanced": true, "group_ar": "الأعداء"},
+    {"key": "invisible_enemy_mode", "label_ar": "أعداء ما ينشافون", "help_ar": "صعب جداً.", "default": "off", "choices": [{"value": "off", "label_ar": "مطفي"}, {"value": "enemies_only", "label_ar": "الأعداء بس"}, {"value": "including_nemesis", "label_ar": "مع Nemesis"}], "advanced": true, "group_ar": "الأعداء"},
+    {"key": "ammo_pack_modifier", "label_ar": "كم في علبة الذخيرة", "default": "none", "choices": [{"value": "none", "label_ar": "مثل اللعبة"}, {"value": "max", "label_ar": "أكثر شي"}, {"value": "double", "label_ar": "الضعف"}, {"value": "half", "label_ar": "النص"}, {"value": "only_three", "label_ar": "3 بس"}, {"value": "only_two", "label_ar": "2 بس"}, {"value": "only_one", "label_ar": "1 بس"}, {"value": "random_by_type", "label_ar": "عشوائي لكل نوع"}, {"value": "random_always", "label_ar": "عشوائي دايم"}], "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "no_first_aid_spray", "label_ar": "بدون First Aid Spray", "default": false, "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "no_green_herb", "label_ar": "بدون Green Herb", "default": false, "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "no_red_herb", "label_ar": "بدون Red Herb", "default": false, "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "no_gunpowder", "label_ar": "بدون Gunpowder", "default": false, "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "damage_traps_can_kill", "label_ar": "فخ الضرر يقدر يذبحك", "default": false, "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "oops_all_grenades", "label_ar": "كل الأسلحة قنابل", "help_ar": "اختر وحدة بس.", "default": false, "advanced": true, "group_ar": "سلاح واحد بس"},
+    {"key": "oops_all_handguns", "label_ar": "كل الأسلحة ذخيرة مسدس", "default": false, "advanced": true, "group_ar": "سلاح واحد بس"}
   ],
   "guide_ar": [
     "أول مرة: في ستيم كلك يمين على اللعبة > Properties > Betas واختر النسخة اللي بدون Ray Tracing (dx11_non-rt).",

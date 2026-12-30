@@ -140,7 +140,8 @@
       "min": 0,
       "max": 50,
       "advanced": true
-    }
+    },
+    {"key": "cherub_key_sphere_1", "label_ar": "Cherub Key بدري", "default": false, "advanced": true, "group_ar": "عشان ما تعلق"}
   ],
   "guide_ar": [
     "أول مرة: اضغط «جهّز اللعبة»، وينفتح لانشر RE9. من «Setup status» ركّب REFramework والكلاينت (واللعبة مقفلة). لو الويندوز طلب تنزيل .NET وافق.",

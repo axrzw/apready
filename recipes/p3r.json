@@ -126,7 +126,9 @@
       "max": 10,
       "deathlink": true,
       "help_ar": "مثلاً 2: أول Game Over وثاني واحد ما ينرسلون، الثالث ينرسل للشباب."
-    }
+    },
+    {"key": "full_moon_count", "label_ar": "كم بوس Full Moon", "help_ar": "لو الهدف بوسات الـ Full Moon.", "default": 6, "min": 1, "max": 9, "advanced": true, "group_ar": "الهدف"},
+    {"key": "check_markers", "label_ar": "علامات على التشيكات", "default": true, "advanced": true, "group_ar": "الهدف"}
   ],
   "free_deaths_native": true,
   "traps": {

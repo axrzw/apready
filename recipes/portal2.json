@@ -66,7 +66,15 @@
       "text_ar": "الكلاينت يتصل بالروم لحاله. لو سألك عن الاسم اكتب {slot}. اللعبة تفتح مباشرة (خل ستيم مفتوح)."
     }
   ],
-  "options": [],
+  "options": [
+    {"key": "game_mode", "label_ar": "كيف تترتب المراحل", "default": "normal", "choices": [{"value": "normal", "label_ar": "كل فصل بمراحله"}, {"value": "chaotic", "label_ar": "أي مرحلة في أي فصل"}, {"value": "open_world", "label_ar": "كلها مفتوحة"}], "advanced": true, "group_ar": "الخريطة"},
+    {"key": "early_playability_percentage", "label_ar": "كم % من المراحل تقدر تلعبها أول", "default": 75, "min": 60, "max": 100, "advanced": true, "group_ar": "الخريطة"},
+    {"key": "cutscene_levels", "label_ar": "مراحل المقاطع داخلة", "default": false, "advanced": true, "group_ar": "الخريطة"},
+    {"key": "wheatley_monitors", "label_ar": "شاشات Wheatley", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "ratman_dens", "label_ar": "أوكار Ratman", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "vitrified_doors", "label_ar": "الأبواب المختومة", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "logic_difficulty", "label_ar": "مستواك", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادي"}, {"value": "speedrunner", "label_ar": "محترف سرعة"}], "advanced": true, "group_ar": "الصعوبة"}
+  ],
   "guide_ar": [
     "خل ستيم مفتوح.",
     "اضغط ▶ العب: ينفتح Portal 2 Client متصل بالروم، وتشتغل Portal 2 Archipelago Mod لحالها.",

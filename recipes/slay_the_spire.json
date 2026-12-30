@@ -165,7 +165,20 @@
       "min": 0,
       "max": 100,
       "advanced": true
-    }
+    },
+    {"key": "lock_characters", "label_ar": "لو تلعب أكثر من شخصية", "default": "locked_random", "choices": [{"value": "unlocked", "label_ar": "كلها مفتوحة"}, {"value": "locked_random", "label_ar": "وحدة عشوائية وتفتح الباقي"}, {"value": "locked_fixed", "label_ar": "أختار الأولى"}], "advanced": true, "group_ar": "الشخصيات"},
+    {"key": "include_floor_checks", "label_ar": "كل دور جديد تشيك", "default": true, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "key_sanity", "label_ar": "مفاتيح آخر Act أغراض", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "shop_card_slots", "label_ar": "كروت ملونة", "default": 2, "min": 0, "max": 5, "advanced": true, "group_ar": "المحل (لو تشيكات المحل شغالة)"},
+    {"key": "shop_neutral_card_slots", "label_ar": "كروت محايدة", "default": 1, "min": 0, "max": 2, "advanced": true, "group_ar": "المحل (لو تشيكات المحل شغالة)"},
+    {"key": "shop_relic_slots", "label_ar": "Relics", "default": 2, "min": 0, "max": 3, "advanced": true, "group_ar": "المحل (لو تشيكات المحل شغالة)"},
+    {"key": "shop_potion_slots", "label_ar": "Potions", "default": 2, "min": 0, "max": 3, "advanced": true, "group_ar": "المحل (لو تشيكات المحل شغالة)"},
+    {"key": "shop_remove_slots", "label_ar": "مسح الكروت غرض", "default": false, "advanced": true, "group_ar": "المحل (لو تشيكات المحل شغالة)"},
+    {"key": "shop_sanity_costs", "label_ar": "الأسعار", "default": "discount_tiered", "choices": [{"value": "fixed", "label_ar": "ثابتة"}, {"value": "super_discount_tiered", "label_ar": "خصم كبير"}, {"value": "discount_tiered", "label_ar": "خصم"}, {"value": "tiered", "label_ar": "مثل اللعبة"}], "advanced": true, "group_ar": "المحل (لو تشيكات المحل شغالة)"},
+    {"key": "mrap_trap_weights", "label_ar": "أي أفخاخ", "default": ["Debuff Trap", "Strong Debuff Trap", "Killer Debuff Trap", "Buff Trap", "Strong Buff Trap", "Status Card Trap", "Gremlin Trap"], "multi": true, "choices": [{"value": "Debuff Trap", "label_ar": "إضعاف"}, {"value": "Strong Debuff Trap", "label_ar": "إضعاف قوي"}, {"value": "Killer Debuff Trap", "label_ar": "إضعاف قاتل"}, {"value": "Buff Trap", "label_ar": "تقوية العدو"}, {"value": "Strong Buff Trap", "label_ar": "تقوية قوية للعدو"}, {"value": "Status Card Trap", "label_ar": "كروت خربانة"}, {"value": "Gremlin Trap", "label_ar": "Gremlin يهجم"}], "app_only": true, "into": "trap_weights", "counts": {}, "zeros": true, "advanced": true, "group_ar": "الأفخاخ"},
+    {"key": "ascension_down", "label_ar": "كم غرض يخفف الـ Ascension", "default": 0, "min": 0, "max": 20, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "seeded", "label_ar": "نفس الـ Seed كل محاولة", "default": false, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "chatty_mc", "label_ar": "شخصيتك تعلق على الأحداث", "default": true, "advanced": true, "group_ar": "الصعوبة"}
   ],
   "death_link_key": "death_link",
   "death_link_on_from": "death_link_percent",

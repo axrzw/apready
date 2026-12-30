@@ -207,7 +207,31 @@
       "help_ar": "",
       "default": false,
       "advanced": true
-    }
+    },
+    {"key": "health_upgrades", "label_ar": "كم زيادة صحة", "default": 10, "min": 0, "max": 30, "advanced": true, "group_ar": "التطويرات"},
+    {"key": "bomb_upgrades", "label_ar": "كم زيادة قنابل", "default": 6, "min": 0, "max": 30, "advanced": true, "group_ar": "التطويرات"},
+    {"key": "rope_upgrades", "label_ar": "كم زيادة حبال", "default": 6, "min": 0, "max": 20, "advanced": true, "group_ar": "التطويرات"},
+    {"key": "item_upgrades", "label_ar": "أغراض تبقى معك بعد الموت", "default": ["Ankh", "Climbing Gloves", "Compass", "Elixir", "Four-Leaf Clover", "Kapala", "Paste", "Skeleton Key", "Spectacles", "Spike Shoes", "Spring Shoes"], "multi": true, "choices": ["Alien Compass", "Ankh", "Camera", "Cape", "Climbing Gloves", "Clone Gun", "Compass", "Eggplant", "Eggplant Crown", "Elixir", "Four-Leaf Clover", "Freeze Ray", "Hoverpack", "Jetpack", "Kapala", "Machete", "Mattock", "Paste", "Pitcher's Mitt", "Plasma Cannon", "Powerpack", "Shield", "Skeleton Key", "Spectacles", "Spike Shoes", "Spring Shoes", "Telepack", "Teleporter", "True Crown", "Vlad's Cape", "Webgun"], "empty_ok": true, "advanced": true, "group_ar": "التطويرات"},
+    {"key": "waddler_upgrades", "label_ar": "أغراض تنحفظ عند Waddler", "default": ["Camera", "Cape", "Clone Gun", "Eggplant", "Freeze Ray", "Hoverpack", "Jetpack", "Machete", "Mattock", "Plasma Cannon", "Powerpack", "Telepack", "Teleporter", "Vlad's Cape", "Webgun"], "multi": true, "choices": ["Alien Compass", "Ankh", "Arrow of Light", "Camera", "Cape", "Climbing Gloves", "Clone Gun", "Compass", "Crown", "Eggplant", "Eggplant Crown", "Elixir", "Excalibur", "Four-Leaf Clover", "Freeze Ray", "Hedjet", "Hou Yi's Bow", "Hoverpack", "Jetpack", "Kapala", "Machete", "Mattock", "Paste", "Pitcher's Mitt", "Plasma Cannon", "Powerpack", "Scepter", "Shield", "Skeleton Key", "Spectacles", "Spike Shoes", "Spring Shoes", "Tablet of Destiny", "Telepack", "Teleporter", "True Crown", "Udjat Eye", "Ushabti", "Vlad's Cape", "Webgun"], "empty_ok": true, "advanced": true, "group_ar": "التطويرات"},
+    {"key": "journal_entry_required", "label_ar": "لازم تلقى الغرض مرة أول", "default": true, "advanced": true, "group_ar": "التطويرات"},
+    {"key": "starting_characters", "label_ar": "شخصيات مفتوحة من البداية", "default": ["Ana Spelunky", "Colin Northward", "Margaret Tunnel", "Roffy D. Sloth"], "multi": true, "choices": ["Alto Singh", "Ana Spelunky", "Au", "Classic Guy", "Coco Von Diamonds", "Colin Northward", "Demi Von Diamonds", "Dirk Yamaoka", "Guy Spelunky", "Lise Project", "Little Jay", "Liz Mutton", "Manfred Tunnel", "Margaret Tunnel", "Nekka the Eagle", "Pilot", "Princess Airyn", "Roffy D. Sloth", "Tina Flan", "Valerie Crump"], "empty_ok": true, "advanced": true, "group_ar": "البداية والأقفال"},
+    {"key": "restricted_items", "label_ar": "أغراض مقفلة لين توصلك", "default": ["Alien Compass", "Arrow of Light", "Crown", "Excalibur", "Hedjet", "Hou Yi's Bow", "Scepter", "Tablet of Destiny", "Udjat Eye", "Ushabti"], "multi": true, "choices": ["Alien Compass", "Ankh", "Arrow of Light", "Camera", "Cape", "Climbing Gloves", "Clone Gun", "Compass", "Crown", "Eggplant", "Eggplant Crown", "Elixir", "Excalibur", "Four-Leaf Clover", "Freeze Ray", "Hedjet", "Hou Yi's Bow", "Hoverpack", "Jetpack", "Kapala", "Machete", "Mattock", "Paste", "Pitcher's Mitt", "Plasma Cannon", "Powerpack", "Scepter", "Shield", "Skeleton Key", "Spectacles", "Spike Shoes", "Spring Shoes", "Tablet of Destiny", "Telepack", "Teleporter", "True Crown", "Udjat Eye", "Ushabti", "Vlad's Cape", "Webgun", "ALL"], "empty_ok": true, "advanced": true, "group_ar": "البداية والأقفال"},
+    {"key": "must_visit_world", "label_ar": "لازم توصل العالم قبل ما ينفتح اختصاره", "default": false, "advanced": true, "group_ar": "البداية والأقفال"},
+    {"key": "can_ankh_skip", "label_ar": "تخطي الـ Ankh", "default": false, "advanced": true, "group_ar": "حركات ممكن تنطلب منك"},
+    {"key": "can_udjat_skip", "label_ar": "تخطي الـ Udjat", "default": false, "advanced": true, "group_ar": "حركات ممكن تنطلب منك"},
+    {"key": "qilin_skip_logic", "label_ar": "تخطي الـ Qilin", "default": "off", "choices": [{"value": "off", "label_ar": "مطفي"}, {"value": "bubble", "label_ar": "بالفقاعة"}, {"value": "jetpack", "label_ar": "بالـ Jetpack"}, {"value": "vlad", "label_ar": "بـ Vlad's Cape"}, {"value": "both", "label_ar": "الاثنين"}], "advanced": true, "group_ar": "حركات ممكن تنطلب منك"},
+    {"key": "can_kingu_skip", "label_ar": "تذبح Kingu بدون Excalibur", "default": false, "advanced": true, "group_ar": "حركات ممكن تنطلب منك"},
+    {"key": "can_mothership_skip", "label_ar": "تلقى Mothership بدون Compass", "default": false, "advanced": true, "group_ar": "حركات ممكن تنطلب منك"},
+    {"key": "rope_pile_weight", "label_ar": "حبال", "default": 13, "min": 0, "max": 100, "advanced": true, "group_ar": "أوزان الأغراض"},
+    {"key": "bomb_bag_weight", "label_ar": "كيس قنابل", "default": 13, "min": 0, "max": 100, "advanced": true, "group_ar": "أوزان الأغراض"},
+    {"key": "bomb_box_weight", "label_ar": "صندوق قنابل", "default": 5, "min": 0, "max": 100, "advanced": true, "group_ar": "أوزان الأغراض"},
+    {"key": "cooked_turkey_weight", "label_ar": "ديك رومي", "default": 18, "min": 0, "max": 100, "advanced": true, "group_ar": "أوزان الأغراض"},
+    {"key": "royal_jelly_weight", "label_ar": "Royal Jelly", "default": 5, "min": 0, "max": 100, "advanced": true, "group_ar": "أوزان الأغراض"},
+    {"key": "gold_bar_weight", "label_ar": "ذهب", "default": 20, "min": 0, "max": 100, "advanced": true, "group_ar": "أوزان الأغراض"},
+    {"key": "emerald_gem_weight", "label_ar": "زمرد", "default": 10, "min": 0, "max": 100, "advanced": true, "group_ar": "أوزان الأغراض"},
+    {"key": "sapphire_gem_weight", "label_ar": "ياقوت أزرق", "default": 8, "min": 0, "max": 100, "advanced": true, "group_ar": "أوزان الأغراض"},
+    {"key": "ruby_gem_weight", "label_ar": "ياقوت أحمر", "default": 6, "min": 0, "max": 100, "advanced": true, "group_ar": "أوزان الأغراض"},
+    {"key": "diamond_gem_weight", "label_ar": "ألماس", "default": 2, "min": 0, "max": 100, "advanced": true, "group_ar": "أوزان الأغراض"}
   ],
   "traps": {
     "amount": {
@@ -222,7 +246,18 @@
         "enable_traps": true,
         "trap_weight": 30
       }
-    }
+    },
+    "types": [
+      {"value": "poison_weight", "label_ar": "سم", "set": {"poison_weight": 15}, "off": {"poison_weight": 0}},
+      {"value": "curse_weight", "label_ar": "لعنة", "set": {"curse_weight": 5}, "off": {"curse_weight": 0}},
+      {"value": "ghost_weight", "label_ar": "الشبح", "set": {"ghost_weight": 10}, "off": {"ghost_weight": 0}},
+      {"value": "stun_weight", "label_ar": "دوخة", "set": {"stun_weight": 25}, "off": {"stun_weight": 0}},
+      {"value": "bomb_weight", "label_ar": "قنابل", "set": {"bomb_weight": 15}, "off": {"bomb_weight": 0}},
+      {"value": "blind_weight", "label_ar": "ظلام", "set": {"blind_weight": 20}, "off": {"blind_weight": 0}},
+      {"value": "punish_weight", "label_ar": "كرة وسلسلة", "set": {"punish_weight": 10}, "off": {"punish_weight": 0}},
+      {"value": "amnesia_weight", "label_ar": "ترجع للبداية", "set": {"amnesia_weight": 10}, "off": {"amnesia_weight": 0}},
+      {"value": "shoppie_weight", "label_ar": "البياعين معصبين", "set": {"shoppie_weight": 10}, "off": {"shoppie_weight": 0}}
+    ]
   },
   "death_link_key": "death_link",
   "free_deaths_native": true,

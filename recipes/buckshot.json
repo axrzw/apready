@@ -84,7 +84,23 @@
           "label_ar": "مليون"
         }
       ]
-    }
+    },
+    {"key": "custom_goal_amount", "label_ar": "كم فلوس تطلع فيها", "help_ar": "لو الهدف «مبلغ محدد».", "default": 1000000, "min": 1, "max": 1000000000, "advanced": true, "group_ar": "الهدف"},
+    {"key": "additional_goal_requirements", "label_ar": "شرط زيادة للفوز", "default": "none", "choices": [{"value": "none", "label_ar": "بدون"}, {"value": "shots", "label_ar": "عدد طلقات"}, {"value": "streak", "label_ar": "سلسلة طلقات"}, {"value": "sanities", "label_ar": "الاثنين"}], "advanced": true, "group_ar": "الهدف"},
+    {"key": "double_or_nothing_requirements", "label_ar": "متى ينفتح Double or Nothing", "default": "vanilla", "choices": [{"value": "free", "label_ar": "مفتوح من البداية"}, {"value": "vanilla", "label_ar": "مثل اللعبة"}, {"value": "pills", "label_ar": "لما توصلك الحبوب"}, {"value": "vanilla_plus", "label_ar": "مثل اللعبة وزيادة"}], "advanced": true, "group_ar": "الهدف"},
+    {"key": "asynchronous_points", "label_ar": "الفلوس تنجمع من كل الجولات", "help_ar": "بدل جولة وحدة. أسهل بكثير.", "default": false, "advanced": true, "group_ar": "الهدف"},
+    {"key": "point_filler_percentage", "label_ar": "كم % من الفلوس توصلك أغراض", "default": 25, "min": 0, "max": 100, "advanced": true, "group_ar": "الهدف"},
+    {"key": "included_custom_mechanics", "label_ar": "إضافات المود", "default": ["Item Buffs", "Item Luck", "Life Bank"], "multi": true, "choices": [{"value": "Item Luck", "label_ar": "حظ الأغراض"}, {"value": "Life Bank", "label_ar": "بنك الأرواح"}, {"value": "Item Buffs", "label_ar": "أغراض أقوى"}, {"value": "Item Debuffs", "label_ar": "أغراض أضعف بالبداية"}], "empty_ok": true, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "item_buffs", "label_ar": "أي أغراض تتقوى", "default": ["Adrenaline", "Beer", "Burner Phone", "Cigarette Pack", "Expired Medicine", "Hand Saw", "Handcuffs", "Inverter", "Magnifying Glass"], "multi": true, "choices": ["Hand Saw", "Magnifying Glass", "Beer", "Cigarette Pack", "Handcuffs", "Expired Medicine", "Burner Phone", "Adrenaline", "Inverter"], "empty_ok": true, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "item_debuffs", "label_ar": "أي أغراض تبدأ ضعيفة", "help_ar": "تشتغل مع «أغراض أضعف بالبداية».", "default": ["Adrenaline", "Beer", "Burner Phone", "Cigarette Pack", "Expired Medicine", "Hand Saw", "Handcuffs", "Inverter", "Magnifying Glass"], "multi": true, "choices": ["Hand Saw", "Magnifying Glass", "Beer", "Cigarette Pack", "Handcuffs", "Expired Medicine", "Burner Phone", "Adrenaline", "Inverter"], "empty_ok": true, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "consumable_item_logic", "label_ar": "كم غرض يعطيك قبل ما يطلب منك", "help_ar": "tight = أقل مساعدة.", "default": "normal", "choices": [{"value": "tight", "label_ar": "شوي"}, {"value": "normal", "label_ar": "عادي"}, {"value": "minimal", "label_ar": "أقل شي"}, {"value": "none", "label_ar": "بدون"}], "advanced": true, "group_ar": "الأغراض"},
+    {"key": "exclude_full_house", "label_ar": "بدون إنجاز Full House", "default": true, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "shotsanity", "label_ar": "كل طلقة صحيحة تشيك", "default": "balanced", "choices": [{"value": "off", "label_ar": "مطفي"}, {"value": "balanced", "label_ar": "موزعة على الجولات"}, {"value": "unreasonable", "label_ar": "كلها من البداية"}], "advanced": true, "group_ar": "التشيكات"},
+    {"key": "shotsanity_count", "label_ar": "كم طلقة", "default": 50, "min": 1, "max": 1000, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "balanced_shotsanity_count_per_round", "label_ar": "كم طلقة لكل جولة", "default": 5, "min": 1, "max": 1000, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "shotsanity_goal_percentage", "label_ar": "كم % من الطلقات للفوز", "default": 100, "min": 1, "max": 100, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "streaksanity", "label_ar": "سلسلة الطلقات تشيكات", "help_ar": "طلقات ورا بعض بدون ما تنضرب.", "default": "off", "choices": [{"value": "off", "label_ar": "مطفي"}, {"value": "logical", "label_ar": "موزعة"}, {"value": "unreasonable", "label_ar": "كلها من البداية"}], "advanced": true, "group_ar": "التشيكات"},
+    {"key": "streaksanity_count", "label_ar": "أطول سلسلة", "default": 7, "min": 2, "max": 10, "advanced": true, "group_ar": "التشيكات"}
   ],
   "death_link_key": null,
   "death_link_in_mod": true,

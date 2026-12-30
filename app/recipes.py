@@ -494,7 +494,9 @@ def build_yaml(recipe: dict, player_name: str, chosen: dict, death_link: bool,
             values[o["key"]] = v
     for o, v in into:
         if o.get("counts") is not None:  # {item: how many}: 1 unless the recipe says otherwise
-            values[o["into"]] = {x: o["counts"].get(x, 1) for x in v}
+            # zeros: a weights option (Hitman's complications, PvZ's zombies) wants the unpicked ones written as 0
+            values[o["into"]] = {**({x["value"] if isinstance(x, dict) else x: 0 for x in o["choices"]} if o.get("zeros") else {}),
+                                 **{x: o["counts"].get(x, 1) for x in v}}
         else:
             values[o["into"]] = list(dict.fromkeys(list(values.get(o["into"]) or []) + v))
     # a list that must keep at least one of some values, or the apworld stops (Elden Ring: "DLC only" needs a DLC goal)
@@ -502,6 +504,13 @@ def build_yaml(recipe: dict, player_name: str, chosen: dict, death_link: bool,
         have = values.get(rule["key"]) or []
         if all({**chosen, **values}.get(k) in v for k, v in rule["if"].items()) and not set(have) & set(rule["of"]):
             values[rule["key"]] = have + rule["add"]
+    # [lowest, highest] pairs: a lowest above its highest is pulled down to it (many apworlds stop or act odd on it)
+    for low, high in recipe.get("pairs", []):
+        a, b = values.get(low), values.get(high)
+        if isinstance(a, int) and isinstance(b, int) and a > b:
+            o = next(x for x in recipe["options"] if x["key"] == low)
+            values[low] = max(b, o.get("min", b))
+            values[high] = max(b, values[low])
     # options the apworld refuses to see equal (Hitman: goal level = starting level): move the first one
     for first, second in recipe.get("not_equal", []):
         if first in values and values.get(first) == values.get(second):

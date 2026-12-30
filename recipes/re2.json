@@ -167,7 +167,27 @@
         }
       ],
       "advanced": true
-    }
+    },
+    {"key": "starting_weapon", "label_ar": "سلاحك الأول", "default": "default", "choices": [{"value": "default", "label_ar": "الأصلي"}, {"value": "handgun_matilda", "label_ar": "Handgun Matilda"}, {"value": "handgun_sls", "label_ar": "Handgun Sls"}, {"value": "handgun_m19", "label_ar": "Handgun M19"}, {"value": "handgun_quickdraw", "label_ar": "Handgun Quickdraw"}, {"value": "handgun_hp3", "label_ar": "Handgun Hp3"}, {"value": "flamethrower", "label_ar": "Flamethrower"}, {"value": "shotgun_w870", "label_ar": "Shotgun W870"}, {"value": "grenadelauncher_gm79", "label_ar": "Grenadelauncher Gm79"}, {"value": "lightninghawk", "label_ar": "Lightninghawk"}, {"value": "submachinegun_mq11", "label_ar": "Submachinegun Mq11"}], "advanced": true, "group_ar": "البداية"},
+    {"key": "starting_hip_pouches", "label_ar": "كم Hip Pouch تبدأ فيه", "help_ar": "في Hardcore أكثر شي 5.", "default": 0, "min": 0, "max": 6, "advanced": true, "group_ar": "البداية"},
+    {"key": "starting_ink_ribbons", "label_ar": "كم Ink Ribbon", "help_ar": "لـ Hardcore بس.", "default": 0, "min": 0, "max": 12, "advanced": true, "group_ar": "البداية"},
+    {"key": "extra_clock_tower_items", "label_ar": "أغراض Clock Tower مرتين", "default": true, "advanced": true, "group_ar": "عشان ما تعلق"},
+    {"key": "extra_medallions", "label_ar": "الميداليات مرتين", "default": true, "advanced": true, "group_ar": "عشان ما تعلق"},
+    {"key": "early_medallions", "label_ar": "الميداليات بدري", "default": true, "advanced": true, "group_ar": "عشان ما تعلق"},
+    {"key": "local_weapons", "label_ar": "أسلحتك في عالمك", "default": false, "advanced": true, "group_ar": "عشان ما تعلق"},
+    {"key": "double_weapons", "label_ar": "كل سلاح مرتين", "default": false, "advanced": true, "group_ar": "عشان ما تعلق"},
+    {"key": "killsanity", "label_ar": "كل عدو تشيك", "default": "none", "choices": [{"value": "none", "label_ar": "مطفي"}, {"value": "all", "label_ar": "كلهم"}], "advanced": true, "group_ar": "الذبح"},
+    {"key": "killsanity_item_pool_additions", "label_ar": "وش يزيد معه", "default": "ammo", "choices": [{"value": "mixed", "label_ar": "منوع"}, {"value": "all_weapon_related", "label_ar": "كل شي للأسلحة"}, {"value": "ammo_related", "label_ar": "ذخيرة وبارود"}, {"value": "ammo", "label_ar": "ذخيرة"}, {"value": "gunpowder", "label_ar": "بارود"}, {"value": "healing", "label_ar": "علاج"}, {"value": "trash", "label_ar": "خردة"}], "advanced": true, "group_ar": "الذبح"},
+    {"key": "ammo_pack_modifier", "label_ar": "كم في علبة الذخيرة", "default": "none", "choices": [{"value": "none", "label_ar": "مثل اللعبة"}, {"value": "max", "label_ar": "أكثر شي"}, {"value": "double", "label_ar": "الضعف"}, {"value": "half", "label_ar": "النص"}, {"value": "only_three", "label_ar": "3 بس"}, {"value": "only_two", "label_ar": "2 بس"}, {"value": "only_one", "label_ar": "1 بس"}, {"value": "random_by_type", "label_ar": "عشوائي لكل نوع"}, {"value": "random_always", "label_ar": "عشوائي دايم"}], "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "no_first_aid_spray", "label_ar": "بدون First Aid Spray", "default": false, "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "no_green_herb", "label_ar": "بدون Green Herb", "default": false, "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "no_red_herb", "label_ar": "بدون Red Herb", "default": false, "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "no_gunpowder", "label_ar": "بدون Gunpowder", "default": false, "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "damage_traps_can_kill", "label_ar": "فخ الضرر يقدر يذبحك", "default": false, "advanced": true, "group_ar": "الذخيرة والعلاج"},
+    {"key": "oops_all_rockets", "label_ar": "كل الأسلحة Rocket Launcher", "help_ar": "اختر وحدة بس من هذي.", "default": false, "advanced": true, "group_ar": "سلاح واحد بس"},
+    {"key": "oops_all_miniguns", "label_ar": "كل الأسلحة Minigun", "default": false, "advanced": true, "group_ar": "سلاح واحد بس"},
+    {"key": "oops_all_grenades", "label_ar": "كل الأسلحة قنابل", "default": false, "advanced": true, "group_ar": "سلاح واحد بس"},
+    {"key": "oops_all_knives", "label_ar": "كل الأسلحة سكاكين", "default": false, "advanced": true, "group_ar": "سلاح واحد بس"}
   ],
   "guide_ar": [
     "أول مرة: في ستيم كلك يمين على اللعبة > Properties > Betas واختر النسخة اللي بدون Ray Tracing (dx11_non-rt).",

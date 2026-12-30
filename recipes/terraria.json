@@ -259,7 +259,8 @@
         }
       ],
       "advanced": true
-    }
+    },
+    {"key": "getfixedboi", "label_ar": "عالم getfixedboi", "help_ar": "أصعب عالم سري. لازم تسوي عالمك بهذا الـ Seed.", "default": false, "advanced": true, "group_ar": "الصعوبة"}
   ],
   "guide_ar": [
     "أول مرة: اضغط «جهّز اللعبة». تنفتح صفحة مود Archipelago في الورشة، اضغط Subscribe واستنى ستيم ينزله.",

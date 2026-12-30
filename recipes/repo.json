@@ -49,8 +49,18 @@
       "default": 8,
       "min": 1,
       "max": 20
-    }
+    },
+    {"key": "pellys_required", "label_ar": "كم Pelly", "default": 12, "min": 0, "max": 15, "advanced": true, "group_ar": "الهدف"},
+    {"key": "valuable_hunt", "label_ar": "لازم تطلع كل الأغراض الثمينة", "default": false, "advanced": true, "group_ar": "الهدف"},
+    {"key": "monster_hunt", "label_ar": "لازم تطلع أرواح كل الوحوش", "default": false, "advanced": true, "group_ar": "الهدف"},
+    {"key": "starting_level_type", "label_ar": "أول ماب", "default": "random", "choices": [{"value": "random", "label_ar": "عشوائي"}, {"value": "swiftbroom_academy", "label_ar": "Swiftbroom Academy"}, {"value": "headman_manor", "label_ar": "Headman Manor"}, {"value": "mcjannek_station", "label_ar": "Mcjannek Station"}, {"value": "museum_of_human_art", "label_ar": "Museum Of Human Art"}, {"value": "sunstone_valley_resort", "label_ar": "Sunstone Valley Resort"}], "advanced": true, "group_ar": "الهدف"},
+    {"key": "shop_stock", "label_ar": "كم غرض كل زيادة مخزون", "default": 10, "min": 5, "max": 50, "advanced": true, "group_ar": "المحل"},
+    {"key": "shop_upgrade_total", "label_ar": "كم تشيك في التطويرات", "default": 80, "min": 20, "max": 100, "advanced": true, "group_ar": "المحل"},
+    {"key": "shop_upgrade_logical", "label_ar": "كم منها ممكن يكون مهم", "default": 60, "min": 20, "max": 100, "advanced": true, "group_ar": "المحل"},
+    {"key": "combat_logic", "label_ar": "وش يضمن لك قبل الوحوش", "default": "medium", "choices": [{"value": "easy", "label_ar": "أسلحة ومتفجرات"}, {"value": "medium", "label_ar": "قوة وأغراض Stun"}, {"value": "hard", "label_ar": "أقل شي"}], "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "audit_trap_money_lost", "label_ar": "كم % ياخذ فخ التدقيق", "default": 33, "min": 5, "max": 100, "advanced": true, "group_ar": "الصعوبة"}
   ],
+  "pairs": [["shop_upgrade_logical", "shop_upgrade_total"]],
   "guide_ar": [
     "اضغط «جهّز اللعبة» (يركّب BepInEx والمود ومكتباته).",
     "اضغط ▶ العب، وفي القائمة الرئيسية اضغط ARCHIPELAGO تحت.",

@@ -256,7 +256,34 @@
       "help_ar": "",
       "default": false,
       "advanced": true
-    }
+    },
+    {"key": "skipped_levels", "label_ar": "مراحل ما تلزمك للفوز", "default": ["0-E", "1-E", "P-1", "P-2"], "multi": true, "choices": ["0-1", "0-2", "0-3", "0-4", "0-5", "0-E", "0-S", "1-1", "1-2", "1-3", "1-4", "1-E", "1-S", "2-1", "2-2", "2-3", "2-4", "2-S", "3-1", "3-2", "4-1", "4-2", "4-3", "4-4", "4-S", "5-1", "5-2", "5-3", "5-4", "5-S", "6-1", "6-2", "7-1", "7-2", "7-3", "7-4", "7-S", "8-1", "8-2", "8-3", "8-4", "P-1", "P-2"], "empty_ok": true, "advanced": true, "group_ar": "الهدف والمراحل"},
+    {"key": "auto_exclude_skipped_locations", "label_ar": "وما يكون فيها شي مهم", "default": true, "advanced": true, "group_ar": "الهدف والمراحل"},
+    {"key": "auto_exclude_goal_locations", "label_ar": "المرحلة الأخيرة ما فيها شي مهم", "default": true, "advanced": true, "group_ar": "الهدف والمراحل"},
+    {"key": "secret_mission_unlock_type", "label_ar": "المهمات السرية تنفتح", "default": "secret_exits", "choices": [{"value": "secret_exits", "label_ar": "من مخرجها السري"}, {"value": "items", "label_ar": "بأغراض"}], "advanced": true, "group_ar": "الهدف والمراحل"},
+    {"key": "secret_exit_behavior", "label_ar": "المخرج السري", "default": "standard", "choices": [{"value": "standard", "label_ar": "ينحسب خلصت المرحلة"}, {"value": "add_rewards", "label_ar": "تشيك زيادة بس"}], "advanced": true, "group_ar": "الهدف والمراحل"},
+    {"key": "start_with_arm", "label_ar": "تبدأ بـ Feedbacker", "default": true, "advanced": true, "group_ar": "البداية"},
+    {"key": "mrap_starting_weapon_pool", "label_ar": "سلاحك الأول واحد من", "help_ar": "البرنامج يتجاهل اللي ما يناسب أول مرحلة.", "default": ["Railcannon - Electric", "Revolver - Marksman", "Railcannon - Screwdriver", "Railcannon - Malicious", "Knuckleblaster", "Nailgun - Attractor", "Feedbacker", "Rocket Launcher - Freezeframe", "Shotgun - Pump Charge", "Nailgun - Overheat", "Rocket Launcher - Firestarter", "Nailgun - JumpStart", "Whiplash", "Shotgun - Core Eject", "Shotgun - Sawed-On", "Rocket Launcher - S.R.S. Cannon", "Revolver - Sharpshooter", "Revolver - Piercer"], "multi": true, "choices": ["Feedbacker", "Knuckleblaster", "Nailgun - Attractor", "Nailgun - JumpStart", "Nailgun - Overheat", "Railcannon - Electric", "Railcannon - Malicious", "Railcannon - Screwdriver", "Revolver - Marksman", "Revolver - Piercer", "Revolver - Sharpshooter", "Rocket Launcher - Firestarter", "Rocket Launcher - Freezeframe", "Rocket Launcher - S.R.S. Cannon", "Shotgun - Core Eject", "Shotgun - Pump Charge", "Shotgun - Sawed-On", "Whiplash"], "app_only": true, "into": "starting_weapon_pool", "counts": {"Railcannon - Electric": 50, "Revolver - Marksman": 50, "Railcannon - Screwdriver": 50, "Railcannon - Malicious": 50, "Knuckleblaster": 50, "Nailgun - Attractor": 50, "Feedbacker": 50, "Rocket Launcher - Freezeframe": 50, "Shotgun - Pump Charge": 50, "Nailgun - Overheat": 50, "Rocket Launcher - Firestarter": 50, "Nailgun - JumpStart": 50, "Whiplash": 50, "Shotgun - Core Eject": 50, "Shotgun - Sawed-On": 50, "Rocket Launcher - S.R.S. Cannon": 50, "Revolver - Sharpshooter": 50, "Revolver - Piercer": 50}, "zeros": true, "advanced": true, "group_ar": "البداية"},
+    {"key": "starting_stamina", "label_ar": "كم Stamina", "default": 3, "min": 0, "max": 3, "advanced": true, "group_ar": "البداية"},
+    {"key": "starting_walljumps", "label_ar": "كم Wall Jump", "default": 3, "min": 0, "max": 3, "advanced": true, "group_ar": "البداية"},
+    {"key": "revolver_form", "label_ar": "Revolver", "default": "standard", "choices": [{"value": "standard", "label_ar": "عادي"}, {"value": "alternate", "label_ar": "البديل"}], "advanced": true, "group_ar": "البداية"},
+    {"key": "shotgun_form", "label_ar": "Shotgun", "default": "standard", "choices": [{"value": "standard", "label_ar": "عادي"}, {"value": "alternate", "label_ar": "البديل"}], "advanced": true, "group_ar": "البداية"},
+    {"key": "nailgun_form", "label_ar": "Nailgun", "default": "standard", "choices": [{"value": "standard", "label_ar": "عادي"}, {"value": "alternate", "label_ar": "البديل"}], "advanced": true, "group_ar": "البداية"},
+    {"key": "hank_rewards", "label_ar": "Hank وHank Jr", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "fish_rewards", "label_ar": "كل سمكة في 5-S", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "cleaning_rewards", "label_ar": "تنظيف كل غرفة في 7-S", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "randomize_clash_mode", "label_ar": "Clash Mode في 4-S", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "chess_reward", "label_ar": "تفوز بالشطرنج", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "rocket_race_reward", "label_ar": "تفوز بسباق الصواريخ", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "randomize_limbo_switches", "label_ar": "مفاتيح Limbo", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "randomize_violence_switches", "label_ar": "مفاتيح 7-2", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "require_gutterman_shield_break", "label_ar": "تضمن سلاح يكسر دروع Guttermen", "default": true, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "speedrunner_logic", "label_ar": "حركات الـ Speedrun ممكن تنطلب", "help_ar": "مو كامل، لين Layer 3.", "default": false, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "point_multiplier", "label_ar": "ضرب النقاط", "help_ar": "أعلى = طحن أقل.", "default": 1, "min": 1, "max": 10, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "mrap_filler_weights", "label_ar": "أغراض عادية توصلك", "default": ["Confusing Aura", "+10,000P", "Air Jump", "Dual Wield", "Infinite Stamina", "Quick Charge", "Overheal", "Soap"], "multi": true, "choices": ["+10,000P", "Air Jump", "Confusing Aura", "Dual Wield", "Infinite Stamina", "Overheal", "Quick Charge", "Soap"], "app_only": true, "into": "filler_weights", "counts": {"Confusing Aura": 50, "+10,000P": 50, "Air Jump": 50, "Dual Wield": 50, "Infinite Stamina": 50, "Quick Charge": 50, "Overheal": 50, "Soap": 50}, "zeros": true, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "ui_color_randomizer", "label_ar": "ألوان الشاشة", "default": "disabled", "choices": [{"value": "disabled", "label_ar": "مطفي"}, {"value": "once", "label_ar": "مرة وحدة"}, {"value": "every_load", "label_ar": "كل مرحلة"}], "advanced": true, "group_ar": "الشكل"},
+    {"key": "gun_color_randomizer", "label_ar": "ألوان الأسلحة", "default": "disabled", "choices": [{"value": "disabled", "label_ar": "مطفي"}, {"value": "once", "label_ar": "مرة وحدة"}, {"value": "every_load", "label_ar": "كل مرحلة"}], "advanced": true, "group_ar": "الشكل"},
+    {"key": "cybergrind_hints", "label_ar": "Cyber Grind يعطيك تلميح كل 5 موجات", "default": true, "advanced": true, "group_ar": "الشكل"}
   ],
   "traps": {
     "amount": {
@@ -269,7 +296,15 @@
       "lots": {
         "trap_percent": 50
       }
-    }
+    },
+    "types": [
+      {"value": "Hands-Free Mode", "label_ar": "بدون أسلحة", "set": {"trap_weights.Hands-Free Mode": 50}, "off": {"trap_weights.Hands-Free Mode": 0}},
+      {"value": "Wall Jump Limiter", "label_ar": "نط جدار أقل", "set": {"trap_weights.Wall Jump Limiter": 50}, "off": {"trap_weights.Wall Jump Limiter": 0}},
+      {"value": "Weapon Malfunction", "label_ar": "السلاح يخرب", "set": {"trap_weights.Weapon Malfunction": 50}, "off": {"trap_weights.Weapon Malfunction": 0}},
+      {"value": "Stamina Limiter", "label_ar": "Stamina أقل", "set": {"trap_weights.Stamina Limiter": 50}, "off": {"trap_weights.Stamina Limiter": 0}},
+      {"value": "Hard Damage", "label_ar": "Hard Damage", "set": {"trap_weights.Hard Damage": 50}, "off": {"trap_weights.Hard Damage": 0}},
+      {"value": "Radiant Aura", "label_ar": "أعداء Radiant", "set": {"trap_weights.Radiant Aura": 50}, "off": {"trap_weights.Radiant Aura": 0}}
+    ]
   },
   "death_link_key": "death_link",
   "free_deaths_native": true,

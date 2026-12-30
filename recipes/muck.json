@@ -58,7 +58,20 @@
       "text_ar": "لو سألك الكلاينت عن مجلد اللعبة اختر المجلد اللي فيه Muck.exe (أول مرة بس). ولو سألك عن الاسم اكتب {slot}."
     }
   ],
-  "options": [],
+  "options": [
+    {"key": "nbPowerupRegions", "label_ar": "كم منطقة Powerups", "default": 4, "min": 1, "max": 20, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "whitePerRegion", "label_ar": "كم أبيض في كل منطقة", "default": 10, "min": 1, "max": 50, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "bluePerRegion", "label_ar": "كم أزرق في كل منطقة", "default": 5, "min": 1, "max": 50, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "orangePerRegion", "label_ar": "كم برتقالي في كل منطقة", "default": 2, "min": 1, "max": 50, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "includeExoticArmors", "label_ar": "الدروع النادرة تشيكات", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "includeLegendaryWeapons", "label_ar": "الأسلحة الأسطورية تشيكات", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "allowLootAsLocations", "label_ar": "لو لقيت السلاح ينحسب التشيك", "help_ar": "بدون ما تصنعه.", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "startingWeapon", "label_ar": "سلاحك الأول", "default": "sword", "choices": [{"value": "sword", "label_ar": "سيف"}, {"value": "bow", "label_ar": "قوس"}, {"value": "both", "label_ar": "الاثنين"}, {"value": "none", "label_ar": "بدون"}], "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "logicDifficulty", "label_ar": "كم قوة يضمن لك قبل البوسات", "default": "normal", "choices": [{"value": "easy", "label_ar": "كثير"}, {"value": "normal", "label_ar": "عادي"}, {"value": "hard", "label_ar": "قليل"}, {"value": "none", "label_ar": "بدون"}], "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "whitePowerupItemWeight", "label_ar": "وزن الأبيض", "default": 5, "min": 0, "max": 50, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "bluePowerupItemWeight", "label_ar": "وزن الأزرق", "default": 3, "min": 0, "max": 50, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "orangePowerupItemWeight", "label_ar": "وزن البرتقالي", "default": 1, "min": 0, "max": 50, "advanced": true, "group_ar": "الأغراض"}
+  ],
   "guide_ar": [
     "العبها لحالك: اللعب الجماعي ما ينفع فيها للحين.",
     "اضغط ▶ العب: ينفتح Muck Client متصل بالروم، وتشتغل اللعبة.",

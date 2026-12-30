@@ -295,8 +295,20 @@
         "to": "exclude_songs",
         "valid_from": "mrap_fav_songs"
       }
-    }
+    },
+    {"key": "minimum_length", "label_ar": "أقصر أغنية (بالثواني)", "default": 30, "min": 0, "max": 2200, "advanced": true, "group_ar": "الأغاني"},
+    {"key": "minimum_age", "label_ar": "أجدد سنة", "default": 2025, "min": 2007, "max": 2025, "advanced": true, "group_ar": "الأغاني"},
+    {"key": "maximum_age", "label_ar": "أقدم سنة", "default": 2007, "min": 2007, "max": 2025, "advanced": true, "group_ar": "الأغاني"},
+    {"key": "explicit_lyrics", "label_ar": "كلمات +18 مسموحة", "default": false, "advanced": true, "group_ar": "الأغاني"},
+    {"key": "enable_loved", "label_ar": "خرائط Loved داخلة", "default": false, "advanced": true, "group_ar": "الأغاني"},
+    {"key": "disallow_converts", "label_ar": "الـ Converts ما تنحسب", "default": false, "advanced": true, "group_ar": "الأغاني"},
+    {"key": "shuffle_included_songs", "label_ar": "أغانيك المفضلة تنخلط مع الباقي", "default": false, "advanced": true, "group_ar": "الأغاني"},
+    {"key": "difficulty_sync", "label_ar": "أي صعوبة تنحسب", "default": "off", "choices": [{"value": "off", "label_ar": "أي صعوبة"}, {"value": "strict_any", "label_ar": "ضمن حدودك بس"}, {"value": "strict_random", "label_ar": "صعوبة وحدة عشوائية"}], "advanced": true, "group_ar": "الأغاني"},
+    {"key": "additional_item_percentage", "label_ar": "كم % من الأغاني فيها غرضين", "default": 80, "min": 50, "max": 100, "advanced": true, "group_ar": "الهدف"},
+    {"key": "performance_points_count_percentage", "label_ar": "كم % Performance Points", "default": 20, "min": 10, "max": 40, "advanced": true, "group_ar": "الهدف"},
+    {"key": "performance_points_win_count_percentage", "label_ar": "كم % منها يفتح آخر أغنية", "default": 80, "min": 50, "max": 100, "advanced": true, "group_ar": "الهدف"}
   ],
+  "pairs": [["maximum_age", "minimum_age"]],
   "guide_ar": [
     "لازم يكون عندك osu! وحساب فيها (مجانية).",
     "اضغط ▶ العب: تنفتح نافذة osu! Client.",

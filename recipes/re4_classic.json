@@ -131,7 +131,21 @@
       "help_ar": "ميدان الرماية (الجوايز) يعطي تشيكات. يطوّل شوي.",
       "default": true,
       "advanced": true
-    }
+    },
+    {"key": "shuffle_key_items", "label_ar": "الأغراض المهمة تنخلط", "help_ar": "مطفي = كلها مكانها.", "default": true, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "consumable_progression", "label_ar": "الذخيرة والعلاج فيها أغراض مهمة", "default": false, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "merchant_purchases", "label_ar": "شراء تشيك من التاجر", "default": "check_only", "choices": [{"value": "check_only", "label_ar": "التشيك بس"}, {"value": "keep_item", "label_ar": "التشيك والغرض"}], "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "bonus_treasure_checks", "label_ar": "كنوز زيادة لكل مرحلة", "default": 5, "min": 0, "max": 15, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "pesetas_checks", "label_ar": "فلوس على الأرض لكل مرحلة", "default": 25, "min": 0, "max": 50, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "enemy_drop_checks", "label_ar": "أغراض الأعداء", "help_ar": "0 = بدون.", "default": 0, "min": 0, "max": 30, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "starting_supplies", "label_ar": "كم غرض مساعد", "default": 0, "min": 0, "max": 10, "advanced": true, "group_ar": "البداية"},
+    {"key": "starting_pesetas", "label_ar": "كم Pesetas", "default": 0, "min": 0, "max": 100000, "advanced": true, "group_ar": "البداية"},
+    {"key": "re_duke_randomizer", "label_ar": "عندي راندومايزر re_duke ومركبه", "help_ar": "يخلط الأعداء والتاجر.", "default": false, "advanced": true, "group_ar": "راندومايزر re_duke (تركبه أنت)"},
+    {"key": "re_duke_preset", "label_ar": "القوة", "default": "default", "choices": [{"value": "default", "label_ar": "أساسي"}, {"value": "normal", "label_ar": "عادي"}, {"value": "hard", "label_ar": "صعب"}], "advanced": true, "group_ar": "راندومايزر re_duke (تركبه أنت)"},
+    {"key": "re_duke_enemies", "label_ar": "خلط الأعداء", "default": true, "advanced": true, "group_ar": "راندومايزر re_duke (تركبه أنت)"},
+    {"key": "re_duke_enemy_health", "label_ar": "خلط صحة الأعداء", "default": true, "advanced": true, "group_ar": "راندومايزر re_duke (تركبه أنت)"},
+    {"key": "re_duke_merchant", "label_ar": "خلط التاجر", "default": true, "advanced": true, "group_ar": "راندومايزر re_duke (تركبه أنت)"},
+    {"key": "re_duke_starting_loadout", "label_ar": "عدة بداية عشوائية", "default": false, "advanced": true, "group_ar": "راندومايزر re_duke (تركبه أنت)"}
   ],
   "guide_ar": [
     "اضغط ▶ العب: ينفتح كلاينت RE4 UHD متصل بالروم، وتشتغل اللعبة.",

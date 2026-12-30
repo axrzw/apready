@@ -246,7 +246,11 @@
       "help_ar": "",
       "default": false,
       "advanced": true
-    }
+    },
+    {"key": "extra_keystones", "label_ar": "كم Keystone زيادة", "default": 0, "min": 0, "max": 100, "advanced": true, "group_ar": "تسهيل"},
+    {"key": "extra_mapstones", "label_ar": "كم Mapstone زيادة", "default": 0, "min": 0, "max": 9, "advanced": true, "group_ar": "تسهيل"},
+    {"key": "restrict_dungeon_keys", "label_ar": "مفتاح الدنجن ما يكون داخله", "default": false, "advanced": true, "group_ar": "تسهيل"},
+    {"key": "logic_modifiers", "label_ar": "حركات ممكن تنطلب", "help_ar": "تأثيرها أكثر في الصعوبات العالية.", "default": ["AirDash", "ChargeDash", "ChargeFlameBurn", "DamageBoost", "DoubleBash", "GrenadeJump", "Lure", "Rekindle", "TripleJump"], "multi": true, "choices": ["AirDash", "ChargeDash", "ChargeFlameBurn", "DamageBoost", "DoubleBash", "Glitches", "GrenadeJump", "Lure", "Rekindle", "TripleJump"], "empty_ok": true, "advanced": true, "group_ar": "الصعوبة"}
   ],
   "death_link_key": "deathlink_logic",
   "death_link_on_from": "mrap_dl_mode",

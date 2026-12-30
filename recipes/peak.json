@@ -121,7 +121,28 @@
           "label_ar": "ترجعون لآخر نقطة"
         }
       ]
-    }
+    },
+    {"key": "ascent_count", "label_ar": "أي Ascent توصل", "help_ar": "لو الهدف القمة.", "default": 4, "min": 0, "max": 8, "advanced": true, "group_ar": "الهدف"},
+    {"key": "badge_count", "label_ar": "كم Badge", "help_ar": "لو الهدف الـ Badges.", "default": 20, "min": 1, "max": 54, "advanced": true, "group_ar": "الهدف"},
+    {"key": "progressive_stamina", "label_ar": "تبدأ بربع الستامينا", "help_ar": "والباقي يوصلك أغراض.", "default": false, "advanced": true, "group_ar": "الستامينا"},
+    {"key": "additional_stamina_bars", "label_ar": "ستامينا زيادة لين 200%", "help_ar": "لازم اللي فوق شغال.", "default": false, "advanced": true, "group_ar": "الستامينا"},
+    {"key": "item_sanity", "label_ar": "كل غرض مقفل لين يوصلك", "default": false, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "item_spawns", "label_ar": "نسخة من كل غرض في الروم", "help_ar": "لو اللي فوق مطفي.", "default": false, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "loot_sanity", "label_ar": "خلط محتوى الشنط والشجر", "default": "none", "choices": [{"value": "none", "label_ar": "مطفي"}, {"value": "luggage", "label_ar": "الشنط"}, {"value": "trees_and_bushes", "label_ar": "الشجر"}, {"value": "all", "label_ar": "الكل"}], "advanced": true, "group_ar": "الأغراض"},
+    {"key": "logical_scout_statue", "label_ar": "تمثال Scout يعطيك اللي ناقصك", "default": false, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "scout_amulet_sanity", "label_ar": "تمائم Scout تنخلط", "default": false, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "multiplayer_only_items", "label_ar": "أغراض اللعب الجماعي داخلة", "default": true, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "tracker_item_spawning", "label_ar": "تطلع الأغراض من قائمة المود", "default": false, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "disable_multiplayer_badges", "label_ar": "بدون Badges الجماعي", "help_ar": "لو تلعب لحالك.", "default": false, "advanced": true, "group_ar": "الـ Badges"},
+    {"key": "disable_hard_badges", "label_ar": "بدون الـ Badges الصعبة", "default": false, "advanced": true, "group_ar": "الـ Badges"},
+    {"key": "disable_biome_badges", "label_ar": "بدون Badges المناطق", "help_ar": "لأن المناطق تتغير كل يوم.", "default": false, "advanced": true, "group_ar": "الـ Badges"},
+    {"key": "ring_link", "label_ar": "الستامينا مشتركة (Ring Link)", "default": false, "advanced": true, "group_ar": "الربط مع الشباب"},
+    {"key": "hard_ring_link", "label_ar": "الستامينا مشتركة (أصعب)", "default": false, "advanced": true, "group_ar": "الربط مع الشباب"},
+    {"key": "energy_link", "label_ar": "بنك طاقة مشترك", "default": false, "advanced": true, "group_ar": "الربط مع الشباب"},
+    {"key": "trap_link", "label_ar": "الأفخاخ مشتركة", "default": false, "advanced": true, "group_ar": "الربط مع الشباب"},
+    {"key": "breath_link", "label_ar": "تعبت؟ يتعبون كلهم", "default": false, "advanced": true, "group_ar": "الربط مع الشباب"},
+    {"key": "damage_link", "label_ar": "الضرر مشترك", "default": false, "advanced": true, "group_ar": "الربط مع الشباب"},
+    {"key": "knockback_link", "label_ar": "الدفعات مشتركة", "default": false, "advanced": true, "group_ar": "الربط مع الشباب"}
   ],
   "guide_ar": [
     "اضغط «جهّز اللعبة» (يركّب BepInEx والمود).",

@@ -114,8 +114,21 @@
       "help_ar": "يدخل الإنجازات الصعبة والطويلة (زي تجمع كل الأحياء). يطوّل كثير.",
       "default": false,
       "advanced": true
-    }
+    },
+    {"key": "egg_shards_required", "label_ar": "كم قطعة بيضة تنين تحتاج", "help_ar": "0 = بدون. لازم يكون الموجود أكثر أو يساويه.", "default": 0, "min": 0, "max": 50, "advanced": true, "group_ar": "الهدف"},
+    {"key": "egg_shards_available", "label_ar": "كم قطعة موجودة", "default": 0, "min": 0, "max": 50, "advanced": true, "group_ar": "الهدف"},
+    {"key": "shuffle_structures", "label_ar": "أماكن المباني مخلوطة", "help_ar": "القرى والقلاع وEnd City.", "default": true, "advanced": true, "group_ar": "العالم"},
+    {"key": "structure_compasses", "label_ar": "بوصلات للمباني توصلك", "default": true, "advanced": true, "group_ar": "العالم"},
+    {"key": "world_difficulty", "label_ar": "صعوبة العالم", "default": "normal", "choices": [{"value": "easy", "label_ar": "سهل"}, {"value": "normal", "label_ar": "عادي"}, {"value": "hard", "label_ar": "صعب"}], "advanced": true, "group_ar": "العالم"},
+    {"key": "combat_logic", "label_ar": "كم عدة يضمن لك قبل القتال", "default": "regular_gear", "choices": [{"value": "prepared_gear", "label_ar": "عدة قوية"}, {"value": "regular_gear", "label_ar": "عادي"}, {"value": "minimal_gear", "label_ar": "أقل شي"}], "advanced": true, "group_ar": "العالم"},
+    {"key": "immediate_respawn", "label_ar": "ترجع على طول لما تموت", "default": true, "advanced": true, "group_ar": "العالم"},
+    {"key": "set_seed", "label_ar": "عالم بـ Seed محدد", "default": false, "advanced": true, "group_ar": "العالم"},
+    {"key": "include_unreasonable_advancements", "label_ar": "الإنجازات المستحيلة", "help_ar": "How Did We Get Here و Adventuring Time.", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "include_postgame_advancements", "label_ar": "إنجازات بعد البوس", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "send_defeated_mobs", "label_ar": "الوحوش اللي تذبحها تروح لماين كرافت الشباب", "help_ar": "لو مشغلينها بعد.", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "old_collect", "label_ar": "الإنجازات تنفتح مع collect وrelease", "default": false, "advanced": true, "group_ar": "التشيكات"}
   ],
+  "pairs": [["egg_shards_required", "egg_shards_available"]],
   "guide_ar": [
     "تحتاج ماين كرافت جافا (من Minecraft Launcher، مو من ستيم).",
     "الصق رابط الروم واضغط العب: البرنامج يجيب ملفك من الروم، يشغّل السيرفر حقك، ويفتح Minecraft Launcher.",

@@ -102,7 +102,31 @@
           "label_ar": "إيه"
         }
       ]
-    }
+    },
+    {"key": "sword_progression", "label_ar": "السيف يتطور", "default": true, "advanced": true, "group_ar": "الأساس"},
+    {"key": "start_with_sword", "label_ar": "تبدأ بسيف", "default": false, "advanced": true, "group_ar": "الأساس"},
+    {"key": "ability_shuffling", "label_ar": "القدرات أغراض", "help_ar": "الصلاة وHoly Cross.", "default": true, "advanced": true, "group_ar": "الأساس"},
+    {"key": "keys_behind_bosses", "label_ar": "المفاتيح عند البوسات", "default": false, "advanced": true, "group_ar": "الأساس"},
+    {"key": "laurels_location", "label_ar": "وين Hero's Laurels", "default": "anywhere", "choices": [{"value": "anywhere", "label_ar": "أي مكان"}, {"value": "6_coins", "label_ar": "بعد 6 عملات"}, {"value": "10_coins", "label_ar": "بعد 10 عملات"}, {"value": "10_fairies", "label_ar": "بعد 10 جنيات"}], "advanced": true, "group_ar": "الأساس"},
+    {"key": "extra_hexagon_percentage", "label_ar": "Hexagon Quest: كم % زيادة", "default": 50, "min": 0, "max": 100, "advanced": true, "group_ar": "الأساس"},
+    {"key": "hexagon_quest_ability_type", "label_ar": "Hexagon Quest: القدرات تنفتح بـ", "default": "hexagons", "choices": [{"value": "hexagons", "label_ar": "عدد الـ Hexagons"}, {"value": "pages", "label_ar": "الصفحات"}], "advanced": true, "group_ar": "الأساس"},
+    {"key": "shuffle_ladders", "label_ar": "السلالم أغراض", "default": false, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "shuffle_fuses", "label_ar": "الفيوزات أغراض", "default": false, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "shuffle_bells", "label_ar": "الأجراس أغراض", "default": false, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "breakable_shuffle", "label_ar": "الأشياء اللي تنكسر تشيكات", "help_ar": "حوالي 250.", "default": false, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "shuffle_enemy_drops", "label_ar": "كل عدو تشيك", "default": "off", "choices": [{"value": "off", "label_ar": "مطفي"}, {"value": "on", "label_ar": "حوالي 600"}, {"value": "extra", "label_ar": "مع أعداء الليل"}], "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "shuffle_enemy_souls", "label_ar": "الأعداء ما يطلعون لين توصل أرواحهم", "default": false, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "grass_randomizer", "label_ar": "كل عشبة تشيك", "help_ar": "أكثر من 6000 تشيك! لا تشغلها مع الشباب إلا متفقين.", "default": false, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "local_fill", "label_ar": "كم % من الخردة تبقى عندك", "default": -1, "min": -1, "max": 98, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "entrance_layout", "label_ar": "كيف تتوزع الأبواب", "help_ar": "لو خلط الأبواب شغال.", "default": "standard", "choices": [{"value": "standard", "label_ar": "عادي"}, {"value": "fixed_shop", "label_ar": "محل واحد"}, {"value": "direction_pairs", "label_ar": "نفس الاتجاه"}], "advanced": true, "group_ar": "الأبواب"},
+    {"key": "decoupled", "label_ar": "الباب ما يرجعك لنفس المكان", "default": false, "advanced": true, "group_ar": "الأبواب"},
+    {"key": "combat_logic", "label_ar": "يضمن لك قوة قبل القتال", "default": "off", "choices": [{"value": "off", "label_ar": "مطفي"}, {"value": "bosses_only", "label_ar": "البوسات بس"}, {"value": "on", "label_ar": "كل القتال"}], "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "lanternless", "label_ar": "ممكن تنطلب أماكن مظلمة بدون فانوس", "default": false, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "maskless", "label_ar": "ممكن تنطلب Lower Quarry بدون قناع", "default": false, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "laurels_zips", "label_ar": "حركات بالـ Laurels", "default": false, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "ice_grappling", "label_ar": "حركات التجميد", "default": "off", "choices": [{"value": "off", "label_ar": "مطفي"}, {"value": "easy", "label_ar": "سهلة"}, {"value": "medium", "label_ar": "متوسطة"}, {"value": "hard", "label_ar": "صعبة"}], "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "ladder_storage", "label_ar": "حركات السلم", "default": "off", "choices": [{"value": "off", "label_ar": "مطفي"}, {"value": "easy", "label_ar": "سهلة"}, {"value": "medium", "label_ar": "متوسطة"}, {"value": "hard", "label_ar": "صعبة"}], "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "ladder_storage_without_items", "label_ar": "حركات السلم بدون أغراض", "default": false, "advanced": true, "group_ar": "الصعوبة"}
   ],
   "death_link_key": null,
   "death_link_in_mod": true,

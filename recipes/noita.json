@@ -135,7 +135,11 @@
           "label_ar": "كلهم"
         }
       ]
-    }
+    },
+    {"key": "hidden_chests", "label_ar": "كم صندوق مخفي لكل منطقة", "default": 3, "min": 0, "max": 20, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "pedestal_checks", "label_ar": "كم تشيك على القواعد لكل منطقة", "default": 6, "min": 0, "max": 20, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "extra_orbs", "label_ar": "كم Orb زيادة", "default": 0, "min": 0, "max": 10, "advanced": true, "group_ar": "تسهيل"},
+    {"key": "shop_price", "label_ar": "أسعار المحل", "default": "full_price", "choices": [{"value": "full_price", "label_ar": "كاملة"}, {"value": "25_percent_off", "label_ar": "خصم 25%"}, {"value": "50_percent_off", "label_ar": "خصم 50%"}, {"value": "75_percent_off", "label_ar": "خصم 75%"}], "advanced": true, "group_ar": "تسهيل"}
   ],
   "guide_ar": [
     "اضغط «جهّز اللعبة»: يحط المود في mods. بعدها شغّل اللعبة مرة: Mods > Unsafe mods = Allowed، وفعّل Archipelago.",

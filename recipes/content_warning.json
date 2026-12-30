@@ -69,7 +69,20 @@
       "help_ar": "تخلص لما تشتري كل القبعات من المحل.",
       "default": false,
       "advanced": true
-    }
+    },
+    {"key": "viral_sensation", "label_ar": "تشيك لمليون مشاهدة في Quota وحدة", "default": true, "advanced": true, "group_ar": "الهدف"},
+    {"key": "views_goal_target", "label_ar": "كم مشاهدة تفوز فيها", "help_ar": "لو هدف المشاهدات شغال.", "default": 500000, "min": 0, "max": 33739000, "advanced": true, "group_ar": "الهدف"},
+    {"key": "monster_hunter", "label_ar": "الهدف: تصور عدد وحوش", "default": false, "advanced": true, "group_ar": "الهدف"},
+    {"key": "monster_hunter_count", "label_ar": "كم وحش مختلف", "default": 12, "min": 5, "max": 33, "advanced": true, "group_ar": "الهدف"},
+    {"key": "hat_collector_count", "label_ar": "كم قبعة تشتري", "help_ar": "لو هدف القبعات شغال.", "default": 15, "min": 5, "max": 31, "advanced": true, "group_ar": "الهدف"},
+    {"key": "quota_requirement", "label_ar": "الـ Quota تشيكات وجزء من الهدف", "default": true, "advanced": true, "group_ar": "الهدف"},
+    {"key": "views_checks", "label_ar": "المشاهدات تشيكات", "default": true, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "monster_tiers", "label_ar": "تصوير الوحش 3 مرات = 3 تشيكات", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "filler_multi_sightings", "label_ar": "المرة الثانية والثالثة ما فيها شي مهم", "default": true, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "difficult_monsters", "label_ar": "الوحوش النادرة تنحسب", "help_ar": "صعبة تلقاها.", "default": false, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "include_sponsorships", "label_ar": "الإعلانات (Sponsors) تشيكات", "default": true, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "sponsor_filler", "label_ar": "الإعلانات ما فيها شي مهم", "help_ar": "لأنها حظ.", "default": true, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "multiplayer_mode", "label_ar": "تلعبونها أكثر من واحد", "help_ar": "يضيف وحوش ما تطلع إلا مع أكثر من لاعب.", "default": false, "advanced": true, "group_ar": "التشيكات"}
   ],
   "guide_ar": [
     "اضغط «جهّز اللعبة» (يركّب BepInEx والمود).",

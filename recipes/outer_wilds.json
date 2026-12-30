@@ -181,7 +181,24 @@
           "label_ar": "كل موت حتى نهاية الدورة"
         }
       ]
-    }
+    },
+    {"key": "required_friends", "label_ar": "كم صديق تقابل قبل الـ Eye", "default": 1, "min": 0, "max": 10, "advanced": true, "group_ar": "الهدف"},
+    {"key": "dlc_only", "label_ar": "إضافة Echoes of the Eye بس", "help_ar": "تلعب داخل الـ Stranger. لازم تملكها.", "default": false, "advanced": true, "group_ar": "الهدف"},
+    {"key": "randomize_rotations", "label_ar": "دوران الكواكب عشوائي", "default": true, "advanced": true, "group_ar": "العالم"},
+    {"key": "randomize_warp_platforms", "label_ar": "منصات النقل مخلوطة", "default": false, "advanced": true, "group_ar": "العالم"},
+    {"key": "randomize_dark_bramble_layout", "label_ar": "خريطة Dark Bramble", "default": "false", "choices": [{"value": "false", "label_ar": "مثل اللعبة"}, {"value": "true", "label_ar": "مخلوطة"}, {"value": "hub_start", "label_ar": "مخلوطة وتبدأ من الـ Hub"}], "advanced": true, "group_ar": "العالم"},
+    {"key": "early_key_item", "label_ar": "غرض مهم يوصل بدري", "default": "off", "choices": [{"value": "off", "label_ar": "مطفي"}, {"value": "any", "label_ar": "أي واحد"}, {"value": "translator", "label_ar": "Translator"}, {"value": "nomai_warp_codes", "label_ar": "Nomai Warp Codes"}, {"value": "launch_codes", "label_ar": "Launch Codes"}, {"value": "stranger_light_modulator", "label_ar": "Stranger Light Modulator"}, {"value": "signalscope", "label_ar": "Signalscope"}, {"value": "interstellar_warp_drive", "label_ar": "Interstellar Warp Drive"}], "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "shuffle_equipment", "label_ar": "كم من عدتك ينخلط", "default": "normal", "choices": [{"value": "easy", "label_ar": "شوي"}, {"value": "normal", "label_ar": "عادي"}, {"value": "hard", "label_ar": "كل شي"}], "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "shuffle_spacesuit", "label_ar": "بدلة الفضاء غرض", "help_ar": "تلعب بدونها لين توصلك.", "default": false, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "split_translator", "label_ar": "المترجم 6 أغراض", "help_ar": "واحد لكل كوكب.", "default": false, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "enable_hn1_mod", "label_ar": "Hearth's Neighbor", "default": false, "advanced": true, "group_ar": "مودات القصص (لازم تركبها أول)"},
+    {"key": "enable_hn2_mod", "label_ar": "Hearth's Neighbor 2: Magistarium", "default": false, "advanced": true, "group_ar": "مودات القصص (لازم تركبها أول)"},
+    {"key": "enable_outsider_mod", "label_ar": "The Outsider", "default": false, "advanced": true, "group_ar": "مودات القصص (لازم تركبها أول)"},
+    {"key": "enable_ac_mod", "label_ar": "Astral Codec", "default": false, "advanced": true, "group_ar": "مودات القصص (لازم تركبها أول)"},
+    {"key": "enable_fq_mod", "label_ar": "Fret's Quest", "default": false, "advanced": true, "group_ar": "مودات القصص (لازم تركبها أول)"},
+    {"key": "enable_fc_mod", "label_ar": "Forgotten Castaways", "default": false, "advanced": true, "group_ar": "مودات القصص (لازم تركبها أول)"},
+    {"key": "enable_eh_mod", "label_ar": "Echo Hike", "default": false, "advanced": true, "group_ar": "مودات القصص (لازم تركبها أول)"},
+    {"key": "enable_hs_mod", "label_ar": "Heliostudy", "default": false, "advanced": true, "group_ar": "مودات القصص (لازم تركبها أول)"}
   ],
   "traps": {
     "amount": {
@@ -194,7 +211,17 @@
       "lots": {
         "trap_chance": 35
       }
-    }
+    },
+    "types": [
+      {"value": "Ship Damage Trap", "label_ar": "السفينة تتعطل", "set": {"trap_type_weights.Ship Damage Trap": 2}, "off": {"trap_type_weights.Ship Damage Trap": 0}},
+      {"value": "Nap Trap", "label_ar": "تنام ويضيع وقتك", "set": {"trap_type_weights.Nap Trap": 2}, "off": {"trap_type_weights.Nap Trap": 0}},
+      {"value": "Audio Trap", "label_ar": "أصوات", "set": {"trap_type_weights.Audio Trap": 1}, "off": {"trap_type_weights.Audio Trap": 0}},
+      {"value": "Suit Puncture Trap", "label_ar": "البدلة تنثقب", "set": {"trap_type_weights.Suit Puncture Trap": 1}, "off": {"trap_type_weights.Suit Puncture Trap": 0}},
+      {"value": "HUD Corruption Trap", "label_ar": "الشاشة تخرب", "set": {"trap_type_weights.HUD Corruption Trap": 1}, "off": {"trap_type_weights.HUD Corruption Trap": 0}},
+      {"value": "Map Disable Trap", "label_ar": "الخريطة تطفي", "set": {"trap_type_weights.Map Disable Trap": 1}, "off": {"trap_type_weights.Map Disable Trap": 0}, "default": false},
+      {"value": "Ice Physics Trap", "label_ar": "كل شي يزلق", "set": {"trap_type_weights.Ice Physics Trap": 1}, "off": {"trap_type_weights.Ice Physics Trap": 0}, "default": false},
+      {"value": "Supernova Trap", "label_ar": "الشمس تنفجر", "set": {"trap_type_weights.Supernova Trap": 1}, "off": {"trap_type_weights.Supernova Trap": 0}, "default": false}
+    ]
   },
   "death_link_key": "death_link",
   "death_link_on_from": "mrap_dl_mode",

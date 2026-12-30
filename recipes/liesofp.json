@@ -187,7 +187,19 @@
       "min": 0,
       "max": 35,
       "advanced": true
-    }
+    },
+    {"key": "early_krat_central_station", "label_ar": "مفتاح Krat Central Station بدري", "default": "off", "choices": [{"value": "off", "label_ar": "مطفي"}, {"value": "early_global", "label_ar": "بدري في أي عالم"}, {"value": "early_local", "label_ar": "بدري في عالمك"}], "advanced": true, "group_ar": "ترتيب اللعبة"},
+    {"key": "early_weapon_assemble", "label_ar": "أداة تركيب الأسلحة بدري", "default": "off", "choices": [{"value": "off", "label_ar": "مطفي"}, {"value": "early_global", "label_ar": "بدري في أي عالم"}, {"value": "early_local", "label_ar": "بدري في عالمك"}], "advanced": true, "group_ar": "ترتيب اللعبة"},
+    {"key": "require_horn_overseer", "label_ar": "الـ Horn قبل Two Face Overseer", "default": "disable", "choices": [{"value": "disable", "label_ar": "لا"}, {"value": "enable", "label_ar": "نعم"}], "advanced": true, "group_ar": "وش يضمن لك قبل ما يطلب"},
+    {"key": "require_bow_minigames", "label_ar": "القوس قبل ألعاب الكرنفال", "default": "disable", "choices": [{"value": "disable", "label_ar": "لا"}, {"value": "enable", "label_ar": "نعم"}], "advanced": true, "group_ar": "وش يضمن لك قبل ما يطلب"},
+    {"key": "require_grindstone_chapter4", "label_ar": "Grindstone قبل Chapter 4", "default": "disable", "choices": [{"value": "disable", "label_ar": "لا"}, {"value": "enable", "label_ar": "نعم"}], "advanced": true, "group_ar": "وش يضمن لك قبل ما يطلب"},
+    {"key": "require_flame_grindstone_bishop", "label_ar": "Flame Grindstone قبل Archbishop", "default": "disable", "choices": [{"value": "disable", "label_ar": "لا"}, {"value": "enable", "label_ar": "نعم"}], "advanced": true, "group_ar": "وش يضمن لك قبل ما يطلب"},
+    {"key": "require_upgrade_core_dlc_chapter2", "label_ar": "Upgrade Core قبل DLC Chapter 2", "default": "disable", "choices": [{"value": "disable", "label_ar": "لا"}, {"value": "enable", "label_ar": "نعم"}], "advanced": true, "group_ar": "وش يضمن لك قبل ما يطلب"},
+    {"key": "quartz_combat_logic", "label_ar": "الـ Quartz ينحسب", "default": "enable", "choices": [{"value": "enable", "label_ar": "نعم"}, {"value": "disable", "label_ar": "لا"}], "advanced": true, "group_ar": "وش يضمن لك قبل ما يطلب"},
+    {"key": "dlc_items", "label_ar": "أغراض الـ DLC بدون الـ DLC", "help_ar": "ما يشتغل لو الـ DLC شغال.", "default": "disable", "choices": [{"value": "disable", "label_ar": "لا"}, {"value": "enable", "label_ar": "نعم"}], "advanced": true, "group_ar": "الأغراض"},
+    {"key": "golden_lie", "label_ar": "سيف Golden Lie في الروم", "default": false, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "boss_amulets", "label_ar": "تمائم البوسات في الروم", "default": false, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "ergo_to_ring_ratio", "label_ar": "Ring Link: كم Ergo = خاتم", "default": 10, "min": 1, "max": 100, "advanced": true, "group_ar": "الأغراض"}
   ],
   "death_link_key": "death_link",
   "guide_ar": [

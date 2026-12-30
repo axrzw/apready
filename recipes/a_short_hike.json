@@ -129,7 +129,16 @@
       "min": 25,
       "max": 200,
       "advanced": true
-    }
+    },
+    {"key": "silver_feathers", "label_ar": "كم Silver Feather", "help_ar": "تركض أسرع.", "default": 2, "min": 0, "max": 20, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "buckets", "label_ar": "كم Bucket", "default": 2, "min": 0, "max": 2, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "sticks", "label_ar": "كم Stick", "default": 8, "min": 1, "max": 8, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "toy_shovels", "label_ar": "كم Toy Shovel", "default": 5, "min": 1, "max": 5, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "random_walkie_talkie", "label_ar": "الـ Walkie Talkie ينخلط", "default": true, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "filler_coin_amount", "label_ar": "كم فلوس في كيس الفلوس", "default": "13_coins", "choices": [{"value": "7_coins", "label_ar": "7 Coins"}, {"value": "13_coins", "label_ar": "13 Coins"}, {"value": "15_coins", "label_ar": "15 Coins"}, {"value": "18_coins", "label_ar": "18 Coins"}, {"value": "21_coins", "label_ar": "21 Coins"}, {"value": "25_coins", "label_ar": "25 Coins"}, {"value": "27_coins", "label_ar": "27 Coins"}, {"value": "32_coins", "label_ar": "32 Coins"}, {"value": "33_coins", "label_ar": "33 Coins"}, {"value": "50_coins", "label_ar": "50 Coins"}], "advanced": true, "group_ar": "الأغراض"},
+    {"key": "golden_feather_progression", "label_ar": "كم ريشة ذهب يطلب منك للأماكن العالية", "help_ar": "سهل = يعطيك ريش أكثر قبل ما يطلب تتسلق.", "default": "normal", "choices": [{"value": "easy", "label_ar": "سهل"}, {"value": "normal", "label_ar": "عادي"}, {"value": "hard", "label_ar": "صعب"}], "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "shop_check_logic", "label_ar": "وش لازم قبل المشتريات الغالية", "help_ar": "nothing = ولا شي.", "default": "fishing_rod", "choices": [{"value": "nothing", "label_ar": "ولا شي"}, {"value": "fishing_rod", "label_ar": "السنارة"}, {"value": "shovel", "label_ar": "المجرفة"}, {"value": "fishing_rod_and_shovel", "label_ar": "السنارة والمجرفة"}, {"value": "golden_fishing_rod", "label_ar": "السنارة الذهب"}, {"value": "golden_fishing_rod_and_shovel", "label_ar": "السنارة الذهب والمجرفة"}], "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "min_shop_check_logic", "label_ar": "من كم فلوس تنحسب غالية", "default": "100_coins", "choices": [{"value": "40_coins", "label_ar": "40"}, {"value": "100_coins", "label_ar": "100"}, {"value": "400_coins", "label_ar": "400"}], "advanced": true, "group_ar": "الصعوبة"}
   ],
   "guide_ar": [
     "أول مرة: اضغط «جهّز اللعبة». البرنامج يركّب أدوات المودات والراندومايزر والخريطة.",

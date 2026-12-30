@@ -142,7 +142,28 @@
       "help_ar": "",
       "default": true,
       "advanced": true
-    }
+    },
+    {"key": "blueprint_checks_per_biome", "label_ar": "صناديق لكل منطقة", "default": 11, "min": 0, "max": 50, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "rune_checks_per_biome", "label_ar": "Fairy Chests لكل منطقة", "default": 4, "min": 0, "max": 50, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "bronze_chest_ap_chance", "label_ar": "البرونزي: كم % تشيك", "default": 15, "min": 1, "max": 100, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "silver_chest_ap_chance", "label_ar": "الفضي: كم % تشيك", "default": 99, "min": 1, "max": 100, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "fairy_chest_ap_chance", "label_ar": "الـ Fairy: كم % تشيك", "default": 100, "min": 1, "max": 100, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "total_mastery_levels", "label_ar": "كم مستوى Mastery", "help_ar": "لو نظامها «المجموع».", "default": 50, "min": 1, "max": 750, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "mastery_levels_per_class", "label_ar": "كم مستوى لكل كلاس", "help_ar": "لو نظامها «لكل كلاس».", "default": 10, "min": 1, "max": 50, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "mastery_progression_percent", "label_ar": "كم % منها فيه شي مهم", "default": 50, "min": 0, "max": 100, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "fabled_weapons", "label_ar": "الأسلحة الأسطورية", "default": "randomized", "choices": [{"value": "randomized", "label_ar": "أغراض"}, {"value": "soul_shop", "label_ar": "من Soul Shop"}, {"value": "unlocked", "label_ar": "مفتوحة"}], "advanced": true, "group_ar": "التشيكات"},
+    {"key": "manor_shop_depth", "label_ar": "كم غرض في كل خانة", "help_ar": "تشيكات القصر = 4 ضرب هذا.", "default": 25, "min": 1, "max": 100, "advanced": true, "group_ar": "القصر (Manor)"},
+    {"key": "manor_upgrade_bundle_size", "label_ar": "كم مستوى يعطيك التطوير", "help_ar": "أكثر = أسرع.", "default": 5, "min": 1, "max": 35, "advanced": true, "group_ar": "القصر (Manor)"},
+    {"key": "reveal_manor_upgrades", "label_ar": "القصر كله مكشوف", "default": false, "advanced": true, "group_ar": "القصر (Manor)"},
+    {"key": "manor_cost_base", "label_ar": "السعر الأساسي", "help_ar": "أقل = أسرع.", "default": 100, "min": 1, "max": 9999, "advanced": true, "group_ar": "القصر (Manor)"},
+    {"key": "manor_cost_min_subtractive_factor", "label_ar": "كم % ممكن ينقص السعر", "default": 20, "min": 0, "max": 100, "advanced": true, "group_ar": "القصر (Manor)"},
+    {"key": "manor_cost_max_additive_factor", "label_ar": "كم % ممكن يزيد السعر", "default": 50, "min": 0, "max": 500, "advanced": true, "group_ar": "القصر (Manor)"},
+    {"key": "manor_depth_percent_per_boss", "label_ar": "كم % ينفتح مع كل بوس", "default": 25, "min": 0, "max": 100, "advanced": true, "group_ar": "القصر (Manor)"},
+    {"key": "mastery_xp_multiplier", "label_ar": "سرعة الـ Mastery (%)", "default": 300, "min": 10, "max": 10000, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "stat_upgrades_per_boss", "label_ar": "كم تطوير يضمن لك قبل كل بوس", "default": 5, "min": 0, "max": 10, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "stat_upgrades_per_biome_tier", "label_ar": "كم تطوير قبل كل منطقة", "default": 5, "min": 0, "max": 10, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "chest_pre_boss_percent", "label_ar": "كم % من الصناديق قبل البوس", "default": 75, "min": 50, "max": 100, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "trap_appearance", "label_ar": "الأفخاخ في القصر", "default": "hidden", "choices": [{"value": "hidden", "label_ar": "مخفية"}, {"value": "visible", "label_ar": "باينة"}], "advanced": true, "group_ar": "الصعوبة"}
   ],
   "traps": {
     "amount": {

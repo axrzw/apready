@@ -185,7 +185,12 @@
       "help_ar": "",
       "default": true,
       "advanced": true
-    }
+    },
+    {"key": "location_balancing", "label_ar": "كم غرض مهم عندك مقارنة بالشباب", "default": "compromise", "choices": [{"value": "disabled", "label_ar": "بدون توازن"}, {"value": "compromise", "label_ar": "متوازن"}, {"value": "full", "label_ar": "توازن كامل"}], "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "ramp_tricks", "label_ar": "حركات على الخريطة ممكن تنطلب", "default": false, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "fix_bugs", "label_ar": "إصلاح مشاكل اللعبة", "default": true, "advanced": true, "group_ar": "الراحة"},
+    {"key": "short_horde_levels", "label_ar": "مراحل الـ Horde أقصر", "default": true, "advanced": true, "group_ar": "الراحة"},
+    {"key": "display_leaderboard_scores", "label_ar": "أرقام العالم على الخريطة", "default": false, "advanced": true, "group_ar": "الراحة"}
   ],
   "death_link_key": "deathlink",
   "death_link_on_from": "mrap_dl_mode",

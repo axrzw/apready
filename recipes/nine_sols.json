@@ -135,8 +135,23 @@
       "help_ar": "الأبواب توديك لأماكن ثانية. للمحترفين.",
       "default": false,
       "advanced": true
-    }
+    },
+    {"key": "shuffle_sol_seals", "label_ar": "الـ Sol Seals تنخلط", "default": true, "advanced": true, "group_ar": "الـ Sol Seals"},
+    {"key": "seals_for_prison", "label_ar": "كم Seal يبدأ السجن", "default": 3, "min": 0, "max": 8, "advanced": true, "group_ar": "الـ Sol Seals"},
+    {"key": "seals_for_ethereal", "label_ar": "كم Seal يفتح Lady Ethereal", "default": 4, "min": 0, "max": 7, "advanced": true, "group_ar": "الـ Sol Seals"},
+    {"key": "prevent_weakened_prison_state", "label_ar": "ما تضعف في السجن", "help_ar": "أسهل.", "default": false, "advanced": true, "group_ar": "الـ Sol Seals"},
+    {"key": "first_root_node", "label_ar": "أول محطة تنقل", "default": "apeman_facility_monitoring", "choices": [{"value": "agrarian_hall", "label_ar": "Agrarian Hall"}, {"value": "apeman_facility_depths", "label_ar": "Apeman Facility Depths"}, {"value": "apeman_facility_monitoring", "label_ar": "Apeman Facility Monitoring"}, {"value": "central_transport_hub", "label_ar": "Central Transport Hub"}, {"value": "factory_great_hall", "label_ar": "Factory Great Hall"}, {"value": "factory_underground", "label_ar": "Factory Underground"}, {"value": "galactic_dock", "label_ar": "Galactic Dock"}, {"value": "grotto_of_scriptures_entry", "label_ar": "Grotto Of Scriptures Entry"}, {"value": "grotto_of_scriptures_east", "label_ar": "Grotto Of Scriptures East"}, {"value": "grotto_of_scriptures_west", "label_ar": "Grotto Of Scriptures West"}, {"value": "inner_warehouse", "label_ar": "Inner Warehouse"}, {"value": "lake_yaochi_ruins", "label_ar": "Lake Yaochi Ruins"}, {"value": "outer_warehouse", "label_ar": "Outer Warehouse"}, {"value": "power_reservoir_east", "label_ar": "Power Reservoir East"}, {"value": "power_reservoir_west", "label_ar": "Power Reservoir West"}, {"value": "radiant_pagoda", "label_ar": "Radiant Pagoda"}, {"value": "yinglong_canal", "label_ar": "Yinglong Canal"}], "advanced": true, "group_ar": "البداية والتنقل"},
+    {"key": "shuffle_some_root_nodes", "label_ar": "بعض المحطات أغراض", "default": false, "advanced": true, "group_ar": "البداية والتنقل"},
+    {"key": "coupled_entrances", "label_ar": "الباب يرجعك لنفس المكان", "help_ar": "لو خلط الأبواب شغال.", "default": true, "advanced": true, "group_ar": "البداية والتنقل"},
+    {"key": "shop_unlocks", "label_ar": "كيف تنفتح المحلات", "default": "vanilla_like_locations", "choices": [{"value": "vanilla_like_locations", "label_ar": "مثل اللعبة"}, {"value": "sol_seals", "label_ar": "بعدد Seals"}, {"value": "unlock_items", "label_ar": "بأغراض"}], "advanced": true, "group_ar": "المحلات"},
+    {"key": "kuafu_shop_unlock_sol_seals", "label_ar": "محل Kuafu: كم Seal", "default": 1, "min": 0, "max": 8, "advanced": true, "group_ar": "المحلات"},
+    {"key": "chiyou_shop_unlock_sol_seals", "label_ar": "محل Chiyou: كم Seal", "default": 3, "min": 0, "max": 8, "advanced": true, "group_ar": "المحلات"},
+    {"key": "kuafu_extra_inventory_unlock_sol_seals", "label_ar": "أغراض Kuafu الزيادة: كم Seal", "default": 5, "min": 0, "max": 8, "advanced": true, "group_ar": "المحلات"},
+    {"key": "randomize_jade_costs", "label_ar": "أسعار الـ Jades عشوائية", "default": false, "advanced": true, "group_ar": "الـ Jades"},
+    {"key": "jade_cost_min", "label_ar": "أقل سعر", "default": 1, "min": 0, "max": 10, "advanced": true, "group_ar": "الـ Jades"},
+    {"key": "jade_cost_max", "label_ar": "أعلى سعر", "default": 3, "min": 0, "max": 10, "advanced": true, "group_ar": "الـ Jades"}
   ],
+  "pairs": [["jade_cost_min", "jade_cost_max"]],
   "death_link_key": null,
   "death_link_in_mod": true,
   "guide_ar": [

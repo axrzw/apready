@@ -105,7 +105,13 @@
           "label_ar": "كل شمعة تنطفي"
         }
       ]
-    }
+    },
+    {"key": "randomize_codes", "label_ar": "الأرقام السرية عشوائية", "help_ar": "الساعات والخزنات.", "default": false, "advanced": true, "group_ar": "الألغاز والكروت"},
+    {"key": "randomize_sigils", "label_ar": "رموز الكروت", "default": "disable", "choices": [{"value": "disable", "label_ar": "مثل اللعبة"}, {"value": "randomize_addons", "label_ar": "الزيادات بس"}, {"value": "randomize_all", "label_ar": "كلها عشوائية"}], "advanced": true, "group_ar": "الألغاز والكروت"},
+    {"key": "epitaph_pieces_randomization", "label_ar": "قطع Epitaph (Act 2)", "default": "all_pieces", "choices": [{"value": "all_pieces", "label_ar": "كل قطعة لحالها"}, {"value": "in_groups", "label_ar": "مجموعات"}, {"value": "as_one_item", "label_ar": "غرض واحد"}], "advanced": true, "group_ar": "الألغاز والكروت"},
+    {"key": "painting_checks_balancing", "label_ar": "تشيكات اللوحات (Act 1)", "default": "balanced", "choices": [{"value": "none", "label_ar": "ممكن أي شي"}, {"value": "balanced", "label_ar": "متوازن"}, {"value": "force_filler", "label_ar": "خردة بس"}], "advanced": true, "group_ar": "الألغاز والكروت"},
+    {"key": "optional_death_card", "label_ar": "كرت الموت اختياري", "default": "deathlink_only", "choices": [{"value": "disable", "label_ar": "مطفي"}, {"value": "always_on", "label_ar": "دايم"}, {"value": "deathlink_only", "label_ar": "مع Death Link بس"}], "advanced": true, "group_ar": "الألغاز والكروت"},
+    {"key": "skip_epilogue", "label_ar": "تفوز بدون الـ Epilogue", "default": false, "advanced": true, "group_ar": "الألغاز والكروت"}
   ],
   "guide_ar": [
     "اضغط «جهّز اللعبة»: ينزّل BepInEx ومود Archipelago من Thunderstore.",

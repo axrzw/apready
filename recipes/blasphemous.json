@@ -236,7 +236,21 @@
       "help_ar": "غرض إضافي يعطيك نطة ثانية (البرنامج يركّب مودها)",
       "default": false,
       "advanced": true
-    }
+    },
+    {"key": "skip_long_quests", "label_ar": "المهام الطويلة ما فيها شي مهم", "default": false, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "penitence", "label_ar": "تختار Penitence أول اللعبة", "help_ar": "تصعيب من اللعبة نفسها.", "default": false, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "enemy_randomizer", "label_ar": "خلط الأعداء", "default": "disabled", "choices": [{"value": "disabled", "label_ar": "مطفي"}, {"value": "shuffled", "label_ar": "مخلوطين مع بعض"}, {"value": "randomized", "label_ar": "عشوائي كامل"}], "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "enemy_groups", "label_ar": "كل عدو يتبدل بعدو من نفس نوعه", "help_ar": "ضعيف بضعيف وكبير بكبير.", "default": true, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "enemy_scaling", "label_ar": "قوة العدو على قد المنطقة", "default": true, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "dash_shuffle", "label_ar": "الـ Dash غرض", "help_ar": "تبدأ بدونه لين يوصلك.", "default": false, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "wall_climb_shuffle", "label_ar": "تسلق الجدران غرض", "help_ar": "تبدأ بدونه لين يوصلك.", "default": false, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "skill_randomizer", "label_ar": "مهارات السيف أغراض", "default": false, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "reliquary_shuffle", "label_ar": "خرز True Torment ينخلط", "default": true, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "thorn_shuffle", "label_ar": "الـ Thorn", "default": "anywhere", "choices": [{"value": "anywhere", "label_ar": "في أي عالم"}, {"value": "local_only", "label_ar": "في عالمك"}, {"value": "vanilla", "label_ar": "مكانه الأصلي"}], "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "start_wheel", "label_ar": "تبدأ بـ Young Mason's Wheel", "default": false, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "prie_dieu_warp", "label_ar": "تنقل بين الـ Prie Dieu من البداية", "default": true, "advanced": true, "group_ar": "الراحة"},
+    {"key": "skip_cutscenes", "label_ar": "تخطي المقاطع", "default": true, "advanced": true, "group_ar": "الراحة"},
+    {"key": "corpse_hints", "label_ar": "الجثث تعطيك تلميحات", "default": true, "advanced": true, "group_ar": "الراحة"}
   ],
   "guide_ar": [
     "اضغط «جهّز اللعبة»: يركّب أدوات المودات و Multiworld ومتطلباته في مجلد اللعبة.",

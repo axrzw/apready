@@ -155,7 +155,13 @@
       "help_ar": "لما تقرب من الـ Headless ما يبطّئك.",
       "default": true,
       "advanced": true
-    }
+    },
+    {"key": "quick_hirata", "label_ar": "جرس Hirata بدري", "default": "off", "choices": [{"value": "off", "label_ar": "مطفي"}, {"value": "early_global", "label_ar": "بدري في أي عالم"}, {"value": "early_local", "label_ar": "بدري في عالمك"}], "advanced": true, "group_ar": "ترتيب اللعبة"},
+    {"key": "very_early_hirata", "label_ar": "ممكن تحتاج Hirata قبل Ashina Outskirts", "default": false, "advanced": true, "group_ar": "ترتيب اللعبة"},
+    {"key": "additional_region_locks", "label_ar": "أقفال زيادة على المناطق", "default": true, "advanced": true, "group_ar": "ترتيب اللعبة"},
+    {"key": "carpsanity", "label_ar": "حراشف الكارب", "default": false, "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "excluded_location_behavior", "label_ar": "الأماكن المستبعدة", "default": "forbid_useful", "choices": [{"value": "allow_useful", "label_ar": "ممكن شي مفيد"}, {"value": "forbid_useful", "label_ar": "خردة بس"}, {"value": "do_not_randomize", "label_ar": "ما تنخلط"}], "advanced": true, "group_ar": "وش ينخلط"},
+    {"key": "missable_location_behavior", "label_ar": "الأماكن اللي ممكن تفوتك", "default": "forbid_useful", "choices": [{"value": "allow_useful", "label_ar": "ممكن شي مفيد"}, {"value": "forbid_useful", "label_ar": "خردة بس"}, {"value": "do_not_randomize", "label_ar": "ما تنخلط"}], "advanced": true, "group_ar": "وش ينخلط"}
   ],
   "guide_ar": [
     "اللعبة لازم تكون على آخر إصدار (1.06).",

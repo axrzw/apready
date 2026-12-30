@@ -180,7 +180,22 @@
           "label_ar": "بعضها مقلوب"
         }
       ]
-    }
+    },
+    {"key": "random_pickups", "label_ar": "خلط الأغراض على الأرض", "default": "shuffle", "choices": [{"value": "vanilla", "label_ar": "مثل اللعبة"}, {"value": "shuffle", "label_ar": "مخلوطة في المرحلة"}, {"value": "random_balanced", "label_ar": "عشوائي متوازن"}], "advanced": true, "group_ar": "الأغراض والموسيقى"},
+    {"key": "random_music", "label_ar": "خلط الموسيقى", "default": "vanilla", "choices": [{"value": "vanilla", "label_ar": "مثل اللعبة"}, {"value": "shuffle_selected", "label_ar": "من الحلقات اللي اخترتها"}, {"value": "shuffle_game", "label_ar": "من كل اللعبة"}], "advanced": true, "group_ar": "الأغراض والموسيقى"},
+    {"key": "start_with_computer_area_maps", "label_ar": "تبدأ بكل الخرائط", "default": false, "advanced": true, "group_ar": "الأغراض والموسيقى"},
+    {"key": "pro", "label_ar": "حركات المحترفين مطلوبة", "default": false, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "allow_death_logic", "label_ar": "أماكن لها محاولة وحدة تنحسب", "help_ar": "لو فاتتك تموت وتعيد المرحلة.", "default": false, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "split_backpack", "label_ar": "الشنطة 4 أغراض", "help_ar": "كل وحد يزيد ذخيرة نوع.", "default": false, "advanced": true, "group_ar": "الذخيرة"},
+    {"key": "backpack_count", "label_ar": "كم شنطة", "default": 1, "min": 0, "max": 10, "advanced": true, "group_ar": "الذخيرة"},
+    {"key": "max_ammo_bullets", "label_ar": "حد الرصاص", "default": 200, "min": 200, "max": 999, "advanced": true, "group_ar": "الذخيرة"},
+    {"key": "max_ammo_shells", "label_ar": "حد الـ Shells", "default": 50, "min": 50, "max": 999, "advanced": true, "group_ar": "الذخيرة"},
+    {"key": "max_ammo_rockets", "label_ar": "حد الصواريخ", "default": 50, "min": 50, "max": 999, "advanced": true, "group_ar": "الذخيرة"},
+    {"key": "max_ammo_energy_cells", "label_ar": "حد الـ Cells", "default": 300, "min": 300, "max": 999, "advanced": true, "group_ar": "الذخيرة"},
+    {"key": "added_ammo_bullets", "label_ar": "كم تزيد الشنطة: رصاص", "default": 200, "min": 20, "max": 999, "advanced": true, "group_ar": "الذخيرة"},
+    {"key": "added_ammo_shells", "label_ar": "كم تزيد الشنطة: Shells", "default": 50, "min": 5, "max": 999, "advanced": true, "group_ar": "الذخيرة"},
+    {"key": "added_ammo_rockets", "label_ar": "كم تزيد الشنطة: صواريخ", "default": 50, "min": 5, "max": 999, "advanced": true, "group_ar": "الذخيرة"},
+    {"key": "added_ammo_energy_cells", "label_ar": "كم تزيد الشنطة: Cells", "default": 300, "min": 30, "max": 999, "advanced": true, "group_ar": "الذخيرة"}
   ],
   "guide_ar": [
     "اللعبة لازم تكون مثبتة من ستيم (ملف DOOM.WAD يجي معها).",

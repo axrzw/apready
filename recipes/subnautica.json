@@ -114,7 +114,11 @@
       "help_ar": "لما يوصلك مخطط (Blueprint) من الشباب، يجيك معه الغرض نفسه جاهز وما تحتاج تصنعه.",
       "default": false,
       "advanced": true
-    }
+    },
+    {"key": "early_seaglide", "label_ar": "الـ Seaglide بدري", "default": true, "advanced": true, "group_ar": "البداية"},
+    {"key": "empty_tanks", "label_ar": "الأكسجين في الشنطة فاضي", "default": true, "advanced": true, "group_ar": "البداية"},
+    {"key": "creature_scans", "label_ar": "كم مخلوق تمسحه", "help_ar": "فيها Leviathans تهجم عليك.", "default": 0, "min": 0, "max": 50, "advanced": true, "group_ar": "مسح المخلوقات"},
+    {"key": "creature_scan_logic", "label_ar": "وش يضمن لك قبل المخلوقات الخطيرة", "default": "stasis", "choices": [{"value": "stasis", "label_ar": "Stasis Rifle"}, {"value": "containment", "label_ar": "Alien Containment"}, {"value": "either", "label_ar": "واحد منهم"}, {"value": "none", "label_ar": "ولا شي"}, {"value": "removed", "label_ar": "المخلوقات الخطيرة تنشال"}], "advanced": true, "group_ar": "مسح المخلوقات"}
   ],
   "guide_ar": [
     "اضغط «جهّز اللعبة»: ينزّل المود ويحطه في مجلد اللعبة.",

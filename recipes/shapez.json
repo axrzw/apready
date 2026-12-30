@@ -114,7 +114,19 @@
       "help_ar": "",
       "default": true,
       "advanced": true
-    }
+    },
+    {"key": "goal_amount", "label_ar": "لين أي مستوى", "help_ar": "لو الهدف MAM لازم 27 أو أكثر. لو الهدف التسريع 16 مناسب.", "default": 27, "min": 9, "max": 500, "advanced": true, "group_ar": "الهدف"},
+    {"key": "randomize_level_logic", "label_ar": "أشكال المستويات", "help_ar": "«مخلوط» يغير ترتيب المباني المطلوبة.", "default": "stretched", "choices": [{"value": "vanilla", "label_ar": "مثل اللعبة"}, {"value": "vanilla_shuffled", "label_ar": "مثل اللعبة مخلوط"}, {"value": "stretched", "label_ar": "موزعة"}, {"value": "stretched_shuffled", "label_ar": "موزعة ومخلوطة"}, {"value": "quick", "label_ar": "سريع"}, {"value": "quick_shuffled", "label_ar": "سريع ومخلوط"}, {"value": "random_steps", "label_ar": "خطوات عشوائية"}, {"value": "random_steps_shuffled", "label_ar": "خطوات عشوائية ومخلوطة"}, {"value": "hardcore", "label_ar": "صعب مرة"}, {"value": "dopamine", "label_ar": "سهل"}, {"value": "dopamine_overflow", "label_ar": "سهل مرة"}], "advanced": true, "group_ar": "المستويات"},
+    {"key": "throughput_levels_ratio", "label_ar": "كم % تطلب سرعة إنتاج", "default": 0, "min": -1, "max": 100, "advanced": true, "group_ar": "المستويات"},
+    {"key": "allow_floating_layers", "label_ar": "طبقات طايرة في الأشكال", "default": false, "advanced": true, "group_ar": "المستويات"},
+    {"key": "randomize_upgrade_logic", "label_ar": "أشكال التطويرات", "default": "linear", "choices": [{"value": "vanilla_like", "label_ar": "مثل اللعبة"}, {"value": "linear", "label_ar": "بالتدريج"}, {"value": "category", "label_ar": "حسب النوع"}, {"value": "category_random", "label_ar": "حسب النوع عشوائي"}, {"value": "hardcore", "label_ar": "صعب مرة"}], "advanced": true, "group_ar": "التطويرات"},
+    {"key": "same_late_upgrade_requirements", "label_ar": "آخر 3 أشكال موحدة", "default": true, "advanced": true, "group_ar": "التطويرات"},
+    {"key": "include_whacky_upgrades", "label_ar": "تطويرات غريبة", "default": false, "advanced": true, "group_ar": "التطويرات"},
+    {"key": "early_balancer_tunnel_and_trash", "label_ar": "الموزع والنفق والزبالة بدري", "default": "3_buildings", "choices": [{"value": "none", "label_ar": "عشوائي"}, {"value": "5_buildings", "label_ar": "مع أول 5 مباني"}, {"value": "3_buildings", "label_ar": "مع أول 3 مباني"}, {"value": "sphere_1", "label_ar": "من البداية"}], "advanced": true, "group_ar": "عشان ما تعلق"},
+    {"key": "exclude_softlock_achievements", "label_ar": "بدون إنجازات تضيع", "default": true, "advanced": true, "group_ar": "عشان ما تعلق"},
+    {"key": "exclude_long_playtime_achievements", "label_ar": "بدون إنجازات تطول", "default": true, "advanced": true, "group_ar": "عشان ما تعلق"},
+    {"key": "exclude_progression_unreasonable", "label_ar": "هذي الإنجازات ما فيها شي مهم", "default": true, "advanced": true, "group_ar": "عشان ما تعلق"},
+    {"key": "split_inventory_draining_trap", "label_ar": "فخ السحب 3 أنواع", "default": false, "advanced": true, "group_ar": "عشان ما تعلق"}
   ],
   "traps": {
     "amount": {

@@ -104,8 +104,27 @@
       "help_ar": "",
       "default": false,
       "advanced": true
-    }
+    },
+    {"key": "pp_bonus_locations", "label_ar": "الـ PP Bonus تشيكات", "help_ar": "حوالي 57 تشيك زيادة.", "default": true, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "exclude_levels", "label_ar": "الـ Levels العالية ما فيها شي مهم", "help_ar": "عشان ما تطحن.", "default": true, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "exclude_levels_above", "label_ar": "من أي Level", "default": 30, "min": 25, "max": 50, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "enable_skill_items", "label_ar": "مهارات Frank أغراض", "default": true, "advanced": true, "group_ar": "مهارات Frank"},
+    {"key": "enable_stat_items", "label_ar": "الصحة والقوة أغراض", "default": true, "advanced": true, "group_ar": "مهارات Frank"},
+    {"key": "enable_extra_stat_buffs", "label_ar": "تقويات زيادة فوق الحد", "default": false, "advanced": true, "group_ar": "مهارات Frank"},
+    {"key": "vanilla_progression", "label_ar": "الـ Level Up الأصلي", "default": "replace", "choices": [{"value": "vanilla_only", "label_ar": "مثل اللعبة"}, {"value": "replace", "label_ar": "الأغراض بداله"}, {"value": "extra_buffs_only", "label_ar": "الأصلي والأغراض تزيده"}], "advanced": true, "group_ar": "مهارات Frank"},
+    {"key": "exclude_overpowered_items", "label_ar": "بدون الأغراض القوية مرة", "default": false, "advanced": true, "group_ar": "مهارات Frank"},
+    {"key": "night_mode_enabled", "label_ar": "الزومبي مثل الليل دايم", "default": false, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "hardcore_zombies_enabled", "label_ar": "زومبي أخطر", "help_ar": "يشغل وضع الليل بعد.", "default": false, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "cult_limited", "label_ar": "الـ Cult ما يطلعون إلا بعد مهمتهم", "default": false, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "hostile_survivor_count_min", "label_ar": "أقل عدد أعداء في فخ الناجين", "default": 1, "min": 1, "max": 5, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "hostile_survivor_count_max", "label_ar": "أكثر عدد أعداء في فخ الناجين", "default": 3, "min": 1, "max": 10, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "door_randomizer_mode", "label_ar": "كيف تنخلط الأبواب", "help_ar": "يشتغل لو خلط الأبواب شغال.", "default": "paired", "choices": [{"value": "chaos", "label_ar": "فوضى"}, {"value": "paired", "label_ar": "الباب يرجعك لنفس المكان"}], "advanced": true, "group_ar": "الأبواب"},
+    {"key": "randomize_rooftop_service_hallway_doors", "label_ar": "أبواب السطح والمستودع تنخلط", "default": false, "advanced": true, "group_ar": "الأبواب"},
+    {"key": "random_starting_costume", "label_ar": "لبس عشوائي أول ما تدخل", "default": false, "advanced": true, "group_ar": "الملابس"},
+    {"key": "costume_chaos_mode", "label_ar": "اللبس يتغير مع كل باب", "default": false, "advanced": true, "group_ar": "الملابس"},
+    {"key": "dlc_outfits_enabled", "label_ar": "عندي ملابس الـ DLC", "default": false, "advanced": true, "group_ar": "الملابس"}
   ],
+  "pairs": [["hostile_survivor_count_min", "hostile_survivor_count_max"]],
   "traps": {
     "amount": {
       "none": {

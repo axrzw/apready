@@ -184,8 +184,17 @@
       "min": 0,
       "max": 100,
       "help_ar": "لما أحد من الشباب يموت: كل الفريق يخسر هالنسبة من دمه، بس ما يموت (يبقى على 1)."
-    }
+    },
+    {"key": "goal_compendium", "label_ar": "لازم تسجل كل الـ Personas", "help_ar": "طويل مرة.", "default": false, "advanced": true, "group_ar": "الهدف"},
+    {"key": "progressive_palace_access", "label_ar": "القصور تنفتح بالترتيب", "help_ar": "مطفي = غرض لكل قصر.", "default": true, "advanced": true, "group_ar": "الهدف"},
+    {"key": "randomize_consumables", "label_ar": "كم غرض استهلاكي ينخلط", "default": -1, "min": -1, "max": 500, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "randomize_materials", "label_ar": "كم مادة تنخلط", "default": 0, "min": 0, "max": 500, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "randomize_outfits", "label_ar": "كم لبس ينخلط", "default": 0, "min": 0, "max": 500, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "shop_minimum_price", "label_ar": "أقل سعر في المحل (ين)", "default": 1000, "min": 1, "max": 9999999, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "shop_maximum_price", "label_ar": "أعلى سعر في المحل (ين)", "default": 10000, "min": 1, "max": 9999999, "advanced": true, "group_ar": "الأغراض"},
+    {"key": "item_multiplier", "label_ar": "ضرب أغراض القتال", "default": 1, "min": 1, "max": 10, "advanced": true, "group_ar": "الأغراض"}
   ],
+  "pairs": [["shop_minimum_price", "shop_maximum_price"]],
   "fixed_options": {
     "randomize_melee_weapons": true,
     "randomize_guns": true,

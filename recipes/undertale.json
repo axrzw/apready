@@ -165,7 +165,9 @@
       "help_ar": "",
       "default": false,
       "advanced": true
-    }
+    },
+    {"key": "no_equips", "label_ar": "بدون أي عدة", "default": false, "advanced": true, "group_ar": "الصعوبة"},
+    {"key": "only_flakes", "label_ar": "كل الخردة Temmie Flakes", "default": false, "advanced": true, "group_ar": "الصعوبة"}
   ],
   "death_link_key": null,
   "death_link_in_mod": true,
