@@ -167,7 +167,8 @@ TRIES = 4
 def unlucky(output: str) -> bool:
     """A failure that another seed usually fixes (Nightreign: about 1 seed in 5), not a wrong option in a file."""
     text = output.lower()
-    return any(x in text for x in ("already placed on locations", "misplaced prog", "fillerror", "no more spots to place"))
+    return any(x in text for x in ("already placed on locations", "misplaced prog", "fillerror", "no more spots to place",
+                                   "entrancerandomizationerror"))
 
 
 def generate(task: Task, all_recipes: dict):
