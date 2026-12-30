@@ -161,6 +161,15 @@ def explain_failure(output: str, players: list) -> str:
     return head + "\n\n" + tail
 
 
+TRIES = 4
+
+
+def unlucky(output: str) -> bool:
+    """A failure that another seed usually fixes (Nightreign: about 1 seed in 5), not a wrong option in a file."""
+    text = output.lower()
+    return any(x in text for x in ("already placed on locations", "misplaced prog", "fillerror", "no more spots to place"))
+
+
 def generate(task: Task, all_recipes: dict):
     settings = load_settings()
     ensure_archipelago(task, settings)
@@ -200,10 +209,14 @@ def generate(task: Task, all_recipes: dict):
     before = set(out.glob("*.zip")) if out.exists() else set()
     task.say("… أولّد السيد")
     # output is shown in the app, so no console box; stdin closed so a "press enter" can't hang it
-    proc = subprocess.run([str(exe)], cwd=str(apd), capture_output=True, text=True, stdin=subprocess.DEVNULL,
-                          creationflags=0x08000000 if sys.platform == "win32" else 0)
-    after = set(out.glob("*.zip")) if out.exists() else set()
-    new = sorted(after - before, key=lambda p: p.stat().st_mtime)
+    for attempt in range(1, TRIES + 1):
+        proc = subprocess.run([str(exe)], cwd=str(apd), capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                              creationflags=0x08000000 if sys.platform == "win32" else 0)
+        after = set(out.glob("*.zip")) if out.exists() else set()
+        new = sorted(after - before, key=lambda p: p.stat().st_mtime)
+        if (proc.returncode == 0 and new) or attempt == TRIES or not unlucky(proc.stdout + proc.stderr):
+            break
+        task.say(f"… التوزيع هالمرة ما ضبط (حظ)، أعيد لحالي ({attempt + 1} من {TRIES})")
     if proc.returncode != 0 or not new:
         raise RuntimeError(explain_failure(proc.stdout + proc.stderr, players))
     zipf = new[-1]

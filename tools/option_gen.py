@@ -89,6 +89,8 @@ def room(text, friends, seed, conn):
         sys.argv = ["Generate.py", "--player_files_path", d, "--outputpath", d, "--skip_output", "--seed", str(seed)]
         import Generate
         import Main
+        import settings
+        settings.Settings.save = lambda *a, **k: None  # rooms run side by side: no fighting over host.yaml
         args, s = Generate.main()
         mw = Main.main(args, s)
         conn.send((True, sum(1 for x in mw.get_locations(1) if x.address is not None)))

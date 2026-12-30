@@ -65,3 +65,35 @@ def test_no_traps_never_writes_all_zero_weights():
     y = _y("ultrakill", mrap_traps="none")
     assert y["trap_percent"] == "0" and "trap_weights" not in y
     assert '"Hard Damage": 0' in _y("ultrakill", mrap_trap_types=["Radiant Aura"])["trap_weights"]
+
+
+def test_an_unlucky_seed_is_generated_again(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from app import host
+    (tmp_path / "output").mkdir()
+    (tmp_path / "in").mkdir()
+    runs, said = [], []
+    errors = ["AssertionError: there are items in the multiworld itempool that are already placed on locations"]
+
+    def fake_run(*a, **k):
+        runs.append(1)
+        if errors:
+            return SimpleNamespace(returncode=1, stdout="", stderr=errors.pop())
+        (tmp_path / "output" / "AP_1.zip").write_text("x")
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+    for name, val in {"load_settings": dict, "ensure_archipelago": lambda *a: None, "ap_dir": lambda s: tmp_path,
+                      "players_dir": lambda: tmp_path / "in", "scan_players": lambda r: [{"file": "a.yaml", "recipe": None}],
+                      "upload_and_open_room": lambda z: "https://archipelago.gg/room/x", "remember_hosted": lambda r: None}.items():
+        monkeypatch.setattr(host, name, val)
+    monkeypatch.setattr(host.subprocess, "run", fake_run)
+    task = SimpleNamespace(say=said.append)
+    assert host.generate(task, {})["room"] and len(runs) == 2
+    errors.append("OptionError: Player Me picked something the game refuses")  # a real mistake: said at once, not repeated
+    (tmp_path / "output" / "AP_1.zip").unlink()
+    runs.clear()
+    try:
+        host.generate(task, {})
+        assert False
+    except RuntimeError:
+        assert len(runs) == 1
