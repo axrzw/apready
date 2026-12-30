@@ -151,5 +151,5 @@
     "filler_total": 438
   },
   "key_items": ["Old Wayshrine Key x1", "Insignia Key x1", "Crystal Marble x1", "Wooden Planks x1", "Boat Fuel x1", "Dynamite x1", "Hexagonal Emblem x1", "Bunch of Keys x1", "Dungeon Key x1", "Lion Head x1", "Goat Head x1", "Serpent Head x1", "Salazar Family Insignia x1", "Level 1 Keycard x1", "Level 2 Keycard x1", "Level 3 Keycard x1"],
-  "fix_if": [{"if": {"shuffle_merchant_gear": [false]}, "set": {"starting_arsenal": 0}}]
+  "fix_if": [{"if": {"shuffle_merchant_gear": [false]}, "set": {"starting_arsenal": 0, "trade_checks_per_chapter": 0}}]
 }

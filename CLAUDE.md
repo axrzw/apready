@@ -447,6 +447,17 @@ Connect writes [ap] host/slot/password in C:/NRAP/flags.toml (host is host:port,
 the player presses Launch. Option names checked in the v0.8.19 apworld. Defaults: goal count 3, no DLC/Everdark,
 Death Link percent 50.
 
+### Every option of every game (owner, Dec 2026: "the same as Elden Ring, for all games")
+- `tools/option_audit.py` (CI `option-audit.yml`) dumps every option each released apworld really has. About 1,540 missing ones
+  were added in Arabic, `advanced` + `group_ar`, each with the world's own default, so a default game is unchanged.
+- `tools/option_gen.py` (CI `option-gen.yml`, inputs ids/mix/seed) generates a real room for every value of every option,
+  default rooms on ten seeds, and random mixes. Run it after changing options, and when a world updates: that is how
+  Minecraft was found broken (its new release renamed `combat_difficulty` to `combat_logic` and made `required_bosses` a list).
+- New recipe fields: `pairs` [[low, high]] (low never above high), `zeros` (with `into` + `counts`: unpicked weights written
+  as 0), `max_picks`, `fix_if` `drop` {list option: [values]}. ULTRAKILL needs `drop`, hence `min_app` 1.3.9.
+- Left out on purpose: options the authors mark unfinished, plando/override dicts, free text, custom bundles, modded
+  characters, and values that always fail or need host.yaml permission.
+
 ### Persona (owner, Dec 2026)
 - Persona 5 Royal (recipe `p5r`, alpha): LuigiARC/Archipelago-P5R `p5r-luigiarc.apworld` + LuigiARC/Persona5AP.Client
   `Persona.5.AP.zip`, both pinned V0.3.0 (they must match). Reloaded-II `Release.zip` into {tools}/reloaded with

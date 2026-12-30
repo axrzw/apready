@@ -289,7 +289,7 @@
       }
     },
     {"key": "minimum_length", "label_ar": "أقصر أغنية (بالثواني)", "default": 30, "min": 0, "max": 150, "advanced": true, "group_ar": "الأغاني"},
-    {"key": "minimum_age", "label_ar": "أجدد سنة", "default": 2025, "min": 2012, "max": 2025, "advanced": true, "group_ar": "الأغاني"},
+    {"key": "minimum_age", "label_ar": "أجدد سنة", "default": 2025, "min": 2016, "max": 2025, "advanced": true, "group_ar": "الأغاني"},
     {"key": "maximum_age", "label_ar": "أقدم سنة", "default": 2007, "min": 2007, "max": 2020, "advanced": true, "group_ar": "الأغاني"},
     {"key": "explicit_lyrics", "label_ar": "كلمات +18 مسموحة", "default": false, "advanced": true, "group_ar": "الأغاني"},
     {"key": "enable_loved", "label_ar": "خرائط Loved داخلة", "default": false, "advanced": true, "group_ar": "الأغاني"},

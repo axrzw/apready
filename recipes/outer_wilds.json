@@ -232,5 +232,5 @@
     "filler_total": 41
   },
   "key_items": ["Translator", "Signalscope", "Scout", "Nomai Warp Codes", "Electrical Insulation", "Tornado Aerodynamic Adjustments", "Silent Running Mode", "Ghost Matter Wavelength", "Entanglement Rule", "Imaging Rule", "Quantum Moon Signal", "Coordinates"],
-  "fix_if": [{"if": {"dlc_only": [true], "enable_eote_dlc": [false]}, "set": {"dlc_only": false}}, {"if": {"dlc_only": [true]}, "set": {"enable_hn1_mod": false, "enable_fc_mod": false, "enable_hn2_mod": false, "enable_outsider_mod": false, "enable_ac_mod": false, "enable_hs_mod": false, "enable_eh_mod": false, "enable_fq_mod": false}}, {"if": {"shuffle_spacesuit": [true], "spawn": ["random_non_vanilla"]}, "set": {"shuffle_spacesuit": false}}]
+  "fix_if": [{"if": {"dlc_only": [true], "enable_eote_dlc": [false]}, "set": {"dlc_only": false}}, {"if": {"dlc_only": [true]}, "set": {"enable_hn1_mod": false, "enable_fc_mod": false, "enable_hn2_mod": false, "enable_outsider_mod": false, "enable_ac_mod": false, "enable_hs_mod": false, "enable_eh_mod": false, "enable_fq_mod": false, "shuffle_spacesuit": false}}, {"if": {"shuffle_spacesuit": [true], "spawn": ["random_non_vanilla"]}, "set": {"shuffle_spacesuit": false}}]
 }
