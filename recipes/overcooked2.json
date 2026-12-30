@@ -93,43 +93,7 @@
       "default": true,
       "advanced": true
     },
-    {
-      "key": "include_dlcs",
-      "label_ar": "الإضافات اللي عندك",
-      "help_ar": "المطابخ تنسحب منها لو الخلط شغّال.",
-      "default": [
-        "Story",
-        "Seasonal"
-      ],
-      "multi": true,
-      "advanced": true,
-      "choices": [
-        {
-          "value": "Story",
-          "label_ar": "القصة"
-        },
-        {
-          "value": "Seasonal",
-          "label_ar": "المواسم (مجانية)"
-        },
-        {
-          "value": "Surf 'n' Turf",
-          "label_ar": "Surf 'n' Turf"
-        },
-        {
-          "value": "Campfire Cook Off",
-          "label_ar": "Campfire Cook Off"
-        },
-        {
-          "value": "Night of the Hangry Horde",
-          "label_ar": "Night of the Hangry Horde"
-        },
-        {
-          "value": "Carnival of Chaos",
-          "label_ar": "Carnival of Chaos"
-        }
-      ]
-    },
+    {"key": "include_dlcs", "label_ar": "الإضافات اللي عندك", "help_ar": "المطابخ تنسحب منها لو الخلط شغّال. القصة والمواسم دايم داخلة (مجانية، وبدونها ما تكفي المراحل).", "default": ["Story", "Seasonal"], "multi": true, "advanced": true, "choices": [{"value": "Story", "label_ar": "القصة"}, {"value": "Seasonal", "label_ar": "المواسم (مجانية)"}, {"value": "Surf 'n' Turf", "label_ar": "Surf 'n' Turf"}, {"value": "Campfire Cook Off", "label_ar": "Campfire Cook Off"}, {"value": "Night of the Hangry Horde", "label_ar": "Night of the Hangry Horde"}, {"value": "Carnival of Chaos", "label_ar": "Carnival of Chaos"}]},
     {
       "key": "include_horde_levels",
       "label_ar": "مراحل Horde",
@@ -230,5 +194,6 @@
     "filler_total": 1
   },
   "levels": {"relaxed": {"star_threshold_scale": 20}, "comfy": {"star_threshold_scale": 35}, "challenge": {"star_threshold_scale": 60}},
-  "key_items": ["Progressive Dash", "Progressive Throw/Catch", "Fire Extinguisher", "Coin Purse", "Larger Tip Jar", "Dish Scrubber", "Clean Dishes", "Spare Plate", "Sharp Knife", "Kevin-1", "Kevin-2", "Kevin-3"]
+  "key_items": ["Progressive Dash", "Progressive Throw/Catch", "Fire Extinguisher", "Coin Purse", "Larger Tip Jar", "Dish Scrubber", "Clean Dishes", "Spare Plate", "Sharp Knife", "Kevin-1", "Kevin-2", "Kevin-3"],
+  "need_one": [{"if": {}, "key": "include_dlcs", "of": ["Story"], "add": ["Story"]}, {"if": {}, "key": "include_dlcs", "of": ["Seasonal"], "add": ["Seasonal"]}]
 }

@@ -174,5 +174,6 @@
     "filler": [["Blueprint Shapes Bundle", 14], ["Small Belt Upgrade", 9], ["Upgrade Shapes Bundle", 9], ["Level Shapes Bundle", 8]],
     "filler_total": 55
   },
-  "key_items": ["Cutter", "Rotator", "Painter", "Color Mixer", "Stacker", "Tunnel", "Balancer", "Quad Cutter", "Quad Painter", "Wires", "Blueprints"]
+  "key_items": ["Cutter", "Rotator", "Painter", "Color Mixer", "Stacker", "Tunnel", "Balancer", "Quad Cutter", "Quad Painter", "Wires", "Blueprints"],
+  "fix_if": [{"if": {"include_achievements": [false]}, "set": {"lock_belt_and_extractor": false}}]
 }

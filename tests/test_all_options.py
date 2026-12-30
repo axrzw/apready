@@ -59,3 +59,9 @@ def test_option_rules_name_real_options():
             for c in o.get("choices", []):
                 if isinstance(c, dict):
                     assert set(c.get("sets") or {}) <= keys, (rid, o["key"])
+
+
+def test_no_traps_never_writes_all_zero_weights():
+    y = _y("ultrakill", mrap_traps="none")
+    assert y["trap_percent"] == "0" and "trap_weights" not in y
+    assert '"Hard Damage": 0' in _y("ultrakill", mrap_trap_types=["Radiant Aura"])["trap_weights"]

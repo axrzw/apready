@@ -96,7 +96,7 @@
     {"key": "consumable_item_logic", "label_ar": "كم غرض يعطيك قبل ما يطلب منك", "help_ar": "tight = أقل مساعدة.", "default": "normal", "choices": [{"value": "tight", "label_ar": "شوي"}, {"value": "normal", "label_ar": "عادي"}, {"value": "minimal", "label_ar": "أقل شي"}], "advanced": true, "group_ar": "الأغراض"},
     {"key": "exclude_full_house", "label_ar": "بدون إنجاز Full House", "default": true, "advanced": true, "group_ar": "التشيكات"},
     {"key": "shotsanity", "label_ar": "كل طلقة صحيحة تشيك", "default": "balanced", "choices": [{"value": "off", "label_ar": "مطفي"}, {"value": "balanced", "label_ar": "موزعة على الجولات"}, {"value": "unreasonable", "label_ar": "كلها من البداية"}], "advanced": true, "group_ar": "التشيكات"},
-    {"key": "shotsanity_count", "label_ar": "كم طلقة", "default": 50, "min": 1, "max": 1000, "advanced": true, "group_ar": "التشيكات"},
+    {"key": "shotsanity_count", "label_ar": "كم طلقة", "default": 50, "min": 1, "max": 200, "advanced": true, "group_ar": "التشيكات"},
     {"key": "balanced_shotsanity_count_per_round", "label_ar": "كم طلقة لكل جولة", "default": 5, "min": 1, "max": 1000, "advanced": true, "group_ar": "التشيكات"},
     {"key": "shotsanity_goal_percentage", "label_ar": "كم % من الطلقات للفوز", "default": 100, "min": 1, "max": 100, "advanced": true, "group_ar": "التشيكات"},
     {"key": "streaksanity", "label_ar": "سلسلة الطلقات تشيكات", "help_ar": "طلقات ورا بعض بدون ما تنضرب.", "default": "off", "choices": [{"value": "off", "label_ar": "مطفي"}, {"value": "logical", "label_ar": "موزعة"}, {"value": "unreasonable", "label_ar": "كلها من البداية"}], "advanced": true, "group_ar": "التشيكات"},

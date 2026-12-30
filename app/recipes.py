@@ -158,7 +158,8 @@ def apply_traps(r: dict, chosen: dict) -> dict:
         on = level != "none" and x["value"] in picked
         for k, v in (x.get("set", {}) if on else x.get("off", {})).items():
             _put(out, k, v.get(level, v.get("some")) if isinstance(v, dict) else v)
-    return out
+    # no traps at all: ULTRAKILL stops on weights that are all 0 (its trap amount is 0 anyway)
+    return {k: v for k, v in out.items() if not (isinstance(v, dict) and v and not any(v.values()))}
 
 
 # «مستوى التحدي» (owner, Dec 2026: "pick the difficulty quickly, or set it yourself in the advanced part; for people who

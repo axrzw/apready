@@ -16,6 +16,7 @@ sys.path.insert(0, str(REPO))
 SKIP = {"free_deaths", "mrap_start_items", "mrap_local_items", "mrap_friend_items", "mrap_hint_items", "progression_balancing",
         "accessibility", "mrap_key_where"}
 LIMIT = 150  # seconds for one room
+SEEDS = 10  # rooms at default options, each on its own seed: a world that fails now and then shows here
 SEED = int(os.environ.get("MRAP_MIX_SEED") or 500)
 
 
@@ -54,7 +55,7 @@ def full(opts, ch):
 
 def cases(r, rec, mix, old):
     q, opts, out = random.Random(1), [o for o in r["options"] if not o.get("text") and o["key"] not in SKIP], []
-    out.append(("defaults", {}))
+    out += [(f"defaults, seed {i}", {}) for i in range(SEEDS)]
     for o in opts:
         if old is not None and o["key"] in old:
             continue
@@ -111,7 +112,7 @@ def run(jobs, workers):
         while todo and len(live) < workers:
             i, n, errs = todo.pop()
             a, b = mp.Pipe(False)
-            p = mp.Process(target=room, args=(jobs[i][2], n > 0, 100 + n, b))
+            p = mp.Process(target=room, args=(jobs[i][2], n > 0, 100 + n + 1000 * i, b))
             p.start()
             b.close()
             live.append((p, a, i, n, errs, time.time()))
