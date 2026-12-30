@@ -423,6 +423,15 @@ sounds too loud. Fixed:
   always_on) / open (4 locks) / normal; «مفاتيح مناطقك في عالمك» (default on): local_items = the 13 base region
   locks + both Dectus halves, so two ER players don't wait on each other. The apworld already excludes "Dungeon"
   (default exclude_locations), so key items are at overworld bosses, churches, map pillars, seedtrees.
+- Elden Ring full options (Dec 2026, owner: "add all of section one"): 69 options, all the ones the 0.2.0 randomizer really
+  reads (`ExternalItemPreset.MakeEldenRingOptions`), in foldable sections (`group_ar`). «نوع الجولة» (`run_type`, presets):
+  short (Godrick) / runes / bosses / dlc. New recipe fields: `group_ar`, choice `more` (behind «المزيد»), `into` + `counts`
+  (a picker that feeds another option), `empty_ok`, `need_one` (a list that must keep one of some values), `refused`
+  (keys the mod stops on: boss_scaling_percent, random_enemy_preset), `hint_ar`; hence `min_app` 1.3.8. host.yaml gets
+  force_region_lock false + goal_bosses_allowed 215, or open world / all bosses stop a multiplayer generation.
+  Every value generated alone (296) and 60 seeds per round type with the `er` branch world: no failure; wild random mixes
+  fail ~4% ("misplaced prog": generate again). Not played in game yet. LICENSE of SoulsRandomizers forbids starting it from
+  a distributed app or sharing modified builds without permission: the owner knows the author and will ask him.
 - BO3 Zombies: the mod never locks doors/debris (by design: items are maps, perks, PaP, box/wall weapons, parts).
   «كم القفل» more (default): map_specific_machines, mystery_box_expanded, perk_limit_default_modifier -3,
   starting weapons 2/1/0 (names checked in the 0.5.12 apworld).

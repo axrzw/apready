@@ -19,6 +19,16 @@
       "to": "{custom_worlds}",
       "label": "Elden Ring apworld",
       "tag": "eldenring-ap-0.2.0"
+    },
+    {
+      "type": "host_yaml",
+      "path": "{ap_dir}/host.yaml",
+      "section": "eldenring_options",
+      "values": {
+        "force_region_lock": false,
+        "goal_bosses_allowed": 215
+      },
+      "label": "Elden Ring: السماح بالعالم المفتوح وكل الأهداف"
     }
   ],
   "install": [
@@ -66,9 +76,405 @@
   ],
   "options": [
     {
+      "key": "run_type",
+      "app_only": true,
+      "label_ar": "نوع الجولة",
+      "default": "normal",
+      "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: Godrick وبس. «صيد Great Runes»: تجمع 3 Great Runes وتخلص Leyndell. «سباق بوسات»: كل بوسات الـ Remembrance والأسلحة تتطور لحالها. «الـ DLC بس»: تبدأ في Shadow of the Erdtree وما تلعب الأساسية (لازم تملك الإضافة). غيره من الأنواع يطفي زر الإضافة: لو عندك وتبيها، شغّله بعد ما تختار.",
+      "choices": [
+        {
+          "value": "normal",
+          "label_ar": "عادية",
+          "preset": {
+            "auto_upgrade": false,
+            "dlc_abyssal_torrent": false,
+            "dlc_initial_rune_level": 0,
+            "dlc_max_level_weapons": false,
+            "dlc_scadutree_fragments": "dlc_only",
+            "dlc_starting_items": [
+              "Talisman Pouches",
+              "Whetblades",
+              "Upgrade Bell Bearings"
+            ],
+            "dlc_starting_shop": false,
+            "dlc_use": "normal",
+            "early_legacy_dungeons": false,
+            "enable_dlc": false,
+            "exclude_locations": [
+              "Hidden",
+              "Rise",
+              "Drop",
+              "Dungeon"
+            ],
+            "excluded_location_behavior": "forbid_useful",
+            "goal": [
+              "Final Boss"
+            ],
+            "great_runes_required_leyndell": 2,
+            "mrap_early_items": [
+              "Talisman Pouch",
+              "Sacred Tear"
+            ],
+            "mrap_skip_regions": [],
+            "no_equip_load": false,
+            "priority_location_groups": [
+              "Key Items",
+              "DLC Key Items",
+              "Boss Reward",
+              "DLC Boss Reward",
+              "Seedtree",
+              "Map",
+              "DLC Map",
+              "Church",
+              "Cross",
+              "Fragment"
+            ],
+            "remove_weapon_and_spell_requirements": false,
+            "royal_access": false,
+            "smithing_bell_bearing_option": "progression_randomize",
+            "smooth_rune_items": true,
+            "smooth_upgrade_items": true,
+            "snowfast": false,
+            "spell_shop_spells_only": false,
+            "spiritspring_stones": false
+          }
+        },
+        {
+          "value": "short",
+          "label_ar": "قصيرة: Godrick وبس",
+          "preset": {
+            "auto_upgrade": true,
+            "dlc_abyssal_torrent": false,
+            "dlc_initial_rune_level": 0,
+            "dlc_max_level_weapons": false,
+            "dlc_scadutree_fragments": "dlc_only",
+            "dlc_starting_items": [
+              "Talisman Pouches",
+              "Whetblades",
+              "Upgrade Bell Bearings"
+            ],
+            "dlc_starting_shop": false,
+            "dlc_use": "normal",
+            "early_legacy_dungeons": true,
+            "enable_dlc": false,
+            "exclude_locations": [
+              "Hidden",
+              "Rise",
+              "Drop",
+              "Dungeon"
+            ],
+            "excluded_location_behavior": "omit",
+            "goal": [
+              "Stormveil Castle Boss"
+            ],
+            "great_runes_required_leyndell": 2,
+            "mrap_early_items": [
+              "Talisman Pouch",
+              "Sacred Tear"
+            ],
+            "mrap_skip_regions": [
+              "Coastal Cave",
+              "Groveside Cave",
+              "Stormfoot Catacombs",
+              "Limgrave Tunnels",
+              "Murkwater Cave",
+              "Murkwater Catacombs",
+              "Highroad Cave",
+              "Deathtouched Catacombs",
+              "Fringefolk Hero's Grave",
+              "Impaler's Catacombs",
+              "Tombsward Catacombs",
+              "Tombsward Cave",
+              "Morne Tunnel",
+              "Earthbore Cave",
+              "Siofra River",
+              "Liurnia of The Lakes",
+              "Bellum Highway",
+              "Road's End Catacombs",
+              "Black Knife Catacombs",
+              "Cliffbottom Catacombs",
+              "Stillwater Cave",
+              "Lakeside Crystal Cave",
+              "Academy Crystal Cave",
+              "Raya Lucaria Crystal Tunnel",
+              "Caria Manor",
+              "Carian Study Hall",
+              "Carian Study Hall (Inverted)",
+              "Ainsel River",
+              "Ruin-Strewn Precipice",
+              "The Four Belfries (Chapel of Anticipation)",
+              "The Four Belfries (Nokron)",
+              "The Four Belfries (Farum Azula)",
+              "Raya Lucaria Academy",
+              "Raya Lucaria Academy Main",
+              "Raya Lucaria Academy Chest",
+              "Raya Lucaria Academy Library",
+              "Caelid",
+              "Caelid Catacombs",
+              "Gaol Cave",
+              "Sellia Crystal Tunnel",
+              "Abandoned Cave",
+              "Minor Erdtree Catacombs",
+              "Gael Tunnel",
+              "Great-Jar",
+              "Redmane Castle Post Radahn",
+              "Wailing Dunes",
+              "War-Dead Catacombs",
+              "Dragonbarrow",
+              "Dragonbarrow Cave",
+              "Sellia Hideaway",
+              "Divine Tower of Caelid",
+              "Nokron, Eternal City Start",
+              "Nokron, Eternal City",
+              "Deeproot Depths Upper",
+              "Deeproot Depths",
+              "Deeproot Depths Boss",
+              "Ainsel River Main",
+              "Lake of Rot",
+              "Moonlight Altar",
+              "Altus Plateau",
+              "Sainted Hero's Grave",
+              "Unsightly Catacombs",
+              "Perfumer's Grotto",
+              "Sage's Cave",
+              "Old Altus Tunnel",
+              "Altus Tunnel",
+              "Wyndham Catacombs",
+              "Mt. Gelmir",
+              "Gelmir Hero's Grave",
+              "Seethewater Cave",
+              "Volcano Cave",
+              "Volcano Manor Dungeon",
+              "Volcano Manor Entrance",
+              "Volcano Manor Drawing Room",
+              "Volcano Manor",
+              "Volcano Manor Upper",
+              "Capital Outskirts",
+              "Auriza Hero's Grave",
+              "Auriza Side Tomb",
+              "Sealed Tunnel",
+              "Leyndell, Royal Capital",
+              "Leyndell, Royal Capital Unmissable",
+              "Leyndell, Royal Capital Throne",
+              "Divine Bridge",
+              "Subterranean Shunning-Grounds",
+              "Leyndell Catacombs",
+              "Frenzied Flame Proscription",
+              "Divine Tower of East Altus",
+              "Forbidden Lands",
+              "Hidden Path to the Haligtree",
+              "Mountaintops of the Giants",
+              "Giants' Mountaintop Catacombs",
+              "Spiritcaller Cave",
+              "Flame Peak",
+              "Giant-Conquering Hero's Grave",
+              "Farum Azula",
+              "Farum Azula Main",
+              "Consecrated Snowfield",
+              "Consecrated Snowfield Catacombs",
+              "Cave of the Forlorn",
+              "Yelough Anix Tunnel",
+              "Mohgwyn Palace",
+              "Miquella's Haligtree",
+              "Elphael, Brace of the Haligtree",
+              "Leyndell, Ashen Capital",
+              "Leyndell, Ashen Capital Throne",
+              "Erdtree"
+            ],
+            "no_equip_load": false,
+            "priority_location_groups": [
+              "Key Items",
+              "Boss Reward",
+              "Seedtree",
+              "Map",
+              "Church",
+              "Chest",
+              "Shop",
+              "Scarab"
+            ],
+            "remove_weapon_and_spell_requirements": false,
+            "royal_access": false,
+            "smithing_bell_bearing_option": "progression_randomize",
+            "smooth_rune_items": true,
+            "smooth_upgrade_items": true,
+            "snowfast": false,
+            "spell_shop_spells_only": false,
+            "spiritspring_stones": false
+          }
+        },
+        {
+          "value": "runes",
+          "label_ar": "صيد Great Runes",
+          "preset": {
+            "auto_upgrade": true,
+            "dlc_abyssal_torrent": false,
+            "dlc_initial_rune_level": 0,
+            "dlc_max_level_weapons": false,
+            "dlc_scadutree_fragments": "dlc_only",
+            "dlc_starting_items": [
+              "Talisman Pouches",
+              "Whetblades",
+              "Upgrade Bell Bearings"
+            ],
+            "dlc_starting_shop": false,
+            "dlc_use": "normal",
+            "early_legacy_dungeons": true,
+            "enable_dlc": false,
+            "exclude_locations": [
+              "Hidden",
+              "Drop",
+              "Dungeon",
+              "Post Leyndell"
+            ],
+            "excluded_location_behavior": "omit",
+            "goal": [
+              "Leyndell, Royal Capital Boss"
+            ],
+            "great_runes_required_leyndell": 3,
+            "mrap_early_items": [
+              "Talisman Pouch",
+              "Sacred Tear"
+            ],
+            "mrap_skip_regions": [],
+            "no_equip_load": false,
+            "priority_location_groups": [
+              "Key Items",
+              "DLC Key Items",
+              "Boss Reward",
+              "DLC Boss Reward",
+              "Seedtree",
+              "Map",
+              "DLC Map",
+              "Church",
+              "Cross",
+              "Fragment"
+            ],
+            "remove_weapon_and_spell_requirements": false,
+            "royal_access": true,
+            "smithing_bell_bearing_option": "do_not_randomize",
+            "smooth_rune_items": false,
+            "smooth_upgrade_items": false,
+            "snowfast": false,
+            "spell_shop_spells_only": true,
+            "spiritspring_stones": false
+          }
+        },
+        {
+          "value": "bosses",
+          "label_ar": "سباق بوسات",
+          "preset": {
+            "auto_upgrade": true,
+            "dlc_abyssal_torrent": false,
+            "dlc_initial_rune_level": 0,
+            "dlc_max_level_weapons": false,
+            "dlc_scadutree_fragments": "dlc_only",
+            "dlc_starting_items": [
+              "Talisman Pouches",
+              "Whetblades",
+              "Upgrade Bell Bearings"
+            ],
+            "dlc_starting_shop": false,
+            "dlc_use": "normal",
+            "early_legacy_dungeons": true,
+            "enable_dlc": false,
+            "exclude_locations": [
+              "Hidden",
+              "Rise",
+              "Drop",
+              "Dungeon"
+            ],
+            "excluded_location_behavior": "forbid_useful",
+            "goal": [
+              "Remembrance Boss"
+            ],
+            "great_runes_required_leyndell": 2,
+            "mrap_early_items": [
+              "Talisman Pouch",
+              "Sacred Tear"
+            ],
+            "mrap_skip_regions": [],
+            "no_equip_load": true,
+            "priority_location_groups": [
+              "Key Items",
+              "DLC Key Items",
+              "Boss Reward",
+              "DLC Boss Reward",
+              "Seedtree",
+              "Map",
+              "DLC Map",
+              "Church",
+              "Cross",
+              "Fragment"
+            ],
+            "remove_weapon_and_spell_requirements": true,
+            "royal_access": true,
+            "smithing_bell_bearing_option": "progression_randomize",
+            "smooth_rune_items": true,
+            "smooth_upgrade_items": true,
+            "snowfast": true,
+            "spell_shop_spells_only": false,
+            "spiritspring_stones": false
+          }
+        },
+        {
+          "value": "dlc",
+          "label_ar": "الـ DLC بس",
+          "preset": {
+            "auto_upgrade": true,
+            "dlc_abyssal_torrent": true,
+            "dlc_initial_rune_level": 90,
+            "dlc_max_level_weapons": true,
+            "dlc_scadutree_fragments": "normal",
+            "dlc_starting_items": [
+              "Sacred Tears",
+              "Golden Seeds",
+              "Talisman Pouches",
+              "Memory Stones",
+              "Whetblades",
+              "Upgrade Bell Bearings"
+            ],
+            "dlc_starting_shop": true,
+            "dlc_use": "only",
+            "early_legacy_dungeons": false,
+            "enable_dlc": true,
+            "exclude_locations": [
+              "Hidden",
+              "Dungeon"
+            ],
+            "excluded_location_behavior": "forbid_useful",
+            "goal": [
+              "DLC Final Boss"
+            ],
+            "great_runes_required_leyndell": 2,
+            "mrap_early_items": [
+              "Scadutree Fragment"
+            ],
+            "mrap_skip_regions": [],
+            "no_equip_load": false,
+            "priority_location_groups": [
+              "DLC Boss Reward",
+              "Fragment",
+              "Revered",
+              "DLC Key Items",
+              "DLC Map",
+              "DLC Shop"
+            ],
+            "remove_weapon_and_spell_requirements": false,
+            "royal_access": false,
+            "smithing_bell_bearing_option": "progression_randomize",
+            "smooth_rune_items": false,
+            "smooth_upgrade_items": false,
+            "snowfast": false,
+            "spell_shop_spells_only": false,
+            "spiritspring_stones": true
+          }
+        }
+      ]
+    },
+    {
       "key": "goal",
       "label_ar": "متى تخلص: البوسات اللي لازم تقتلهم",
-      "help_ar": "أي بوسات لازم تذبحها عشان تخلص. تقدر تختار أكثر من واحد. بوسات الإضافة تشغّل زر الإضافة لحالها.",
+      "help_ar": "أي بوسات لازم تذبحها عشان تخلص. تقدر تختار أكثر من واحد، و«المزيد» فيه كل منطقة لحالها. أهداف الإضافة تشغّل زر الإضافة لحالها، وأهداف الكهوف والسراديب تدخّلها في الهدف لحالها.",
       "multi": true,
       "default": [
         "Final Boss"
@@ -118,7 +524,388 @@
         },
         {
           "value": "Random",
-          "label_ar": "عشوائي"
+          "label_ar": "عشوائي (ممكن يطلع عدد كبير)"
+        },
+        {
+          "value": "Overworld Boss",
+          "label_ar": "بوسات العالم المفتوح: 74",
+          "more": true
+        },
+        {
+          "value": "Evergaol Boss",
+          "label_ar": "بوسات الـ Evergaol: 10",
+          "more": true
+        },
+        {
+          "value": "Ruin Boss",
+          "label_ar": "بوسات الأطلال (Ruins): 4",
+          "more": true
+        },
+        {
+          "value": "Underground Boss",
+          "label_ar": "بوسات تحت الأرض: 10",
+          "more": true
+        },
+        {
+          "value": "Dungeon Boss",
+          "label_ar": "كل الكهوف والسراديب والأنفاق: 55",
+          "more": true,
+          "sets": {
+            "exclude_dungeon": false
+          }
+        },
+        {
+          "value": "Catacomb Boss",
+          "label_ar": "السراديب (Catacombs): 19",
+          "more": true,
+          "sets": {
+            "exclude_dungeon": false
+          }
+        },
+        {
+          "value": "Cave Boss",
+          "label_ar": "الكهوف (Caves): 19",
+          "more": true,
+          "sets": {
+            "exclude_dungeon": false
+          }
+        },
+        {
+          "value": "Tunnel Boss",
+          "label_ar": "الأنفاق (Tunnels): 10",
+          "more": true,
+          "sets": {
+            "exclude_dungeon": false
+          }
+        },
+        {
+          "value": "Grave Boss",
+          "label_ar": "الـ Hero's Graves: 5",
+          "more": true,
+          "sets": {
+            "exclude_dungeon": false
+          }
+        },
+        {
+          "value": "Weeping Peninsula Boss",
+          "label_ar": "Weeping Peninsula (10)",
+          "more": true
+        },
+        {
+          "value": "Castle Morne Boss",
+          "label_ar": "Castle Morne (1)",
+          "more": true
+        },
+        {
+          "value": "Siofra River Boss",
+          "label_ar": "Siofra River (2)",
+          "more": true
+        },
+        {
+          "value": "Nokron, Eternal City Boss",
+          "label_ar": "Nokron, Eternal City (3)",
+          "more": true
+        },
+        {
+          "value": "Deeproot Depths Boss",
+          "label_ar": "Deeproot Depths (2)",
+          "more": true
+        },
+        {
+          "value": "Liurnia of The Lakes Boss",
+          "label_ar": "Liurnia of The Lakes (24)",
+          "more": true
+        },
+        {
+          "value": "Ruin-Strewn Precipice Boss",
+          "label_ar": "Ruin-Strewn Precipice (1)",
+          "more": true,
+          "sets": {
+            "exclude_dungeon": false
+          }
+        },
+        {
+          "value": "Chapel of Anticipation Boss",
+          "label_ar": "Chapel of Anticipation (1)",
+          "more": true
+        },
+        {
+          "value": "Ainsel River Boss",
+          "label_ar": "Ainsel River (1)",
+          "more": true
+        },
+        {
+          "value": "Lake of Rot Boss",
+          "label_ar": "Lake of Rot (2)",
+          "more": true
+        },
+        {
+          "value": "Moonlight Altar Boss",
+          "label_ar": "Moonlight Altar (2)",
+          "more": true
+        },
+        {
+          "value": "Raya Lucaria Academy Boss",
+          "label_ar": "Raya Lucaria Academy (2)",
+          "more": true
+        },
+        {
+          "value": "Caelid Boss",
+          "label_ar": "Caelid (16)",
+          "more": true
+        },
+        {
+          "value": "Dragonbarrow Boss",
+          "label_ar": "Dragonbarrow (9)",
+          "more": true
+        },
+        {
+          "value": "Altus Plateau Boss",
+          "label_ar": "Altus Plateau (20)",
+          "more": true
+        },
+        {
+          "value": "The Shaded Castle Boss",
+          "label_ar": "The Shaded Castle (1)",
+          "more": true
+        },
+        {
+          "value": "Capital Outskirts Boss",
+          "label_ar": "Capital Outskirts (5)",
+          "more": true
+        },
+        {
+          "value": "Mt. Gelmir Boss",
+          "label_ar": "Mt. Gelmir (7)",
+          "more": true
+        },
+        {
+          "value": "Volcano Manor Boss",
+          "label_ar": "Volcano Manor (3)",
+          "more": true
+        },
+        {
+          "value": "Leyndell, Royal Capital Boss",
+          "label_ar": "Leyndell, Royal Capital (2)",
+          "more": true
+        },
+        {
+          "value": "Subterranean Shunning-Grounds Boss",
+          "label_ar": "Subterranean Shunning-Grounds (2)",
+          "more": true
+        },
+        {
+          "value": "Forbidden Lands Boss",
+          "label_ar": "Forbidden Lands (3)",
+          "more": true
+        },
+        {
+          "value": "Mountaintops of the Giants Boss",
+          "label_ar": "Mountaintops of the Giants (9)",
+          "more": true
+        },
+        {
+          "value": "Farum Azula Boss",
+          "label_ar": "Farum Azula (3)",
+          "more": true
+        },
+        {
+          "value": "Consecrated Snowfield Boss",
+          "label_ar": "Consecrated Snowfield (8)",
+          "more": true
+        },
+        {
+          "value": "Mohgwyn Palace Boss",
+          "label_ar": "Mohgwyn Palace (1)",
+          "more": true
+        },
+        {
+          "value": "Miquella's Haligtree Boss",
+          "label_ar": "Miquella's Haligtree (2)",
+          "more": true
+        },
+        {
+          "value": "Leyndell, Ashen Capital Boss",
+          "label_ar": "Leyndell, Ashen Capital (2)",
+          "more": true
+        },
+        {
+          "value": "DLC Main Boss",
+          "label_ar": "بوسات الـ DLC الأساسية: 3",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "DLC Remembrance Boss",
+          "label_ar": "بوسات Remembrance في الـ DLC: 11",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "DLC Overworld Boss",
+          "label_ar": "بوسات العالم المفتوح في الـ DLC: 21",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Mausoleum Boss",
+          "label_ar": "بوسات الـ Mausoleum (DLC): 4",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Gaol Boss",
+          "label_ar": "بوسات الـ Gaol (DLC): 3",
+          "more": true,
+          "sets": {
+            "enable_dlc": true,
+            "exclude_dungeon": false
+          }
+        },
+        {
+          "value": "Fort Boss",
+          "label_ar": "بوسات الـ Forts (DLC): 2",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Gravesite Plain Boss",
+          "label_ar": "Gravesite Plain (5، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Belurat Boss",
+          "label_ar": "Belurat (1، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Castle Ensis Boss",
+          "label_ar": "Castle Ensis (2، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Ellac River Boss",
+          "label_ar": "Ellac River (1، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true,
+            "exclude_dungeon": false
+          }
+        },
+        {
+          "value": "Cerulean Coast Boss",
+          "label_ar": "Cerulean Coast (3، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Stone Coffin Fissure Boss",
+          "label_ar": "Stone Coffin Fissure (1، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Jagged Peak Boss",
+          "label_ar": "Jagged Peak (4، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Charo's Hidden Grave Boss",
+          "label_ar": "Charo's Hidden Grave (2، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Scadu Altus Boss",
+          "label_ar": "Scadu Altus (4، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Rauh Base Boss",
+          "label_ar": "Rauh Base (3، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Shadow Keep Boss",
+          "label_ar": "Shadow Keep (4، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Hinterland Boss",
+          "label_ar": "Hinterland (3، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Finger Ruins Boss",
+          "label_ar": "Finger Ruins (2، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Recluses' River Boss",
+          "label_ar": "Recluses' River (2، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Midra's Manse Boss",
+          "label_ar": "Midra's Manse (1، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
+        },
+        {
+          "value": "Ancient Ruins of Rauh Boss",
+          "label_ar": "Ancient Ruins of Rauh (2، DLC)",
+          "more": true,
+          "sets": {
+            "enable_dlc": true
+          }
         }
       ]
     },
@@ -126,13 +913,16 @@
       "key": "start_mode",
       "app_only": true,
       "label_ar": "البداية",
-      "help_ar": "في Elden Ring كل منطقة تحتاج غرض يفتحها (Weeping Lock، Liurnia Lock...). «أسهل»: تبدأ وWeeping Peninsula مفتوحة، والأغراض المهمة تميل تكون في أول المناطق، وبوسات الليل موجودين دايم. «مفتوحة أكثر»: تبدأ وأربع مناطق مفتوحة.",
+      "help_ar": "في Elden Ring كل منطقة تحتاج غرض يفتحها (Weeping Lock، Liurnia Lock...). «أسهل»: تبدأ وWeeping Peninsula مفتوحة، والأغراض المهمة تميل تكون في أول المناطق. «مفتوحة أكثر»: تبدأ وأربع مناطق زيادة مفتوحة.",
       "default": "easy",
       "choices": [
         {
           "value": "normal",
           "label_ar": "عادية (منطقة وحدة)",
-          "yaml": {}
+          "yaml": {},
+          "preset": {
+            "important_at_priority_early": 1
+          }
         },
         {
           "value": "easy",
@@ -140,9 +930,10 @@
           "yaml": {
             "start_inventory": {
               "Weeping Lock": 1
-            },
-            "important_at_priority_early": 3,
-            "night_bosses": "always_on"
+            }
+          },
+          "preset": {
+            "important_at_priority_early": 3
           }
         },
         {
@@ -154,9 +945,10 @@
               "Liurnia Lock": 1,
               "Caelid Lock": 1,
               "Siofra Lock": 1
-            },
-            "important_at_priority_early": 3,
-            "night_bosses": "always_on"
+            }
+          },
+          "preset": {
+            "important_at_priority_early": 3
           }
         }
       ]
@@ -183,7 +975,19 @@
           "Ashen Lock",
           "Haligtree Lock",
           "Dectus Medallion (Left)",
-          "Dectus Medallion (Right)"
+          "Dectus Medallion (Right)",
+          "Gravesite Lock",
+          "Belurat Lock",
+          "Ensis & Scadu Altus Lock",
+          "Ellac Lock",
+          "Cerulean & Charo Lock",
+          "Stone Coffin Lock",
+          "Jagged Peak Lock",
+          "Rauh Base Lock",
+          "Shadow Keep Lock",
+          "Recluses' Lock",
+          "Abyssal Lock",
+          "Ancient Ruins Lock"
         ]
       }
     },
@@ -202,13 +1006,93 @@
     {
       "key": "enemy_rando",
       "label_ar": "خلط الأعداء",
-      "help_ar": "الأعداء والبوسات يتبدلون أماكنهم. البوس اللي يطلع مكان بوس يعطيك نفس الغرض.",
+      "help_ar": "الأعداء والبوسات يتبدلون أماكنهم. البوس اللي يطلع مكان بوس يعطيك نفس الغرض. تفاصيله في المتقدمة: «الهدف والبوسات».",
       "default": true
+    },
+    {
+      "key": "exclude_dungeon",
+      "label_ar": "الدنجنات الصغيرة ما تدخل في الهدف",
+      "help_ar": "بوسات الكهوف والسراديب والأنفاق ما يلزمونك حتى لو هدفك «كل بوسات المنطقة».",
+      "default": true,
+      "advanced": true,
+      "group_ar": "الهدف والبوسات"
+    },
+    {
+      "key": "final_boss_order",
+      "label_ar": "أي نهاية أول",
+      "help_ar": "لو هدفك البوس الأخير في اللعبة وفي الـ DLC: أيهم لازم أول.",
+      "default": "either",
+      "advanced": true,
+      "group_ar": "الهدف والبوسات",
+      "choices": [
+        {
+          "value": "either",
+          "label_ar": "أي واحد"
+        },
+        {
+          "value": "base_first",
+          "label_ar": "الأساسية أول"
+        },
+        {
+          "value": "dlc_first",
+          "label_ar": "الـ DLC أول"
+        }
+      ]
+    },
+    {
+      "key": "merge_bosses",
+      "label_ar": "كل البوسات في خلطة وحدة",
+      "help_ar": "شغال: أي بوس ممكن يطلع في أي مكان. مطفي: كل نوع يتبدل مع نوعه (الكبار مع الكبار، والتنانين مع التنانين).",
+      "default": true,
+      "advanced": true,
+      "group_ar": "الهدف والبوسات"
+    },
+    {
+      "key": "restrictive_bosses",
+      "label_ar": "البوس على قد الساحة",
+      "help_ar": "شغال: البوسات الضخمة ما تطلع في ساحة ضيقة. مطفي: ممكن تلقى تنين في غرفة.",
+      "default": true,
+      "advanced": true,
+      "group_ar": "الهدف والبوسات"
+    },
+    {
+      "key": "night_bosses",
+      "label_ar": "بوسات الليل",
+      "help_ar": "",
+      "default": "always_on",
+      "advanced": true,
+      "group_ar": "الهدف والبوسات",
+      "choices": [
+        {
+          "value": "always_on",
+          "label_ar": "موجودين دايم"
+        },
+        {
+          "value": "normal",
+          "label_ar": "بالليل بس"
+        }
+      ]
+    },
+    {
+      "key": "rykard_encounter",
+      "label_ar": "رمح Rykard يجيك عنده",
+      "help_ar": "شغال: Serpent-Hunter يجيك أول ما تقابل Rykard. مطفي: الرمح غرض مخلوط، وما تقدر على Rykard لين تلقاه.",
+      "default": true,
+      "advanced": true,
+      "group_ar": "الهدف والبوسات"
+    },
+    {
+      "key": "disable_gargoyle_poison_cloud_damage",
+      "label_ar": "خفف سم الـ Valiant Gargoyles",
+      "help_ar": "غيمة السم حقتهم ما تنقص دمك مباشرة، بس تعبّي عداد السم.",
+      "default": false,
+      "advanced": true,
+      "group_ar": "الهدف والبوسات"
     },
     {
       "key": "world_logic",
       "label_ar": "فتح المناطق",
-      "help_ar": "«كل منطقة تحتاج غرض»: تنفتح المناطق وحدة وحدة بأغراض. «عالم مفتوح»: كل شي مفتوح من البداية، بس Archipelago يرجّعها لحاله للأولى إلا لو المستضيف سمح فيها في إعدادات Archipelago عنده. خلها على الأولى.",
+      "help_ar": "«كل منطقة تحتاج غرض»: تنفتح المناطق وحدة وحدة. «عالم مفتوح»: ما فيه أقفال مناطق، فتشيكاتك المفتوحة من البداية كثيرة جداً (حوالي 2100) والشباب ممكن ينتظرونك.",
       "default": "region_lock",
       "advanced": true,
       "choices": [
@@ -220,11 +1104,1542 @@
           "value": "open_world",
           "label_ar": "عالم مفتوح"
         }
+      ],
+      "group_ar": "فتح الطريق"
+    },
+    {
+      "key": "great_runes_required_leyndell",
+      "label_ar": "كم Great Rune تفتح Leyndell",
+      "help_ar": "",
+      "default": 2,
+      "advanced": true,
+      "group_ar": "فتح الطريق",
+      "min": 0,
+      "max": 7
+    },
+    {
+      "key": "great_runes_required_mountain",
+      "label_ar": "وش يفتح Mountaintops",
+      "help_ar": "لو قسمت Rold Medallion لقطع تحت، هذا ما ينحسب.",
+      "default": -1,
+      "advanced": true,
+      "group_ar": "فتح الطريق",
+      "choices": [
+        {
+          "value": -1,
+          "label_ar": "Rold Medallion"
+        },
+        {
+          "value": 0,
+          "label_ar": "مفتوحة"
+        },
+        {
+          "value": 1,
+          "label_ar": "1 Great Runes بداله"
+        },
+        {
+          "value": 2,
+          "label_ar": "2 Great Runes بداله"
+        },
+        {
+          "value": 3,
+          "label_ar": "3 Great Runes بداله"
+        },
+        {
+          "value": 4,
+          "label_ar": "4 Great Runes بداله"
+        },
+        {
+          "value": 5,
+          "label_ar": "5 Great Runes بداله"
+        },
+        {
+          "value": 6,
+          "label_ar": "6 Great Runes بداله"
+        },
+        {
+          "value": 7,
+          "label_ar": "7 Great Runes بداله"
+        }
       ]
+    },
+    {
+      "key": "great_runes_required_erdtree",
+      "label_ar": "كم Great Rune تفتح الـ Erdtree",
+      "help_ar": "",
+      "default": 0,
+      "advanced": true,
+      "group_ar": "فتح الطريق",
+      "min": 0,
+      "max": 7
+    },
+    {
+      "key": "mrap_shards_rusty",
+      "label_ar": "قطع Rusty Key",
+      "help_ar": "ينقسم لقطع متفرقة، وأول ما تجمع العدد المطلوب ينفتح لك. فيه قطع زيادة عشان ما تعلق على وحدة.",
+      "default": "1/1",
+      "advanced": true,
+      "group_ar": "فتح الطريق",
+      "app_only": true,
+      "choices": [
+        {
+          "value": "1/1",
+          "label_ar": "غرض واحد",
+          "yaml": {
+            "key_item_shards": {
+              "RustyKeyShards": {
+                "Req": 1,
+                "Max": 1
+              }
+            }
+          }
+        },
+        {
+          "value": "2/3",
+          "label_ar": "2 من 3 قطع",
+          "yaml": {
+            "key_item_shards": {
+              "RustyKeyShards": {
+                "Req": 2,
+                "Max": 3
+              }
+            }
+          }
+        },
+        {
+          "value": "3/5",
+          "label_ar": "3 من 5 قطع",
+          "yaml": {
+            "key_item_shards": {
+              "RustyKeyShards": {
+                "Req": 3,
+                "Max": 5
+              }
+            }
+          }
+        },
+        {
+          "value": "5/8",
+          "label_ar": "5 من 8 قطع",
+          "yaml": {
+            "key_item_shards": {
+              "RustyKeyShards": {
+                "Req": 5,
+                "Max": 8
+              }
+            }
+          }
+        },
+        {
+          "value": "10/10",
+          "label_ar": "10 قطع كلها",
+          "yaml": {
+            "key_item_shards": {
+              "RustyKeyShards": {
+                "Req": 10,
+                "Max": 10
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "mrap_shards_rold",
+      "label_ar": "قطع Rold Medallion",
+      "help_ar": "ينقسم لقطع متفرقة، وأول ما تجمع العدد المطلوب ينفتح لك. فيه قطع زيادة عشان ما تعلق على وحدة.",
+      "default": "1/1",
+      "advanced": true,
+      "group_ar": "فتح الطريق",
+      "app_only": true,
+      "choices": [
+        {
+          "value": "1/1",
+          "label_ar": "غرض واحد",
+          "yaml": {
+            "key_item_shards": {
+              "RoldMedallionShards": {
+                "Req": 1,
+                "Max": 1
+              }
+            }
+          }
+        },
+        {
+          "value": "2/3",
+          "label_ar": "2 من 3 قطع",
+          "yaml": {
+            "key_item_shards": {
+              "RoldMedallionShards": {
+                "Req": 2,
+                "Max": 3
+              }
+            }
+          }
+        },
+        {
+          "value": "3/5",
+          "label_ar": "3 من 5 قطع",
+          "yaml": {
+            "key_item_shards": {
+              "RoldMedallionShards": {
+                "Req": 3,
+                "Max": 5
+              }
+            }
+          }
+        },
+        {
+          "value": "5/8",
+          "label_ar": "5 من 8 قطع",
+          "yaml": {
+            "key_item_shards": {
+              "RoldMedallionShards": {
+                "Req": 5,
+                "Max": 8
+              }
+            }
+          }
+        },
+        {
+          "value": "10/10",
+          "label_ar": "10 قطع كلها",
+          "yaml": {
+            "key_item_shards": {
+              "RoldMedallionShards": {
+                "Req": 10,
+                "Max": 10
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "mrap_shards_kindling",
+      "label_ar": "قطع Messmer's Kindling (DLC)",
+      "help_ar": "ينقسم لقطع متفرقة، وأول ما تجمع العدد المطلوب ينفتح لك. فيه قطع زيادة عشان ما تعلق على وحدة.",
+      "default": "3/5",
+      "advanced": true,
+      "group_ar": "فتح الطريق",
+      "app_only": true,
+      "choices": [
+        {
+          "value": "1/1",
+          "label_ar": "غرض واحد",
+          "yaml": {
+            "key_item_shards": {
+              "MessmerKindlingShards": {
+                "Req": 1,
+                "Max": 1
+              }
+            }
+          }
+        },
+        {
+          "value": "2/3",
+          "label_ar": "2 من 3 قطع",
+          "yaml": {
+            "key_item_shards": {
+              "MessmerKindlingShards": {
+                "Req": 2,
+                "Max": 3
+              }
+            }
+          }
+        },
+        {
+          "value": "3/5",
+          "label_ar": "3 من 5 قطع",
+          "yaml": {
+            "key_item_shards": {
+              "MessmerKindlingShards": {
+                "Req": 3,
+                "Max": 5
+              }
+            }
+          }
+        },
+        {
+          "value": "5/8",
+          "label_ar": "5 من 8 قطع",
+          "yaml": {
+            "key_item_shards": {
+              "MessmerKindlingShards": {
+                "Req": 5,
+                "Max": 8
+              }
+            }
+          }
+        },
+        {
+          "value": "10/10",
+          "label_ar": "10 قطع كلها",
+          "yaml": {
+            "key_item_shards": {
+              "MessmerKindlingShards": {
+                "Req": 10,
+                "Max": 10
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "use_master_key",
+      "label_ar": "مفاتيح Stonesword",
+      "help_ar": "التماثيل المقفولة بالضباب.",
+      "default": "regional_keys",
+      "advanced": true,
+      "group_ar": "فتح الطريق",
+      "choices": [
+        {
+          "value": "regional_keys",
+          "label_ar": "مفتاح لكل منطقة"
+        },
+        {
+          "value": "single_key",
+          "label_ar": "مفتاح واحد للكل"
+        },
+        {
+          "value": "vanilla",
+          "label_ar": "مثل اللعبة الأصلية"
+        }
+      ]
+    },
+    {
+      "key": "seperate_imbued_key",
+      "label_ar": "كل Imbued Key لبوابته",
+      "help_ar": "شغال: كل مفتاح يفتح بوابة محددة في الـ Four Belfries.",
+      "default": true,
+      "advanced": true,
+      "group_ar": "فتح الطريق"
+    },
+    {
+      "key": "early_legacy_dungeons",
+      "label_ar": "Stormveil وRaya Lucaria بدري",
+      "help_ar": "طريقهم ينفتح لك في أول الجولة.",
+      "default": false,
+      "advanced": true,
+      "group_ar": "فتح الطريق"
+    },
+    {
+      "key": "soft_logic",
+      "label_ar": "ترتيب المناطق على قد قوتك",
+      "help_ar": "يضمن ما تنجبر على منطقة صعبة بدري: Altus قبل Caelid، وLeyndell قبل Dragonbarrow، وMountaintops قبل Snowfield.",
+      "default": true,
+      "advanced": true,
+      "group_ar": "فتح الطريق"
+    },
+    {
+      "key": "royal_access",
+      "label_ar": "Leyndell تبقى مفتوحة بعد الرماد",
+      "help_ar": "تقدر ترجع للعاصمة القديمة بعد ما تحترق.",
+      "default": false,
+      "advanced": true,
+      "group_ar": "فتح الطريق"
+    },
+    {
+      "key": "deathless",
+      "label_ar": "ما تنجبر تموت",
+      "help_ar": "ما يلزمك أي مكان ما توصله إلا إذا مت.",
+      "default": false,
+      "advanced": true,
+      "group_ar": "فتح الطريق"
+    },
+    {
+      "key": "priority_location_groups",
+      "label_ar": "الأماكن المهمة",
+      "help_ar": "المفاتيح وأغراض الشباب المهمة تكون في هذي الأماكن. أقل أنواع = تدوير أقل. لازم يبقى نوع كبير واحد على الأقل (البوسات أو الصناديق)، ولو شلتهم يرجّع البوسات لحاله.",
+      "default": [
+        "Key Items",
+        "DLC Key Items",
+        "Boss Reward",
+        "DLC Boss Reward",
+        "Seedtree",
+        "Map",
+        "DLC Map",
+        "Church",
+        "Cross",
+        "Fragment"
+      ],
+      "advanced": true,
+      "group_ar": "وين تكون الأغراض المهمة",
+      "multi": true,
+      "empty_ok": true,
+      "choices": [
+        {
+          "value": "Boss Reward",
+          "label_ar": "البوسات"
+        },
+        {
+          "value": "Key Items",
+          "label_ar": "أماكن المفاتيح الأصلية"
+        },
+        {
+          "value": "Seedtree",
+          "label_ar": "شجر Golden Seed"
+        },
+        {
+          "value": "Church",
+          "label_ar": "الكنايس (Sacred Tears)"
+        },
+        {
+          "value": "Map",
+          "label_ar": "أعمدة الخرائط"
+        },
+        {
+          "value": "Achievement Boss",
+          "label_ar": "بوسات الإنجازات"
+        },
+        {
+          "value": "Chest",
+          "label_ar": "الصناديق"
+        },
+        {
+          "value": "Shop",
+          "label_ar": "المحلات"
+        },
+        {
+          "value": "Scarab",
+          "label_ar": "الـ Scarabs"
+        },
+        {
+          "value": "Basin",
+          "label_ar": "أحواض الـ Tears"
+        },
+        {
+          "value": "Painting",
+          "label_ar": "اللوحات"
+        },
+        {
+          "value": "DLC Boss Reward",
+          "label_ar": "البوسات (DLC)",
+          "more": true
+        },
+        {
+          "value": "DLC Key Items",
+          "label_ar": "أماكن المفاتيح (DLC)",
+          "more": true
+        },
+        {
+          "value": "DLC Map",
+          "label_ar": "أعمدة الخرائط (DLC)",
+          "more": true
+        },
+        {
+          "value": "Cross",
+          "label_ar": "صلبان Miquella (DLC)",
+          "more": true
+        },
+        {
+          "value": "Fragment",
+          "label_ar": "باقي Scadutree Fragments (DLC)",
+          "more": true
+        },
+        {
+          "value": "Revered",
+          "label_ar": "الـ Revered Spirit Ashes (DLC)",
+          "more": true
+        },
+        {
+          "value": "DLC Remembrance Boss",
+          "label_ar": "بوسات Remembrance (DLC)",
+          "more": true
+        },
+        {
+          "value": "DLC Chest",
+          "label_ar": "الصناديق (DLC)",
+          "more": true
+        },
+        {
+          "value": "DLC Shop",
+          "label_ar": "المحلات (DLC)",
+          "more": true
+        },
+        {
+          "value": "DLC Scarab",
+          "label_ar": "الـ Scarabs (DLC)",
+          "more": true
+        },
+        {
+          "value": "DLC Painting",
+          "label_ar": "اللوحات (DLC)",
+          "more": true
+        },
+        {
+          "value": "Spiritspring Stones",
+          "label_ar": "أحجار Spiritspring (DLC)",
+          "more": true
+        },
+        {
+          "value": "Horns",
+          "label_ar": "أبواق Finger Ruins (DLC)",
+          "more": true
+        },
+        {
+          "value": "Forge Reward",
+          "label_ar": "جوائز الـ Forges (DLC)",
+          "more": true
+        }
+      ]
+    },
+    {
+      "key": "important_at_priority_only",
+      "label_ar": "المهم في الأماكن المهمة بس",
+      "help_ar": "مطفي: الأغراض المهمة ممكن تكون في أي مكان من آلاف الأماكن.",
+      "default": true,
+      "advanced": true,
+      "group_ar": "وين تكون الأغراض المهمة"
+    },
+    {
+      "key": "important_at_priority_early",
+      "label_ar": "كم تميل لأول اللعبة",
+      "help_ar": "1 = عادي، 5 = أغلب المهم في أول المناطق.",
+      "default": 3,
+      "advanced": true,
+      "group_ar": "وين تكون الأغراض المهمة",
+      "min": 1,
+      "max": 5
+    },
+    {
+      "key": "mrap_at_priority",
+      "label_ar": "أغراض تنحط في الأماكن المهمة",
+      "help_ar": "ترقياتك اللي تبيها تكون في الأماكن المهمة بدال ما تضيع في أي زاوية.",
+      "default": [
+        "flask_at_priority",
+        "scadu_at_priority",
+        "talisman_pouches_at_priority"
+      ],
+      "advanced": true,
+      "group_ar": "وين تكون الأغراض المهمة",
+      "app_only": false,
+      "multi": true,
+      "as_toggles": true,
+      "empty_ok": true,
+      "choices": [
+        {
+          "value": "flask_at_priority",
+          "label_ar": "ترقيات الـ Flask"
+        },
+        {
+          "value": "talisman_pouches_at_priority",
+          "label_ar": "Talisman Pouches"
+        },
+        {
+          "value": "memory_stones_at_priority",
+          "label_ar": "Memory Stones"
+        },
+        {
+          "value": "whetblades_at_priority",
+          "label_ar": "Whetblades"
+        },
+        {
+          "value": "crystal_tears_at_priority",
+          "label_ar": "Crystal Tears"
+        },
+        {
+          "value": "remembrances_at_priority",
+          "label_ar": "Remembrances"
+        },
+        {
+          "value": "scadu_at_priority",
+          "label_ar": "Scadutree Fragments (DLC)"
+        }
+      ]
+    },
+    {
+      "key": "other_world_useful_at_priority",
+      "label_ar": "أغراض الشباب المفيدة في الأماكن المهمة",
+      "help_ar": "خله شغال: مطفي يخلي أغراض الشباب في أي زاوية، وممكن يفشل التوليد.",
+      "default": true,
+      "advanced": true,
+      "group_ar": "وين تكون الأغراض المهمة"
+    },
+    {
+      "key": "no_filler_at_priority",
+      "label_ar": "بدون خردة في الأماكن المهمة",
+      "help_ar": "بدالها أسلحة ودروع.",
+      "default": false,
+      "advanced": true,
+      "group_ar": "وين تكون الأغراض المهمة"
+    },
+    {
+      "key": "exclude_locations",
+      "label_ar": "أماكن ما فيها شي مهم",
+      "help_ar": "ما راح تحتاجها أنت ولا الشباب.",
+      "default": [
+        "Hidden",
+        "Rise",
+        "Drop",
+        "Dungeon"
+      ],
+      "advanced": true,
+      "group_ar": "وين تكون الأغراض المهمة",
+      "multi": true,
+      "empty_ok": true,
+      "choices": [
+        {
+          "value": "Hidden",
+          "label_ar": "الأماكن المخفية"
+        },
+        {
+          "value": "Rise",
+          "label_ar": "أعلى الأبراج (Rises)"
+        },
+        {
+          "value": "Drop",
+          "label_ar": "اللي يطيح من الأعداء مرة وحدة"
+        },
+        {
+          "value": "Dungeon",
+          "label_ar": "كل الكهوف والسراديب والأنفاق"
+        },
+        {
+          "value": "Out of the Way",
+          "label_ar": "الأماكن البعيدة عن الطريق"
+        },
+        {
+          "value": "Scarab",
+          "label_ar": "الـ Scarabs"
+        },
+        {
+          "value": "Blizzard",
+          "label_ar": "عاصفة Snowfield"
+        },
+        {
+          "value": "Post Leyndell",
+          "label_ar": "كل شي بعد Leyndell"
+        },
+        {
+          "value": "Final Boss",
+          "label_ar": "البوس الأخير"
+        },
+        {
+          "value": "Cave",
+          "label_ar": "الكهوف",
+          "more": true
+        },
+        {
+          "value": "Tunnel",
+          "label_ar": "الأنفاق",
+          "more": true
+        },
+        {
+          "value": "Grave",
+          "label_ar": "الـ Hero's Graves",
+          "more": true
+        },
+        {
+          "value": "Catacombs",
+          "label_ar": "السراديب",
+          "more": true
+        },
+        {
+          "value": "Gaol",
+          "label_ar": "الـ Gaols (DLC)",
+          "more": true
+        },
+        {
+          "value": "Forge",
+          "label_ar": "الـ Forges (DLC)",
+          "more": true
+        },
+        {
+          "value": "Furnace Golem",
+          "label_ar": "الـ Furnace Golems (DLC)",
+          "more": true
+        }
+      ]
+    },
+    {
+      "key": "mrap_skip_regions",
+      "label_ar": "مناطق كاملة ما فيها شي مهم",
+      "help_ar": "اكتب اسم المنطقة واختر. تقدر تروح لها، بس ما يلزمك منها شي.",
+      "default": [],
+      "advanced": true,
+      "group_ar": "وين تكون الأغراض المهمة",
+      "app_only": true,
+      "multi": true,
+      "pick": true,
+      "into": "exclude_locations",
+      "hint_ar": "اكتب اسم المنطقة...",
+      "choices": [
+        "Limgrave",
+        "Stormhill",
+        "Coastal Cave",
+        "Church of Dragon Communion",
+        "Groveside Cave",
+        "Stormfoot Catacombs",
+        "Limgrave Tunnels",
+        "Murkwater Cave",
+        "Murkwater Catacombs",
+        "Highroad Cave",
+        "Deathtouched Catacombs",
+        "Fringefolk Hero's Grave",
+        "Roundtable Hold",
+        "Stormveil Start",
+        "Stormveil Castle",
+        "Stormveil Throne",
+        "Divine Tower of Limgrave",
+        "Weeping Peninsula",
+        "Impaler's Catacombs",
+        "Tombsward Catacombs",
+        "Tombsward Cave",
+        "Morne Tunnel",
+        "Earthbore Cave",
+        "Siofra River",
+        "Liurnia of The Lakes",
+        "Bellum Highway",
+        "Road's End Catacombs",
+        "Black Knife Catacombs",
+        "Cliffbottom Catacombs",
+        "Stillwater Cave",
+        "Lakeside Crystal Cave",
+        "Academy Crystal Cave",
+        "Raya Lucaria Crystal Tunnel",
+        "Caria Manor",
+        "Carian Study Hall",
+        "Carian Study Hall (Inverted)",
+        "Ainsel River",
+        "Ruin-Strewn Precipice",
+        "The Four Belfries (Chapel of Anticipation)",
+        "The Four Belfries (Nokron)",
+        "The Four Belfries (Farum Azula)",
+        "Raya Lucaria Academy",
+        "Raya Lucaria Academy Main",
+        "Raya Lucaria Academy Chest",
+        "Raya Lucaria Academy Library",
+        "Caelid",
+        "Caelid Catacombs",
+        "Gaol Cave",
+        "Sellia Crystal Tunnel",
+        "Abandoned Cave",
+        "Minor Erdtree Catacombs",
+        "Gael Tunnel",
+        "Great-Jar",
+        "Redmane Castle Post Radahn",
+        "Wailing Dunes",
+        "War-Dead Catacombs",
+        "Dragonbarrow",
+        "Dragonbarrow Cave",
+        "Sellia Hideaway",
+        "Divine Tower of Caelid",
+        "Nokron, Eternal City Start",
+        "Nokron, Eternal City",
+        "Deeproot Depths Upper",
+        "Deeproot Depths",
+        "Deeproot Depths Boss",
+        "Ainsel River Main",
+        "Lake of Rot",
+        "Moonlight Altar",
+        "Altus Plateau",
+        "Sainted Hero's Grave",
+        "Unsightly Catacombs",
+        "Perfumer's Grotto",
+        "Sage's Cave",
+        "Old Altus Tunnel",
+        "Altus Tunnel",
+        "Wyndham Catacombs",
+        "Mt. Gelmir",
+        "Gelmir Hero's Grave",
+        "Seethewater Cave",
+        "Volcano Cave",
+        "Volcano Manor Dungeon",
+        "Volcano Manor Entrance",
+        "Volcano Manor Drawing Room",
+        "Volcano Manor",
+        "Volcano Manor Upper",
+        "Capital Outskirts",
+        "Auriza Hero's Grave",
+        "Auriza Side Tomb",
+        "Sealed Tunnel",
+        "Leyndell, Royal Capital",
+        "Leyndell, Royal Capital Unmissable",
+        "Leyndell, Royal Capital Throne",
+        "Divine Bridge",
+        "Subterranean Shunning-Grounds",
+        "Leyndell Catacombs",
+        "Frenzied Flame Proscription",
+        "Divine Tower of East Altus",
+        "Forbidden Lands",
+        "Hidden Path to the Haligtree",
+        "Mountaintops of the Giants",
+        "Giants' Mountaintop Catacombs",
+        "Spiritcaller Cave",
+        "Flame Peak",
+        "Giant-Conquering Hero's Grave",
+        "Farum Azula",
+        "Farum Azula Main",
+        "Consecrated Snowfield",
+        "Consecrated Snowfield Catacombs",
+        "Cave of the Forlorn",
+        "Yelough Anix Tunnel",
+        "Mohgwyn Palace",
+        "Miquella's Haligtree",
+        "Elphael, Brace of the Haligtree",
+        "Leyndell, Ashen Capital",
+        "Leyndell, Ashen Capital Throne",
+        "Erdtree",
+        "Gravesite Plain",
+        "Fog Rift Catacombs",
+        "Belurat Gaol",
+        "Dragon's Pit",
+        "Ruined Forge Lava Intake",
+        "Belurat",
+        "Belurat Swamp",
+        "Castle Ensis",
+        "Fog Rift Fort",
+        "Jagged Peak Foot",
+        "Jagged Peak",
+        "Charo's Hidden Grave",
+        "Lamenter's Gaol (Entrance)",
+        "Lamenter's Gaol (Upper)",
+        "Lamenter's Gaol (Lower)",
+        "Scadu Altus",
+        "Bonny Gaol",
+        "Ruined Forge of Starfall Past",
+        "Rauh Ruins Limited",
+        "Cathedral of Manus Metyr",
+        "Finger Ruins of Miyr",
+        "Rauh Base",
+        "Scorpion River Catacombs",
+        "Taylew's Ruined Forge",
+        "Ellac River",
+        "Rivermouth Cave",
+        "Cerulean Coast",
+        "Finger Ruins of Rhia",
+        "Stone Coffin Fissure",
+        "Shadow Keep",
+        "Shadow Keep Storehouse",
+        "Shadow Keep Storehouse Back",
+        "Shadow Keep, West Rampart",
+        "Shadow Keep, Church District",
+        "Shadow Keep, Church District Lower",
+        "Scaduview",
+        "Scadutree Base",
+        "Ancient Ruins of Rauh",
+        "Hinterland",
+        "Finger Ruins of Dheo",
+        "Recluses' River",
+        "Darklight Catacombs",
+        "Abyssal Woods",
+        "Midra's Manse",
+        "Enir-Ilim"
+      ]
+    },
+    {
+      "key": "excluded_location_behavior",
+      "label_ar": "وش يكون في الأماكن هذي",
+      "help_ar": "«مو تشيكات»: تقلل عدد تشيكاتك.",
+      "default": "forbid_useful",
+      "advanced": true,
+      "group_ar": "وين تكون الأغراض المهمة",
+      "choices": [
+        {
+          "value": "forbid_useful",
+          "label_ar": "خردة بس"
+        },
+        {
+          "value": "allow_useful",
+          "label_ar": "ممكن أشياء مفيدة"
+        },
+        {
+          "value": "do_not_randomize",
+          "label_ar": "أغراضها الأصلية"
+        },
+        {
+          "value": "omit",
+          "label_ar": "مو تشيكات أصلاً"
+        }
+      ]
+    },
+    {
+      "key": "missable_location_behavior",
+      "label_ar": "الأماكن اللي ممكن تفوتك",
+      "help_ar": "أماكن تروح عليك لو قتلت شخصية أو تقدمت في القصة.",
+      "default": "forbid_useful",
+      "advanced": true,
+      "group_ar": "وين تكون الأغراض المهمة",
+      "choices": [
+        {
+          "value": "forbid_useful",
+          "label_ar": "خردة بس"
+        },
+        {
+          "value": "allow_useful",
+          "label_ar": "ممكن أشياء مفيدة"
+        },
+        {
+          "value": "do_not_randomize",
+          "label_ar": "أغراضها الأصلية"
+        },
+        {
+          "value": "omit",
+          "label_ar": "مو تشيكات أصلاً"
+        }
+      ]
+    },
+    {
+      "key": "mrap_early_items",
+      "label_ar": "تجيك بدري",
+      "help_ar": "أغراض تضمن إنها قدامك من أول الجولة. لا تكثر المهم منها، وإلا يفشل التوليد. (Sacred Tear ينحسب حبتين.)",
+      "default": [
+        "Talisman Pouch",
+        "Sacred Tear"
+      ],
+      "advanced": true,
+      "group_ar": "ترتيب الأغراض",
+      "app_only": true,
+      "multi": true,
+      "pick": true,
+      "empty_ok": true,
+      "into": "early_items",
+      "counts": {
+        "Sacred Tear": 2,
+        "Scadutree Fragment": 3
+      },
+      "choices": [
+        "Talisman Pouch",
+        "Sacred Tear",
+        "Whetstone Knife",
+        "Spirit Calling Bell",
+        "Memory Stone",
+        "Sentry's Torch",
+        "Golden Seed",
+        "Scadutree Fragment",
+        "Revered Spirit Ash",
+        "Starlight Shards",
+        "Dragon Heart",
+        "Deathroot",
+        "Seedbed Curse",
+        "Shabriri Grape",
+        "Dragon Heart x3",
+        "\"Champion's Song\" Painting",
+        "\"Flightless Bird\" Painting",
+        "\"Homing Instinct\" Painting",
+        "\"Prophecy\" Painting",
+        "\"Redmane\" Painting",
+        "\"Resurrection\" Painting",
+        "\"Sorcerer\" Painting",
+        "Academy Glintstone Key",
+        "Academy Glintstone Key (Thops)",
+        "Academy Scroll",
+        "Alexander's Innards",
+        "Altus Master Key",
+        "Amber Draught",
+        "Amber Starlight",
+        "Ancient Dragon Prayerbook",
+        "Assassin's Prayerbook",
+        "Black Knifeprint",
+        "Caelid Master Key",
+        "Capital Outskirts Master Key",
+        "Carian Inverted Statue",
+        "Chapel Sword Key",
+        "Chrysalids' Memento",
+        "Conspectus Scroll",
+        "Crafting Kit",
+        "Crumbling Sword Key",
+        "Cursemark of Death",
+        "Dancer's Castanets",
+        "Dark Moon Ring",
+        "Dectus Medallion (Left)",
+        "Dectus Medallion (Right)",
+        "Discarded Palace Key",
+        "Dragon Cult Prayerbook",
+        "Dragon Heart x5",
+        "Drawing-Room Key",
+        "Elden Remembrance",
+        "Eternal Sword Key",
+        "Fanged Imp Ashes",
+        "Farum Master Key",
+        "Fingerprint Grape",
+        "Fingerslayer Blade",
+        "Fire Monks' Prayerbook",
+        "Flask of Wondrous Physick",
+        "Giant's Prayerbook",
+        "Godrick's Great Rune",
+        "Godskin Prayerbook",
+        "Golden Order Principia",
+        "Great Rune of the Unborn",
+        "Haligtree Master Key",
+        "Haligtree Secret Medallion (Left)",
+        "Haligtree Secret Medallion (Right)",
+        "Irina's Letter",
+        "Karolos Glintstone Crown",
+        "Law of Regression",
+        "Lazuli Glintstone Crown",
+        "Limgrave Master Key",
+        "Liurnia Master Key",
+        "Lord of Blood's Favor",
+        "Malenia's Great Rune",
+        "Miniature Ranni",
+        "Mohg's Great Rune",
+        "Moonlight Master Key",
+        "Morgott's Great Rune",
+        "Mountaintops Master Key",
+        "Mt. Gelmir Master Key",
+        "Nokron Master Key",
+        "Nokstella Master Key",
+        "Nomadic Warrior's Cookbook [19]",
+        "Olivinus Glintstone Crown",
+        "Pureblood Knight's Medal",
+        "Radahn's Great Rune",
+        "Remembrance of Hoarah Loux",
+        "Remembrance of the Black Blade",
+        "Remembrance of the Blasphemous",
+        "Remembrance of the Blood Lord",
+        "Remembrance of the Dragonlord",
+        "Remembrance of the Fire Giant",
+        "Remembrance of the Full Moon Queen",
+        "Remembrance of the Grafted",
+        "Remembrance of the Lichdragon",
+        "Remembrance of the Naturalborn",
+        "Remembrance of the Omen King",
+        "Remembrance of the Regal Ancestor",
+        "Remembrance of the Rot Goddess",
+        "Remembrance of the Starscourge",
+        "Rold Medallion",
+        "Roundtable Master Key",
+        "Royal House Scroll",
+        "Rusty Key",
+        "Rya's Necklace",
+        "Rykard's Great Rune",
+        "Sellen's Primal Glintstone",
+        "Sellian Sealbreaker",
+        "Seluvis's Potion",
+        "Serpent's Amnion",
+        "Sewer-Gaol Key",
+        "Siofra Master Key",
+        "Smithing-Stone Miner's Bell Bearing [1]",
+        "Smithing-Stone Miner's Bell Bearing [2]",
+        "Smithing-Stone Miner's Bell Bearing [3]",
+        "Smithing-Stone Miner's Bell Bearing [4]",
+        "Snowfield Master Key",
+        "Somberstone Miner's Bell Bearing [1]",
+        "Somberstone Miner's Bell Bearing [2]",
+        "Somberstone Miner's Bell Bearing [3]",
+        "Somberstone Miner's Bell Bearing [4]",
+        "Somberstone Miner's Bell Bearing [5]",
+        "Spirit Jellyfish Ashes",
+        "Stormveil Master Key",
+        "The Stormhawk King",
+        "Twinned Armor",
+        "Twinned Gauntlets",
+        "Twinned Greaves",
+        "Twinned Helm",
+        "Twinsage Glintstone Crown",
+        "Two Fingers' Prayerbook",
+        "Unalloyed Gold Needle (Broken)",
+        "Unalloyed Gold Needle (Fixed)",
+        "Unalloyed Gold Needle (Milicent)",
+        "Valkyrie's Prosthesis",
+        "Volcano Master Key",
+        "Weathered Dagger",
+        "Weeping Master Key",
+        "Witch's Glintstone Crown",
+        "Black Whetblade",
+        "Bone Peddler's Bell Bearing",
+        "Ghost-Glovewort Picker's Bell Bearing [1]",
+        "Ghost-Glovewort Picker's Bell Bearing [2]",
+        "Ghost-Glovewort Picker's Bell Bearing [3]",
+        "Glintstone Whetblade",
+        "Glovewort Picker's Bell Bearing [1]",
+        "Glovewort Picker's Bell Bearing [2]",
+        "Glovewort Picker's Bell Bearing [3]",
+        "Gravity Stone Peddler's Bell Bearing",
+        "Iron Whetblade",
+        "Margit's Shackle",
+        "Meat Peddler's Bell Bearing",
+        "Medicine Peddler's Bell Bearing",
+        "Mohg's Shackle",
+        "Purifying Crystal Tear",
+        "Red-Hot Whetblade",
+        "Sanctified Whetblade"
+      ]
+    },
+    {
+      "key": "smooth_upgrade_items",
+      "label_ar": "أحجار التطوير بالتدريج",
+      "help_ar": "الأحجار الضعيفة أول، والقوية في الآخر.",
+      "default": true,
+      "advanced": true,
+      "group_ar": "ترتيب الأغراض"
+    },
+    {
+      "key": "smooth_rune_items",
+      "label_ar": "الـ Runes بالتدريج",
+      "help_ar": "القليلة أول، والكبيرة في الآخر.",
+      "default": true,
+      "advanced": true,
+      "group_ar": "ترتيب الأغراض"
+    },
+    {
+      "key": "smithing_bell_bearing_option",
+      "label_ar": "أجراس أحجار التطوير",
+      "help_ar": "اللي تخلي المحل يبيع لك أحجار. «مضمونة قبل ما تصعب»: ما تنجبر على منطقة قبل ما يجيك جرسها.",
+      "default": "progression_randomize",
+      "advanced": true,
+      "group_ar": "ترتيب الأغراض",
+      "choices": [
+        {
+          "value": "progression_randomize",
+          "label_ar": "مضمونة قبل ما تصعب"
+        },
+        {
+          "value": "randomize",
+          "label_ar": "في أي مكان"
+        },
+        {
+          "value": "do_not_randomize",
+          "label_ar": "مكانها الأصلي"
+        }
+      ]
+    },
+    {
+      "key": "crafting_kit_option",
+      "label_ar": "الـ Crafting Kit",
+      "help_ar": "",
+      "default": "do_not_randomize",
+      "advanced": true,
+      "group_ar": "ترتيب الأغراض",
+      "choices": [
+        {
+          "value": "do_not_randomize",
+          "label_ar": "مكانه الأصلي"
+        },
+        {
+          "value": "early",
+          "label_ar": "بدري في عالمك"
+        },
+        {
+          "value": "randomize",
+          "label_ar": "في أي مكان"
+        }
+      ]
+    },
+    {
+      "key": "physick_flask_option",
+      "label_ar": "الـ Wondrous Physick",
+      "help_ar": "",
+      "default": "do_not_randomize",
+      "advanced": true,
+      "group_ar": "ترتيب الأغراض",
+      "choices": [
+        {
+          "value": "do_not_randomize",
+          "label_ar": "مكانه الأصلي"
+        },
+        {
+          "value": "early",
+          "label_ar": "بدري في عالمك"
+        },
+        {
+          "value": "randomize",
+          "label_ar": "في أي مكان"
+        }
+      ]
+    },
+    {
+      "key": "map_option",
+      "label_ar": "الخرائط",
+      "help_ar": "",
+      "default": "give",
+      "advanced": true,
+      "group_ar": "ترتيب الأغراض",
+      "choices": [
+        {
+          "value": "give",
+          "label_ar": "معك كلها من البداية"
+        },
+        {
+          "value": "randomize",
+          "label_ar": "في أي مكان"
+        },
+        {
+          "value": "do_not_randomize",
+          "label_ar": "مكانها الأصلي"
+        }
+      ]
+    },
+    {
+      "key": "spell_shop_spells_only",
+      "label_ar": "محلات السحر تبيع سحر بس",
+      "help_ar": "",
+      "default": false,
+      "advanced": true,
+      "group_ar": "ترتيب الأغراض"
+    },
+    {
+      "key": "random_drops",
+      "label_ar": "الأعداء يطيحون أسلحة عشوائية",
+      "help_ar": "تدخل أسلحة الأعداء مع الأغراض المخلوطة.",
+      "default": true,
+      "advanced": true,
+      "group_ar": "ترتيب الأغراض"
+    },
+    {
+      "key": "material_rando",
+      "label_ar": "خلط مواد الصناعة",
+      "help_ar": "النباتات والمواد اللي تلقطها من الأرض تتبدل مع بعض.",
+      "default": true,
+      "advanced": true,
+      "group_ar": "ترتيب الأغراض"
+    },
+    {
+      "key": "local_item_only",
+      "label_ar": "تبقى في عالمك",
+      "help_ar": "أنواع ما تروح لعوالم الشباب. الخردة والـ Ashes of War والـ Gloveworts والـ Spirit Ashes تبقى عندك دايم.",
+      "default": [
+        "Filler",
+        "Ash of war",
+        "Gloveworts",
+        "Ashes"
+      ],
+      "advanced": true,
+      "group_ar": "ترتيب الأغراض",
+      "multi": true,
+      "empty_ok": true,
+      "choices": [
+        {
+          "value": "Filler",
+          "label_ar": "الخردة والمواد"
+        },
+        {
+          "value": "Ash of war",
+          "label_ar": "Ashes of War"
+        },
+        {
+          "value": "Gloveworts",
+          "label_ar": "Gloveworts"
+        },
+        {
+          "value": "Ashes",
+          "label_ar": "Spirit Ashes"
+        },
+        {
+          "value": "Weapons",
+          "label_ar": "الأسلحة"
+        },
+        {
+          "value": "Ammo",
+          "label_ar": "الأسهم"
+        },
+        {
+          "value": "Armor",
+          "label_ar": "الدروع"
+        },
+        {
+          "value": "Accessories",
+          "label_ar": "الـ Talismans"
+        },
+        {
+          "value": "Spells",
+          "label_ar": "السحر"
+        },
+        {
+          "value": "Smithing Stones",
+          "label_ar": "أحجار التطوير"
+        },
+        {
+          "value": "Runes",
+          "label_ar": "الـ Runes"
+        },
+        {
+          "value": "Consumable",
+          "label_ar": "الاستهلاكيات"
+        }
+      ]
+    },
+    {
+      "key": "auto_upgrade",
+      "label_ar": "السلاح يتطور لحاله",
+      "help_ar": "أي سلاح يجيك يصير على أعلى تطوير وصلت له.",
+      "default": false,
+      "advanced": true,
+      "group_ar": "التجهيز والراحة"
+    },
+    {
+      "key": "auto_equip",
+      "label_ar": "اللبس التلقائي",
+      "help_ar": "أي سلاح أو درع يجيك تلبسه على طول، تبي ولا ما تبي.",
+      "default": false,
+      "advanced": true,
+      "group_ar": "التجهيز والراحة"
+    },
+    {
+      "key": "no_equip_load",
+      "label_ar": "بدون وزن",
+      "help_ar": "البس أثقل درع وتدحرج عادي.",
+      "default": false,
+      "advanced": true,
+      "group_ar": "التجهيز والراحة"
+    },
+    {
+      "key": "remove_weapon_and_spell_requirements",
+      "label_ar": "بدون متطلبات ستات",
+      "help_ar": "تستخدم أي سلاح أو سحر من أول اللعبة.",
+      "default": false,
+      "advanced": true,
+      "group_ar": "التجهيز والراحة"
+    },
+    {
+      "key": "reduce_non_somber_upgrade_cost",
+      "label_ar": "تطوير أرخص",
+      "help_ar": "السلاح العادي يحتاج حجر واحد لكل مستوى.",
+      "default": true,
+      "advanced": true,
+      "group_ar": "التجهيز والراحة"
+    },
+    {
+      "key": "random_start",
+      "label_ar": "عدّة البداية عشوائية",
+      "help_ar": "",
+      "default": true,
+      "advanced": true,
+      "group_ar": "التجهيز والراحة"
+    },
+    {
+      "key": "require_one_handed_starting_weapons",
+      "label_ar": "سلاح البداية ينمسك بيد وحدة",
+      "help_ar": "",
+      "default": true,
+      "advanced": true,
+      "group_ar": "التجهيز والراحة"
+    },
+    {
+      "key": "randomize_starting_keepsakes",
+      "label_ar": "هدية البداية عشوائية",
+      "help_ar": "",
+      "default": true,
+      "advanced": true,
+      "group_ar": "التجهيز والراحة"
+    },
+    {
+      "key": "snowfast",
+      "label_ar": "اختصارات في Mountaintops",
+      "help_ar": "تعبر منطقة الثلج أسرع.",
+      "default": false,
+      "advanced": true,
+      "group_ar": "التجهيز والراحة"
+    },
+    {
+      "key": "dlc_use",
+      "label_ar": "كيف تلعب الـ DLC",
+      "help_ar": "تشتغل بس لو عندك Shadow of the Erdtree. «أغراضه بس»: أسلحته ودروعه تنخلط في اللعبة الأساسية بدون ما تدخله.",
+      "default": "normal",
+      "advanced": true,
+      "group_ar": "إعدادات الـ DLC",
+      "app_only": true,
+      "choices": [
+        {
+          "value": "normal",
+          "label_ar": "مع اللعبة الأساسية"
+        },
+        {
+          "value": "only",
+          "label_ar": "الـ DLC بس (تبدأ فيه)",
+          "sets": {
+            "enable_dlc": true
+          },
+          "yaml": {
+            "dlc_start": true
+          }
+        },
+        {
+          "value": "only_plus",
+          "label_ar": "الـ DLC بس + أغراض الأساسية",
+          "sets": {
+            "enable_dlc": true
+          },
+          "yaml": {
+            "dlc_start": true,
+            "add_base_items": true
+          }
+        },
+        {
+          "value": "items",
+          "label_ar": "أغراضه بس",
+          "sets": {
+            "enable_dlc": true
+          },
+          "yaml": {
+            "add_dlc_items": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "dlc_timing",
+      "label_ar": "متى توصل الـ DLC",
+      "help_ar": "",
+      "default": "mid",
+      "advanced": true,
+      "group_ar": "إعدادات الـ DLC",
+      "choices": [
+        {
+          "value": "early",
+          "label_ar": "بدري"
+        },
+        {
+          "value": "mid",
+          "label_ar": "بعد Altus"
+        },
+        {
+          "value": "late",
+          "label_ar": "بعد Snowfield"
+        }
+      ]
+    },
+    {
+      "key": "separate_progression",
+      "label_ar": "كل جزء مفاتيحه فيه",
+      "help_ar": "مفاتيح الأساسية ما تكون في الـ DLC، ولا العكس.",
+      "default": false,
+      "advanced": true,
+      "group_ar": "إعدادات الـ DLC"
+    },
+    {
+      "key": "dlc_messmer_kindle",
+      "label_ar": "وين Messmer's Kindling",
+      "help_ar": "",
+      "default": "normal",
+      "advanced": true,
+      "group_ar": "إعدادات الـ DLC",
+      "choices": [
+        {
+          "value": "normal",
+          "label_ar": "في أي مكان"
+        },
+        {
+          "value": "dlc_only",
+          "label_ar": "في الـ DLC بس"
+        },
+        {
+          "value": "not_base",
+          "label_ar": "مو في لعبتك الأساسية"
+        }
+      ]
+    },
+    {
+      "key": "dlc_scadutree_fragments",
+      "label_ar": "وين Scadutree Fragments",
+      "help_ar": "",
+      "default": "dlc_only",
+      "advanced": true,
+      "group_ar": "إعدادات الـ DLC",
+      "choices": [
+        {
+          "value": "normal",
+          "label_ar": "في أي مكان"
+        },
+        {
+          "value": "dlc_only",
+          "label_ar": "في الـ DLC بس"
+        },
+        {
+          "value": "not_base",
+          "label_ar": "مو في لعبتك الأساسية"
+        }
+      ]
+    },
+    {
+      "key": "dlc_abyssal_torrent",
+      "label_ar": "الحصان ما يخاف في Abyssal Woods",
+      "help_ar": "",
+      "default": false,
+      "advanced": true,
+      "group_ar": "إعدادات الـ DLC"
+    },
+    {
+      "key": "spiritspring_stones",
+      "label_ar": "خلط أحجار Spiritspring",
+      "help_ar": "",
+      "default": false,
+      "advanced": true,
+      "group_ar": "إعدادات الـ DLC"
+    },
+    {
+      "key": "dlc_starting_items",
+      "label_ar": "تبدأ فيها (الـ DLC بس)",
+      "help_ar": "لو تبدأ في الـ DLC: وش يكون معك كامل من البداية.",
+      "default": [
+        "Talisman Pouches",
+        "Whetblades",
+        "Upgrade Bell Bearings"
+      ],
+      "advanced": true,
+      "group_ar": "إعدادات الـ DLC",
+      "multi": true,
+      "empty_ok": true,
+      "choices": [
+        {
+          "value": "Sacred Tears",
+          "label_ar": "Sacred Tears"
+        },
+        {
+          "value": "Golden Seeds",
+          "label_ar": "Golden Seeds"
+        },
+        {
+          "value": "Talisman Pouches",
+          "label_ar": "Talisman Pouches"
+        },
+        {
+          "value": "Memory Stones",
+          "label_ar": "Memory Stones"
+        },
+        {
+          "value": "Whetblades",
+          "label_ar": "Whetblades"
+        },
+        {
+          "value": "Upgrade Bell Bearings",
+          "label_ar": "أجراس أحجار التطوير"
+        }
+      ]
+    },
+    {
+      "key": "dlc_initial_rune_level",
+      "label_ar": "تبدأ بليفل (الـ DLC بس)",
+      "help_ar": "0 = بدون.",
+      "default": 0,
+      "advanced": true,
+      "group_ar": "إعدادات الـ DLC",
+      "min": 0,
+      "max": 200
+    },
+    {
+      "key": "dlc_starting_shop",
+      "label_ar": "محل مجاني (الـ DLC بس)",
+      "help_ar": "فيه كل أسلحة ودروع اللعبة الأساسية ببلاش.",
+      "default": false,
+      "advanced": true,
+      "group_ar": "إعدادات الـ DLC"
+    },
+    {
+      "key": "dlc_care_package",
+      "label_ar": "هدية 80 غرض (الـ DLC بس)",
+      "help_ar": "",
+      "default": false,
+      "advanced": true,
+      "group_ar": "إعدادات الـ DLC"
+    },
+    {
+      "key": "dlc_max_level_weapons",
+      "label_ar": "أسلحتك على الأقصى (الـ DLC بس)",
+      "help_ar": "",
+      "default": false,
+      "advanced": true,
+      "group_ar": "إعدادات الـ DLC"
     }
   ],
   "length": "long",
-  "hours": [30, 60],
+  "hours": [
+    30,
+    60
+  ],
   "genres": [
     "action"
   ],
@@ -324,14 +2739,1045 @@
   },
   "pool": {
     "locations": 3706,
-    "start": [["Lantern", 1], ["Weeping Lock", 1]],
-    "progression": [["Golden Seed", 43], ["Starlight Shards", 24], ["Dragon Heart", 12], ["Sacred Tear", 12], ["Deathroot", 9], ["Seedbed Curse", 6], ["Festering Bloody Finger x5", 5], ["Shabriri Grape", 3], ["Talisman Pouch", 3], ["Dragon Heart x3", 2], ["Festering Bloody Finger x3", 2], ["Festering Bloody Finger x8", 2], ["\"Champion's Song\" Painting", 1], ["\"Flightless Bird\" Painting", 1], ["\"Homing Instinct\" Painting", 1], ["\"Prophecy\" Painting", 1], ["\"Redmane\" Painting", 1], ["\"Resurrection\" Painting", 1], ["\"Sorcerer\" Painting", 1], ["Academy Glintstone Key", 1], ["Academy Glintstone Key (Thops)", 1], ["Academy Scroll", 1], ["Ainsel Lock", 1], ["Alexander's Innards", 1], ["Altus Master Key", 1], ["Amber Draught", 1], ["Amber Starlight", 1], ["Ancient Dragon Prayerbook", 1], ["Ashen Lock", 1], ["Assassin's Prayerbook", 1], ["Black Knifeprint", 1], ["Caelid Lock", 1], ["Caelid Master Key", 1], ["Capital Outskirts Master Key", 1], ["Carian Inverted Statue", 1], ["Chapel Sword Key", 1], ["Chrysalids' Memento", 1], ["Conspectus Scroll", 1], ["Crafting Kit", 1], ["Crumbling Sword Key", 1], ["Cursemark of Death", 1], ["Dancer's Castanets", 1], ["Dark Moon Ring", 1], ["Dectus Medallion (Left)", 1], ["Dectus Medallion (Right)", 1], ["Deeproot Lock", 1], ["Discarded Palace Key", 1], ["Dragon Cult Prayerbook", 1], ["Dragon Heart x5", 1], ["Drawing-Room Key", 1], ["Elden Remembrance", 1], ["Eternal Sword Key", 1], ["Fanged Imp Ashes", 1], ["Farum Azula Lock", 1], ["Farum Master Key", 1], ["Festering Bloody Finger x10", 1], ["Festering Bloody Finger x2", 1], ["Festering Bloody Finger x6", 1], ["Fingerprint Grape", 1], ["Fingerslayer Blade", 1], ["Fire Monks' Prayerbook", 1], ["Flask of Wondrous Physick", 1], ["Giant's Prayerbook", 1], ["Godrick's Great Rune", 1], ["Godskin Prayerbook", 1], ["Golden Order Principia", 1], ["Great Rune of the Unborn", 1], ["Haligtree Lock", 1], ["Haligtree Master Key", 1], ["Haligtree Secret Medallion (Left)", 1], ["Haligtree Secret Medallion (Right)", 1], ["Irina's Letter", 1], ["Karolos Glintstone Crown", 1], ["Law of Regression", 1], ["Lazuli Glintstone Crown", 1], ["Limgrave Master Key", 1], ["Liurnia Lock", 1], ["Liurnia Master Key", 1], ["Lord of Blood's Favor", 1], ["Malenia's Great Rune", 1], ["Miniature Ranni", 1], ["Mohg's Great Rune", 1], ["Mohgwyn Lock", 1], ["Moonlight Master Key", 1], ["Morgott's Great Rune", 1], ["Mountaintops Master Key", 1], ["Mt. Gelmir Lock", 1], ["Mt. Gelmir Master Key", 1], ["Nokron Master Key", 1], ["Nokstella Master Key", 1], ["Nomadic Warrior's Cookbook [19]", 1], ["Olivinus Glintstone Crown", 1], ["Pureblood Knight's Medal", 1], ["Radahn's Great Rune", 1], ["Remembrance of Hoarah Loux", 1], ["Remembrance of the Black Blade", 1], ["Remembrance of the Blasphemous", 1], ["Remembrance of the Blood Lord", 1], ["Remembrance of the Dragonlord", 1], ["Remembrance of the Fire Giant", 1], ["Remembrance of the Full Moon Queen", 1], ["Remembrance of the Grafted", 1], ["Remembrance of the Lichdragon", 1], ["Remembrance of the Naturalborn", 1], ["Remembrance of the Omen King", 1], ["Remembrance of the Regal Ancestor", 1], ["Remembrance of the Rot Goddess", 1], ["Remembrance of the Starscourge", 1], ["Rold Medallion", 1], ["Roundtable Master Key", 1], ["Royal House Scroll", 1], ["Rusty Key", 1], ["Rya's Necklace", 1], ["Rykard's Great Rune", 1], ["Sellen's Primal Glintstone", 1], ["Sellian Sealbreaker", 1], ["Seluvis's Potion", 1], ["Sentry's Torch", 1], ["Serpent's Amnion", 1], ["Sewer Lock", 1], ["Sewer-Gaol Key", 1], ["Siofra Lock", 1], ["Siofra Master Key", 1], ["Smithing-Stone Miner's Bell Bearing [1]", 1], ["Smithing-Stone Miner's Bell Bearing [2]", 1], ["Smithing-Stone Miner's Bell Bearing [3]", 1], ["Smithing-Stone Miner's Bell Bearing [4]", 1], ["Snowfield Master Key", 1], ["Somberstone Miner's Bell Bearing [1]", 1], ["Somberstone Miner's Bell Bearing [2]", 1], ["Somberstone Miner's Bell Bearing [3]", 1], ["Somberstone Miner's Bell Bearing [4]", 1], ["Somberstone Miner's Bell Bearing [5]", 1], ["Spirit Calling Bell", 1], ["Spirit Jellyfish Ashes", 1], ["Stormveil Master Key", 1], ["The Stormhawk King", 1], ["Twinned Armor", 1], ["Twinned Gauntlets", 1], ["Twinned Greaves", 1], ["Twinned Helm", 1], ["Twinsage Glintstone Crown", 1], ["Two Fingers' Prayerbook", 1], ["Unalloyed Gold Needle (Broken)", 1], ["Unalloyed Gold Needle (Fixed)", 1], ["Unalloyed Gold Needle (Milicent)", 1], ["Valkyrie's Prosthesis", 1], ["Volcano Lock", 1], ["Volcano Master Key", 1], ["Weathered Dagger", 1], ["Weeping Master Key", 1], ["Witch's Glintstone Crown", 1]],
-    "useful": [["Memory Stone", 8], ["Black Whetblade", 1], ["Bone Peddler's Bell Bearing", 1], ["Ghost-Glovewort Picker's Bell Bearing [1]", 1], ["Ghost-Glovewort Picker's Bell Bearing [2]", 1], ["Ghost-Glovewort Picker's Bell Bearing [3]", 1], ["Glintstone Whetblade", 1], ["Glovewort Picker's Bell Bearing [1]", 1], ["Glovewort Picker's Bell Bearing [2]", 1], ["Glovewort Picker's Bell Bearing [3]", 1], ["Gravity Stone Peddler's Bell Bearing", 1], ["Iron Whetblade", 1], ["Margit's Shackle", 1], ["Meat Peddler's Bell Bearing", 1], ["Medicine Peddler's Bell Bearing", 1], ["Mohg's Shackle", 1], ["Purifying Crystal Tear", 1], ["Red-Hot Whetblade", 1], ["Sanctified Whetblade", 1], ["Whetstone Knife", 1]],
-    "trap": [["Blindness Trap", 9], ["Heavy Trap", 4], ["Status Trap", 4], ["Blizzard Trap", 3]],
-    "filler": [["Golden Rune [3]", 65], ["Golden Rune [2]", 64], ["Golden Rune [4]", 62], ["Golden Rune [1]", 61]],
+    "start": [
+      [
+        "Lantern",
+        1
+      ],
+      [
+        "Weeping Lock",
+        1
+      ]
+    ],
+    "progression": [
+      [
+        "Golden Seed",
+        43
+      ],
+      [
+        "Starlight Shards",
+        24
+      ],
+      [
+        "Dragon Heart",
+        12
+      ],
+      [
+        "Sacred Tear",
+        12
+      ],
+      [
+        "Deathroot",
+        9
+      ],
+      [
+        "Seedbed Curse",
+        6
+      ],
+      [
+        "Festering Bloody Finger x5",
+        5
+      ],
+      [
+        "Shabriri Grape",
+        3
+      ],
+      [
+        "Talisman Pouch",
+        3
+      ],
+      [
+        "Dragon Heart x3",
+        2
+      ],
+      [
+        "Festering Bloody Finger x3",
+        2
+      ],
+      [
+        "Festering Bloody Finger x8",
+        2
+      ],
+      [
+        "\"Champion's Song\" Painting",
+        1
+      ],
+      [
+        "\"Flightless Bird\" Painting",
+        1
+      ],
+      [
+        "\"Homing Instinct\" Painting",
+        1
+      ],
+      [
+        "\"Prophecy\" Painting",
+        1
+      ],
+      [
+        "\"Redmane\" Painting",
+        1
+      ],
+      [
+        "\"Resurrection\" Painting",
+        1
+      ],
+      [
+        "\"Sorcerer\" Painting",
+        1
+      ],
+      [
+        "Academy Glintstone Key",
+        1
+      ],
+      [
+        "Academy Glintstone Key (Thops)",
+        1
+      ],
+      [
+        "Academy Scroll",
+        1
+      ],
+      [
+        "Ainsel Lock",
+        1
+      ],
+      [
+        "Alexander's Innards",
+        1
+      ],
+      [
+        "Altus Master Key",
+        1
+      ],
+      [
+        "Amber Draught",
+        1
+      ],
+      [
+        "Amber Starlight",
+        1
+      ],
+      [
+        "Ancient Dragon Prayerbook",
+        1
+      ],
+      [
+        "Ashen Lock",
+        1
+      ],
+      [
+        "Assassin's Prayerbook",
+        1
+      ],
+      [
+        "Black Knifeprint",
+        1
+      ],
+      [
+        "Caelid Lock",
+        1
+      ],
+      [
+        "Caelid Master Key",
+        1
+      ],
+      [
+        "Capital Outskirts Master Key",
+        1
+      ],
+      [
+        "Carian Inverted Statue",
+        1
+      ],
+      [
+        "Chapel Sword Key",
+        1
+      ],
+      [
+        "Chrysalids' Memento",
+        1
+      ],
+      [
+        "Conspectus Scroll",
+        1
+      ],
+      [
+        "Crafting Kit",
+        1
+      ],
+      [
+        "Crumbling Sword Key",
+        1
+      ],
+      [
+        "Cursemark of Death",
+        1
+      ],
+      [
+        "Dancer's Castanets",
+        1
+      ],
+      [
+        "Dark Moon Ring",
+        1
+      ],
+      [
+        "Dectus Medallion (Left)",
+        1
+      ],
+      [
+        "Dectus Medallion (Right)",
+        1
+      ],
+      [
+        "Deeproot Lock",
+        1
+      ],
+      [
+        "Discarded Palace Key",
+        1
+      ],
+      [
+        "Dragon Cult Prayerbook",
+        1
+      ],
+      [
+        "Dragon Heart x5",
+        1
+      ],
+      [
+        "Drawing-Room Key",
+        1
+      ],
+      [
+        "Elden Remembrance",
+        1
+      ],
+      [
+        "Eternal Sword Key",
+        1
+      ],
+      [
+        "Fanged Imp Ashes",
+        1
+      ],
+      [
+        "Farum Azula Lock",
+        1
+      ],
+      [
+        "Farum Master Key",
+        1
+      ],
+      [
+        "Festering Bloody Finger x10",
+        1
+      ],
+      [
+        "Festering Bloody Finger x2",
+        1
+      ],
+      [
+        "Festering Bloody Finger x6",
+        1
+      ],
+      [
+        "Fingerprint Grape",
+        1
+      ],
+      [
+        "Fingerslayer Blade",
+        1
+      ],
+      [
+        "Fire Monks' Prayerbook",
+        1
+      ],
+      [
+        "Flask of Wondrous Physick",
+        1
+      ],
+      [
+        "Giant's Prayerbook",
+        1
+      ],
+      [
+        "Godrick's Great Rune",
+        1
+      ],
+      [
+        "Godskin Prayerbook",
+        1
+      ],
+      [
+        "Golden Order Principia",
+        1
+      ],
+      [
+        "Great Rune of the Unborn",
+        1
+      ],
+      [
+        "Haligtree Lock",
+        1
+      ],
+      [
+        "Haligtree Master Key",
+        1
+      ],
+      [
+        "Haligtree Secret Medallion (Left)",
+        1
+      ],
+      [
+        "Haligtree Secret Medallion (Right)",
+        1
+      ],
+      [
+        "Irina's Letter",
+        1
+      ],
+      [
+        "Karolos Glintstone Crown",
+        1
+      ],
+      [
+        "Law of Regression",
+        1
+      ],
+      [
+        "Lazuli Glintstone Crown",
+        1
+      ],
+      [
+        "Limgrave Master Key",
+        1
+      ],
+      [
+        "Liurnia Lock",
+        1
+      ],
+      [
+        "Liurnia Master Key",
+        1
+      ],
+      [
+        "Lord of Blood's Favor",
+        1
+      ],
+      [
+        "Malenia's Great Rune",
+        1
+      ],
+      [
+        "Miniature Ranni",
+        1
+      ],
+      [
+        "Mohg's Great Rune",
+        1
+      ],
+      [
+        "Mohgwyn Lock",
+        1
+      ],
+      [
+        "Moonlight Master Key",
+        1
+      ],
+      [
+        "Morgott's Great Rune",
+        1
+      ],
+      [
+        "Mountaintops Master Key",
+        1
+      ],
+      [
+        "Mt. Gelmir Lock",
+        1
+      ],
+      [
+        "Mt. Gelmir Master Key",
+        1
+      ],
+      [
+        "Nokron Master Key",
+        1
+      ],
+      [
+        "Nokstella Master Key",
+        1
+      ],
+      [
+        "Nomadic Warrior's Cookbook [19]",
+        1
+      ],
+      [
+        "Olivinus Glintstone Crown",
+        1
+      ],
+      [
+        "Pureblood Knight's Medal",
+        1
+      ],
+      [
+        "Radahn's Great Rune",
+        1
+      ],
+      [
+        "Remembrance of Hoarah Loux",
+        1
+      ],
+      [
+        "Remembrance of the Black Blade",
+        1
+      ],
+      [
+        "Remembrance of the Blasphemous",
+        1
+      ],
+      [
+        "Remembrance of the Blood Lord",
+        1
+      ],
+      [
+        "Remembrance of the Dragonlord",
+        1
+      ],
+      [
+        "Remembrance of the Fire Giant",
+        1
+      ],
+      [
+        "Remembrance of the Full Moon Queen",
+        1
+      ],
+      [
+        "Remembrance of the Grafted",
+        1
+      ],
+      [
+        "Remembrance of the Lichdragon",
+        1
+      ],
+      [
+        "Remembrance of the Naturalborn",
+        1
+      ],
+      [
+        "Remembrance of the Omen King",
+        1
+      ],
+      [
+        "Remembrance of the Regal Ancestor",
+        1
+      ],
+      [
+        "Remembrance of the Rot Goddess",
+        1
+      ],
+      [
+        "Remembrance of the Starscourge",
+        1
+      ],
+      [
+        "Rold Medallion",
+        1
+      ],
+      [
+        "Roundtable Master Key",
+        1
+      ],
+      [
+        "Royal House Scroll",
+        1
+      ],
+      [
+        "Rusty Key",
+        1
+      ],
+      [
+        "Rya's Necklace",
+        1
+      ],
+      [
+        "Rykard's Great Rune",
+        1
+      ],
+      [
+        "Sellen's Primal Glintstone",
+        1
+      ],
+      [
+        "Sellian Sealbreaker",
+        1
+      ],
+      [
+        "Seluvis's Potion",
+        1
+      ],
+      [
+        "Sentry's Torch",
+        1
+      ],
+      [
+        "Serpent's Amnion",
+        1
+      ],
+      [
+        "Sewer Lock",
+        1
+      ],
+      [
+        "Sewer-Gaol Key",
+        1
+      ],
+      [
+        "Siofra Lock",
+        1
+      ],
+      [
+        "Siofra Master Key",
+        1
+      ],
+      [
+        "Smithing-Stone Miner's Bell Bearing [1]",
+        1
+      ],
+      [
+        "Smithing-Stone Miner's Bell Bearing [2]",
+        1
+      ],
+      [
+        "Smithing-Stone Miner's Bell Bearing [3]",
+        1
+      ],
+      [
+        "Smithing-Stone Miner's Bell Bearing [4]",
+        1
+      ],
+      [
+        "Snowfield Master Key",
+        1
+      ],
+      [
+        "Somberstone Miner's Bell Bearing [1]",
+        1
+      ],
+      [
+        "Somberstone Miner's Bell Bearing [2]",
+        1
+      ],
+      [
+        "Somberstone Miner's Bell Bearing [3]",
+        1
+      ],
+      [
+        "Somberstone Miner's Bell Bearing [4]",
+        1
+      ],
+      [
+        "Somberstone Miner's Bell Bearing [5]",
+        1
+      ],
+      [
+        "Spirit Calling Bell",
+        1
+      ],
+      [
+        "Spirit Jellyfish Ashes",
+        1
+      ],
+      [
+        "Stormveil Master Key",
+        1
+      ],
+      [
+        "The Stormhawk King",
+        1
+      ],
+      [
+        "Twinned Armor",
+        1
+      ],
+      [
+        "Twinned Gauntlets",
+        1
+      ],
+      [
+        "Twinned Greaves",
+        1
+      ],
+      [
+        "Twinned Helm",
+        1
+      ],
+      [
+        "Twinsage Glintstone Crown",
+        1
+      ],
+      [
+        "Two Fingers' Prayerbook",
+        1
+      ],
+      [
+        "Unalloyed Gold Needle (Broken)",
+        1
+      ],
+      [
+        "Unalloyed Gold Needle (Fixed)",
+        1
+      ],
+      [
+        "Unalloyed Gold Needle (Milicent)",
+        1
+      ],
+      [
+        "Valkyrie's Prosthesis",
+        1
+      ],
+      [
+        "Volcano Lock",
+        1
+      ],
+      [
+        "Volcano Master Key",
+        1
+      ],
+      [
+        "Weathered Dagger",
+        1
+      ],
+      [
+        "Weeping Master Key",
+        1
+      ],
+      [
+        "Witch's Glintstone Crown",
+        1
+      ]
+    ],
+    "useful": [
+      [
+        "Memory Stone",
+        8
+      ],
+      [
+        "Black Whetblade",
+        1
+      ],
+      [
+        "Bone Peddler's Bell Bearing",
+        1
+      ],
+      [
+        "Ghost-Glovewort Picker's Bell Bearing [1]",
+        1
+      ],
+      [
+        "Ghost-Glovewort Picker's Bell Bearing [2]",
+        1
+      ],
+      [
+        "Ghost-Glovewort Picker's Bell Bearing [3]",
+        1
+      ],
+      [
+        "Glintstone Whetblade",
+        1
+      ],
+      [
+        "Glovewort Picker's Bell Bearing [1]",
+        1
+      ],
+      [
+        "Glovewort Picker's Bell Bearing [2]",
+        1
+      ],
+      [
+        "Glovewort Picker's Bell Bearing [3]",
+        1
+      ],
+      [
+        "Gravity Stone Peddler's Bell Bearing",
+        1
+      ],
+      [
+        "Iron Whetblade",
+        1
+      ],
+      [
+        "Margit's Shackle",
+        1
+      ],
+      [
+        "Meat Peddler's Bell Bearing",
+        1
+      ],
+      [
+        "Medicine Peddler's Bell Bearing",
+        1
+      ],
+      [
+        "Mohg's Shackle",
+        1
+      ],
+      [
+        "Purifying Crystal Tear",
+        1
+      ],
+      [
+        "Red-Hot Whetblade",
+        1
+      ],
+      [
+        "Sanctified Whetblade",
+        1
+      ],
+      [
+        "Whetstone Knife",
+        1
+      ]
+    ],
+    "trap": [
+      [
+        "Blindness Trap",
+        9
+      ],
+      [
+        "Heavy Trap",
+        4
+      ],
+      [
+        "Status Trap",
+        4
+      ],
+      [
+        "Blizzard Trap",
+        3
+      ]
+    ],
+    "filler": [
+      [
+        "Golden Rune [3]",
+        65
+      ],
+      [
+        "Golden Rune [2]",
+        64
+      ],
+      [
+        "Golden Rune [4]",
+        62
+      ],
+      [
+        "Golden Rune [1]",
+        61
+      ]
+    ],
     "filler_total": 3396
   },
-  "places": {"areas": {"LG": "Limgrave", "RH": "Roundtable Hold", "SV": "Stormveil Castle", "WP": "Weeping Peninsula", "SR": "Siofra River", "LL": "Liurnia of The Lakes", "AR": "Ainsel River", "RSP": "Ruin-Strewn Precipice", "RLA": "Raya Lucaria Academy", "CL": "Caelid", "DB": "Dragonbarrow", "NR": "Nokron, Eternal City", "DD": "Deeproot Depths", "ARM": "Ainsel River Main", "LR": "Lake of Rot", "MA": "Moonlight Altar", "AP": "Altus Plateau", "MtG": "Mt. Gelmir", "VM": "Volcano Manor", "CO": "Capital Outskirts", "LRC": "Leyndell, Royal Capital", "SSG": "Subterranean Shunning-Grounds", "FFP": "Frenzied Flame Proscription", "FL": "Forbidden Lands", "MotG": "Mountaintops of the Giants", "FP": "Flame Peak", "FA": "Farum Azula", "CS": "Consecrated Snowfield", "MP": "Mohgwyn Palace", "MH": "Miquella's Haligtree", "EBH": "Elphael, Brace of the Haligtree", "LAC": "Leyndell, Ashen Capital", "ET": "Erdtree", "GP": "Gravesite Plain", "BTS": "Belurat", "CE": "Castle Ensis", "JP": "Jagged Peak", "CHG": "Charo's Hidden Grave", "SA": "Scadu Altus", "RB": "Rauh Base", "ER": "Ellac River", "CC": "Cerulean Coast", "SCF": "Stone Coffin Fissure", "SK": "Shadow Keep", "ScV": "Scaduview", "SB": "Scadutree Base", "ARR": "Ancient Ruins of Rauh", "HL": "Hinterland", "RR": "Recluses' River", "AW": "Abyssal Woods", "MM": "Midra's Manse", "EI": "Enir Ilim"}, "spots": {"LG/AS": "Artist's Shack", "LG/BS": "Bridge of Sacrifice", "LG/CE": "Church of Elleh", "LG/DBR": "Dragon-Burnt Ruins", "LG/FH": "Fort Haight", "LG/FHE": "Forlorn Hound Evergaol", "LG/GR": "Gatefront Ruins", "LG/MR": "Mistwood Ruins", "LG/SGr": "Stranded Graveyard", "LG/SWV": "Summonwater Village", "LG/TCM": "Third Church of Marika", "LG/WR": "Waypoint Ruins", "LG/ALN": "Agheel Lake North", "LG/ALS": "Agheel Lake South", "LG/CC": "Coastal Cave", "LG/FHW": "Fort Haight West", "LG/GC": "Groveside Cave", "LG/HC": "Highroad Cave", "LG/MCO": "Murkwater Coast", "LG/MCV": "Murkwater Cave", "LG/ME": "Minor Erdtree", "LG/MO": "Mistwood Outskirts", "LG/SC": "Stormfoot Catacombs", "LG/SR": "Seaside Ruins", "LG/SRW": "Siofra River Well", "LG/SWVO": "Summonwater Village Outskirts", "LG/TFS": "The First Step", "LG/SE": "Stormhill Evergaol", "LG/SGa": "Stormgate", "LG/SS": "Stormhill Shack", "LG/WS": "Warmaster's Shack", "LG/DC": "Deathtouched Catacombs", "LG/LC": "Limgrave Colosseum", "LG/SB": "Saintsbridge", "LG/SV": "Stormveil", "SV/CT": "Castleward Tunnel", "LG/CDC": "Church of Dragon Communion", "LG/LT": "Limgrave Tunnels", "LG/MCC": "Murkwater Catacombs", "LG/FHG": "Fringefolk Hero's Grave", "SV/GC": "Gateside Chamber", "SV/LC": "Liftside Chamber", "SV/LTB": "Limgrave Tower Bridge", "SV/RT": "Rampart Tower", "SV/SMG": "Stormveil Main Gate", "SV/SeC": "Secluded Cell", "SV/StC": "Stormveil Cliffside", "SV/GG": "Godrick the Grafted", "SV/LL": "Liurnia side of Stormveil", "SV/DTL": "Divine Tower of Limgrave", "WP/BS": "Bridge of Sacrifice", "WP/IC": "Impaler's Catacombs", "WP/TCC": "Tombsward Catacombs", "WP/TCV": "Tombsward Cave", "SR/HG": "Hallowhorn Grounds", "SR/BW": "Below The Well", "SR/SRB": "Siofra River Bank", "SR/SRWD": "Siofra River Well Depths", "SR/WW": "Worshippers' Woods", "LL/CSHN": "Carian Study Hall normal", "LL/CSHI": "Carian Study Hall inverted", "LL/DV": "Divine Tower of Liurnia", "LL/LTB": "Liurnia Tower Bridge", "LL/TFB/CA": "The Four Belfries (Chapel of Anticipation)", "LL/TFB/NEC": "The Four Belfries (Nokron)", "LL/TFB/FA": "The Four Belfries (Farum Azula)", "CL/WD": "Wailing Dunes", "CL/WDC": "War-Dead Catacombs", "DB/DC": "Dragonbarrow Cave", "DB/SH": "Sellia Hideaway", "SA/BG": "Bonny Gaol", "SA/ARR": "Rauh Ruins Limited", "FRM": "Finger Ruins of Miyr", "FRR": "Finger Ruins of Rhia", "FRR/FWH": "Finger-Weaver's Hovel", "FRD": "Finger Ruins of Dheo"}},
-  "key_items": ["Liurnia Lock", "Siofra Lock", "Ainsel Lock", "Deeproot Lock", "Caelid Lock", "Mt. Gelmir Lock", "Volcano Lock", "Sewer Lock", "Mohgwyn Lock", "Farum Azula Lock", "Ashen Lock", "Haligtree Lock", "Dectus Medallion (Left)", "Dectus Medallion (Right)"],
-  "levels": {"relaxed": {"start_mode": "easy", "own_keys": true}, "comfy": {"start_mode": "normal", "own_keys": true}, "challenge": {"start_mode": "normal", "own_keys": false}}
+  "places": {
+    "areas": {
+      "LG": "Limgrave",
+      "RH": "Roundtable Hold",
+      "SV": "Stormveil Castle",
+      "WP": "Weeping Peninsula",
+      "SR": "Siofra River",
+      "LL": "Liurnia of The Lakes",
+      "AR": "Ainsel River",
+      "RSP": "Ruin-Strewn Precipice",
+      "RLA": "Raya Lucaria Academy",
+      "CL": "Caelid",
+      "DB": "Dragonbarrow",
+      "NR": "Nokron, Eternal City",
+      "DD": "Deeproot Depths",
+      "ARM": "Ainsel River Main",
+      "LR": "Lake of Rot",
+      "MA": "Moonlight Altar",
+      "AP": "Altus Plateau",
+      "MtG": "Mt. Gelmir",
+      "VM": "Volcano Manor",
+      "CO": "Capital Outskirts",
+      "LRC": "Leyndell, Royal Capital",
+      "SSG": "Subterranean Shunning-Grounds",
+      "FFP": "Frenzied Flame Proscription",
+      "FL": "Forbidden Lands",
+      "MotG": "Mountaintops of the Giants",
+      "FP": "Flame Peak",
+      "FA": "Farum Azula",
+      "CS": "Consecrated Snowfield",
+      "MP": "Mohgwyn Palace",
+      "MH": "Miquella's Haligtree",
+      "EBH": "Elphael, Brace of the Haligtree",
+      "LAC": "Leyndell, Ashen Capital",
+      "ET": "Erdtree",
+      "GP": "Gravesite Plain",
+      "BTS": "Belurat",
+      "CE": "Castle Ensis",
+      "JP": "Jagged Peak",
+      "CHG": "Charo's Hidden Grave",
+      "SA": "Scadu Altus",
+      "RB": "Rauh Base",
+      "ER": "Ellac River",
+      "CC": "Cerulean Coast",
+      "SCF": "Stone Coffin Fissure",
+      "SK": "Shadow Keep",
+      "ScV": "Scaduview",
+      "SB": "Scadutree Base",
+      "ARR": "Ancient Ruins of Rauh",
+      "HL": "Hinterland",
+      "RR": "Recluses' River",
+      "AW": "Abyssal Woods",
+      "MM": "Midra's Manse",
+      "EI": "Enir Ilim"
+    },
+    "spots": {
+      "LG/AS": "Artist's Shack",
+      "LG/BS": "Bridge of Sacrifice",
+      "LG/CE": "Church of Elleh",
+      "LG/DBR": "Dragon-Burnt Ruins",
+      "LG/FH": "Fort Haight",
+      "LG/FHE": "Forlorn Hound Evergaol",
+      "LG/GR": "Gatefront Ruins",
+      "LG/MR": "Mistwood Ruins",
+      "LG/SGr": "Stranded Graveyard",
+      "LG/SWV": "Summonwater Village",
+      "LG/TCM": "Third Church of Marika",
+      "LG/WR": "Waypoint Ruins",
+      "LG/ALN": "Agheel Lake North",
+      "LG/ALS": "Agheel Lake South",
+      "LG/CC": "Coastal Cave",
+      "LG/FHW": "Fort Haight West",
+      "LG/GC": "Groveside Cave",
+      "LG/HC": "Highroad Cave",
+      "LG/MCO": "Murkwater Coast",
+      "LG/MCV": "Murkwater Cave",
+      "LG/ME": "Minor Erdtree",
+      "LG/MO": "Mistwood Outskirts",
+      "LG/SC": "Stormfoot Catacombs",
+      "LG/SR": "Seaside Ruins",
+      "LG/SRW": "Siofra River Well",
+      "LG/SWVO": "Summonwater Village Outskirts",
+      "LG/TFS": "The First Step",
+      "LG/SE": "Stormhill Evergaol",
+      "LG/SGa": "Stormgate",
+      "LG/SS": "Stormhill Shack",
+      "LG/WS": "Warmaster's Shack",
+      "LG/DC": "Deathtouched Catacombs",
+      "LG/LC": "Limgrave Colosseum",
+      "LG/SB": "Saintsbridge",
+      "LG/SV": "Stormveil",
+      "SV/CT": "Castleward Tunnel",
+      "LG/CDC": "Church of Dragon Communion",
+      "LG/LT": "Limgrave Tunnels",
+      "LG/MCC": "Murkwater Catacombs",
+      "LG/FHG": "Fringefolk Hero's Grave",
+      "SV/GC": "Gateside Chamber",
+      "SV/LC": "Liftside Chamber",
+      "SV/LTB": "Limgrave Tower Bridge",
+      "SV/RT": "Rampart Tower",
+      "SV/SMG": "Stormveil Main Gate",
+      "SV/SeC": "Secluded Cell",
+      "SV/StC": "Stormveil Cliffside",
+      "SV/GG": "Godrick the Grafted",
+      "SV/LL": "Liurnia side of Stormveil",
+      "SV/DTL": "Divine Tower of Limgrave",
+      "WP/BS": "Bridge of Sacrifice",
+      "WP/IC": "Impaler's Catacombs",
+      "WP/TCC": "Tombsward Catacombs",
+      "WP/TCV": "Tombsward Cave",
+      "SR/HG": "Hallowhorn Grounds",
+      "SR/BW": "Below The Well",
+      "SR/SRB": "Siofra River Bank",
+      "SR/SRWD": "Siofra River Well Depths",
+      "SR/WW": "Worshippers' Woods",
+      "LL/CSHN": "Carian Study Hall normal",
+      "LL/CSHI": "Carian Study Hall inverted",
+      "LL/DV": "Divine Tower of Liurnia",
+      "LL/LTB": "Liurnia Tower Bridge",
+      "LL/TFB/CA": "The Four Belfries (Chapel of Anticipation)",
+      "LL/TFB/NEC": "The Four Belfries (Nokron)",
+      "LL/TFB/FA": "The Four Belfries (Farum Azula)",
+      "CL/WD": "Wailing Dunes",
+      "CL/WDC": "War-Dead Catacombs",
+      "DB/DC": "Dragonbarrow Cave",
+      "DB/SH": "Sellia Hideaway",
+      "SA/BG": "Bonny Gaol",
+      "SA/ARR": "Rauh Ruins Limited",
+      "FRM": "Finger Ruins of Miyr",
+      "FRR": "Finger Ruins of Rhia",
+      "FRR/FWH": "Finger-Weaver's Hovel",
+      "FRD": "Finger Ruins of Dheo"
+    }
+  },
+  "key_items": [
+    "Liurnia Lock",
+    "Siofra Lock",
+    "Ainsel Lock",
+    "Deeproot Lock",
+    "Caelid Lock",
+    "Mt. Gelmir Lock",
+    "Volcano Lock",
+    "Sewer Lock",
+    "Mohgwyn Lock",
+    "Farum Azula Lock",
+    "Ashen Lock",
+    "Haligtree Lock",
+    "Dectus Medallion (Left)",
+    "Dectus Medallion (Right)"
+  ],
+  "levels": {
+    "relaxed": {
+      "start_mode": "easy",
+      "own_keys": true,
+      "important_at_priority_early": 3
+    },
+    "comfy": {
+      "start_mode": "normal",
+      "own_keys": true,
+      "important_at_priority_early": 1
+    },
+    "challenge": {
+      "start_mode": "normal",
+      "own_keys": false,
+      "important_at_priority_early": 1
+    }
+  },
+  "need_one": [
+    {
+      "if": {
+        "dlc_use": [
+          "only",
+          "only_plus"
+        ]
+      },
+      "key": "goal",
+      "of": [
+        "DLC Final Boss",
+        "All DLC Boss",
+        "DLC Main Boss",
+        "DLC Remembrance Boss",
+        "DLC Overworld Boss",
+        "Mausoleum Boss",
+        "Gaol Boss",
+        "Fort Boss",
+        "Gravesite Plain Boss",
+        "Belurat Boss",
+        "Castle Ensis Boss",
+        "Ellac River Boss",
+        "Cerulean Coast Boss",
+        "Stone Coffin Fissure Boss",
+        "Jagged Peak Boss",
+        "Charo's Hidden Grave Boss",
+        "Scadu Altus Boss",
+        "Rauh Base Boss",
+        "Shadow Keep Boss",
+        "Hinterland Boss",
+        "Finger Ruins Boss",
+        "Recluses' River Boss",
+        "Midra's Manse Boss",
+        "Ancient Ruins of Rauh Boss",
+        "Random"
+      ],
+      "add": [
+        "DLC Final Boss"
+      ]
+    },
+    {
+      "if": {
+        "dlc_use": [
+          "normal",
+          "items"
+        ]
+      },
+      "key": "priority_location_groups",
+      "of": [
+        "Boss Reward",
+        "Chest"
+      ],
+      "add": [
+        "Boss Reward"
+      ]
+    },
+    {
+      "if": {
+        "enable_dlc": [
+          true
+        ]
+      },
+      "key": "priority_location_groups",
+      "of": [
+        "DLC Boss Reward"
+      ],
+      "add": [
+        "DLC Boss Reward"
+      ]
+    },
+    {
+      "if": {
+        "dlc_use": [
+          "items"
+        ]
+      },
+      "key": "goal",
+      "of": [
+        "Final Boss",
+        "Great Rune Boss",
+        "Remembrance Boss",
+        "Main Boss",
+        "Stormveil Castle Boss",
+        "Limgrave Boss",
+        "All Base Boss",
+        "Random",
+        "Overworld Boss",
+        "Evergaol Boss",
+        "Ruin Boss",
+        "Underground Boss",
+        "Dungeon Boss",
+        "Catacomb Boss",
+        "Cave Boss",
+        "Tunnel Boss",
+        "Grave Boss",
+        "Weeping Peninsula Boss",
+        "Castle Morne Boss",
+        "Siofra River Boss",
+        "Nokron, Eternal City Boss",
+        "Deeproot Depths Boss",
+        "Liurnia of The Lakes Boss",
+        "Ruin-Strewn Precipice Boss",
+        "Chapel of Anticipation Boss",
+        "Ainsel River Boss",
+        "Lake of Rot Boss",
+        "Moonlight Altar Boss",
+        "Raya Lucaria Academy Boss",
+        "Caelid Boss",
+        "Dragonbarrow Boss",
+        "Altus Plateau Boss",
+        "The Shaded Castle Boss",
+        "Capital Outskirts Boss",
+        "Mt. Gelmir Boss",
+        "Volcano Manor Boss",
+        "Leyndell, Royal Capital Boss",
+        "Subterranean Shunning-Grounds Boss",
+        "Forbidden Lands Boss",
+        "Mountaintops of the Giants Boss",
+        "Farum Azula Boss",
+        "Consecrated Snowfield Boss",
+        "Mohgwyn Palace Boss",
+        "Miquella's Haligtree Boss",
+        "Leyndell, Ashen Capital Boss"
+      ],
+      "add": [
+        "Final Boss"
+      ]
+    }
+  ],
+  "refused": {
+    "boss_scaling_percent": "مود Elden Ring ما يدعمه للحين ويرفض يحمّل الروم. احذفه من التخصيص الحر.",
+    "random_enemy_preset": "مود Elden Ring ما يقراه من الروم ويرفض يحمّله. احذفه، واضبط الأعداء من نافذة الراندومايزر نفسه."
+  },
+  "min_app": "1.3.8"
 }

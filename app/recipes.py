@@ -397,6 +397,8 @@ def clean_value(o: dict, v):
     if o.get("multi") or o.get("as_toggles"):
         allowed = {c["value"] if isinstance(c, dict) else c for c in o.get("choices", [])}
         kept = [x for x in v if x in allowed] if isinstance(v, list) else []
+        if v == [] and o.get("empty_ok"):  # the player unticked everything and the apworld accepts an empty list
+            return []
         return kept if kept or not d else list(d)  # nothing valid left (a removed choice): the default
     if isinstance(d, bool):
         return v if isinstance(v, bool) else d
@@ -463,7 +465,7 @@ def build_yaml(recipe: dict, player_name: str, chosen: dict, death_link: bool,
         "",
         f"{_yaml_value(game)}:",
     ]
-    values, added = {}, {}
+    values, added, into = {}, {}, []
     chosen = effective_options(recipe, chosen)
     for o in recipe.get("options", []):
         v = clean_value(o, chosen[o["key"]])
@@ -474,11 +476,14 @@ def build_yaml(recipe: dict, player_name: str, chosen: dict, death_link: bool,
         # a picked choice can write several apworld options at once ("yaml"): Sekiro/DS3 «خلط الأعداء» safe mode
         for c in o.get("choices") or []:
             if isinstance(c, dict) and c.get("yaml") and c["value"] == v:
-                added.update(c["yaml"])
+                for k, x in c["yaml"].items():  # two choices can fill one dict (Elden Ring's key_item_shards)
+                    added[k] = {**added[k], **x} if isinstance(x, dict) and isinstance(added.get(k), dict) else x
         if o.get("ids"):  # pasted links -> a list option (osu! include_songs / exclude_songs)
             known, _ = ids_from_text(recipe, o, v)
             if known:
                 added[o["ids"]["to"]] = added.get(o["ids"]["to"], []) + known
+        if o.get("into"):  # an item/region picker that feeds another option (Elden Ring early_items, exclude_locations)
+            into.append((o, v))
         if o.get("app_only"):  # a question for the player, not an apworld option
             continue
         if o.get("as_toggles"):  # one tick list in the UI, one on/off option per choice in the apworld (BO3 maps)
@@ -487,6 +492,16 @@ def build_yaml(recipe: dict, player_name: str, chosen: dict, death_link: bool,
                 values[c["value"]] = c["value"] in picked
         else:
             values[o["key"]] = v
+    for o, v in into:
+        if o.get("counts") is not None:  # {item: how many}: 1 unless the recipe says otherwise
+            values[o["into"]] = {x: o["counts"].get(x, 1) for x in v}
+        else:
+            values[o["into"]] = list(dict.fromkeys(list(values.get(o["into"]) or []) + v))
+    # a list that must keep at least one of some values, or the apworld stops (Elden Ring: "DLC only" needs a DLC goal)
+    for rule in recipe.get("need_one", []):
+        have = values.get(rule["key"]) or []
+        if all({**chosen, **values}.get(k) in v for k, v in rule["if"].items()) and not set(have) & set(rule["of"]):
+            values[rule["key"]] = have + rule["add"]
     # options the apworld refuses to see equal (Hitman: goal level = starting level): move the first one
     for first, second in recipe.get("not_equal", []):
         if first in values and values.get(first) == values.get(second):
@@ -511,6 +526,9 @@ def build_yaml(recipe: dict, player_name: str, chosen: dict, death_link: bool,
             del added["non_local_items"]
     values.update(added)
     extra = parse_extra(extra_text)
+    for k, why in (recipe.get("refused") or {}).items():  # the game's own program stops on these: say so before the room exists
+        if k in extra:
+            raise RecipeError(f"{k}: {why}")
     for k, x in added.items():  # a list typed in the advanced box adds to ours, never drops it
         typed = extra.get(k)
         if isinstance(x, list) and isinstance(typed, str) and typed.startswith("[") and typed.endswith("]"):

@@ -1004,7 +1004,26 @@ function optLabel(title, help) {
   }
   return l;
 }
-function optRow(o, val) {
+function optRow(o, val) { const row = optRow1(o, val); row.dataset.row = o.key; return row; }
+// advanced options: those with a `group_ar` sit in their own foldable section (Elden Ring has more than 50)
+function optGroups(opts, vals) {
+  const out = [], by = {};
+  for (const o of opts) {
+    const row = optRow(o, vals[o.key]);
+    if (!o.group_ar) { out.push(row); continue; }
+    if (!by[o.group_ar]) out.push(by[o.group_ar] = h("details", {class: "more"}, h("summary", {}, svg("chev", "sm"), o.group_ar)));
+    by[o.group_ar].append(row);
+  }
+  return out;
+}
+// what a level or a round type fills in: a list (goals, places) redraws its row, the rest just changes value
+function setOpt(k, v) {
+  const o = cur.options.find(x => x.key === k), row = document.querySelector(`#v-game [data-row="${k}"]`);
+  if (Array.isArray(v) && o && row) { row.replaceWith(optRow(o, v)); return; }
+  const el = document.querySelector(`#v-game [data-key="${k}"]`);
+  if (el && el.type === "checkbox") el.checked = !!v; else if (el) el.value = v;
+}
+function optRow1(o, val) {
   const label = optLabel(o.label_ar || o.key, o.help_ar);
   if (o.multi && o.pick) {  // a game's item list (up to a few hundred names): type, pick, and the picks show as chips
     const names = o.choices.map(c => typeof c === "object" ? c.value : c), ok = new Set(names);
@@ -1018,7 +1037,7 @@ function optRow(o, val) {
       return true;
     };
     (Array.isArray(val) ? val : []).forEach(add);
-    const inp = h("input", {list: "dl-" + o.key, dir: "auto", placeholder: "اكتب اسم الغرض...", autocomplete: "off"});
+    const inp = h("input", {list: "dl-" + o.key, dir: "auto", placeholder: o.hint_ar || "اكتب اسم الغرض...", autocomplete: "off"});
     const take = () => { const v = inp.value.trim(); if (!v) return; if (add(v)) inp.value = ""; else if (!ok.has(v)) toast("مو من أغراض اللعبة", v, "bad", 2500); };
     inp.addEventListener("change", take);
     inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); take(); } });
@@ -1026,14 +1045,19 @@ function optRow(o, val) {
   }
   if (o.multi) {
     const picked = new Set(Array.isArray(val) ? val : []);
-    const box = h("div", {class: "multi"}, ...o.choices.map(c => {
+    const tick = c => {
       const v = typeof c === "object" ? c.value : c, l = typeof c === "object" ? (c.label_ar || c.value) : c;
       const cb = h("input", {type: "checkbox", "data-multi": o.key, value: v});
       cb.checked = picked.has(v);
       if (typeof c === "object" && c.sets) cb.dataset.sets = JSON.stringify(c.sets);
       return h("label", {dir: "auto"}, cb, bidi(l));
-    }));
-    return h("div", {class: "opt multi-opt"}, label, box);
+    };
+    // a long list (Elden Ring's goals: every area) keeps the usual ones on top, the rest behind «المزيد»
+    const rest = o.choices.filter(c => c.more), box = h("div", {class: "multi"}, ...o.choices.filter(c => !c.more).map(tick));
+    if (!rest.length) return h("div", {class: "opt multi-opt"}, label, box);
+    const more = h("details", {class: "more"}, h("summary", {}, svg("chev", "sm"), "المزيد (" + rest.length + ")"), h("div", {class: "multi"}, ...rest.map(tick)));
+    more.open = rest.some(c => picked.has(c.value));
+    return h("div", {class: "opt multi-opt"}, label, h("div", {style: "flex:1;min-width:0"}, box, more));
   }
   if (o.text) {  // pasted links (osu! favourite songs): a text box that says what it understood
     const ta = h("textarea", {"data-key": o.key, rows: 3, placeholder: "https://osu.ppy.sh/beatmapsets/...", style: "min-height:70px"});
@@ -1116,7 +1140,7 @@ function pick(id) {
   $("dlText").textContent = cur.death_link ? "لو مت أنت، يموت الكل. ولو مات أحد، تموت معه." : "هذي اللعبة ما تدعم Death Link.";
   $("dlOpts").replaceChildren(...cur.options.filter(o => o.deathlink).map(o => optRow(o, vals[o.key])));
   $("basicOpts").replaceChildren(...cur.options.filter(o => !o.advanced && !o.deathlink).map(o => optRow(o, vals[o.key])));
-  $("advOpts").replaceChildren(...cur.options.filter(o => o.advanced && !o.deathlink).map(o => optRow(o, vals[o.key])));
+  $("advOpts").replaceChildren(...optGroups(cur.options.filter(o => o.advanced && !o.deathlink), vals));
   $("adv").classList.toggle("hidden", false);
   showDlOpts();
   $("extra").value = last.extra || "";
@@ -1152,11 +1176,8 @@ document.addEventListener("change", e => {
   // «مستوى التحدي»: a level fills in the other options once; the player can still change them afterwards
   if (o && o.dataset.preset) {
     const p = JSON.parse(o.dataset.preset);
-    for (const [k, v] of Object.entries(p)) {
-      const el = document.querySelector(`#v-game [data-key="${k}"]`);
-      if (el && el.type === "checkbox") el.checked = !!v; else if (el) el.value = v;
-    }
-    if (Object.keys(p).length) toast("تغيّرت الإعدادات على المستوى", "تقدر تعدّلها من الخيارات المتقدمة", "ok", 3000);
+    for (const [k, v] of Object.entries(p)) setOpt(k, v);
+    if (Object.keys(p).length) toast("تغيّرت الإعدادات على اختيارك", "تقدر تعدّلها من الخيارات المتقدمة", "ok", 3000);
   }
 });
 function collect() {
@@ -1165,6 +1186,7 @@ function collect() {
     const k = el.dataset.key;
     options[k] = el.type === "checkbox" ? el.checked : el.type === "number" ? (el.value === "" ? null : Number(el.value)) : el.value;
   });
+  cur.options.forEach(o => { if (o.multi) options[o.key] = []; });  // every chip removed = an empty list, not "never asked"
   document.querySelectorAll("#v-game [data-multi]").forEach(el => {
     const k = el.dataset.multi;
     options[k] = options[k] || [];

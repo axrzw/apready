@@ -141,6 +141,9 @@ def explain_failure(output: str, players: list) -> str:
         hint = "لعبة مركّب لها ملف apworld مرتين (في custom_worlds وفي worlds). احذف النسخة القديمة من custom_worlds."
     elif "no world found" in text or "game" in text and "not found" in text:
         hint = "لعبة في ملفات الشباب ما لها apworld عندك. اضغط ولّد مرة ثانية (البرنامج يركّبه) أو شيك اسم اللعبة."
+    elif "misplaced prog" in text:  # Elden Ring's own check on an unlucky seed; its author's advice: generate again
+        hint = ("حظ التوزيع كان سيئ هالمرة. اضغط ولّد مرة ثانية. لو تكرر: خله يزيد «الأماكن المهمة» في خيارات Elden Ring "
+                "(البوسات والصناديق) ويخلي «أغراض الشباب المفيدة في الأماكن المهمة» شغال.")
     elif "fillerror" in text or "no more spots to place" in text or "not enough locations" in text:
         # the place for every item could not be found: usually many items forced «عند الشباب» / «في عالمك»
         # (non_local_items / local_items) in a small room, or start_inventory/plando that cut a game's sphere 1
