@@ -51,6 +51,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: تصلح محرك Aurora وتخلص.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal": "launch"}}, {"value": "short", "label_ar": "قصيرة: Aurora", "preset": {"goal": "drive"}}]},
     {
       "key": "goal",
       "label_ar": "متى تخلص",

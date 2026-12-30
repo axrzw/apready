@@ -61,6 +61,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: Chronos أو Typhon، و60 تشيك نقاط. «طويلة»: Chronos وTyphon.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"mrap_goal": "either", "score_rewards_amount": 100}}, {"value": "short", "label_ar": "قصيرة: طريق واحد وتشيكات أقل", "preset": {"mrap_goal": "either", "score_rewards_amount": 60}}, {"value": "long", "label_ar": "طويلة: الطريقين", "preset": {"mrap_goal": "both", "score_rewards_amount": 200}}]},
     {
       "key": "mrap_goal",
       "app_only": true,

@@ -59,6 +59,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: تعيش 35 يوم (لين الشتاء)، بدون كهوف وبحر. «طويلة»: تذبح Ancient Guardian وDeerclops وBearger وDragonfly.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal": "survival", "days_to_survive": 70, "cave_regions": "auto", "ocean_regions": "auto", "required_bosses": ["Ancient Guardian"]}}, {"value": "short", "label_ar": "قصيرة: 35 يوم", "preset": {"goal": "survival", "days_to_survive": 35, "cave_regions": "none", "ocean_regions": "none", "required_bosses": ["Ancient Guardian"]}}, {"value": "long", "label_ar": "طويلة: بوسات", "preset": {"goal": "bosses_all", "days_to_survive": 70, "cave_regions": "full", "ocean_regions": "auto", "required_bosses": ["Ancient Guardian", "Deerclops", "Bearger", "Dragonfly"]}}]},
     {
       "key": "goal",
       "label_ar": "متى تخلص",

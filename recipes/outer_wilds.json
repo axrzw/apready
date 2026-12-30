@@ -87,6 +87,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «طويلة»: تقابل Solanum و5 أصدقاء، والسجلات كلها تشيكات.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal": "song_of_five", "required_friends": 1, "logsanity": false}}, {"value": "long", "label_ar": "طويلة: Nomai و5 أصدقاء", "preset": {"goal": "song_of_the_nomai", "required_friends": 5, "logsanity": true}}]},
     {"key": "goal", "label_ar": "الهدف", "help_ar": "", "default": "song_of_five", "choices": [{"value": "song_of_five", "label_ar": "Song of Five (عادي)"}, {"value": "song_of_the_nomai", "label_ar": "Song of the Nomai"}, {"value": "song_of_six", "label_ar": "Song of Six", "sets": {"enable_eote_dlc": true}}, {"value": "song_of_the_stranger", "label_ar": "Song of the Stranger (Echoes of the Eye)", "sets": {"enable_eote_dlc": true}}, {"value": "echoes_of_the_eye", "label_ar": "نهاية Echoes of the Eye", "sets": {"enable_eote_dlc": true}}]},
     {
       "key": "enable_eote_dlc",

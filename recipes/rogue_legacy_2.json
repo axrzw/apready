@@ -72,6 +72,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: 6 Blueprints و2 Runes لكل منطقة، وبدون Mastery. «طويلة»: 18 Blueprint و8 Runes لكل منطقة.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"blueprint_checks_per_biome": 11, "rune_checks_per_biome": 4, "mastery_checks": "total"}}, {"value": "short", "label_ar": "قصيرة: تشيكات أقل", "preset": {"blueprint_checks_per_biome": 6, "rune_checks_per_biome": 2, "mastery_checks": "disabled"}}, {"value": "long", "label_ar": "طويلة: تشيكات أكثر", "preset": {"blueprint_checks_per_biome": 18, "rune_checks_per_biome": 8, "mastery_checks": "total"}}]},
     {
       "key": "journal_checks",
       "label_ar": "المذكرات",

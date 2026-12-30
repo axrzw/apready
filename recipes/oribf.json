@@ -66,6 +66,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: تلقى 4 آثار (World Tour) بس. «طويلة»: كل أشجار المهارات وكل الخرائط.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal": ["AllSkillTrees"], "relic_count": 8}}, {"value": "short", "label_ar": "قصيرة: 4 آثار", "preset": {"goal": ["WorldTour"], "relic_count": 4}}, {"value": "long", "label_ar": "طويلة: الأشجار والخرائط", "preset": {"goal": ["AllSkillTrees", "AllMaps"], "relic_count": 8}}]},
     {
       "key": "goal",
       "label_ar": "الهدف",

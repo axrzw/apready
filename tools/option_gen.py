@@ -60,6 +60,9 @@ def cases(r, rec, mix, old):
         if old is not None and o["key"] in old:
             continue
         out += [(f"{o['key']}={json.dumps(v, ensure_ascii=False)[:120]}", {o["key"]: v}) for v in values(o, q)]
+    run = next((o for o in opts if o["key"] == "run_type"), None)
+    for t in vals(run) if run else []:  # the round types: with each challenge level, on five seeds each
+        out += [(f"round {t}, level {lv}, seed {i}", {"run_type": t, "mrap_level": lv}) for lv in ("normal", "relaxed", "challenge") for i in range(5)]
     for i in range(mix):
         q, ch = random.Random(SEED + i), {}
         for o in opts:

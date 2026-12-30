@@ -146,6 +146,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «طويلة»: لازم Ending C (النهاية الحقيقية).", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"ending": "any_ending"}}, {"value": "long", "label_ar": "طويلة: Ending C", "preset": {"ending": "ending_c"}}]},
     {
       "key": "ending",
       "label_ar": "متى تخلص",

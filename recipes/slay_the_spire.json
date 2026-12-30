@@ -58,6 +58,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: شخصية وحدة. «طويلة»: الأربع شخصيات.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"pick_num_characters": 2}}, {"value": "short", "label_ar": "قصيرة: شخصية وحدة", "preset": {"pick_num_characters": 1}}, {"value": "long", "label_ar": "طويلة: الأربع كلهم", "preset": {"pick_num_characters": 4}}]},
     {
       "key": "characters",
       "label_ar": "الشخصيات",

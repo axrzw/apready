@@ -42,6 +42,7 @@
   "exe": "isaac-ng.exe",
   "fixed_options": {},
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: تهزم Mom. «طويلة»: كل النهايات الكبيرة.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"mrap_goal": "lamb_bluebaby"}}, {"value": "short", "label_ar": "قصيرة: Mom", "preset": {"mrap_goal": "mom"}}, {"value": "long", "label_ar": "طويلة: نهايات اللعبة", "preset": {"mrap_goal": "endgame"}}]},
     {
       "key": "mrap_goal",
       "app_only": true,

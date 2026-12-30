@@ -46,6 +46,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: صندوق الجبل (القصير) و4 ليزرات. «طويلة»: كل الليزرات.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"victory_condition": "elevator", "mountain_lasers": 7}}, {"value": "short", "label_ar": "قصيرة: صندوق الجبل و4 ليزرات", "preset": {"victory_condition": "mountain_box_short", "mountain_lasers": 4}}, {"value": "long", "label_ar": "طويلة: صندوق الجبل الطويل", "preset": {"victory_condition": "mountain_box_long", "mountain_lasers": 7}}]},
     {
       "key": "victory_condition",
       "label_ar": "متى تخلص",

@@ -53,6 +53,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: 4 Sol Seals تكفي عشان Eigong.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"seals_for_eigong": 8}}, {"value": "short", "label_ar": "قصيرة: 4 Sol Seals", "preset": {"seals_for_eigong": 4}}]},
     {
       "key": "seals_for_eigong",
       "label_ar": "كم Sol Seal عشان Eigong",

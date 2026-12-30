@@ -73,6 +73,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: تخلص أي 3 مراحل. «طويلة»: تخلص 15 مرحلة.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal_mode": "level_completion", "goal_amount": 5}}, {"value": "short", "label_ar": "قصيرة: 3 مراحل", "preset": {"goal_mode": "number_of_completions", "goal_amount": 3}}, {"value": "long", "label_ar": "طويلة: 15 مرحلة", "preset": {"goal_mode": "number_of_completions", "goal_amount": 15}}]},
     {
       "key": "goal_mode",
       "label_ar": "متى تخلص",

@@ -38,6 +38,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: تخلص 100 لوحة وتفتح LEVEL 2. «طويلة»: THE MASTER، وكل لوحة تقريباً تشيك.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"victory_condition": "the_end", "level_2_requirement": 223, "location_checks": "normal"}}, {"value": "short", "label_ar": "قصيرة: LEVEL 2 بـ 100 لوحة", "preset": {"victory_condition": "level_2", "level_2_requirement": 100, "location_checks": "normal"}}, {"value": "long", "label_ar": "طويلة: The Master وتشيكات أكثر", "preset": {"victory_condition": "the_master", "level_2_requirement": 223, "location_checks": "insanity"}}]},
     {
       "key": "victory_condition",
       "label_ar": "الهدف",

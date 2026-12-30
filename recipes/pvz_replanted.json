@@ -69,6 +69,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: 25 مرحلة Adventure. «طويلة»: 49 مرحلة Adventure و12 Mini-game و10 Puzzle.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"adventure_levels_goal": 49, "minigame_levels_goal": 0, "puzzle_levels_goal": 0}}, {"value": "short", "label_ar": "قصيرة: 25 مرحلة", "preset": {"adventure_levels_goal": 25, "minigame_levels_goal": 0, "puzzle_levels_goal": 0}}, {"value": "long", "label_ar": "طويلة: Adventure وMini-games وPuzzle", "preset": {"adventure_levels_goal": 49, "minigame_levels_goal": 12, "puzzle_levels_goal": 10}}]},
     {
       "key": "adventure_levels_goal",
       "label_ar": "متى تخلص: كم مرحلة Adventure",

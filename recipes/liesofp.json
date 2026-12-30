@@ -46,6 +46,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «طويلة»: تكمل لين Simon Manus (نهاية اللعبة).", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal": "king_of_puppets"}}, {"value": "long", "label_ar": "طويلة: Simon Manus", "preset": {"goal": "simon_manus"}}]},
     {
       "key": "goal",
       "label_ar": "متى تخلص",

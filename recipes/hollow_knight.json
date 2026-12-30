@@ -113,6 +113,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «طويلة»: لازم تهزم Radiance، والـ Grubs والـ Roots والـ Essence والخرائط تشيكات.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"Goal": "any", "RandomizeGrubs": false, "RandomizeWhisperingRoots": false, "RandomizeBossEssence": false, "RandomizeMaps": false}}, {"value": "long", "label_ar": "طويلة: Radiance وتشيكات أكثر", "preset": {"Goal": "radiance", "RandomizeGrubs": true, "RandomizeWhisperingRoots": true, "RandomizeBossEssence": true, "RandomizeMaps": true}}]},
     {
       "key": "Goal",
       "label_ar": "متى تخلص",

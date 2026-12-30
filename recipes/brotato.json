@@ -50,6 +50,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: 5 انتصارات من 10 شخصيات. «طويلة»: 20 انتصار من 30 شخصية.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"num_victories": 10, "num_characters": 15}}, {"value": "short", "label_ar": "قصيرة: 5 انتصارات", "preset": {"num_victories": 5, "num_characters": 10}}, {"value": "long", "label_ar": "طويلة: 20 انتصار", "preset": {"num_victories": 20, "num_characters": 30}}]},
     {"key": "num_victories", "label_ar": "كم فوز تحتاج", "help_ar": "كل فوز بشخصية مختلفة.", "default": 10, "min": 1, "max": 25, "advanced": true, "group_ar": "الهدف والشخصيات"},
     {"key": "num_characters", "label_ar": "كم شخصية في العالم", "default": 15, "min": 1, "max": 74, "advanced": true, "group_ar": "الهدف والشخصيات"},
     {"key": "num_starting_characters", "label_ar": "كم شخصية تبدأ فيها", "help_ar": "تشتغل مع خيارات «عشوائي» تحت.", "default": 5, "min": 1, "max": 74, "advanced": true, "group_ar": "الهدف والشخصيات"},

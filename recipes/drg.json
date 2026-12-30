@@ -73,6 +73,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: نص المهمات الجانبية والمحل. «طويلة»: ضعف الألعاب الجانبية والمحل.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"error_cube_checks": 10, "minigame_num": 30, "shop_item_num": 25}}, {"value": "short", "label_ar": "قصيرة: تشيكات أقل", "preset": {"error_cube_checks": 5, "minigame_num": 20, "shop_item_num": 10}}, {"value": "long", "label_ar": "طويلة: تشيكات أكثر", "preset": {"error_cube_checks": 20, "minigame_num": 60, "shop_item_num": 50}}]},
     {
       "key": "goal_mode",
       "label_ar": "الهدف",

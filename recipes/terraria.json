@@ -117,6 +117,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «طويلة»: تكمل لين Moon Lord.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal": "mechanical_bosses"}}, {"value": "long", "label_ar": "طويلة: Moon Lord", "preset": {"goal": "moon_lord"}}]},
     {
       "key": "goal",
       "label_ar": "الهدف",

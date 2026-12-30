@@ -52,6 +52,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: 35 نجمة تفتح المرحلة الأخيرة. «طويلة»: 85 نجمة تفتح المرحلة الأخيرة.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"stars_to_win": 60}}, {"value": "short", "label_ar": "قصيرة: 35 نجمة", "preset": {"stars_to_win": 35}}, {"value": "long", "label_ar": "طويلة: 85 نجمة", "preset": {"stars_to_win": 85}}]},
     {
       "key": "stars_to_win",
       "label_ar": "كم نجمة عشان تفوز",

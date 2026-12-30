@@ -83,6 +83,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: تفوز بـ 2 Decks بس. «طويلة»: تفوز بـ 10 Decks.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"decks_win_goal": 4}}, {"value": "short", "label_ar": "قصيرة: تفوز بـ 2 Decks", "preset": {"decks_win_goal": 2}}, {"value": "long", "label_ar": "طويلة: تفوز بـ 10 Decks", "preset": {"decks_win_goal": 10}}]},
     {
       "key": "goal",
       "label_ar": "متى تخلص",

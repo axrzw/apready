@@ -97,3 +97,22 @@ def test_an_unlucky_seed_is_generated_again(tmp_path, monkeypatch):
         assert False
     except RuntimeError:
         assert len(runs) == 1
+
+
+def test_round_types_only_set_values_the_game_offers_and_go_back():
+    n = 0
+    for rid, r in recipes.load_all(RECIPES).items():
+        run = next((o for o in r["options"] if o["key"] == "run_type"), None)
+        if not run or rid == "elden_ring":
+            continue
+        n += 1
+        opts = {o["key"]: o for o in r["options"]}
+        presets = {c["value"]: c["preset"] for c in run["choices"]}
+        for name, p in presets.items():
+            assert set(p) == set(presets["normal"]), (rid, name)  # changing the type leaves nothing behind
+            for k, v in p.items():
+                assert recipes.clean_value(opts[k], v) == v, (rid, name, k)
+                assert name != "normal" or v == opts[k]["default"], (rid, k)
+        level_keys = {k for v in (r.get("levels") or {}).values() for k in v}
+        assert not level_keys & set(presets["normal"]), rid  # the challenge level and the round type don't fight
+    assert n > 40

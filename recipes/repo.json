@@ -42,6 +42,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: 5 مراحل. «طويلة»: 14 مرحلة.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"level_quota": 8}}, {"value": "short", "label_ar": "قصيرة: 5 مراحل", "preset": {"level_quota": 5}}, {"value": "long", "label_ar": "طويلة: 14 مرحلة", "preset": {"level_quota": 14}}]},
     {
       "key": "level_quota",
       "label_ar": "متى تخلص: كم مرحلة",

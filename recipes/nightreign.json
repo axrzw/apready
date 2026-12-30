@@ -98,6 +98,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: 2 Nightlords وتشيكات أقل. «طويلة»: 7 Nightlords وتشيكات أكثر.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal": "count", "nightlord_count": 3, "evergaol_count": 20, "tower_count": 30, "buried_treasure_count": 40}}, {"value": "short", "label_ar": "قصيرة: 2 Nightlords", "preset": {"goal": "count", "nightlord_count": 2, "evergaol_count": 12, "tower_count": 18, "buried_treasure_count": 25}}, {"value": "long", "label_ar": "طويلة: 7 Nightlords", "preset": {"goal": "count", "nightlord_count": 7, "evergaol_count": 30, "tower_count": 45, "buried_treasure_count": 60}}]},
     {
       "key": "goal",
       "label_ar": "متى تخلص",

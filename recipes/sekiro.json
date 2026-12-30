@@ -47,6 +47,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: نهاية Shura: تنتهي في Ashina قبل آخر اللعبة.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal_option": "full_game"}}, {"value": "short", "label_ar": "قصيرة: نهاية Shura", "preset": {"goal_option": "shura"}}]},
     {
       "key": "goal_option",
       "label_ar": "الهدف",

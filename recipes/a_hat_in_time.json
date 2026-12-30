@@ -65,6 +65,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: الفصل الأخير ينفتح بـ 15 إلى 20 Time Piece. «طويلة»: الفصل الأخير بـ 40 إلى 45، والمهمات الجانبية تشيكات.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"FinalChapterMinCost": 30, "FinalChapterMaxCost": 35, "HighestChapterCost": 25, "LowestChapterCost": 5, "Tasksanity": false}}, {"value": "short", "label_ar": "قصيرة: Time Pieces أقل", "preset": {"FinalChapterMinCost": 15, "FinalChapterMaxCost": 20, "HighestChapterCost": 15, "LowestChapterCost": 3, "Tasksanity": false}}, {"value": "long", "label_ar": "طويلة: Time Pieces أكثر ومهمات", "preset": {"FinalChapterMinCost": 40, "FinalChapterMaxCost": 45, "HighestChapterCost": 35, "LowestChapterCost": 5, "Tasksanity": true}}]},
     {
       "key": "EndGoal",
       "label_ar": "متى تخلص",

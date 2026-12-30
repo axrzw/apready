@@ -65,6 +65,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: تخلص بعد Lady Dimitrescu.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal": "game_ending"}}, {"value": "short", "label_ar": "قصيرة: قلعة Dimitrescu", "preset": {"goal": "dimitrescu"}}]},
     {
       "key": "difficulty",
       "label_ar": "الصعوبة",

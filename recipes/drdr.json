@@ -57,6 +57,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: ترجّع 15 ناجي وتخلص. «طويلة»: ترجّع 45 ناجي.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal": "ending_s", "number_of_survivors": 35}}, {"value": "short", "label_ar": "قصيرة: Savior: 15 ناجي", "preset": {"goal": "savior", "number_of_survivors": 15}}, {"value": "long", "label_ar": "طويلة: Savior: كل الناجين تقريباً", "preset": {"goal": "savior", "number_of_survivors": 45}}]},
     {
       "key": "goal",
       "label_ar": "الهدف",

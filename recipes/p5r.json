@@ -88,6 +88,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: أول قصر بس. «طويلة»: تكمل لين قصر Niijima.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal_palaces": ["kaneshiro"]}}, {"value": "short", "label_ar": "قصيرة: قصر Kamoshida", "preset": {"goal_palaces": ["kamoshida"]}}, {"value": "long", "label_ar": "طويلة: لين Niijima", "preset": {"goal_palaces": ["niijima"]}}]},
     {
       "key": "goal_palaces",
       "label_ar": "متى تخلص: أي قصور",

@@ -73,6 +73,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: الـ Devil ينفتح بـ 10 عقود. «طويلة»: أسرار البوسات وتقييم A كلها تشيكات.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"contract_requirements": 17, "contract_goal_requirements": 17, "boss_secret_checks": false, "boss_grade_checks": "a_minus_grade"}}, {"value": "short", "label_ar": "قصيرة: 10 عقود", "preset": {"contract_requirements": 10, "contract_goal_requirements": 10, "boss_secret_checks": false, "boss_grade_checks": "a_minus_grade"}}, {"value": "long", "label_ar": "طويلة: عقود وأسرار وتقييم أعلى", "preset": {"contract_requirements": 17, "contract_goal_requirements": 17, "boss_secret_checks": true, "boss_grade_checks": "a_grade"}}]},
     {
       "key": "mode",
       "label_ar": "متى تخلص",

@@ -73,6 +73,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «طويلة»: ذبح الأعداء كلهم تشيكات.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"killsanity": "none"}}, {"value": "long", "label_ar": "طويلة: كل عدو تشيك", "preset": {"killsanity": "all"}}]},
     {
       "key": "character",
       "label_ar": "الشخصية",

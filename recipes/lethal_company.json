@@ -42,6 +42,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: 8 Quotas وتشيكين لكل قمر. «طويلة»: 30 Quota و5 تشيكات لكل قمر.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"num_quotas": 15, "grade_locations_per_moon": 3}}, {"value": "short", "label_ar": "قصيرة: 8 كوتا", "preset": {"num_quotas": 8, "grade_locations_per_moon": 2}}, {"value": "long", "label_ar": "طويلة: 30 كوتا", "preset": {"num_quotas": 30, "grade_locations_per_moon": 5}}]},
     {
       "key": "game_mode",
       "label_ar": "متى تخلص",

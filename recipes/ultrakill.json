@@ -44,6 +44,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: 6 مراحل وبعدها 1-4. «طويلة»: 28 مرحلة وبعدها 8-4.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal_level": 33, "goal_requirement": 15}}, {"value": "short", "label_ar": "قصيرة: لين 1-4", "preset": {"goal_level": 9, "goal_requirement": 6}}, {"value": "long", "label_ar": "طويلة: 28 مرحلة", "preset": {"goal_level": 33, "goal_requirement": 28}}]},
     {
       "key": "goal_level",
       "label_ar": "المرحلة الأخيرة",

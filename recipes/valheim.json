@@ -52,6 +52,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «طويلة»: تكمل لين Bonemass (ثالث بوس).", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal": "Eikthyr"}}, {"value": "long", "label_ar": "طويلة: Bonemass", "preset": {"goal": "Bonemass"}}]},
     {
       "key": "goal",
       "label_ar": "متى تخلص",

@@ -57,6 +57,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: تخلص لما تهزم Ornstein وSmough، وبدون الـ DLC والـ Painted World. «طويلة»: كل بوسات اللعبة والـ DLC.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal_condition": "gwyn", "include_dlc": true, "include_pw": true}}, {"value": "short", "label_ar": "قصيرة: Ornstein وSmough", "preset": {"goal_condition": "ornstein_and_smough", "include_dlc": false, "include_pw": false}}, {"value": "long", "label_ar": "طويلة: كل البوسات", "preset": {"goal_condition": "all_bosses", "include_dlc": true, "include_pw": true}}]},
     {
       "key": "goal_condition",
       "label_ar": "متى تخلص",

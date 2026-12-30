@@ -40,6 +40,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: كل مرحلة تطلب أشكال أقل، و25 شكل تشيك. «طويلة»: لازم تسوي MAM، و120 شكل تشيك.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"required_shapes_multiplier": 5, "shapesanity_amount": 50, "goal": "vanilla"}}, {"value": "short", "label_ar": "قصيرة: أشكال أقل", "preset": {"required_shapes_multiplier": 2, "shapesanity_amount": 25, "goal": "vanilla"}}, {"value": "long", "label_ar": "طويلة: MAM", "preset": {"required_shapes_multiplier": 5, "shapesanity_amount": 120, "goal": "mam"}}]},
     {
       "key": "goal",
       "label_ar": "الهدف",

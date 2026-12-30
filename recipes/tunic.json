@@ -71,6 +71,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: تجمع 10 Hexagons ذهبية. «طويلة»: السلالم أغراض، والأعداء تشيكات.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"hexagon_quest": false, "hexagon_goal": 20, "shuffle_ladders": false, "shuffle_enemy_drops": "off"}}, {"value": "short", "label_ar": "قصيرة: 10 Hexagons ذهبية", "preset": {"hexagon_quest": true, "hexagon_goal": 10, "shuffle_ladders": false, "shuffle_enemy_drops": "off"}}, {"value": "long", "label_ar": "طويلة: سلالم وأعداء", "preset": {"hexagon_quest": false, "hexagon_goal": 20, "shuffle_ladders": true, "shuffle_enemy_drops": "on"}}]},
     {
       "key": "hexagon_quest",
       "label_ar": "هدف Hexagon Quest",

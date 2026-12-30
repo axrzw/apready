@@ -61,6 +61,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: إيستر إيق واحد من الخرائط اللي اخترتها. «طويلة»: توصل الجولة 35 في خرائطك.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal_condition": "easter_egg_hunt", "goal_ee_count": 2, "goal_round": 25}}, {"value": "short", "label_ar": "قصيرة: إيستر إيق واحد", "preset": {"goal_condition": "easter_egg_hunt", "goal_ee_count": 1, "goal_round": 25}}, {"value": "long", "label_ar": "طويلة: توصل الجولة 35", "preset": {"goal_condition": "goal_round", "goal_ee_count": 2, "goal_round": 35}}]},
     {
       "key": "goal_condition",
       "label_ar": "متى تخلص",

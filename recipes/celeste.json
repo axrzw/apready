@@ -66,6 +66,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: 25 فراولة بس. «طويلة»: 100 فراولة، والـ B-Sides والمفاتيح والـ Gems تشيكات.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"total_strawberries": 50, "include_b_sides": false, "goal_area": "the_summit_a", "keysanity": false, "gemsanity": false}}, {"value": "short", "label_ar": "قصيرة: 25 فراولة", "preset": {"total_strawberries": 25, "include_b_sides": false, "goal_area": "the_summit_a", "keysanity": false, "gemsanity": false}}, {"value": "long", "label_ar": "طويلة: الـ B-Sides معها", "preset": {"total_strawberries": 100, "include_b_sides": true, "goal_area": "the_summit_b", "keysanity": true, "gemsanity": true}}]},
     {
       "key": "goal_area",
       "label_ar": "متى تخلص",

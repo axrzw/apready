@@ -78,6 +78,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «طويلة»: لازم النهاية الصعبة (Hundun).", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal": "easy"}}, {"value": "long", "label_ar": "طويلة: Hundun", "preset": {"goal": "hard"}}]},
     {
       "key": "goal",
       "label_ar": "الهدف",

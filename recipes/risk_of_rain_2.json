@@ -79,6 +79,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: 6 صناديق و3 Shrines لكل مرحلة. «طويلة»: 16 صندوق و8 Shrines لكل مرحلة.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"chests_per_stage": 10, "shrines_per_stage": 5}}, {"value": "short", "label_ar": "قصيرة: صناديق أقل", "preset": {"chests_per_stage": 6, "shrines_per_stage": 3}}, {"value": "long", "label_ar": "طويلة: صناديق أكثر", "preset": {"chests_per_stage": 16, "shrines_per_stage": 8}}]},
     {
       "key": "goal",
       "label_ar": "طريقة اللعب",

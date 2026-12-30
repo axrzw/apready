@@ -55,6 +55,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: 20 إنجاز وبعدها Ender Dragon. «طويلة»: 70 إنجاز وبعدها Ender Dragon وWither.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"advancement_goal": 40, "required_bosses": ["Ender Dragon"]}}, {"value": "short", "label_ar": "قصيرة: 20 إنجاز", "preset": {"advancement_goal": 20, "required_bosses": ["Ender Dragon"]}}, {"value": "long", "label_ar": "طويلة: 70 إنجاز وبوسين", "preset": {"advancement_goal": 70, "required_bosses": ["Ender Dragon", "Wither"]}}]},
     {"key": "required_bosses", "label_ar": "متى تخلص (الزعماء)", "help_ar": "علّم اللي لازم تذبحهم عشان تخلص. يطلعون لك بعد ما تجمع الإنجازات المطلوبة. ولا واحد = الإنجازات تكفي.", "default": ["Ender Dragon"], "multi": true, "empty_ok": true, "choices": ["Ender Dragon", "Wither", "Elder Guardian", "Warden"]},
     {
       "key": "advancement_goal",

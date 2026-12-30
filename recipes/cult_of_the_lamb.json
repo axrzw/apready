@@ -42,6 +42,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: تذبح 2 من الـ Bishops. «طويلة»: لازم تهزم Narinder بعد الـ Bishops.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal": "bishops", "required_count": 4}}, {"value": "short", "label_ar": "قصيرة: بيشوبين بس", "preset": {"goal": "bishops", "required_count": 2}}, {"value": "long", "label_ar": "طويلة: Narinder", "preset": {"goal": "narinder", "required_count": 4}}]},
     {
       "key": "goal",
       "label_ar": "متى تخلص",

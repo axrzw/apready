@@ -72,6 +72,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «طويلة»: ذبح الأعداء والملفات تشيكات.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"add_enemy_kills_as_locations": "none", "add_files_as_locations": "none"}}, {"value": "long", "label_ar": "طويلة: كل عدو وملف تشيك", "preset": {"add_enemy_kills_as_locations": "all", "add_files_as_locations": "all"}}]},
     {
       "key": "bonus_start",
       "label_ar": "بداية مع مساعدة",

@@ -48,6 +48,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «طويلة»: Ironclad وSilent وDefect.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"characters": ["Ironclad"]}}, {"value": "long", "label_ar": "طويلة: 3 شخصيات", "preset": {"characters": ["Ironclad", "Silent", "Defect"]}}]},
     {
       "key": "characters",
       "label_ar": "الشخصيات",

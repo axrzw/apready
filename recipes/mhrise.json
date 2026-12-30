@@ -68,6 +68,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: 8 وحوش بس. «طويلة»: 30 وحش.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"monster_count": 15}}, {"value": "short", "label_ar": "قصيرة: 8 وحوش", "preset": {"monster_count": 8}}, {"value": "long", "label_ar": "طويلة: 30 وحش", "preset": {"monster_count": 30}}]},
     {
       "key": "mode",
       "label_ar": "طريقة اللعب",

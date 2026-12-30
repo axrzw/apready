@@ -46,6 +46,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: الزعيم الأخير، والتشيكات في طريقك. «طويلة»: نهاية الـ Orbs، والتشيكات في العالم كله.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"victory_condition": "greed_ending", "path_option": "side_path", "orbs_as_checks": "no_orbs", "bosses_as_checks": "no_bosses"}}, {"value": "short", "label_ar": "قصيرة: الطريق الرئيسي بس", "preset": {"victory_condition": "greed_ending", "path_option": "main_path", "orbs_as_checks": "no_orbs", "bosses_as_checks": "no_bosses"}}, {"value": "long", "label_ar": "طويلة: العالم كله", "preset": {"victory_condition": "pure_ending", "path_option": "main_world", "orbs_as_checks": "main_world", "bosses_as_checks": "all_bosses"}}]},
     {
       "key": "victory_condition",
       "label_ar": "متى تخلص",

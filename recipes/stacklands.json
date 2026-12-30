@@ -63,6 +63,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: خريطة وحدة. «طويلة»: كل الخرائط وكل البوسات.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"boards": "mainland_and_forest", "goal": "all_bosses"}}, {"value": "short", "label_ar": "قصيرة: Mainland بس", "preset": {"boards": "mainland_only", "goal": "all_bosses"}}, {"value": "long", "label_ar": "طويلة: كل الخرائط", "preset": {"boards": "all", "goal": "all_bosses"}}]},
     {
       "key": "boards",
       "label_ar": "الخرائط",

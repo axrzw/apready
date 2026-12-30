@@ -111,6 +111,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: تهرب مرة، و90 تشيك نقاط. «طويلة»: تهرب 5 مرات والنبوءات تشيكات.", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"hades_defeats_needed": 1, "score_rewards_amount": 150, "fatesanity": false}}, {"value": "short", "label_ar": "قصيرة: هروب واحد وتشيكات أقل", "preset": {"hades_defeats_needed": 1, "score_rewards_amount": 90, "fatesanity": false}}, {"value": "long", "label_ar": "طويلة: 5 مرات تهرب", "preset": {"hades_defeats_needed": 5, "score_rewards_amount": 250, "fatesanity": true}}]},
     {
       "key": "hades_defeats_needed",
       "label_ar": "كم مرة تذبح Hades عشان تفوز",

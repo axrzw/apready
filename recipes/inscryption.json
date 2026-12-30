@@ -38,6 +38,7 @@
     }
   ],
   "options": [
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: تخلص الفصل الأول (Leshy).", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal": "full_story_in_order"}}, {"value": "short", "label_ar": "قصيرة: الفصل الأول بس", "preset": {"goal": "first_act"}}]},
     {
       "key": "goal",
       "label_ar": "متى تخلص",
