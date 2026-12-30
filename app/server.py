@@ -75,6 +75,8 @@ def game_list():
             "art_tile": r.get("art_tile", ""), "art_hero": r.get("art_hero", ""),  # exact image URLs (hashed Steam paths, non-Steam games)
             "length": r.get("length", ""), "hours": r.get("hours") or [], "genres": r.get("genres", []), "beginner": bool(r.get("beginner")),
             "hidden": bool(r.get("library_hidden")),  # owner: off the main list, still found by search
+            "runs": [{"value": c["value"], "label_ar": c["label_ar"]} for o in r.get("options", []) if o["key"] == "run_type"
+                     for c in o["choices"]],  # «نوع الجولة» for the host's quick round
             "no_room": bool(r.get("no_room")),  # a tool (P3R recorder): Play needs no room link
             "tips_ar": r.get("tips_ar", []), "dl_fit": r.get("dl_fit"), "dl_fit_ar": r.get("dl_fit_ar", ""),
             "verified": r.get("verified", False), "notes_ar": r.get("notes_ar", ""),
@@ -254,7 +256,8 @@ class Handler(BaseHTTPRequestHandler):
                 for x in rows:
                     name = rec.safe_slot(x["name"])
                     r = RECIPES[x["game"]]
-                    text = rec.build_yaml(r, name, rec.level_choices(r, str(x.get("level") or "normal")),
+                    text = rec.build_yaml(r, name, {**rec.run_choices(r, str(x.get("run") or "normal")),
+                                                    **rec.level_choices(r, str(x.get("level") or "normal"))},
                                           bool(x.get("death_link", True)))
                     (pdir / f"{name}.yaml").write_text(text, encoding="utf-8")
                 return self.send(200, {"ok": True, "count": len(rows)})

@@ -60,7 +60,7 @@
     }
   ],
   "options": [
-    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: تخلص 10 أيام بس. «طويلة»: تفتح 3 فروع (Franchise).", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal": "franchise_x_times", "day_count": 10, "franchise_count": 1}}, {"value": "short", "label_ar": "قصيرة: 10 أيام", "preset": {"goal": "complete_x_days", "day_count": 10, "franchise_count": 1}}, {"value": "long", "label_ar": "طويلة: 3 فروع", "preset": {"goal": "franchise_x_times", "day_count": 10, "franchise_count": 3}}]},
+    {"key": "run_type", "app_only": true, "label_ar": "نوع الجولة", "help_ar": "يضبط لك الهدف والإعدادات مرة وحدة، وتقدر تعدّل أي شي بعدها. «قصيرة»: تخلص 15 يوم بس. «طويلة»: تفتح 3 فروع (Franchise).", "default": "normal", "choices": [{"value": "normal", "label_ar": "عادية", "preset": {"goal": "franchise_x_times", "day_count": 10, "franchise_count": 1}}, {"value": "short", "label_ar": "قصيرة: 15 يوم", "preset": {"goal": "complete_x_days", "day_count": 15, "franchise_count": 1}}, {"value": "long", "label_ar": "طويلة: 3 فروع", "preset": {"goal": "franchise_x_times", "day_count": 10, "franchise_count": 3}}]},
     {
       "key": "goal",
       "label_ar": "الهدف",

@@ -640,7 +640,7 @@ def test_join_by_link_and_quick_session(tmp_path, monkeypatch):
         j = post("/api/join", {"room": link, "slot": "fahad"})
         assert j["game"] == "doom_1993" and j["slot"] == "Fahad"
         assert post("/api/join", {"room": link})["game"] == "doom_1993"                     # remembered
-        r = post("/api/host/quick", {"players": [{"name": "Mishal", "game": "celeste"}, {"name": "Saad", "game": "stardew"}]})
+        r = post("/api/host/quick", {"players": [{"name": "Mishal", "game": "celeste"}, {"name": "Saad", "game": "stardew", "run": "short"}]})
         assert r == {"ok": True, "count": 2}
         players = host.scan_players(server.RECIPES)
         assert {(p["name"], p["recipe"], p["death_link"]) for p in players} == {("Mishal", "celeste", True), ("Saad", "stardew", True)}

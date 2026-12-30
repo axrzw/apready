@@ -454,6 +454,8 @@ Death Link percent 50.
   default rooms on ten seeds, and random mixes. Run it after changing options, and when a world updates: that is how
   Minecraft was found broken (its new release renamed `combat_difficulty` to `combat_logic` and made `required_bosses` a list).
 - `host.generate` tries again by itself (up to 4 seeds) on unlucky-seed errors (`host.unlucky`; Nightreign fails about 1 in 5).
+- «نوع الجولة» (`run_type`, 51 games besides Elden Ring): short / normal / long presets of the goal and length options; normal =
+  the defaults, and it never touches a `levels` key. Also per player in «جولة سريعة» (`runs` in /api/state, `recipes.run_choices`).
 - New recipe fields: `pairs` [[low, high]] (low never above high), `zeros` (with `into` + `counts`: unpicked weights written
   as 0), `max_picks`, `fix_if` `drop` {list option: [values]}. ULTRAKILL needs `drop`, hence `min_app` 1.3.9.
 - Left out on purpose: options the authors mark unfinished, plando/override dicts, free text, custom bundles, modded

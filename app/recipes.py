@@ -242,6 +242,13 @@ def level_choices(r: dict, level: str) -> dict:
     return dict(c["preset"], mrap_level=level) if c else {}
 
 
+def run_choices(r: dict, run: str) -> dict:
+    """The same for «نوع الجولة» (short / normal / long): a game without it, or a type it doesn't have, plays normal."""
+    o = next((o for o in r.get("options", []) if o["key"] == "run_type"), None)
+    c = next((c for c in (o or {}).get("choices", []) if c["value"] == run and c.get("preset")), None)
+    return dict(c["preset"], run_type=run) if c else {}
+
+
 def apply_challenge(r: dict, chosen: dict) -> dict:
     """start_inventory / local_items / non_local_items / start_hints for the level and the item pickers."""
     if not item_names(r):
